@@ -17,7 +17,7 @@
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 'IBM Plex Sans Arabic',system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
-.wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,16px)}
+.wrap{max-width:1560px;margin:0 auto;padding:0 max(3vw,16px)}
 h1,h2,h3{font-family:'Reem Kufi',sans-serif;line-height:1.2;margin:0;text-wrap:balance}
 header{position:sticky;top:0;z-index:10;background:rgba(10,20,48,.92);backdrop-filter:blur(8px);border-bottom:1px solid #16264f}
 .hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding-block:10px}
@@ -28,18 +28,18 @@ header{position:sticky;top:0;z-index:10;background:rgba(10,20,48,.92);backdrop-f
 nav{display:flex;flex-wrap:wrap;gap:2px}
 nav a{text-decoration:none;padding:10px 12px;border-radius:10px;font-size:15px;min-height:44px;display:flex;align-items:center}
 nav a:hover,nav a:focus-visible{background:#16264f}
-.hero{position:relative;overflow:hidden;padding-block:clamp(36px,6vw,84px)}
+.hero{position:relative;overflow:hidden;padding-block:clamp(24px,3.5vw,52px)}
 .stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.8}
-.hgrid{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hgrid{position:relative;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.5fr);gap:clamp(24px,4vw,56px);align-items:center}
 .eyebrow{color:var(--gold);font-weight:600;margin:0 0 12px}
 .hero h1{font-size:clamp(40px,6vw,66px);font-weight:700}
-.lead{font-size:clamp(17px,1.6vw,19px);color:var(--soft);max-width:34em;margin:18px 0 24px}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--soft);max-width:46em;margin:18px 0 24px}
 .logoBig{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
-.logoBig svg{width:min(100%,380px);height:auto;filter:drop-shadow(0 18px 40px rgba(240,195,90,.18))}
+.logoBig svg{width:min(100%,300px);height:auto;filter:drop-shadow(0 18px 40px rgba(240,195,90,.18))}
 .logoBig b{font-family:'Reem Kufi',sans-serif;font-size:clamp(30px,3.4vw,42px)}
 .author{margin-top:6px;font-size:17px;font-weight:600;color:var(--ink);line-height:1.6}.author span{font-size:14px;font-weight:400;color:var(--soft)}
 .logoBig small{color:var(--mute);letter-spacing:.06em;font-size:13px}
-.search{position:relative;max-width:600px}
+.search{position:relative;max-width:none}
 .sbox{display:flex;gap:8px;background:#13224A;border:1px solid #2B3E70;border-radius:14px;padding:6px}
 .sbox:focus-within{border-color:var(--gold)}
 .sbox input{flex:1;background:transparent;border:0;color:var(--ink);font:inherit;font-size:16px;padding:10px 12px;outline:0}
@@ -84,7 +84,7 @@ a.door:hover{border-color:var(--gold);transform:translateY(-2px)}
 .trip li a{text-decoration:none;color:var(--soft)}
 .trip li a:hover{color:var(--gold2)}
 .trip .q{margin:14px 0 0;color:var(--gold2);font-size:15px;border-top:1px solid var(--line);padding-top:12px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px;border:1px solid var(--line);border-radius:18px;padding:24px;text-align:center}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:16px;border:1px solid var(--line);border-radius:18px;padding:20px;text-align:center}
 .stats b{display:block;font-family:'Reem Kufi',sans-serif;font-size:clamp(30px,4vw,42px);color:var(--gold)}
 .stats span{color:var(--soft)}
 footer{border-top:1px solid #1E2E5C;padding:28px 0;color:var(--mute);font-size:14px;text-align:center}
@@ -123,6 +123,7 @@ header.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}he
  header.open nav.mnav>a{font-size:16px}
 }
 @media (max-width:420px){.brand span span{display:none}}
+.statband{padding:0 0 8px;margin-top:-8px}
 </style>
 </head>
 <body>
@@ -195,10 +196,12 @@ header.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}he
 <svg viewBox="0 0 240 226" role="img" aria-label="شعار مرصد الفيزياء: قبة مرصد ذهبية فوق مدارات ذرة"><use href="#logo"/></svg>
 <b>مرصد الفيزياء</b>
 <small>PHYSICS OBSERVATORY</small>
-<span class="author">أ.د. نجم الحصيني<br><span>أستاذ فيزياء الليزر · جامعة الطائف</span></span>
+<span class="author">أ.د. نجم الحصيني<br><span>أستاذ البصريات الكمية والليزر · جامعة الطائف</span></span>
 </div>
 </div>
 </section>
+
+<section class="statband"><div class="wrap"><div class="stats" id="stats"></div></div></section>
 
 <section class="band" id="doors">
 <div class="wrap">
@@ -247,11 +250,6 @@ header.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}he
 </div>
 </section>
 
-<section class="band">
-<div class="wrap">
-<div class="stats" id="stats"></div>
-</div>
-</section>
 </main>
 
 <footer><div class="wrap">مرصد الفيزياء · بُني بالذكاء الاصطناعي تحت إشراف أ.د. نجم الحصيني · استخدام تعليمي مجاني مع نسبة العمل إلى صاحبه، ويُمنع الاستخدام التجاري</div></footer>
@@ -300,7 +298,7 @@ document.getElementById('tlist').innerHTML=TL.map(t=>`<a class="trip" href="trip
 
 // stats
 const nCourses=C.length;
-document.getElementById('stats').innerHTML=[[L.length+P.length,'معملًا تفاعليًا'],[nCourses,'مقررًا'],[P.length,'تجربة عملية'],['0','تسجيل دخول']].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+document.getElementById('stats').innerHTML=[[L.length+P.length,'معملًا تفاعليًا'],[nCourses,'مقررًا'],[P.length,'تجربة عملية'],[41,'درسًا للثالث الثانوي'],[10,'تجارب بجوالك'],[20,'محطة من تراثنا وبيئتنا'],[52,'لغزًا أسبوعيًا'],['0','تسجيل دخول']].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
 
 // search
 const ALL=L.map(l=>({t:l.t,c:l.c,u:l.u,x:l.x})).concat(P.map(p=>({t:p.t,c:p.c,u:p.u,x:''})));

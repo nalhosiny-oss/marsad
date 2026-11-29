@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فيزياء من المملكة · مرصد الفيزياء</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: هادئ وفخم، مرصد ليلي
+   IDEA: لوحة مرصد فلكي: قبة ذهبية تطل على سماء المفاهيم
+   PICTURE: الشعار الذهبي (قبة فوق مدارات ذرة) في قلب الواجهة
+   COLOUR and TYPE: كحلي ليلي، ذهبي معدني، أزرق سماوي خافت؛ Reem Kufi للعناوين وIBM Plex Sans Arabic للنص
+   LAYOUT: رأس ثابت، واجهة بشعار وبحث، أبواب، مقررات بتبويبات، رحلات، تذييل */
+:root{color-scheme:dark;--bg:#0A1430;--bg2:#0F1B3C;--card:#111E42;--line:#22356A;--ink:#E8ECF6;--soft:#B5C2E2;--mute:#8FA0C8;--gold:#F0C35A;--gold2:#FFE7A3}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 'IBM Plex Sans Arabic',system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,16px)}
+h1,h2,h3{font-family:'Reem Kufi',sans-serif;line-height:1.2;margin:0;text-wrap:balance}
+header{position:sticky;top:0;z-index:10;background:rgba(10,20,48,.92);backdrop-filter:blur(8px);border-bottom:1px solid #16264f}
+.hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding-block:10px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand svg{width:54px;height:51px;flex:none}
+.brand b{display:block;font-family:'Reem Kufi',sans-serif;font-size:24px;line-height:1.2}
+.brand span{display:block;font-size:13px;color:var(--gold)}
+nav{display:flex;flex-wrap:wrap;gap:2px}
+nav a{text-decoration:none;padding:10px 12px;border-radius:10px;font-size:15px;min-height:44px;display:flex;align-items:center}
+nav a:hover,nav a:focus-visible{background:#16264f}
+.hero{position:relative;overflow:hidden;padding-block:clamp(36px,6vw,84px)}
+.stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.8}
+.hgrid{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,56px);align-items:center}
+.eyebrow{color:var(--gold);font-weight:600;margin:0 0 12px}
+.hero h1{font-size:clamp(40px,6vw,66px);font-weight:700}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--soft);max-width:34em;margin:18px 0 24px}
+.logoBig{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.logoBig svg{width:min(100%,380px);height:auto;filter:drop-shadow(0 18px 40px rgba(240,195,90,.18))}
+.logoBig b{font-family:'Reem Kufi',sans-serif;font-size:clamp(30px,3.4vw,42px)}
+.author{margin-top:6px;font-size:17px;font-weight:600;color:var(--ink);line-height:1.6}.author span{font-size:14px;font-weight:400;color:var(--soft)}
+.logoBig small{color:var(--mute);letter-spacing:.06em;font-size:13px}
+.search{position:relative;max-width:600px}
+.sbox{display:flex;gap:8px;background:#13224A;border:1px solid #2B3E70;border-radius:14px;padding:6px}
+.sbox:focus-within{border-color:var(--gold)}
+.sbox input{flex:1;background:transparent;border:0;color:var(--ink);font:inherit;font-size:16px;padding:10px 12px;outline:0}
+.sbox button,.btn{background:var(--gold);color:#0A1430;border:0;border-radius:10px;font:inherit;font-weight:600;padding:0 20px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.res{margin-top:10px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;max-height:380px;overflow:auto;display:none}
+.res.on{display:block}
+.res a{display:block;padding:10px 14px;text-decoration:none;border-bottom:1px solid #18295a}
+.res a:hover,.res a:focus-visible{background:#16264f}
+.res small{display:block;color:var(--mute);font-size:13px}
+.res mark{background:none;color:var(--gold2);font-weight:600}
+.res p{margin:0;padding:12px 14px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips button{background:transparent;border:1px solid var(--line);color:var(--soft);border-radius:999px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer;min-height:36px}
+.chips button:hover{border-color:var(--gold);color:var(--gold)}
+.band{padding-block:clamp(32px,5vw,64px)}
+.band h2{font-size:clamp(28px,3vw,38px);margin-bottom:8px}
+.sub{color:var(--soft);margin:0 0 24px}
+.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px}
+.door{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;text-decoration:none;display:flex;flex-direction:column;gap:8px;transition:border-color .2s,transform .2s}
+a.door:hover{border-color:var(--gold);transform:translateY(-2px)}
+.door h3{font-size:22px}
+.door p{margin:0;color:var(--soft);font-size:15px}
+.soon{align-self:flex-start;font-size:12px;color:#0A1430;background:#9FB3E0;border-radius:999px;padding:2px 10px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.tabs button{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:8px 18px;font:inherit;font-weight:600;cursor:pointer;min-height:44px}
+.tabs button[aria-selected=true]{background:var(--gold);color:#0A1430;border-color:var(--gold)}
+.lvl{font-family:'Reem Kufi',sans-serif;color:var(--gold);font-size:18px;margin:18px 0 10px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
+.course{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.course b{font-size:17px}
+.course small{color:var(--mute);font-size:13px}
+.course .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.course .row a{font-size:14px;text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:6px 12px;min-height:36px;display:inline-flex;align-items:center}
+.course .row a:hover{border-color:var(--gold);color:var(--gold)}
+.course .row a.th{background:#16264f}
+.trips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.trip{background:var(--bg2);border-top:3px solid var(--gold);border-radius:6px 6px 18px 18px;padding:22px}
+.trip h3{font-size:22px;margin-bottom:12px}
+.trip ol{margin:0;padding:0;list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:6px}
+.trip li{counter-increment:s;display:flex;gap:10px;align-items:baseline}
+.trip li::before{content:counter(s);flex:none;width:24px;height:24px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);font-size:13px;display:grid;place-items:center}
+.trip li a{text-decoration:none;color:var(--soft)}
+.trip li a:hover{color:var(--gold2)}
+.trip .q{margin:14px 0 0;color:var(--gold2);font-size:15px;border-top:1px solid var(--line);padding-top:12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px;border:1px solid var(--line);border-radius:18px;padding:24px;text-align:center}
+.stats b{display:block;font-family:'Reem Kufi',sans-serif;font-size:clamp(30px,4vw,42px);color:var(--gold)}
+.stats span{color:var(--soft)}
+footer{border-top:1px solid #1E2E5C;padding:28px 0;color:var(--mute);font-size:14px;text-align:center}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media(max-width:760px){.hgrid{grid-template-columns:1fr}.logoBig{order:-1}.logoBig svg{width:min(70%,260px)}nav{width:100%;overflow-x:auto;flex-wrap:nowrap}nav a{flex:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}a.door{transition:none}}
+/*NAV2*/
+html{scroll-padding-top:84px}
+.hd{flex-wrap:nowrap}
+nav.mnav{display:flex;align-items:center;gap:2px;width:auto;overflow:visible;flex-wrap:nowrap}
+nav.mnav>a,.dd>button{text-decoration:none;padding:10px 12px;border-radius:10px;font:inherit;font-size:15px;min-height:44px;display:flex;align-items:center;gap:6px;background:none;border:0;color:var(--ink);cursor:pointer;white-space:nowrap}
+nav.mnav>a:hover,nav.mnav>a:focus-visible,.dd>button:hover,.dd>button:focus-visible,.dd.open>button{background:#16264f}
+nav.mnav a[aria-current=page],.dd.cur>button{color:var(--gold)}
+.dd{position:relative}
+.dd>button::after{content:'';width:6px;height:6px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.dd.open>button::after{transform:translateY(2px) rotate(225deg)}
+.ddm{position:absolute;top:calc(100% + 6px);inset-inline-start:0;min-width:270px;background:#0F1B3C;border:1px solid #22356A;border-radius:14px;padding:8px;box-shadow:0 18px 40px rgba(0,0,0,.5);display:none;gap:2px;z-index:40}
+.dd.open .ddm{display:grid}
+.ddm a{display:block;padding:9px 12px;border-radius:10px;text-decoration:none;color:var(--ink);font-size:15px}
+.ddm a small{display:block;color:var(--mute);font-size:12.5px;margin-top:1px}
+.ddm a:hover,.ddm a:focus-visible{background:#16264f}
+.ddm a[aria-current=page]{color:var(--gold);background:#13224A}
+.burger{display:none;flex-direction:column;justify-content:center;gap:5px;width:46px;height:46px;border-radius:12px;background:#13224A;border:1px solid #2B3E70;cursor:pointer;padding:0 12px;flex:none}
+.burger span{display:block;height:2px;background:var(--ink);border-radius:2px;transition:transform .2s,opacity .2s}
+header.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}header.open .burger span:nth-child(2){opacity:0}header.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media (max-width:900px){
+ html{scroll-padding-top:76px}
+ .hd{padding-block:8px}
+ .brand svg{width:40px;height:38px}.brand b{font-size:20px}.brand span span{font-size:11.5px}
+ .burger{display:flex}
+ nav.mnav{display:none}
+ header.open nav.mnav{display:flex;flex-direction:column;align-items:stretch;position:absolute;top:100%;inset-inline:0;background:#0A1430;border-bottom:1px solid #16264f;max-height:calc(100vh - 70px);overflow-y:auto;padding:10px 16px 22px;gap:2px;box-shadow:0 20px 40px rgba(0,0,0,.5)}
+ header.open .dd>button{pointer-events:none;color:var(--gold2);font-size:13px;min-height:30px;padding:12px 12px 2px}
+ header.open .dd>button::after{display:none}
+ header.open .ddm{display:grid;position:static;min-width:0;box-shadow:none;border:0;background:none;padding:0}
+ header.open nav.mnav>a{font-size:16px}
+}
+@media (max-width:420px){.brand span span{display:none}}
+.pw{max-width:980px;padding-bottom:40px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.toc a{background:#13224A;border:1px solid #2B3E70;border-radius:999px;padding:6px 14px;text-decoration:none;font-size:14px}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,26px);margin:18px 0}
+.ex h2{margin-top:4px}
+.who{margin:0;color:var(--gold);font-size:14px}
+.lab{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:12px}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 18px;margin-bottom:12px}
+.lb{display:block;color:var(--soft);font-size:14px;margin-bottom:4px}.lb b{color:var(--gold2)}
+.sl input{width:100%;accent-color:#F0C35A;min-height:32px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg .lb{width:100%}
+.seg button{flex:1 1 auto;background:#13224A;border:1px solid #2B3E70;color:var(--ink);border-radius:10px;font:inherit;font-size:14px;padding:6px 10px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{border-color:var(--gold);color:var(--gold);font-weight:600}
+canvas.big{width:100%;height:300px;display:block;border-radius:12px}
+canvas.small{width:100%;height:220px;display:block;border-radius:12px;margin-top:10px}
+.out{color:var(--soft);line-height:1.9;margin:12px 0 0}.out b{color:var(--gold2)}
+.ex .crumb a{color:var(--gold)}
+@media(max-width:560px){canvas.big{height:260px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF1C9"/><stop offset=".35" stop-color="#E9C278"/><stop offset=".6" stop-color="#B98A3E"/><stop offset=".85" stop-color="#F3D9A0"/><stop offset="1" stop-color="#8E6328"/></linearGradient>
+<linearGradient id="mgv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF1C9"/><stop offset=".45" stop-color="#D9AE62"/><stop offset="1" stop-color="#7E5622"/></linearGradient>
+<linearGradient id="dome" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7E5622"/><stop offset=".3" stop-color="#E9C278"/><stop offset=".55" stop-color="#FFF1C9"/><stop offset=".8" stop-color="#C79B52"/><stop offset="1" stop-color="#6E4A1C"/></linearGradient>
+<radialGradient id="gal" cx="45%" cy="40%" r="70%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".15" stop-color="#C9B8FF"/><stop offset=".45" stop-color="#4C4FC4"/><stop offset=".8" stop-color="#151A4A"/><stop offset="1" stop-color="#0A0E2C"/></radialGradient>
+<radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFE7A3" stop-opacity=".9"/><stop offset="1" stop-color="#FFE7A3" stop-opacity="0"/></radialGradient>
+<clipPath id="slit"><path d="M118 36 L140 40 L146 92 L114 92 Z"/></clipPath>
+</defs><symbol id="logo" viewBox="0 24 240 226">
+
+
+<g fill="none" stroke="url(#mg)" stroke-width="5">
+<ellipse cx="120" cy="150" rx="92" ry="34"/>
+<ellipse cx="120" cy="150" rx="92" ry="34" transform="rotate(60 120 150)"/>
+<ellipse cx="120" cy="150" rx="92" ry="34" transform="rotate(-60 120 150)"/>
+</g>
+
+
+<path d="M52 98 A68 66 0 0 1 188 98 Z" fill="url(#dome)"/>
+<g fill="none" stroke="#7E5622" stroke-width="1.6" opacity=".7"><path d="M78 98 A44 64 0 0 1 120 33"/><path d="M162 98 A44 64 0 0 0 120 33"/><path d="M57 80 H183"/><path d="M66 62 H174"/></g>
+<path d="M118 36 L140 40 L146 92 L114 92 Z" fill="#0A0E2C"/>
+<g clip-path="url(#slit)"><rect x="100" y="30" width="60" height="70" fill="url(#gal)"/><g fill="#fff"><circle cx="122" cy="52" r="1"/><circle cx="136" cy="70" r=".8"/><circle cx="128" cy="82" r="1.1"/></g></g>
+<path d="M114 92 L118 36" stroke="url(#mgv)" stroke-width="3"/><path d="M146 92 L140 40" stroke="url(#mgv)" stroke-width="3"/>
+<rect x="44" y="96" width="152" height="12" rx="3" fill="url(#mg)"/>
+<rect x="56" y="108" width="128" height="6" rx="2" fill="#7E5622"/>
+<g fill="url(#mgv)"><circle cx="212" cy="150" r="7"/><circle cx="166" cy="229.7" r="7"/><circle cx="74" cy="229.7" r="7"/></g>
+
+<circle cx="120" cy="158" r="26" fill="url(#glow)"/>
+<path d="M120 138 L124.5 153.5 L140 158 L124.5 162.5 L120 178 L115.5 162.5 L100 158 L115.5 153.5 Z" fill="url(#mg)"/>
+<path d="M120 146 L122 156 L132 158 L122 160 L120 170 L118 160 L108 158 L118 156 Z" transform="rotate(45 120 158)" fill="#FFF1C9"/>
+</symbol></svg>
+<header>
+<div class="wrap hd">
+<a class="brand" href="index.html" aria-label="مرصد الفيزياء، الصفحة الرئيسية">
+<svg viewBox="0 0 240 226" aria-hidden="true"><use href="#logo"/></svg>
+<span><b>مرصد الفيزياء</b><span>من السؤال إلى القياس · أ.د. نجم الحصيني</span></span>
+</a>
+<nav aria-label="أقسام المرصد" class="mnav" id="mnav">
+<a href="index.html">الرئيسية</a>
+<div class="dd"><button type="button" aria-expanded="false" aria-controls="dd-learn">تعلّم</button><div class="ddm" id="dd-learn"><a href="sec3.html">الثالث الثانوي<small>دروس فيزياء 3 بمعاملها</small></a><a href="index.html#courses">المعامل الجامعية<small>32 مقررًا نظريًا</small></a><a href="index.html#practical">المعامل العملية<small>48 تجربة</small></a><a href="trips.html">الرحلات العلمية<small>15 رحلة بين المقررات</small></a><a href="sky.html">سماء المفاهيم<small>خريطة المفاهيم وروابطها</small></a></div></div>
+<div class="dd cur"><button type="button" aria-expanded="false" aria-controls="dd-explore">استكشف</button><div class="ddm" id="dd-explore"><a href="public.html">الفيزياء للجميع<small>أسئلة «ليش؟» بمحاكيات</small></a><a href="phone.html">معمل الجوال<small>جوالك جهاز قياس</small></a><a href="challenge.html">تحدي الأسبوع<small>لغز جديد كل أحد</small></a><a href="heritage.html">ابن الهيثم ورفاقه<small>محطات من تراثنا العلمي</small></a><a href="ksa.html" aria-current="page">فيزياء من المملكة<small>ظواهر من بيئتنا</small></a></div></div>
+<a href="teacher.html">ركن المعلم</a>
+<a href="research.html" title="من المعمل إلى البحث">البحث</a>
+</nav>
+<button type="button" class="burger" aria-expanded="false" aria-controls="mnav" aria-label="القائمة"><span></span><span></span><span></span></button>
+</div>
+</header>
+<!--NAVJS--><script>(()=>{const h=document.querySelector("header");if(!h)return;const b=h.querySelector(".burger"),D=[...h.querySelectorAll(".dd")];const shut=()=>D.forEach(x=>{x.classList.remove("open");x.firstElementChild.setAttribute("aria-expanded","false")});b.onclick=e=>{const o=h.classList.toggle("open");b.setAttribute("aria-expanded",o);e.stopPropagation()};D.forEach(d=>{const t=d.firstElementChild;t.onclick=e=>{if(h.classList.contains("open"))return;const o=!d.classList.contains("open");shut();if(o){d.classList.add("open");t.setAttribute("aria-expanded","true")}e.stopPropagation()}});document.addEventListener("click",e=>{if(!h.contains(e.target)){shut();h.classList.remove("open");b.setAttribute("aria-expanded","false")}});document.addEventListener("keydown",e=>{if(e.key==="Escape"){shut();h.classList.remove("open");b.setAttribute("aria-expanded","false")}});h.querySelectorAll("nav.mnav a").forEach(a=>a.addEventListener("click",()=>{shut();h.classList.remove("open")}))})()</script>
+<main class="wrap pw">
+<p class="crumb"><a href="index.html">الرئيسية</a> › فيزياء من المملكة</p>
+<h1>فيزياء من المملكة</h1>
+<p class="intro">ظواهر نراها كل يوم في المملكة، من سراب الطريق الصحراوي إلى قطار الحرمين، تشرحها قوانين الفيزياء. عشر محطات، في كل منها محاكٍ بأرقام من بيئتنا.</p>
+<nav class="toc" aria-label="المحطات"><a href="#mirage">سراب الطريق</a><a href="#breeze">نسيم جدة</a><a href="#solar">الألواح الشمسية</a><a href="#night">ليل الصحراء</a><a href="#dust">العاصفة الترابية</a><a href="#train">قطار الحرمين</a><a href="#alt">برودة الطائف وأبها</a><a href="#car">السيارة المغلقة</a><a href="#zeer">الزير والقربة</a><a href="#desal">تحلية المياه</a></nav>
+
+<section class="ex" id="mirage">
+<h2>1. سراب الطريق: لماذا نرى «ماء» على الإسفلت في الصيف؟</h2>
+<p>الإسفلت الحار يسخّن طبقة رقيقة من الهواء فوقه، والهواء الساخن أقل كثافة فمعامل انكساره أصغر قليلًا. الضوء القادم من السماء بزاوية صغيرة جدًا ينحني تدريجيًا إلى أعلى قبل أن يلمس الأرض، فيصل إلى عينك من الأسفل. يرى دماغك صورة السماء على الطريق فيظنها ماءً.</p>
+<div class="lab"><div class="ctl" id="c1"></div><canvas id="v1" class="big"></canvas><p class="out" id="r1" aria-live="polite"></p></div>
+<p class="crumb">قارن في المحاكي: <a href="public.html#q-3">الفيزياء للجميع · ليش نشوف ماء على الطريق في الصيف؟</a></p>
+</section>
+
+<section class="ex" id="breeze">
+<h2>2. نسيم البحر في جدة: لماذا يتغير اتجاه الريح بين النهار والليل؟</h2>
+<p>الحرارة النوعية للماء (<bdi dir="ltr">4186 J/kg·K</bdi>) أكبر بنحو خمس مرات من الرمل الجاف (نحو <bdi dir="ltr">800 J/kg·K</bdi>)، والبحر يخلط الحرارة في طبقة عميقة. لذلك تسخن اليابسة نهارًا وتبرد ليلًا أسرع كثيرًا من البحر. الهواء فوق الأرض الأسخن يرتفع، فيحل محله هواء أبرد قادم من الجهة الأخرى.</p>
+<div class="lab"><div class="ctl" id="c2"></div><canvas id="v2" class="big"></canvas><canvas id="v2b" class="small"></canvas><p class="out" id="r2" aria-live="polite"></p></div>
+<p class="crumb">قارن في المعامل الجامعية: <a href="https://vl.najmalhosiny.com/gp2/8.html">الفيزياء العامة (2) · الفصل الثامن: الطاقة الحرارية ↗</a></p>
+</section>
+
+<section class="ex" id="solar">
+<h2>3. الألواح الشمسية: بأي زاوية نميلها في مدينتك؟</h2>
+<p>تصل أكبر طاقة إلى اللوح حين تسقط أشعة الشمس عليه عموديًا. الشمس في الشتاء أخفض في السماء منها في الصيف، وارتفاعها يختلف من مدينة إلى أخرى حسب خط العرض. اختر المدينة والشهر وزاوية ميل اللوح نحو الجنوب، واحسب الطاقة اليومية في يوم صافٍ.</p>
+<div class="lab"><div class="ctl" id="c3"></div><canvas id="v3" class="big"></canvas><p class="out" id="r3" aria-live="polite"></p></div>
+<p class="crumb">الحساب للإشعاع المباشر في يوم صافٍ مع نسبة صغيرة من الإشعاع المنتشر، ولا يدخل فيه الغبار ولا حرارة اللوح.</p>
+</section>
+
+<section class="ex" id="night">
+<h2>4. ليل الصحراء البارد: لماذا يبرد ليل نجد ويبقى ليل جدة دافئًا؟</h2>
+<p>بعد الغروب تفقد الأرض حرارتها بالإشعاع تحت الأحمر نحو السماء. بخار الماء في الهواء يمتص جزءًا من هذا الإشعاع ويعيده إلى الأرض، فيعمل كغطاء. في الهواء الجاف يهرب الإشعاع إلى الفضاء فتبرد الأرض بسرعة، وفي الهواء الرطب يبقى الدفء. يستعمل المحاكي علاقة برنت لإشعاع السماء: <bdi dir="ltr">ε ≈ 0.52 + 0.065√e</bdi>.</p>
+<div class="lab"><div class="ctl" id="c4"></div><canvas id="v4" class="big"></canvas><p class="out" id="r4" aria-live="polite"></p></div>
+<p class="crumb">كل جسم ساخن يشع، وكلما زادت حرارته زاد إشعاعه. قارن في المحاكي: <a href="sec3.html#lb6-1">الدرس 6-1 · الجسم المتوهج</a></p>
+</section>
+
+<section class="ex" id="dust">
+<h2>5. العاصفة الترابية: لماذا تصفرّ السماء وتختفي الشمس؟</h2>
+<p>جزيئات الهواء الصغيرة تشتت الأزرق أكثر من الأحمر (تشتت رايلي)، فتبدو السماء زرقاء. أما حبيبات الغبار فأكبر كثيرًا من الطول الموجي، فتشتت الألوان كلها تقريبًا بالقدر نفسه وتمتص قليلًا من الأزرق، فتبدو السماء صفراء رمادية. ومع زيادة تركيز الغبار يقل مدى الرؤية وتخفت الشمس.</p>
+<div class="lab"><div class="ctl" id="c5"></div><canvas id="v5" class="big"></canvas><p class="out" id="r5" aria-live="polite"></p></div>
+<p class="crumb">قارن في المحاكي: <a href="public.html#q-1">الفيزياء للجميع · ليش السماء زرقاء؟</a></p>
+</section>
+
+<section class="ex" id="train">
+<h2>6. قطار الحرمين: كم يحتاج ليتوقف من سرعة <bdi dir="ltr">300 km/h</bdi>؟</h2>
+<p>يربط قطار الحرمين السريع مكة المكرمة بالمدينة المنورة عبر جدة بخط طوله نحو <bdi dir="ltr">450 km</bdi>، وتصل سرعته في الخدمة إلى <bdi dir="ltr">300 km/h</bdi>. الطاقة الحركية تتناسب مع مربع السرعة، وكذلك مسافة التوقف، لذلك تبدأ القطارات السريعة الفرملة قبل المحطة بكيلومترات.</p>
+<div class="lab"><div class="ctl" id="c6"></div><canvas id="v6" class="big"></canvas><p class="out" id="r6" aria-live="polite"></p></div>
+<p class="crumb">قارن في المعامل الجامعية: <a href="https://vl.najmalhosiny.com/gp1/4.html">فيزياء عامة 1 · الفصل الرابع: الشغل والطاقة ↗</a></p>
+</section>
+<section class="ex" id="alt">
+<h2>7. لماذا الطائف وأبها أبرد من جدة ومكة؟</h2>
+<p>الهواء الصاعد على سفوح جبال السروات يتمدد لأن الضغط يقل مع الارتفاع، والغاز الذي يتمدد يبرد. في المتوسط تنخفض الحرارة نحو <bdi dir="ltr">6.5 °C</bdi> لكل كيلومتر ارتفاع. ترتفع الطائف نحو <bdi dir="ltr">1,880 m</bdi>، وأبها نحو <bdi dir="ltr">2,270 m</bdi>، وجبل السودة أعلى قمة في المملكة نحو <bdi dir="ltr">3,015 m</bdi>.</p>
+<div class="lab"><div class="ctl" id="c7"></div><canvas id="v7" class="big"></canvas><p class="out" id="r7" aria-live="polite"></p></div>
+<p class="crumb">قارن في المحاكي: <a href="sec3.html#l1-1">الدرس 1-1 · الضغط</a></p>
+</section>
+
+<section class="ex" id="car">
+<h2>8. السيارة المغلقة في الصيف: فرن على عجلات</h2>
+<p>أشعة الشمس القصيرة الموجة تعبر زجاج السيارة، فتسخن المقاعد ولوحة القيادة، وهذه تشع أشعة تحت حمراء لا تعبر الزجاج بسهولة، والهواء الساخن محبوس لا يتجدد. لذلك ترتفع حرارة داخل السيارة كثيرًا فوق حرارة الخارج خلال دقائق. لا تترك طفلًا أو حيوانًا في سيارة مغلقة ولو لدقائق.</p>
+<div class="lab"><div class="ctl" id="c8"></div><canvas id="v8" class="big"></canvas><p class="out" id="r8" aria-live="polite"></p></div>
+<p class="crumb">قارن في المحاكي: <a href="sec3.html#lb6-1">الدرس 6-1 · الجسم المتوهج</a></p>
+</section>
+
+<section class="ex" id="zeer">
+<h2>9. الزير والقربة: تبريد بلا كهرباء</h2>
+<p>جدار الزير الفخاري مسامي، فيتسرب الماء إلى سطحه الخارجي ويتبخر. التبخر يحتاج طاقة كبيرة (نحو <bdi dir="ltr">2,400 kJ</bdi> لكل كيلوغرام) يأخذها من الماء الباقي فيبرد. يقترب ماء الزير من «درجة حرارة البصيلة الرطبة»، وهي تنخفض كلما جف الهواء. لهذا يبرّد الزير جيدًا في الهواء الجاف، ويكاد لا يبرّد في الهواء الرطب.</p>
+<div class="lab"><div class="ctl" id="c9"></div><canvas id="v9" class="big"></canvas><p class="out" id="r9" aria-live="polite"></p></div>
+<p class="crumb">قارن في المحاكي: <a href="sec3.html#l1-2">الدرس 1-2 · التبريد بالتبخر</a></p>
+</section>
+
+<section class="ex" id="desal">
+<h2>10. تحلية مياه البحر: كم يكلف كوب الماء العذب؟</h2>
+<p>المملكة أكبر منتج للمياه المحلاة في العالم، وتعتمد اليوم أساسًا على التناضح العكسي: يُضغط ماء البحر على غشاء يمرر الماء ويحجز الملح. يجب أن يزيد الضغط على «الضغط الأسموزي» للماء المالح، وهو يزداد مع الملوحة. ماء البحر الأحمر أملح من المحيط، ونسبة ملوحته نحو <bdi dir="ltr">40 g/L</bdi>، وأملح منه الخليج العربي الضحل.</p>
+<div class="lab"><div class="ctl" id="c10"></div><canvas id="v10" class="big"></canvas><p class="out" id="r10" aria-live="polite"></p></div>
+<p class="crumb">قارن في المحاكي: <a href="sec3.html#l1-1">الدرس 1-1 · الضغط</a></p>
+</section>
+</main>
+<footer><div class="wrap">مرصد الفيزياء · بُني بالذكاء الاصطناعي تحت إشراف أ.د. نجم الحصيني · استخدام تعليمي مجاني مع نسبة العمل إلى صاحبه</div></footer>
+<script>{const $=id=>document.getElementById(id);
+const nf=(v,d=2)=>Number(v).toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d});
+const B=s=>'<bdi dir="ltr">'+s+'</bdi>';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function prep(cv){const d=Math.min(2,devicePixelRatio||1),W=Math.round(cv.clientWidth*d),H=Math.round(cv.clientHeight*d);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}const c=cv.getContext('2d');c.fillStyle='#0B1736';c.fillRect(0,0,W,H);c.lineCap='round';return{c,W,H,d}}
+function txt(c,s,x,y,o={}){c.save();c.font=`${o.w||''} ${o.s||12}px "IBM Plex Sans Arabic",sans-serif`;c.fillStyle=o.col||'#B5C2E2';c.textAlign=o.a||'center';c.direction=o.dir||'rtl';c.textBaseline=o.b||'alphabetic';c.fillText(s,x,y);c.restore()}
+function line(c,x1,y1,x2,y2,col,w,dash){c.save();c.strokeStyle=col;c.lineWidth=w||1;if(dash)c.setLineDash(dash);c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();c.restore()}
+function plot(cv,o){const{c,W,H,d}=prep(cv);const x0=42*d,y0=12*d,w=W-54*d,h=H-40*d;c.strokeStyle='#2B3E70';c.lineWidth=d;c.strokeRect(x0,y0,w,h);
+ const[xa,xb]=o.xr,[ya,yb]=o.yr,X=x=>x0+w*(x-xa)/(xb-xa||1),Y=y=>y0+h*(1-(y-ya)/(yb-ya||1));
+ c.fillStyle='#9FB3E0';c.font=`${10*d}px sans-serif`;c.direction='ltr';c.textAlign='center';
+ (o.xt||[0,.25,.5,.75,1].map(k=>xa+(xb-xa)*k)).forEach(x=>c.fillText(o.xf?o.xf(x):nf(x,Math.abs(xb-xa)<5?1:0),X(x),y0+h+13*d));
+ c.textAlign='right';[0,1/3,2/3,1].map(k=>ya+(yb-ya)*k).forEach(y=>c.fillText(nf(y,Math.abs(yb-ya)<5?1:0),x0-4*d,Y(y)+3*d));
+ if(o.xl){c.textAlign='center';c.font=`${11*d}px "IBM Plex Sans Arabic",sans-serif`;c.direction='rtl';c.fillText(o.xl,x0+w/2,H-3*d)}
+ c.save();c.beginPath();c.rect(x0,y0,w,h);c.clip();
+ (o.hl||[]).forEach(L=>{c.strokeStyle=L.col;c.setLineDash([4*d,4*d]);c.lineWidth=d;c.beginPath();if(L.y!==undefined){c.moveTo(x0,Y(L.y));c.lineTo(x0+w,Y(L.y))}else{c.moveTo(X(L.x),y0);c.lineTo(X(L.x),y0+h)}c.stroke();c.setLineDash([])});
+ (o.S||[]).forEach(s=>{if(s.dot){c.fillStyle=s.col;c.beginPath();c.arc(X(s.x[0]),Y(s.y[0]),4.5*d,0,7);c.fill();return}c.strokeStyle=s.col;c.lineWidth=(s.lw||1.8)*d;if(s.dash)c.setLineDash([5*d,4*d]);c.beginPath();s.x.forEach((x,i)=>{i?c.lineTo(X(x),Y(s.y[i])):c.moveTo(X(x),Y(s.y[i]))});c.stroke();c.setLineDash([])});
+ c.restore();
+ if(o.leg){let lx=x0+w-6*d;c.font=`${11*d}px "IBM Plex Sans Arabic",sans-serif`;c.direction='rtl';c.textAlign='right';o.leg.forEach(([t,col],i)=>{c.fillStyle=col;c.fillRect(lx-10*d,y0+8*d+i*16*d,10*d,3*d);c.fillStyle='#E8ECF6';c.fillText(t,lx-14*d,y0+12*d+i*16*d)})}}
+/* controls: spec [{id,l,min,max,step,u,dec}] or {id,l,opt:[[v,t],...]} */
+function controls(root,spec,v,onch){root.innerHTML=spec.map(k=>k.opt?`<div class="seg" role="group" aria-label="${esc(k.l)}"><span class="lb">${esc(k.l)}</span>${k.opt.map(o=>`<button type="button" data-c="${k.id}" data-v="${o[0]}" aria-pressed="${String(o[0])===String(v[k.id])}">${esc(o[1])}</button>`).join('')}</div>`:`<label class="sl"><span class="lb">${esc(k.l)}: <b id="o-${root.id}-${k.id}"></b></span><input type="range" data-c="${k.id}" min="${k.min}" max="${k.max}" step="${k.step}" value="${v[k.id]}"></label>`).join('');
+ const out=()=>spec.forEach(k=>{if(!k.opt){const e=document.getElementById(`o-${root.id}-${k.id}`);e.innerHTML=B((k.f?k.f(v[k.id]):(+v[k.id]).toLocaleString('en-US',{maximumFractionDigits:k.dec||0,minimumFractionDigits:k.dec||0}))+(k.u?' '+k.u:''))}});
+ root.querySelectorAll('input').forEach(i=>i.oninput=()=>{v[i.dataset.c]=+i.value;out();onch()});
+ root.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{const o=spec.find(k=>k.id===b.dataset.c).opt.find(o=>String(o[0])===b.dataset.v);v[b.dataset.c]=o[0];root.querySelectorAll(`.seg button[data-c="${b.dataset.c}"]`).forEach(x=>x.setAttribute('aria-pressed',x===b));onch()});out()}
+const RUN=[];let started=false;
+function boot(){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!started){started=true;RUN.forEach(f=>f())}}));io.observe(document.querySelector('.ex'));let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(started)RUN.forEach(f=>f())},200)})}
+const VIS={};function watch(id){VIS[id]=false;new IntersectionObserver(es=>es.forEach(e=>VIS[id]=e.isIntersecting)).observe($(id))}
+
+{
+/* 1. mirage */
+const v1={dT:20,h:1.6};
+function run1(){const cv=$('v1'),{c,W,H,d}=prep(cv),X0=40*d,Wd=W-50*d,xmax=800,ymax=3,gy=H-30*d,ys=(gy-14*d)/ymax,X=x=>X0+Wd*x/xmax,Y=y=>gy-y*ys,Ta=313,L=0.25;
+ const grd=c.createLinearGradient(0,Y(0.6),0,gy);grd.addColorStop(0,'rgba(255,120,60,0)');grd.addColorStop(1,`rgba(255,120,60,${0.08+0.012*v1.dT})`);c.fillStyle=grd;c.fillRect(X0,Y(0.6),Wd,gy-Y(0.6));
+ c.fillStyle='#2A2A33';c.fillRect(X0,gy,Wd,8*d);line(c,X0,gy,X0+Wd,gy,'#8FA0C8',1.5*d);
+ const nOf=y=>1+2.9e-4*288/(Ta+v1.dT*Math.exp(-Math.max(0,y)/L)),dn=y=>(nOf(y+1e-3)-nOf(y-1e-3))/2e-3;
+ let first=null;const ang=[];for(let a=0.04;a<=0.5;a+=0.02)ang.push(a);
+ ang.forEach(a=>{let x=0,y=v1.h,s=-a*Math.PI/180;const P=[[x,y]];let hit=false,turn=null;while(x<xmax){const k=dn(y)/nOf(y);s+=k*1;y+=s*1;x+=1;if(y<=0){hit=true;break}if(turn===null&&s>0)turn=x;if(x%8===0)P.push([x,y]);if(y>ymax)break}P.push([x,Math.max(0,y)]);
+  const refl=!hit&&turn!==null;if(refl&&(first===null||turn<first))first=turn;
+  c.strokeStyle=refl?'rgba(111,214,255,.85)':'rgba(143,160,200,.3)';c.lineWidth=(refl?1.6:1)*d;c.beginPath();P.forEach((p,i)=>i?c.lineTo(X(p[0]),Y(p[1])):c.moveTo(X(p[0]),Y(p[1])));c.stroke()});
+ c.fillStyle='#F0C35A';c.beginPath();c.arc(X(0),Y(v1.h),5*d,0,7);c.fill();txt(c,'العين',X(0)+4*d,Y(v1.h)-10*d,{s:11*d,a:'left'});
+ c.fillStyle='#9FB3E0';c.font=`${10*d}px sans-serif`;c.direction='ltr';c.textAlign='center';[0,200,400,600,800].forEach(x=>c.fillText(x+' m',X(x),gy+20*d));
+ txt(c,'(المقياس الرأسي مكبّر كثيرًا)',X0+Wd,16*d,{s:10*d,a:'right',col:'#8FA0C8'});
+ $('r1').innerHTML=first!==null?`الإسفلت أسخن من الهواء بـ ${B(nf(v1.dT,0)+' °C')}. الأشعة الزرقاء انحنت إلى أعلى قبل أن تلمس الطريق، فهي في الحقيقة ضوء السماء. أقرب موضع ترى فيه «الماء» على بعد نحو <b>${B(nf(first,0)+' m')}</b>، ولهذا يتراجع السراب كلما اقتربت منه. كلما زاد الفرق في الحرارة ظهر السراب أقرب.`:`الفرق في الحرارة صغير (${B(nf(v1.dT,0)+' °C')}): كل الأشعة تصل إلى الطريق قبل أن تنحني بما يكفي، فلا سراب في هذا المدى. زد حرارة الإسفلت.`}
+controls($('c1'),[{id:'dT',l:'فرق حرارة الإسفلت عن الهواء',min:0,max:35,step:1,u:'°C'},{id:'h',l:'ارتفاع العين',min:0.8,max:2.5,step:0.1,u:'m',dec:1}],v1,run1);RUN.push(run1);
+
+/* 2. sea breeze */
+const v2={t:15};
+let BR=null;function breezeModel(){if(BR)return BR;const k=40,Cl=1600*800*0.08,Cs=1025*4000*10,dt=60;let Tl=30,Ts=30;const L=[],S=[];
+ for(let day=0;day<3;day++)for(let m=0;m<1440;m++){const t=m/60,Q=Math.max(0,Math.sin(Math.PI*(t-6)/12))*600-60;Tl+=(Q-k*(Tl-30))/Cl*dt;Ts+=(Q*0.9-k*(Ts-30))/Cs*dt;if(day===2&&m%10===0){L.push([t,Tl]);S.push([t,Ts])}}
+ return BR={L,S}}
+function run2(){const M=breezeModel(),i=Math.min(M.L.length-1,Math.round(v2.t*6)),Tl=M.L[i][1],Ts=M.S[i][1],dT=Tl-Ts;
+ const cv=$('v2'),{c,W,H,d}=prep(cv),gy=H*0.72,sx=W*0.45,day=v2.t>6&&v2.t<18;
+ const sky=c.createLinearGradient(0,0,0,gy);sky.addColorStop(0,day?'#2C5A9A':'#0A1430');sky.addColorStop(1,day?'#6FA3D8':'#16264F');c.fillStyle=sky;c.fillRect(0,0,W,gy);
+ const sa=Math.PI*(v2.t-6)/12;if(day){c.fillStyle='#FFD76A';c.beginPath();c.arc(W*(0.1+0.8*(v2.t-6)/12),gy-Math.sin(sa)*gy*0.8,14*d,0,7);c.fill()}else{c.fillStyle='#E8ECF6';c.beginPath();c.arc(W*0.8,H*0.15,10*d,0,7);c.fill()}
+ c.fillStyle='#1E5FA8';c.fillRect(0,gy,sx,H-gy);c.fillStyle='#C9A86A';c.fillRect(sx,gy,W-sx,H-gy);
+ txt(c,'البحر الأحمر',sx/2,H-12*d,{s:12*d,col:'#E8ECF6'});txt(c,'جدة (اليابسة)',sx+(W-sx)/2,H-12*d,{s:12*d,col:'#2A1A08'});
+ txt(c,B(nf(Ts,1)+' °C').replace(/<[^>]+>/g,''),sx/2,gy+24*d,{s:14*d,col:'#E8ECF6',dir:'ltr',w:'600'});txt(c,nf(Tl,1)+' °C',sx+(W-sx)/2,gy+24*d,{s:14*d,col:'#2A1A08',dir:'ltr',w:'600'});
+ const st=Math.min(1,Math.abs(dT)/6),dir=dT>0?1:-1,ay=gy-26*d,len=(60+120*st)*d;
+ if(Math.abs(dT)>0.3){c.strokeStyle='#F0C35A';c.fillStyle='#F0C35A';c.lineWidth=(2+3*st)*d;const x1=sx-dir*len/2,x2=sx+dir*len/2;c.beginPath();c.moveTo(x1,ay);c.lineTo(x2,ay);c.stroke();c.beginPath();c.moveTo(x2,ay);c.lineTo(x2-dir*14*d,ay-8*d);c.lineTo(x2-dir*14*d,ay+8*d);c.fill();
+  c.strokeStyle='rgba(240,195,90,.45)';c.lineWidth=2*d;c.setLineDash([5*d,5*d]);const hx=dT>0?sx+(W-sx)*0.45:sx*0.55,cx=dT>0?sx*0.55:sx+(W-sx)*0.45;c.beginPath();c.moveTo(hx,ay-10*d);c.lineTo(hx,H*0.2);c.lineTo(cx,H*0.2);c.lineTo(cx,ay-10*d);c.stroke();c.setLineDash([]);
+  txt(c,dT>0?'نسيم البحر':'نسيم البر',sx,ay-14*d,{s:13*d,col:'#F0C35A',w:'600'})}
+ const xs=M.L.map(p=>p[0]);plot($('v2b'),{xr:[0,24],yr:[Math.min(...M.L.map(p=>p[1]),...M.S.map(p=>p[1]))-1,Math.max(...M.L.map(p=>p[1]))+1],xt:[0,6,12,18,24],xf:x=>x+':00',S:[{x:xs,y:M.L.map(p=>p[1]),col:'#C9A86A'},{x:xs,y:M.S.map(p=>p[1]),col:'#6FD6FF'}],hl:[{x:v2.t,col:'#F0C35A'}],leg:[['اليابسة','#C9A86A'],['البحر','#6FD6FF']]});
+ const hh=Math.floor(v2.t),mm=Math.round((v2.t-hh)*60);
+ $('r2').innerHTML=`الساعة ${B(String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0'))}: اليابسة ${B(nf(Tl,1)+' °C')} والبحر ${B(nf(Ts,1)+' °C')}. ${Math.abs(dT)<=0.3?'الحرارتان متقاربتان، فالريح ساكنة تقريبًا: هذه فترة التحول.':dT>0?'اليابسة أسخن، فيرتفع الهواء فوقها ويهب <b>نسيم البحر</b> من البحر نحو جدة، وهو ما يلطّف عصرها.':'البحر أدفأ ليلًا، فيرتفع الهواء فوقه ويهب <b>نسيم البر</b> من اليابسة نحو البحر.'} تتغير حرارة اليابسة خلال اليوم بنحو ${B(nf(Math.max(...M.L.map(p=>p[1]))-Math.min(...M.L.map(p=>p[1])),0)+' °C')}، والبحر بأقل من ${B('1 °C')}.`}
+controls($('c2'),[{id:'t',l:'الوقت',min:0,max:23.9,step:0.1,f:x=>{const h=Math.floor(x),m=Math.round((x-h)*60);return String(h).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}}],v2,run2);RUN.push(run2);
+
+/* 3. solar */
+const CITY={ry:[24.7,'الرياض'],jd:[21.5,'جدة'],tf:[21.3,'الطائف'],ab:[18.2,'أبها'],dm:[26.4,'الدمام'],tb:[28.4,'تبوك']};
+const v3={city:'tf',mon:1,tilt:21};
+function dayE(phi,mon,beta){const n=[17,47,75,105,135,162,198,228,258,288,318,344][mon-1],de=23.45*Math.sin(2*Math.PI*(284+n)/365)*Math.PI/180,p=phi*Math.PI/180,b=beta*Math.PI/180;let E=0;
+ for(let w=-180;w<180;w+=2.5){const om=w*Math.PI/180,se=Math.sin(p)*Math.sin(de)+Math.cos(p)*Math.cos(de)*Math.cos(om);if(se<=0.02)continue;const AM=1/se,I=1361*Math.pow(0.7,Math.pow(AM,0.678));
+  const ci=Math.sin(de)*Math.sin(p-b)+Math.cos(de)*Math.cos(p-b)*Math.cos(om);E+=(I*Math.max(0,ci)+0.1*I*(1+Math.cos(b))/2)*(2.5/15)}return E/1000}
+function run3(){const phi=CITY[v3.city][0],ms=[1,2,3,4,5,6,7,8,9,10,11,12],cur=ms.map(m=>dayE(phi,m,v3.tilt)),flat=ms.map(m=>dayE(phi,m,0));
+ let bt=0,be=0;for(let b=0;b<=60;b+=1){const e=ms.reduce((s,m)=>s+dayE(phi,m,b),0);if(e>be){be=e;bt=b}}const best=ms.map(m=>dayE(phi,m,bt));
+ let bm=0,bme=0;for(let b=0;b<=80;b+=1){const e=dayE(phi,v3.mon,b);if(e>bme){bme=e;bm=b}}
+ const mx=Math.max(...cur,...flat,...best)*1.1;plot($('v3'),{xr:[1,12],yr:[0,mx],xt:[1,3,5,7,9,11],xf:x=>['','يناير','','مارس','','مايو','','يوليو','','سبتمبر','','نوفمبر'][x],S:[{x:ms,y:flat,col:'#8FA0C8',dash:1},{x:ms,y:best,col:'#7BE495'},{x:ms,y:cur,col:'#F0C35A',lw:2.6},{x:[v3.mon],y:[cur[v3.mon-1]],col:'#FF6B6B',dot:1}],leg:[['زاويتك','#F0C35A'],[`الأفضل سنويًا (${bt}°)`,'#7BE495'],['أفقي','#8FA0C8']]});
+ const yr=cur.reduce((s,x)=>s+x,0)*30.4,yb=best.reduce((s,x)=>s+x,0)*30.4;
+ $('r3').innerHTML=`في ${CITY[v3.city][1]} (خط عرض ${B(nf(phi,1)+'°')}) بميل ${B(nf(v3.tilt,0)+'°')}: يجمع المتر المربع في يوم صافٍ من الشهر المختار نحو <b>${B(nf(cur[v3.mon-1],1)+' kWh')}</b>، وأفضل ميل لهذا الشهر وحده ${B(nf(bm,0)+'°')}. أفضل ميل ثابت طوال السنة <b>${B(nf(bt,0)+'°')}</b>، قريب من خط العرض. زاويتك تعطي ${B(nf(yr/yb*100,0)+'%')} من أفضل حصيلة سنوية. في الشتاء تحتاج ميلًا أكبر لأن الشمس أخفض، وفي الصيف ميلًا أصغر.`}
+controls($('c3'),[{id:'city',l:'المدينة',opt:Object.entries(CITY).map(([k,v])=>[k,v[1]])},{id:'mon',l:'الشهر',min:1,max:12,step:1,f:x=>['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'][x-1]},{id:'tilt',l:'ميل اللوح نحو الجنوب',min:0,max:80,step:1,u:'°'}],v3,run3);RUN.push(run3);
+
+/* 4. desert night */
+const v4={rh:20,T0:35};
+function night(rh,T0){const C=3.6e5,sg=5.67e-8,dt=60,P=[];let T=T0+273.15;for(let m=0;m<=600;m++){const Tc=T-273.15,e=rh/100*6.11*Math.pow(10,7.5*Tc/(237.3+Tc)),eps=Math.min(1,0.52+0.065*Math.sqrt(e)),q=sg*T**4*(1-eps);if(m%10===0)P.push([m/60,Tc]);T-=q/C*dt}return P}
+function run4(){const A=night(v4.rh,v4.T0),D=night(15,v4.T0),Hm=night(70,v4.T0);
+ plot($('v4'),{xr:[0,10],yr:[Math.min(...D.map(p=>p[1]),...A.map(p=>p[1]))-2,v4.T0+1],xt:[0,2,4,6,8,10],xf:x=>'+'+x+' h',xl:'الساعات بعد الغروب',S:[{x:D.map(p=>p[0]),y:D.map(p=>p[1]),col:'#C9A86A',dash:1,lw:1.4},{x:Hm.map(p=>p[0]),y:Hm.map(p=>p[1]),col:'#6FD6FF',dash:1,lw:1.4},{x:A.map(p=>p[0]),y:A.map(p=>p[1]),col:'#F0C35A',lw:2.6}],leg:[[`رطوبتك ${v4.rh}%`,'#F0C35A'],['هواء جاف 15%','#C9A86A'],['هواء رطب 70%','#6FD6FF']]});
+ const Tc=v4.T0,e=v4.rh/100*6.11*Math.pow(10,7.5*Tc/(237.3+Tc)),eps=Math.min(1,0.52+0.065*Math.sqrt(e)),q=5.67e-8*(Tc+273.15)**4*(1-eps);
+ $('r4').innerHTML=`برطوبة ${B(nf(v4.rh,0)+'%')} تشع السماء بنسبة ${B('ε ≈ '+nf(eps,2))} من إشعاع الأرض، فصافي ما تفقده الأرض أول الليل نحو ${B(nf(q,0)+' W/m²')}. تنخفض الحرارة في عشر ساعات من ${B(nf(v4.T0,0)+' °C')} إلى نحو <b>${B(nf(A[A.length-1][1],1)+' °C')}</b>. الهواء الجاف يترك الأرض «مكشوفة» للسماء الباردة، والرطب يغطيها. (نموذج مبسط لسماء صافية بلا رياح ولا غيوم)`}
+controls($('c4'),[{id:'rh',l:'الرطوبة النسبية',min:5,max:95,step:1,u:'%'},{id:'T0',l:'الحرارة عند الغروب',min:20,max:45,step:1,u:'°C'}],v4,run4);RUN.push(run4);
+
+/* 5. dust storm */
+const v5={C:100,el:40};
+function run5(){const cv=$('v5'),{c,W,H,d}=prep(cv),bd=0.6e-3*v5.C,beta=0.012+bd,V=3.912/beta,tau=bd*1.5,wd=1-Math.exp(-tau*1.3),el=v5.el*Math.PI/180,m=1/Math.sin(el);
+ const mix=(a,b,t)=>a.map((x,i)=>Math.round(x*(1-t)+b[i]*t));const top=mix([40,90,170],[150,125,90],wd),bot=mix([150,195,235],[205,170,120],wd);
+ const gy=H*0.78,g=c.createLinearGradient(0,0,0,gy);g.addColorStop(0,`rgb(${top})`);g.addColorStop(1,`rgb(${bot})`);c.fillStyle=g;c.fillRect(0,0,W,gy);
+ const T=[0.65,0.55,0.45].map(l=>Math.exp(-m*(0.0088*Math.pow(l,-4.05)+tau*Math.pow(l/0.55,-0.3)))),br=Math.max(...T);const sun=T.map(t=>Math.round(255*Math.pow(t/br,0.6)));
+ const sx=W*0.75,sy=gy-(gy*0.85)*Math.sin(el);c.globalAlpha=Math.max(0.08,Math.min(1,br*1.1));c.fillStyle=`rgb(${sun})`;c.shadowColor=`rgb(${sun})`;c.shadowBlur=25*d*br;c.beginPath();c.arc(sx,sy,16*d,0,7);c.fill();c.shadowBlur=0;c.globalAlpha=1;
+ [[0.5,0.15],[1,0.3],[2,0.5],[5,0.72],[10,0.9]].forEach(([km,x])=>{const vis=Math.exp(-beta*km),col=mix(bot,[40,40,50],vis);c.fillStyle=`rgb(${col})`;const bx=W*x-30*d,bw=40*d,bh=(70-km*4)*d;c.fillRect(bx,gy-bh,bw,bh);c.fillRect(bx+bw*0.6,gy-bh-14*d,bw*0.25,14*d);txt(c,km+' km',bx+bw/2,gy+14*d,{s:10*d,dir:'ltr',col:'#E8ECF6'})});
+ c.fillStyle=`rgb(${mix([194,160,110],[160,130,90],wd)})`;c.fillRect(0,gy,W,H-gy);
+ txt(c,'أبنية على أبعاد مختلفة',W*0.5,H-6*d,{s:11*d,col:'#2A1A08'});
+ const lvl=v5.C<150?'جو صافٍ تقريبًا':v5.C<600?'غبار عالق خفيف':v5.C<2000?'غبار كثيف':'عاصفة ترابية';
+ $('r5').innerHTML=`تركيز الغبار ${B(nf(v5.C,0)+' µg/m³')} (${lvl}). مدى الرؤية نحو <b>${B(V>=10?nf(V,0)+' km':nf(V,1)+' km')}</b> (من علاقة كوشميدر ${B('V = 3.912/β')}). يصل من ضوء الشمس المباشر عند ارتفاعها ${B(nf(v5.el,0)+'°')} نحو ${B(nf(T[1]*100,0)+'%')}. ${wd>0.5?'الغبار يشتت كل الألوان، فتصبح السماء صفراء رمادية بدل الزرقاء، وتبدو الشمس قرصًا باهتًا يمكن النظر إليه.':'السماء ما زالت زرقاء لأن تشتت رايلي من جزيئات الهواء هو الغالب.'}`}
+controls($('c5'),[{id:'C',l:'تركيز الغبار',min:20,max:5000,step:10,u:'µg/m³'},{id:'el',l:'ارتفاع الشمس',min:5,max:90,step:1,u:'°'}],v5,run5);RUN.push(run5);
+
+/* 6. Haramain train */
+const v6={v:300,a:0.6,m:400};
+function run6(){const vs=v6.v/3.6,dS=vs*vs/(2*v6.a),tS=vs/v6.a,KE=0.5*v6.m*1000*vs*vs,cv=120/3.6,dC=cv*cv/(2*7);
+ const xs=[],ys=[];for(let i=0;i<=100;i++){const x=dS*i/100;xs.push(x/1000);ys.push(Math.sqrt(Math.max(0,vs*vs-2*v6.a*x))*3.6)}
+ plot($('v6'),{xr:[0,Math.max(1,dS/1000)],yr:[0,320],xl:'المسافة منذ بدء الفرملة (km)',S:[{x:xs,y:ys,col:'#F0C35A',lw:2.6}],hl:[{y:120,col:'#8FA0C8'}]});
+ const tt=450/v6.v;
+ $('r6').innerHTML=`من ${B(nf(v6.v,0)+' km/h')} (${B(nf(vs,1)+' m/s')}) بتباطؤ ${B(nf(v6.a,1)+' m/s²')}: يقطع القطار <b>${B(nf(dS/1000,2)+' km')}</b> في ${B(nf(tS,0)+' s')} حتى يتوقف. الطاقة الحركية لقطار كتلته ${B(nf(v6.m,0)+' t')} نحو <b>${B(nf(KE/1e9,2)+' GJ')}</b>، وتتحول في الفرامل إلى حرارة أو تُعاد إلى الشبكة. مضاعفة السرعة تضاعف مسافة التوقف أربع مرات. للمقارنة: سيارة على ${B('120 km/h')} تتوقف بفرملة قوية في نحو ${B(nf(dC,0)+' m')}. ولو سار القطار بهذه السرعة طوال ${B('450 km')} دون توقف لاستغرق ${B(nf(tt,2)+' h')}.`}
+controls($('c6'),[{id:'v',l:'السرعة',min:30,max:300,step:5,u:'km/h'},{id:'a',l:'التباطؤ عند الفرملة',min:0.3,max:1.5,step:0.05,u:'m/s²',dec:2},{id:'m',l:'كتلة القطار (افتراضية)',min:200,max:800,step:10,u:'t'}],v6,run6);RUN.push(run6);
+
+/* 7. altitude */
+const PL=[['جدة',12],['مكة المكرمة',277],['الطائف',1880],['أبها',2270],['جبل السودة',3015]];
+const v7={T0:38,G:6.5};
+function run7(){const cv=$('v7'),{c,W,H,d}=prep(cv),gy=H-28*d,top=24*d,X=i=>W*(0.1+0.8*i/(PL.length-1)),Y=h=>gy-(gy-top-30*d)*h/3100;
+ c.fillStyle='#3B2F22';c.beginPath();c.moveTo(0,gy);PL.forEach((p,i)=>c.lineTo(X(i),Y(p[1])));c.lineTo(W,Y(3015)+30*d);c.lineTo(W,H);c.lineTo(0,H);c.fill();
+ PL.forEach((p,i)=>{const T=v7.T0-v7.G*(p[1]-12)/1000,P=1013.25*Math.pow(1-2.25577e-5*p[1],5.25588),tb=100-0.0033*p[1];const x=X(i),y=Y(p[1]);
+  const col=T>32?'#FF6B6B':T>26?'#F0C35A':T>20?'#7BE495':'#6FD6FF';c.fillStyle=col;c.beginPath();c.arc(x,y,6*d,0,7);c.fill();
+  txt(c,p[0],x,y-34*d,{s:12*d,col:'#E8ECF6',w:'600'});txt(c,nf(T,1)+' °C',x,y-18*d,{s:12*d,col,dir:'ltr',w:'600'});txt(c,nf(p[1],0)+' m',x,y+18*d,{s:10*d,dir:'ltr',col:'#B5C2E2'})});
+ const t=PL.map(p=>v7.T0-v7.G*(p[1]-12)/1000),pa=1013.25*Math.pow(1-2.25577e-5*2270,5.25588);
+ $('r7').innerHTML=`إذا كانت حرارة جدة ${B(nf(v7.T0,0)+' °C')} ومعدل الانخفاض ${B(nf(v7.G,1)+' °C/km')}: تكون الطائف نحو <b>${B(nf(t[2],1)+' °C')}</b> وأبها نحو <b>${B(nf(t[3],1)+' °C')}</b>. وفي أبها ينخفض الضغط الجوي إلى نحو ${B(nf(pa,0)+' hPa')} بدل ${B('1013')} عند البحر، فيغلي الماء عند نحو ${B(nf(100-0.0033*2270,1)+' °C')} تقريبًا. الأرقام من الغلاف الجوي القياسي، والطقس الفعلي في كل يوم يختلف عنها.`}
+controls($('c7'),[{id:'T0',l:'الحرارة في جدة',min:15,max:45,step:1,u:'°C'},{id:'G',l:'معدل انخفاض الحرارة مع الارتفاع',min:4,max:9.8,step:0.1,u:'°C/km',dec:1}],v7,run7);RUN.push(run7);
+
+/* 8. closed car */
+const v8={T:42,shade:0,win:0};
+function run8(){const tau=22,dm=25*(1-0.55*v8.shade)*(1-0.1*v8.win),ts=[],Ti=[];for(let m=0;m<=60;m+=1){ts.push(m);Ti.push(v8.T+dm*(1-Math.exp(-m/tau)))}
+ plot($('v8'),{xr:[0,60],yr:[v8.T-3,v8.T+33],xt:[0,10,20,30,40,50,60],xf:x=>x+' min',xl:'الزمن بعد إغلاق السيارة',S:[{x:[0,60],y:[v8.T,v8.T],col:'#8FA0C8',dash:1,lw:1.4},{x:ts,y:Ti,col:'#FF6B6B',lw:2.6}],hl:[{y:60,col:'rgba(255,107,107,.5)'}],leg:[['داخل السيارة','#FF6B6B'],['خارجها','#8FA0C8']]});
+ const t10=Ti[10],t30=Ti[30],t60=Ti[60];
+ $('r8').innerHTML=`في الخارج ${B(nf(v8.T,0)+' °C')}: بعد ${B('10')} دقائق يصبح الداخل نحو <b>${B(nf(t10,0)+' °C')}</b>، وبعد نصف ساعة ${B(nf(t30,0)+' °C')}، وبعد ساعة ${B(nf(t60,0)+' °C')}. نحو نصف الارتفاع يحدث في أول ربع ساعة. ${v8.win?'فتح النوافذ قليلًا لا يغيّر النتيجة كثيرًا. ':''}${v8.shade?'المظلة العاكسة تخفف التسخين لكنها لا تجعل السيارة آمنة. ':''}(نموذج مبسط)`}
+controls($('c8'),[{id:'T',l:'الحرارة في الخارج',min:25,max:50,step:1,u:'°C'},{id:'shade',l:'مظلة عاكسة على الزجاج الأمامي',opt:[[0,'بدون'],[1,'موجودة']]},{id:'win',l:'النوافذ',opt:[[0,'مغلقة'],[1,'مفتوحة قليلًا']]}],v8,run8);RUN.push(run8);
+
+/* 9. zeer */
+const v9={T:42,RH:12};
+const wetb=(T,RH)=>T*Math.atan(0.151977*Math.sqrt(RH+8.313659))+Math.atan(T+RH)-Math.atan(RH-1.676331)+0.00391838*Math.pow(RH,1.5)*Math.atan(0.023101*RH)-4.686035;
+function run9(){const Tw=wetb(v9.T,v9.RH),Tf=Tw+0.25*(v9.T-Tw),ts=[],Tz=[];for(let h=0;h<=8;h+=0.1){ts.push(h);Tz.push(v9.T+(Tf-v9.T)*(1-Math.exp(-h/1.8)))}
+ const A=[[45,10,'الرياض صيفًا'],[36,65,'جدة صيفًا']].map(([T,R,n])=>{const w=wetb(T,R);return[n,T,R,w+0.25*(T-w)]});
+ plot($('v9'),{xr:[0,8],yr:[Math.min(Tw,...A.map(a=>a[3]))-2,Math.max(v9.T,45)+2],xt:[0,2,4,6,8],xf:x=>x+' h',xl:'الساعات بعد ملء الزير',S:[{x:[0,8],y:[v9.T,v9.T],col:'#8FA0C8',dash:1,lw:1.4},{x:[0,8],y:[Tw,Tw],col:'#6FD6FF',dash:1,lw:1.4},{x:ts,y:Tz,col:'#7BE495',lw:2.6}],leg:[['ماء الزير','#7BE495'],['الهواء','#8FA0C8'],['البصيلة الرطبة','#6FD6FF']]});
+ $('r9').innerHTML=`الهواء ${B(nf(v9.T,0)+' °C')} بنسبة رطوبة ${B(nf(v9.RH,0)+'%')}: درجة البصيلة الرطبة ${B(nf(Tw,1)+' °C')}، ويبرد ماء الزير إلى نحو <b>${B(nf(Tf,1)+' °C')}</b>، أي أبرد من الهواء بـ ${B(nf(v9.T-Tf,0)+' °C')}. للمقارنة في يومين نموذجيين: ${A.map(a=>`${a[0]} (${B(a[1]+' °C')}، ${B(a[2]+'%')}) يبرد فيه الزير إلى نحو ${B(nf(a[3],0)+' °C')}`).join('، و')}. (الحساب بعلاقة ستول للبصيلة الرطبة، مع افتراض أن الزير يقطع ثلاثة أرباع الطريق إليها)`}
+controls($('c9'),[{id:'T',l:'حرارة الهواء',min:20,max:50,step:1,u:'°C'},{id:'RH',l:'الرطوبة النسبية',min:5,max:95,step:1,u:'%'}],v9,run9);RUN.push(run9);
+
+/* 10. desalination */
+const v10={S:40,r:45};
+const piBar=S=>0.92*2*(S/58.44)*0.08314*298;
+function run10(){const p0=piBar(v10.S),r=v10.r/100,Sb=v10.S/(1-r),pb=piBar(Sb),Em=p0*1e5*Math.log(1/(1-r))/r/3.6e6;
+ const rs=[],es=[];for(let x=5;x<=75;x+=1){const q=x/100;rs.push(x);es.push(p0*1e5*Math.log(1/(1-q))/q/3.6e6)}
+ plot($('v10'),{xr:[5,75],yr:[0,Math.max(2,...es)*1.15],xt:[5,25,45,65],xf:x=>x+'%',xl:'نسبة الاسترجاع (الماء العذب ÷ ماء البحر الداخل)',S:[{x:rs,y:es,col:'#6FD6FF',lw:2.4},{x:[v10.r],y:[Em],col:'#F0C35A',dot:1}],hl:[{y:1.55,col:'rgba(123,228,149,.8)'}]});
+ $('r10').innerHTML=`ملوحة ${B(nf(v10.S,0)+' g/L')}: الضغط الأسموزي نحو <b>${B(nf(p0,0)+' bar')}</b>، أي ضغط عمود ماء ارتفاعه نحو ${B(nf(p0*10.2,0)+' m')}. عند استرجاع ${B(nf(v10.r,0)+'%')} تزداد ملوحة الماء المتبقي إلى ${B(nf(Sb,0)+' g/L')} فيلزم ضغط يزيد على ${B(nf(pb,0)+' bar')}. أقل طاقة تسمح بها الديناميكا الحرارية نحو <b>${B(nf(Em,2)+' kWh/m³')}</b>. الخط الأخضر ${B('1.55 kWh/m³')}: رقم قياسي عالمي سجلته محطة في ينبع، بينما تستهلك المحطات التقليدية نحو ${B('4–5 kWh/m³')}.`}
+controls($('c10'),[{id:'S',l:'ملوحة الماء',min:5,max:70,step:1,u:'g/L'},{id:'r',l:'نسبة الاسترجاع',min:10,max:70,step:1,u:'%'}],v10,run10);RUN.push(run10);
+boot();
+}
+}</script>
+</body>
+</html>

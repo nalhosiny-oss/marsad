@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الرحلات العلمية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: هادئ وفخم، مرصد ليلي
+   IDEA: لوحة مرصد فلكي: قبة ذهبية تطل على سماء المفاهيم
+   PICTURE: الشعار الذهبي (قبة فوق مدارات ذرة) في قلب الواجهة
+   COLOUR and TYPE: كحلي ليلي، ذهبي معدني، أزرق سماوي خافت؛ Reem Kufi للعناوين وIBM Plex Sans Arabic للنص
+   LAYOUT: رأس ثابت، واجهة بشعار وبحث، أبواب، مقررات بتبويبات، رحلات، تذييل */
+:root{color-scheme:dark;--bg:#0A1430;--bg2:#0F1B3C;--card:#111E42;--line:#22356A;--ink:#E8ECF6;--soft:#B5C2E2;--mute:#8FA0C8;--gold:#F0C35A;--gold2:#FFE7A3}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 'IBM Plex Sans Arabic',system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,16px)}
+h1,h2,h3{font-family:'Reem Kufi',sans-serif;line-height:1.2;margin:0;text-wrap:balance}
+header{position:sticky;top:0;z-index:10;background:rgba(10,20,48,.92);backdrop-filter:blur(8px);border-bottom:1px solid #16264f}
+.hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding-block:10px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand svg{width:54px;height:51px;flex:none}
+.brand b{display:block;font-family:'Reem Kufi',sans-serif;font-size:24px;line-height:1.2}
+.brand span{display:block;font-size:13px;color:var(--gold)}
+nav{display:flex;flex-wrap:wrap;gap:2px}
+nav a{text-decoration:none;padding:10px 12px;border-radius:10px;font-size:15px;min-height:44px;display:flex;align-items:center}
+nav a:hover,nav a:focus-visible{background:#16264f}
+.hero{position:relative;overflow:hidden;padding-block:clamp(36px,6vw,84px)}
+.stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.8}
+.hgrid{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,56px);align-items:center}
+.eyebrow{color:var(--gold);font-weight:600;margin:0 0 12px}
+.hero h1{font-size:clamp(40px,6vw,66px);font-weight:700}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--soft);max-width:34em;margin:18px 0 24px}
+.logoBig{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.logoBig svg{width:min(100%,380px);height:auto;filter:drop-shadow(0 18px 40px rgba(240,195,90,.18))}
+.logoBig b{font-family:'Reem Kufi',sans-serif;font-size:clamp(30px,3.4vw,42px)}
+.author{margin-top:6px;font-size:17px;font-weight:600;color:var(--ink);line-height:1.6}.author span{font-size:14px;font-weight:400;color:var(--soft)}
+.logoBig small{color:var(--mute);letter-spacing:.06em;font-size:13px}
+.search{position:relative;max-width:600px}
+.sbox{display:flex;gap:8px;background:#13224A;border:1px solid #2B3E70;border-radius:14px;padding:6px}
+.sbox:focus-within{border-color:var(--gold)}
+.sbox input{flex:1;background:transparent;border:0;color:var(--ink);font:inherit;font-size:16px;padding:10px 12px;outline:0}
+.sbox button,.btn{background:var(--gold);color:#0A1430;border:0;border-radius:10px;font:inherit;font-weight:600;padding:0 20px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.res{margin-top:10px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;max-height:380px;overflow:auto;display:none}
+.res.on{display:block}
+.res a{display:block;padding:10px 14px;text-decoration:none;border-bottom:1px solid #18295a}
+.res a:hover,.res a:focus-visible{background:#16264f}
+.res small{display:block;color:var(--mute);font-size:13px}
+.res mark{background:none;color:var(--gold2);font-weight:600}
+.res p{margin:0;padding:12px 14px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips button{background:transparent;border:1px solid var(--line);color:var(--soft);border-radius:999px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer;min-height:36px}
+.chips button:hover{border-color:var(--gold);color:var(--gold)}
+.band{padding-block:clamp(32px,5vw,64px)}
+.band h2{font-size:clamp(28px,3vw,38px);margin-bottom:8px}
+.sub{color:var(--soft);margin:0 0 24px}
+.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px}
+.door{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;text-decoration:none;display:flex;flex-direction:column;gap:8px;transition:border-color .2s,transform .2s}
+a.door:hover{border-color:var(--gold);transform:translateY(-2px)}
+.door h3{font-size:22px}
+.door p{margin:0;color:var(--soft);font-size:15px}
+.soon{align-self:flex-start;font-size:12px;color:#0A1430;background:#9FB3E0;border-radius:999px;padding:2px 10px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.tabs button{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:8px 18px;font:inherit;font-weight:600;cursor:pointer;min-height:44px}
+.tabs button[aria-selected=true]{background:var(--gold);color:#0A1430;border-color:var(--gold)}
+.lvl{font-family:'Reem Kufi',sans-serif;color:var(--gold);font-size:18px;margin:18px 0 10px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
+.course{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.course b{font-size:17px}
+.course small{color:var(--mute);font-size:13px}
+.course .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.course .row a{font-size:14px;text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:6px 12px;min-height:36px;display:inline-flex;align-items:center}
+.course .row a:hover{border-color:var(--gold);color:var(--gold)}
+.course .row a.th{background:#16264f}
+.trips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.trip{background:var(--bg2);border-top:3px solid var(--gold);border-radius:6px 6px 18px 18px;padding:22px}
+.trip h3{font-size:22px;margin-bottom:12px}
+.trip ol{margin:0;padding:0;list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:6px}
+.trip li{counter-increment:s;display:flex;gap:10px;align-items:baseline}
+.trip li::before{content:counter(s);flex:none;width:24px;height:24px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);font-size:13px;display:grid;place-items:center}
+.trip li a{text-decoration:none;color:var(--soft)}
+.trip li a:hover{color:var(--gold2)}
+.trip .q{margin:14px 0 0;color:var(--gold2);font-size:15px;border-top:1px solid var(--line);padding-top:12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px;border:1px solid var(--line);border-radius:18px;padding:24px;text-align:center}
+.stats b{display:block;font-family:'Reem Kufi',sans-serif;font-size:clamp(30px,4vw,42px);color:var(--gold)}
+.stats span{color:var(--soft)}
+footer{border-top:1px solid #1E2E5C;padding:28px 0;color:var(--mute);font-size:14px;text-align:center}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media(max-width:760px){.hgrid{grid-template-columns:1fr}.logoBig{order:-1}.logoBig svg{width:min(70%,260px)}nav{width:100%;overflow-x:auto;flex-wrap:nowrap}nav a{flex:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}a.door{transition:none}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden}
+nav a[aria-current]{color:var(--gold)}
+.intro{padding-top:clamp(24px,4vw,48px)}
+.intro h1{font-size:clamp(34px,5vw,52px)}
+.intro .lead{margin:12px 0 24px;max-width:46em}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;padding-bottom:56px}
+.tcard{position:relative;display:block;min-height:380px;border-radius:22px;overflow:hidden;text-decoration:none;border:1px solid var(--line);background:#0A1430;transition:transform .25s,border-color .25s}
+.tcard:hover{transform:translateY(-4px);border-color:var(--c)}
+.tcv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.tci{position:absolute;inset:auto 0 0 0;padding:22px;background:linear-gradient(transparent,rgba(7,14,36,.92) 35%);display:flex;flex-direction:column;gap:6px}
+.tag{margin:0;color:var(--c,var(--gold));font-size:14px;font-weight:600}
+.tci h2{font-size:30px}
+.hook{margin:0;color:var(--ink);font-size:17px}
+.go{color:var(--gold);font-weight:600;margin-top:6px}
+.hero{position:relative;min-height:clamp(320px,46vw,440px);overflow:hidden;border-bottom:1px solid var(--line);display:flex;align-items:flex-end}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,14,36,.2),rgba(7,14,36,.88) 60%),linear-gradient(transparent 40%,rgba(10,20,48,1))}
+.hin{position:relative;z-index:1;padding-block:28px}
+.back{color:var(--soft);text-decoration:none;font-size:15px;display:inline-block;padding:8px 0;min-height:44px}
+.hero h1{font-size:clamp(36px,6vw,60px)}
+.riddle{font-size:clamp(19px,2.3vw,26px);color:var(--gold2);max-width:24em;margin:10px 0 16px;font-family:'Reem Kufi',sans-serif}
+.pbar{height:8px;background:rgba(255,255,255,.12);border-radius:8px;overflow:hidden;max-width:420px}
+.pbar span{display:block;height:100%;background:var(--c);transition:width .6s}
+.pc{color:var(--soft);font-size:14px;margin:6px 0 0}
+.jgrid{display:grid;grid-template-columns:300px minmax(0,1fr);gap:28px;padding-block:32px 56px;align-items:start}
+.trail{list-style:none;margin:0;padding:0;position:sticky;top:90px}
+.trail li{position:relative;padding-bottom:10px}
+.trail li:not(:last-child)::after{content:"";position:absolute;inset-inline-start:27px;top:56px;height:calc(100% - 50px);border-inline-start:2px dashed var(--line)}
+.trail li.done:not(:last-child)::after{border-color:var(--c);border-inline-start-style:solid}
+.trail button{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;color:var(--ink);font:inherit;text-align:start;cursor:pointer;padding:4px;border-radius:14px}
+.trail button[aria-disabled]{cursor:not-allowed;opacity:.45}
+.trail li.sel button{background:#16264f}
+.orb{flex:none;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:18px;border:2px solid var(--line);background:#0F1B3C;color:var(--soft)}
+.trail li.done .orb{background:var(--c);border-color:var(--c);color:#0A1430}
+.trail li.now .orb{border-color:var(--c);color:var(--c);box-shadow:0 0 0 0 var(--c);animation:pulse 2s infinite}
+.trail .gate .orb{font-size:22px}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--c) 60%,transparent)}70%{box-shadow:0 0 0 14px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.lb{display:flex;flex-direction:column;font-weight:600;line-height:1.35}
+.lb small{color:var(--mute);font-weight:400;font-size:12px}
+.card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:8px 8px 22px 22px;padding:clamp(18px,3vw,32px)}
+.card h2{font-size:clamp(26px,3.4vw,38px);margin:4px 0 8px}
+.why{color:var(--soft);font-size:18px;margin:0 0 18px}
+.task,.bridge{background:#0F1B3C;border-radius:16px;padding:18px;margin-bottom:16px}
+.ti{display:inline-block;background:var(--c);color:#0A1430;font-weight:700;font-size:13px;border-radius:999px;padding:2px 12px;margin-bottom:8px}
+.task p{margin:0 0 14px;font-size:17px}
+.bq{font-size:18px;margin:0 0 12px}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opts button{text-align:start;background:#13224A;border:1px solid #2B3E70;color:var(--ink);border-radius:12px;padding:12px 16px;font:inherit;font-size:16px;cursor:pointer;min-height:48px;transition:border-color .2s,background .2s}
+.opts button:hover:not(:disabled){border-color:var(--c)}
+.opts button.right{background:color-mix(in srgb,#5FC7B0 22%,#13224A);border-color:#5FC7B0}
+.opts button.wrong{background:color-mix(in srgb,#E2546B 18%,#13224A);border-color:#E2546B;opacity:.75}
+.opts button:disabled{cursor:default}
+.fb{margin:12px 0 0;color:var(--soft);min-height:1.5em}
+.unlock{color:var(--gold2)}
+.final textarea{width:100%;background:#13224A;border:1px solid #2B3E70;border-radius:12px;color:var(--ink);font:inherit;font-size:16px;padding:12px;margin:6px 0 12px;resize:vertical}
+.note{color:var(--soft)}
+.model{background:#0F1B3C;border-radius:14px;padding:16px;font-size:17px;margin-top:16px}
+.medal{display:flex;align-items:center;gap:16px;margin-top:18px;background:linear-gradient(90deg,#16264f,transparent);border-radius:18px;padding:12px 16px}
+.medal svg{width:90px;flex:none;animation:pop .8s ease-out}
+.medal b{display:block;font-family:'Reem Kufi',sans-serif;font-size:24px;color:var(--gold)}
+.medal span{color:var(--soft)}
+@keyframes pop{0%{transform:scale(.3) rotate(-20deg);opacity:0}70%{transform:scale(1.1)}100%{transform:none;opacity:1}}
+.spark{position:fixed;width:8px;height:8px;border-radius:50%;background:#FFE7A3;pointer-events:none;z-index:50;animation:spark .9s ease-out forwards}
+@keyframes spark{to{transform:translate(var(--x),var(--y)) scale(.2);opacity:0}}
+@media(max-width:860px){.jgrid{grid-template-columns:1fr}.trail{position:static;display:flex;overflow-x:auto;gap:4px;padding-bottom:6px}.trail li{flex:none;width:110px;padding:0}.trail li::after{display:none}.trail button{flex-direction:column;text-align:center}.lb{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.tcard,.pbar span{transition:none}.trail li.now .orb,.medal svg{animation:none}}
+/*NAV2*/
+html{scroll-padding-top:84px}
+.hd{flex-wrap:nowrap}
+nav.mnav{display:flex;align-items:center;gap:2px;width:auto;overflow:visible;flex-wrap:nowrap}
+nav.mnav>a,.dd>button{text-decoration:none;padding:10px 12px;border-radius:10px;font:inherit;font-size:15px;min-height:44px;display:flex;align-items:center;gap:6px;background:none;border:0;color:var(--ink);cursor:pointer;white-space:nowrap}
+nav.mnav>a:hover,nav.mnav>a:focus-visible,.dd>button:hover,.dd>button:focus-visible,.dd.open>button{background:#16264f}
+nav.mnav a[aria-current=page],.dd.cur>button{color:var(--gold)}
+.dd{position:relative}
+.dd>button::after{content:'';width:6px;height:6px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.dd.open>button::after{transform:translateY(2px) rotate(225deg)}
+.ddm{position:absolute;top:calc(100% + 6px);inset-inline-start:0;min-width:270px;background:#0F1B3C;border:1px solid #22356A;border-radius:14px;padding:8px;box-shadow:0 18px 40px rgba(0,0,0,.5);display:none;gap:2px;z-index:40}
+.dd.open .ddm{display:grid}
+.ddm a{display:block;padding:9px 12px;border-radius:10px;text-decoration:none;color:var(--ink);font-size:15px}
+.ddm a small{display:block;color:var(--mute);font-size:12.5px;margin-top:1px}
+.ddm a:hover,.ddm a:focus-visible{background:#16264f}
+.ddm a[aria-current=page]{color:var(--gold);background:#13224A}
+.burger{display:none;flex-direction:column;justify-content:center;gap:5px;width:46px;height:46px;border-radius:12px;background:#13224A;border:1px solid #2B3E70;cursor:pointer;padding:0 12px;flex:none}
+.burger span{display:block;height:2px;background:var(--ink);border-radius:2px;transition:transform .2s,opacity .2s}
+header.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}header.open .burger span:nth-child(2){opacity:0}header.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media (max-width:900px){
+ html{scroll-padding-top:76px}
+ .hd{padding-block:8px}
+ .brand svg{width:40px;height:38px}.brand b{font-size:20px}.brand span span{font-size:11.5px}
+ .burger{display:flex}
+ nav.mnav{display:none}
+ header.open nav.mnav{display:flex;flex-direction:column;align-items:stretch;position:absolute;top:100%;inset-inline:0;background:#0A1430;border-bottom:1px solid #16264f;max-height:calc(100vh - 70px);overflow-y:auto;padding:10px 16px 22px;gap:2px;box-shadow:0 20px 40px rgba(0,0,0,.5)}
+ header.open .dd>button{pointer-events:none;color:var(--gold2);font-size:13px;min-height:30px;padding:12px 12px 2px}
+ header.open .dd>button::after{display:none}
+ header.open .ddm{display:grid;position:static;min-width:0;box-shadow:none;border:0;background:none;padding:0}
+ header.open nav.mnav>a{font-size:16px}
+}
+@media (max-width:420px){.brand span span{display:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF1C9"/><stop offset=".35" stop-color="#E9C278"/><stop offset=".6" stop-color="#B98A3E"/><stop offset=".85" stop-color="#F3D9A0"/><stop offset="1" stop-color="#8E6328"/></linearGradient>
+<linearGradient id="mgv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF1C9"/><stop offset=".45" stop-color="#D9AE62"/><stop offset="1" stop-color="#7E5622"/></linearGradient>
+<linearGradient id="dome" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7E5622"/><stop offset=".3" stop-color="#E9C278"/><stop offset=".55" stop-color="#FFF1C9"/><stop offset=".8" stop-color="#C79B52"/><stop offset="1" stop-color="#6E4A1C"/></linearGradient>
+<radialGradient id="gal" cx="45%" cy="40%" r="70%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".15" stop-color="#C9B8FF"/><stop offset=".45" stop-color="#4C4FC4"/><stop offset=".8" stop-color="#151A4A"/><stop offset="1" stop-color="#0A0E2C"/></radialGradient>
+<radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFE7A3" stop-opacity=".9"/><stop offset="1" stop-color="#FFE7A3" stop-opacity="0"/></radialGradient>
+<clipPath id="slit"><path d="M118 36 L140 40 L146 92 L114 92 Z"/></clipPath>
+</defs><symbol id="logo" viewBox="0 24 240 226">
+
+
+<g fill="none" stroke="url(#mg)" stroke-width="5">
+<ellipse cx="120" cy="150" rx="92" ry="34"/>
+<ellipse cx="120" cy="150" rx="92" ry="34" transform="rotate(60 120 150)"/>
+<ellipse cx="120" cy="150" rx="92" ry="34" transform="rotate(-60 120 150)"/>
+</g>
+
+
+<path d="M52 98 A68 66 0 0 1 188 98 Z" fill="url(#dome)"/>
+<g fill="none" stroke="#7E5622" stroke-width="1.6" opacity=".7"><path d="M78 98 A44 64 0 0 1 120 33"/><path d="M162 98 A44 64 0 0 0 120 33"/><path d="M57 80 H183"/><path d="M66 62 H174"/></g>
+<path d="M118 36 L140 40 L146 92 L114 92 Z" fill="#0A0E2C"/>
+<g clip-path="url(#slit)"><rect x="100" y="30" width="60" height="70" fill="url(#gal)"/><g fill="#fff"><circle cx="122" cy="52" r="1"/><circle cx="136" cy="70" r=".8"/><circle cx="128" cy="82" r="1.1"/></g></g>
+<path d="M114 92 L118 36" stroke="url(#mgv)" stroke-width="3"/><path d="M146 92 L140 40" stroke="url(#mgv)" stroke-width="3"/>
+<rect x="44" y="96" width="152" height="12" rx="3" fill="url(#mg)"/>
+<rect x="56" y="108" width="128" height="6" rx="2" fill="#7E5622"/>
+<g fill="url(#mgv)"><circle cx="212" cy="150" r="7"/><circle cx="166" cy="229.7" r="7"/><circle cx="74" cy="229.7" r="7"/></g>
+
+<circle cx="120" cy="158" r="26" fill="url(#glow)"/>
+<path d="M120 138 L124.5 153.5 L140 158 L124.5 162.5 L120 178 L115.5 162.5 L100 158 L115.5 153.5 Z" fill="url(#mg)"/>
+<path d="M120 146 L122 156 L132 158 L122 160 L120 170 L118 160 L108 158 L118 156 Z" transform="rotate(45 120 158)" fill="#FFF1C9"/>
+</symbol></svg>
+<header>
+<div class="wrap hd">
+<a class="brand" href="index.html" aria-label="مرصد الفيزياء، الصفحة الرئيسية">
+<svg viewBox="0 0 240 226" aria-hidden="true"><use href="#logo"/></svg>
+<span><b>مرصد الفيزياء</b><span>من السؤال إلى القياس · أ.د. نجم الحصيني</span></span>
+</a>
+<nav aria-label="أقسام المرصد" class="mnav" id="mnav">
+<a href="index.html">الرئيسية</a>
+<div class="dd cur"><button type="button" aria-expanded="false" aria-controls="dd-learn">تعلّم</button><div class="ddm" id="dd-learn"><a href="sec3.html">الثالث الثانوي<small>دروس فيزياء 3 بمعاملها</small></a><a href="index.html#courses">المعامل الجامعية<small>32 مقررًا نظريًا</small></a><a href="index.html#practical">المعامل العملية<small>48 تجربة</small></a><a href="trips.html" aria-current="page">الرحلات العلمية<small>15 رحلة بين المقررات</small></a><a href="sky.html">سماء المفاهيم<small>خريطة المفاهيم وروابطها</small></a></div></div>
+<div class="dd"><button type="button" aria-expanded="false" aria-controls="dd-explore">استكشف</button><div class="ddm" id="dd-explore"><a href="public.html">الفيزياء للجميع<small>أسئلة «ليش؟» بمحاكيات</small></a><a href="phone.html">معمل الجوال<small>جوالك جهاز قياس</small></a><a href="challenge.html">تحدي الأسبوع<small>لغز جديد كل أحد</small></a><a href="heritage.html">ابن الهيثم ورفاقه<small>محطات من تراثنا العلمي</small></a><a href="ksa.html">فيزياء من المملكة<small>ظواهر من بيئتنا</small></a></div></div>
+<a href="teacher.html">ركن المعلم</a>
+<a href="research.html" title="من المعمل إلى البحث">البحث</a>
+</nav>
+<button type="button" class="burger" aria-expanded="false" aria-controls="mnav" aria-label="القائمة"><span></span><span></span><span></span></button>
+</div>
+</header>
+<!--NAVJS--><script>(()=>{const h=document.querySelector("header");if(!h)return;const b=h.querySelector(".burger"),D=[...h.querySelectorAll(".dd")];const shut=()=>D.forEach(x=>{x.classList.remove("open");x.firstElementChild.setAttribute("aria-expanded","false")});b.onclick=e=>{const o=h.classList.toggle("open");b.setAttribute("aria-expanded",o);e.stopPropagation()};D.forEach(d=>{const t=d.firstElementChild;t.onclick=e=>{if(h.classList.contains("open"))return;const o=!d.classList.contains("open");shut();if(o){d.classList.add("open");t.setAttribute("aria-expanded","true")}e.stopPropagation()}});document.addEventListener("click",e=>{if(!h.contains(e.target)){shut();h.classList.remove("open");b.setAttribute("aria-expanded","false")}});document.addEventListener("keydown",e=>{if(e.key==="Escape"){shut();h.classList.remove("open");b.setAttribute("aria-expanded","false")}});h.querySelectorAll("nav.mnav a").forEach(a=>a.addEventListener("click",()=>{shut();h.classList.remove("open")}))})()</script>
+<main id="app"></main>
+<footer><div class="wrap">مرصد الفيزياء · بُني بالذكاء الاصطناعي تحت إشراف أ.د. نجم الحصيني · استخدام تعليمي مجاني مع نسبة العمل إلى صاحبه</div></footer>
+<script>const TRIPS=[
+{id:'light',n:'رحلة الضوء',col:'#7FD3E8',sub:'من موجة على وتر إلى الهولوغرافيا',q:'كيف نقيس بالضوء إزاحة أصغر من شعرة الإنسان بمئة مرة؟',
+a:'قطر الشعرة نحو 70 ميكرومترًا، فجزء من مئة منها نحو 0.7 ميكرومتر. في مقياس مايكلسون تتحرك المرآة نصف طول موجي مع كل هدب يمر: Δd = Nλ/2. مع ليزر هيليوم-نيون (λ = 632.8 nm) يقابل الهدب الواحد 0.316 ميكرومتر، فإزاحة 0.7 ميكرومتر تساوي نحو هدبين فقط. لذلك يكفي أن نعدّ الأهداب لنقيس إزاحة لا تراها العين، والتداخل الهولوغرافي يوسّع هذا القياس من نقطة واحدة إلى سطح جسم كامل.',
+s:[
+{u:'gp2/9.html',c:'الفيزياء العامة (2) · الفصل 9',t:'الموجات الموقوفة',why:'الضوء موجة، فلنبدأ بموجة نراها بأعيننا على وتر.',task:'في محاكي الموجات الموقوفة غيّر التردد حتى ترى ثلاثة بطون، ثم قِس المسافة بين عقدتين متجاورتين.',bq:'المسافة بين عقدتين متجاورتين نصف طول موجي. فهل يمكن قياس طول موجة لا نراها، كموجة الضوء، بالفكرة نفسها؟',o:['نعم، إذا جعلنا موجتين ضوئيتين تتراكبان','لا، الضوء سريع جدًا فلا يمكن قياس طول موجته','نعم، بمسطرة دقيقة توضع في مسار الضوء'],ba:'نعم، إذا جعلنا موجتين ضوئيتين تتراكبان؛ فالنمط الناتج يحمل طول الموجة في مسافاته. هذا هو التداخل.'},
+{u:'optics/3.html',c:'البصريات الفيزيائية · الفصل 3',t:'التراكب وفرق الطور',why:'قبل الضوء نفهم ما يحدث حين تلتقي موجتان.',task:'في محاكي «التراكب وفرق الطور» اجعل فرق الطور صفرًا ثم π، وسجّل فرق الطور الذي تنعدم عنده السعة المحصلة.',bq:'فرق مسير قدره نصف طول موجي يعطي فرق طور π. ماذا يحدث إذا تغيّر فرق المسير بين شعاعين ضوئيين من نقطة إلى أخرى على شاشة؟',o:['تظهر أهداب مضيئة ومظلمة متناوبة','تصبح الشاشة كلها أكثر إضاءة بانتظام','يختفي الضوء من الشاشة تمامًا'],ba:'تتناوب على الشاشة مناطق مضيئة (تراكب بنّاء) ومظلمة (تراكب هدّام): أهداب التداخل.'},
+{u:'optics/4.html',c:'البصريات الفيزيائية · الفصل 4',t:'تجربة يونج (محاكاة)',why:'نرى الأهداب لأول مرة، ونفهم ما يحدد المسافة بينها.',task:'في محاكي «تجربة يونج» ضاعف المسافة بين الشقين ولاحظ عرض الهدب، ثم غيّر الطول الموجي من الأحمر إلى الأزرق.',bq:'عرض الهدب Δy = λL/d. إذا قسنا Δy وL وd، فماذا نستطيع أن نحسب؟',o:['الطول الموجي للضوء','سرعة الضوء في الهواء','شدة مصدر الضوء'],ba:'نحسب الطول الموجي للضوء: λ = d·Δy/L. وهذا ما نفعله في المعمل.'},
+{u:'optics/lab/2.html',c:'البصريات الفيزيائية · عملي',t:'تجربة شقّي يونغ',why:'ننتقل من الفكرة إلى القياس الفعلي لطول موجة الليزر.',task:'خذ القراءات من المحاكاة واحسب λ لليزر، ثم قارن نتيجتك بالقيمة 632.8 nm واحسب نسبة الخطأ.',bq:'دقة يونغ محدودة بقياس عرض الهدب بالمسطرة (بالملليمتر). كيف نرفع الدقة كثيرًا؟',o:['نعدّ الأهداب التي تمر بدل قياس عرضها','نستخدم شاشة أبعد كثيرًا عن الشقين','نزيد شدة الليزر'],ba:'بأن نعدّ الأهداب التي تمر بدل أن نقيس عرضها؛ هذا ما يفعله مقياس مايكلسون.'},
+{u:'optics/lab/1.html',c:'البصريات الفيزيائية · عملي',t:'مقياس تداخل مايكلسون',why:'نقيس بعدّ الأهداب، فتصبح الدقة كسرًا من الميكرومتر.',task:'حرّك المرآة ببطء وعدّ 50 هدبًا، ثم احسب λ = 2Δd/N من قراءة الميكرومتر.',bq:'كل هدب يعني حركة λ/2، أي نحو 0.32 ميكرومتر. ماذا لو عكسنا الفكرة: نعرف λ ونقيس الإزاحة؟',o:['نقيس إزاحات أصغر من الميكرومتر','نقيس سرعة الضوء','نقيس درجة حرارة المرآة'],ba:'يصبح المقياس مسطرة دقيقة جدًا للإزاحات الصغيرة، وهي الفكرة التي تقوم عليها مراصد موجات الجاذبية مثل LIGO.'},
+{u:'is/2.html',c:'Interferometric Systems · ماجستير',t:'Two-Beam Interferometers',why:'نرى كيف تتحول مقاييس التداخل إلى أجهزة قياس حقيقية.',task:'في محاكي Mach–Zehnder أدخل عينة في أحد الذراعين ولاحظ انزياح الأهداب، وفي مطياف فورييه لاحظ كيف يُستخرج الطيف من نمط التداخل.',bq:'المقياس يسجل فرق الطور عند نقطة واحدة. هل يمكن تسجيل الطور لكل نقاط جسم كامل في صورة واحدة؟',o:['نعم، بالهولوغرافيا','لا، التداخل يعمل عند نقطة واحدة فقط','نعم، بالتصوير الفوتوغرافي العادي'],ba:'نعم، بالهولوغرافيا: تسجيل نمط تداخل موجة الجسم مع موجة مرجعية.'},
+{u:'is/6.html',c:'Interferometric Systems · ماجستير',t:'Principles of Holography',why:'المحطة الأخيرة: التداخل يقيس سطحًا كاملًا لا نقطة.',task:'في محاكي التداخل الهولوغرافي أحدث تشوهًا صغيرًا في الجسم، ولاحظ الأهداب التي تظهر عليه ترسم شكل التشوه.'}]},
+{id:'chaos',n:'من البندول إلى الفوضى',col:'#F0C35A',sub:'من حركة يمكن التنبؤ بها إلى فوضى الليزر',q:'كيف يصبح نظام تحكمه معادلات معروفة غير قابل للتنبؤ؟',
+a:'حين تكون معادلاته لاخطية (وفي الأنظمة المتصلة بثلاثة متغيرات على الأقل) يصبح النظام شديد الحساسية للشروط الابتدائية: فرق ضئيل في البداية يكبر أسيًا مع الزمن. والنظام يبقى حتميًا، فالمعادلات نفسها تعطي النتيجة نفسها، لكن أي خطأ في معرفة الحالة الابتدائية، ولو كان صغيرًا جدًا، يجعل التنبؤ بعيد المدى مستحيلًا عمليًا. هذا ما رأيته في مسارَي لورنز، وفي خرج الليزر المضمَّن.',
+s:[
+{u:'vib/1.html',c:'الاهتزازات والموجات · الفصل 1',t:'الحركة التوافقية البسيطة',why:'نبدأ بأبسط حركة يمكن التنبؤ بها تمامًا.',task:'في المحاكي الخامس «استنتج ثابت النابض» قِس زمن 10 اهتزازات، واحسب k، ثم قارنها بالقيمة الحقيقية.',bq:'هنا نعرف موضع الجسم في أي لحظة مستقبلية. ماذا يحدث إذا أضفنا احتكاكًا؟',o:['تتناقص السعة تدريجيًا حتى تتوقف الحركة','يزداد التردد مع الزمن','تبقى الحركة كما هي تمامًا'],ba:'تتناقص السعة أسيًا مع الزمن، فيصبح المذبذب مخمدًا.'},
+{u:'vib/3.html',c:'الاهتزازات والموجات · الفصل 3',t:'المذبذب المخمد',why:'الاحتكاك يسرق الطاقة، فكيف يتغير شكل الحركة؟',task:'قارن التخميد الخفيف والحرج والثقيل، ثم قدّر معامل الجودة Q من عدد الاهتزازات قبل أن تضمحل الحركة.',bq:'المذبذب المخمد يتوقف في النهاية. كيف نبقيه يهتز؟',o:['بقوة خارجية دورية تعوّض الطاقة المفقودة','بزيادة كتلة الجسم','بإزالة النابض'],ba:'بقوة خارجية دورية تعوّض الطاقة المفقودة: الاهتزاز القسري.'},
+{u:'vib/4.html',c:'الاهتزازات والموجات · الفصل 4',t:'الاهتزازات القسرية والرنين',why:'قوة دورية تدفع المذبذب، فتظهر ظاهرة الرنين.',task:'ارسم منحنى الرنين، وغيّر التخميد ولاحظ ارتفاع القمة وعرضها، ثم راقب الظواهر العابرة قبل أن تستقر الحركة.',bq:'المعادلة هنا خطية، فالاستجابة متوقعة دائمًا. ماذا لو صارت المعادلة لاخطية؟',o:['قد يصبح غير قابل للتنبؤ رغم أنه حتمي','يصبح أبسط وأسهل في التنبؤ','يتوقف عن الحركة فورًا'],ba:'قد يفقد النظام قابلية التنبؤ على المدى البعيد رغم أنه حتمي: هذه هي الفوضى.'},
+{u:'ca2/12.html',c:'تطبيقات الحاسب في الفيزياء (2) · الفصل 12',t:'الفوضى',why:'نرى الفوضى بأعيننا في معادلات بسيطة.',task:'في الخريطة اللوجستية زد المعامل r تدريجيًا ولاحظ تضاعف الدورة ثم الفوضى. وفي نظام لورنز ابدأ مسارين يختلفان بفرق ضئيل جدًا ولاحظ تباعدهما.',bq:'هل توجد هذه الفوضى في جهاز فيزيائي حقيقي، لا في معادلة فقط؟',o:['نعم، في الليزر نفسه','لا، الفوضى موجودة في المعادلات فقط','نعم، لكن في الطقس فقط'],ba:'نعم، في الليزر نفسه: إذا ضُمّن تيار الضخ أو حُقن الليزر بضوء ليزر آخر قد يصبح خرجه فوضويًا.'},
+{u:'laser/6.html',c:'فيزياء الليزر وتطبيقاته · الفصل 6',t:'سلوكيات الليزر اللحظية',why:'نرى الفوضى في خرج الليزر.',task:'شغّل «ذبذبة الاسترخاء»، ثم انتقل إلى «التضمين والفوضى» وزد عمق التضمين، ولاحظ انتقال الخرج من دوري إلى فوضوي.',bq:'كيف يدرس الباحثون فوضى الليزر، وكيف يستفيدون منها؟',o:['بخرائط تبيّن متى يكون الليزر دوريًا أو فوضويًا، ويستفيدون منها في التشفير','بإطفاء الليزر كلما ظهرت الفوضى','لا يمكن دراستها لأنها عشوائية تمامًا'],ba:'يرسمون خرائط تبيّن متى يكون الليزر دوريًا ومتى يكون فوضويًا بحسب شدة الحقن وتردده، ويستفيدون من الفوضى في توليد أرقام عشوائية سريعة وفي الاتصالات المشفرة.'},
+{u:'research.html',m:1,c:'من المعمل إلى البحث',t:'فوضى الليزرات شبه الموصلة المحقونة بصريًا',why:'هنا تنتهي المقررات ويبدأ البحث العلمي.',task:'هذا مجال أبحاث أ.د. نجم الحصيني: الليزرات شبه الموصلة المحقونة بضوء ليزر آخر أو بأمشاط ترددية، وكيف تنتقل بين السلوك الدوري والفوضوي، وتطبيقات ذلك في الاتصالات المشفرة. جرّب محاكيات مبسطة من هذه الأبحاث في قسم «من المعمل إلى البحث».'}]},
+{id:'atom',n:'من الذرة إلى الليزر',col:'#FF8A80',sub:'من الفوتون إلى توليد الليزر',q:'لماذا يخرج ضوء الليزر بلون واحد، وضوء المصباح بكل الألوان؟',
+a:'المصباح جسم ساخن تبعث ذراته انبعاثًا تلقائيًا من حالات طاقة كثيرة، فيخرج طيف متصل (قريب من إشعاع الجسم الأسود) فيه كل الألوان. أما الليزر فيعتمد على الانبعاث المستحث بين مستويين محددين: كل فوتون مستحث نسخة من الفوتون الذي حفّزه في التردد والطور والاتجاه، والمرنان يضخّم ترددات ضيقة جدًا فقط. لذلك يخرج ضوء الليزر بلون واحد تقريبًا ومترابطًا.',
+s:[
+{u:'mod/2.html',c:'الفيزياء الحديثة · الوحدة 2',t:'الطبيعة الجسيمية للإشعاع',why:'نكتشف أن الضوء يأتي في كمات.',task:'في محاكي الظاهرة الكهروضوئية غيّر الطول الموجي ثم الشدة، وحدّد أيهما يغيّر الطاقة الحركية القصوى للإلكترونات.',bq:'الضوء يأتي في فوتونات طاقة كل منها hf. إذا كانت الذرة تمتص الفوتونات وتبعثها، فماذا يعني ذلك عن طاقاتها؟',o:['أن طاقة الذرة مستويات منفصلة محددة','أن الذرة تأخذ أي طاقة تشاء','أن الذرة لا تملك طاقة'],ba:'أن طاقة الذرة لا تأخذ أي قيمة، بل مستويات منفصلة محددة.'},
+{u:'mod/4.html',c:'الفيزياء الحديثة · الوحدة 4',t:'تركيب الذرة',why:'نرى مستويات الطاقة ونقيسها.',task:'في محاكي نموذج بور انقل الإلكترون بين مستويين واحسب طول موجة الفوتون المنبعث، وفي تجربة فرانك وهيرتز لاحظ هبوط التيار عند نحو 4.9 فولت.',bq:'كل انتقال بين مستويين يعطي خطًا طيفيًا واحدًا. كيف نرى كل خطوط ذرة ما معًا؟',o:['بطيف العنصر: خطوطه كالبصمة','بمجهر إلكتروني','بقياس كتلة الذرة'],ba:'بطيفها: لكل عنصر مجموعة خطوط تميّزه كالبصمة، وأبسطها طيف الهيدروجين.'},
+{u:'spec/2.html',c:'الأطياف الذرية والجزيئية · الفصل 2',t:'متسلسلات الهيدروجين',why:'نقرأ مستويات الطاقة من الطيف.',task:'اعرض متسلسلة بالمر، وحدّد الانتقال الذي يعطي الخط الأحمر Hα عند 656 نانومترًا.',bq:'الذرات المثارة تبعث تلقائيًا في أزمنة واتجاهات عشوائية. هل يمكن إجبارها على أن تبعث بالطور والاتجاه نفسيهما؟',o:['نعم، بالانبعاث المستحث','لا، الانبعاث عشوائي دائمًا','نعم، بتبريد الذرات إلى الصفر المطلق'],ba:'نعم، بالانبعاث المستحث: فوتون عابر يحفّز الذرة المثارة على بعث فوتون مطابق له.'},
+{u:'laser/3.html',c:'فيزياء الليزر وتطبيقاته · الفصل 3',t:'مستويات الطاقة والانتقالات',why:'نقارن الامتصاص بالانبعاث التلقائي والمستحث.',task:'في محاكي توزيع بولتزمان ارفع درجة الحرارة ولاحظ أن المستوى الأعلى يبقى أقل إشغالًا من الأدنى، ثم قارن الانتقالات الثلاثة في محاكي «التلقائي مقابل المستحث».',bq:'في الاتزان الحراري يغلب الامتصاص على الانبعاث المستحث دائمًا. كيف نجعل الانبعاث المستحث هو الغالب؟',o:['بالضخ حتى يتحقق الانقلاب السكاني','برفع درجة الحرارة كثيرًا','بتقليل عدد الذرات'],ba:'بالضخ حتى يصبح إشغال المستوى الأعلى أكبر من الأدنى: الانقلاب السكاني.'},
+{u:'laser/5.html',c:'فيزياء الليزر وتطبيقاته · الفصل 5',t:'توليد الليزر',why:'المحطة الأخيرة: يولد الليزر.',task:'في محاكي «ثلاثي ورباعي» قارن صعوبة الوصول إلى الانقلاب السكاني، ثم في «الكسب الكلي والعتبة» زد الضخ حتى يتجاوز الكسب الفقد.'}]}
+
+,{id:'orbit',n:'من التفاحة إلى القمر',col:'#F5B971',sub:'من السقوط الحر إلى المدارات',q:'لماذا لا يسقط القمر على الأرض؟',
+a:'القمر يسقط فعلًا نحو الأرض في كل لحظة، فجاذبية الأرض تشده نحوها. لكن له سرعة مماسية كبيرة (نحو 1 كيلومتر في الثانية)، فبينما يسقط نحو الأرض يتحرك جانبيًا بقدر يجعله يخطئها باستمرار. حين تساوي قوة الجاذبية GMm/r² القوة المركزية اللازمة mv²/r، يبقى السقوط ملتفًا حول الأرض في مدار. هذه فكرة «مدفع نيوتن»: لو أُطلقت قذيفة بسرعة كافية لسقطت حول الأرض لا عليها.',
+s:[
+{u:'gp1/2.html',c:'فيزياء عامة 1 · الفصل 2',t:'الحركة في بعد واحد',why:'نبدأ بجسم يسقط سقوطًا حرًا، كتفاحة نيوتن.',task:'في محاكي «السقوط الحر» أسقط جسمًا وسجّل المسافة بعد ثانية ثم بعد ثانيتين، ولاحظ أنها تصير أربعة أضعاف.',bq:'الجسم الساقط يتسارع لأن قوة تؤثر فيه. ما الذي يحدد مقدار تسارعه؟',o:['القوة المحصلة مقسومة على الكتلة','سرعته الابتدائية','شكله ولونه'],ba:'قانون نيوتن الثاني: a = F/m. وهو موضوع المحطة التالية.'},
+{u:'gp1/3.html',c:'فيزياء عامة 1 · الفصل 3',t:'قوانين الحركة',why:'نتعرف القانون الذي يربط القوة بالحركة.',task:'في محاكي «القانون الثاني» ضاعف القوة ولاحظ التسارع، ثم ضاعف الكتلة ولاحظه مرة أخرى.',bq:'إذا أثرت قوة في جسم متحرك عموديًا على اتجاه سرعته دائمًا، فماذا يحدث لحركته؟',o:['يتغير اتجاهه دون مقدار سرعته فيدور في دائرة','يتوقف فورًا','تزداد سرعته في خط مستقيم'],ba:'القوة العمودية لا تغيّر مقدار السرعة، بل اتجاهها فقط، فيتحرك الجسم في دائرة.'},
+{u:'gp2/1.html',c:'الفيزياء العامة (2) · الفصل 1',t:'الحركة الدائرية',why:'نقيس القوة اللازمة لإبقاء جسم على دائرة.',task:'في محاكي «الحركة الدائرية المنتظمة» ضاعف السرعة الزاوية، ولاحظ أن التسارع المركزي يصير أربعة أضعاف (a = ω²r).',bq:'ما القوة التي تؤدي دور القوة المركزية للقمر حول الأرض؟',o:['جاذبية الأرض للقمر','احتكاك القمر بالهواء','قوة مغناطيسية من الأرض'],ba:'الجاذبية هي القوة المركزية التي تبقي القمر في مداره.'},
+{u:'cm1/6.html',c:'الميكانيكا الكلاسيكية (1) · الوحدة 6',t:'القوى المركزية والميكانيكا السماوية',why:'نرى المدارات تتشكل من قانون الجاذبية.',task:'في محاكي «مدارات القوة المركزية» غيّر السرعة الابتدائية ولاحظ المدار يتحول من دائرة إلى قطع ناقص ثم إلى مسار مفتوح، ثم تحقق من قانون كبلر الثالث.',bq:'القمر يسقط نحو الأرض في كل لحظة. فلماذا لا يصطدم بها؟',o:['لأن سرعته الجانبية تجعله يبتعد بقدر ما يسقط','لأن الجاذبية تنعدم في الفضاء','لأن القمر أخف من أن تجذبه الأرض'],ba:'سرعته المماسية كبيرة، فيبقى «يسقط حولها» لا عليها.'},
+{u:'cm2/2.html',c:'الميكانيكا الكلاسيكية (2) · الوحدة 2',t:'معادلات لاغرانج',why:'المحطة الأخيرة: طريقة أقوى من قوانين نيوتن لحل الحركة المعقدة.',task:'في محاكي «البندول المزدوج» ابدأ بزاويتين صغيرتين ثم كبيرتين، ولاحظ كيف تتعقد الحركة. معادلات لاغرانج تكتب هذه الحركة كلها انطلاقًا من الطاقة وحدها.'}]},
+{id:'field',n:'من الشحنة إلى الضوء',col:'#9FB3E0',sub:'من قانون كولوم إلى معادلات ماكسويل',q:'كيف عرف ماكسويل أن الضوء موجة كهرومغناطيسية؟',
+a:'جمع ماكسويل قوانين الكهرباء والمغناطيسية في أربع معادلات، وأضاف إليها تيار الإزاحة: المجال الكهربائي المتغير يولّد مجالًا مغناطيسيًا. من هذه المعادلات استنتج معادلة موجية لمجالين متعامدين، سرعتها c = 1/√(μ₀ε₀). وحين حسب هذه السرعة من ثوابت كهربائية ومغناطيسية مقيسة في المختبر، وجدها نحو 3×10⁸ متر في الثانية، وهي سرعة الضوء المقيسة. فاستنتج أن الضوء موجة كهرومغناطيسية.',
+s:[
+{u:'gp1/6.html',c:'فيزياء عامة 1 · الفصل 6',t:'المجالات الكهربية',why:'نبدأ بالشحنة الساكنة ومجالها.',task:'في محاكي «المجال لشحنتين» ضع شحنتين، ثم ابحث في «نقطة الاتزان» عن الموضع الذي ينعدم فيه المجال.',bq:'الشحنة الساكنة تصنع مجالًا كهربائيًا. ماذا تصنع الشحنة المتحركة (التيار)؟',o:['مجالًا مغناطيسيًا أيضًا','لا شيء جديدًا','تفقد مجالها الكهربائي'],ba:'التيار يصنع مجالًا مغناطيسيًا حوله، وسنراه بعد محطة.'},
+{u:'em/1.html',c:'الكهربية والمغناطيسية · الوحدة 1',t:'المجال الكهربي وقانون جاوس',why:'نكتب أول معادلة من معادلات ماكسويل.',task:'في محاكي «قانون جاوس» غيّر حجم السطح المغلق حول الشحنة، ولاحظ أن التدفق الكلي لا يتغير.',bq:'التدفق الكهربائي عبر سطح مغلق يقيس الشحنة داخله. هل يوجد للمغناطيسية ما يقابل الشحنة؟',o:['لا، لا توجد أقطاب مغناطيسية منفردة فخطوط المجال مغلقة','نعم، القطب الشمالي وحده','نعم، الإلكترون'],ba:'خطوط المجال المغناطيسي مغلقة دائمًا، فالتدفق المغناطيسي عبر أي سطح مغلق صفر. وهذه المعادلة الثانية.'},
+{u:'em/5.html',c:'الكهربية والمغناطيسية · الوحدة 5',t:'مصادر المجال المغناطيسي',why:'نرى التيار يصنع المغناطيسية.',task:'في محاكي «سلك طويل مستقيم» ضاعف التيار ثم ضاعف المسافة، ولاحظ أن المجال يتناسب مع التيار وعكسيًا مع المسافة.',bq:'التيار يصنع مجالًا مغناطيسيًا. هل يصنع المجال المغناطيسي المتغير تيارًا؟',o:['نعم، وهذا هو الحث الكهرومغناطيسي','لا، العلاقة في اتجاه واحد','نعم، لكن المجال الثابت فقط'],ba:'نعم، اكتشفه فاراداي: تغيّر التدفق المغناطيسي يولّد قوة دافعة كهربائية.'},
+{u:'em/6.html',c:'الكهربية والمغناطيسية · الوحدة 6',t:'الحث الكهرومغناطيسي',why:'المغناطيسية المتغيرة تولّد كهرباء.',task:'في محاكي «قانون فاراداي وقاعدة لنز» حرّك المغناطيس نحو الملف بسرعات مختلفة، ولاحظ أن القوة الدافعة تزداد مع سرعة التغير وأن التيار يعاكس التغير.',bq:'المجال المغناطيسي المتغير يولّد مجالًا كهربائيًا. ما الحد الذي أضافه ماكسويل ليكمل الصورة؟',o:['المجال الكهربائي المتغير يولّد مجالًا مغناطيسيًا','الشحنة الساكنة تولّد مجالًا مغناطيسيًا','المغناطيس الدائم يولّد تيارًا ثابتًا'],ba:'تيار الإزاحة: حتى في الفراغ، تغيّر المجال الكهربائي يولّد مجالًا مغناطيسيًا.'},
+{u:'emt/5.html',c:'النظرية الكهرومغناطيسية · الوحدة 5',t:'معادلات ماكسويل',why:'تكتمل المعادلات الأربع.',task:'في محاكي «تيار الإزاحة» اشحن المكثف، ولاحظ المجال المغناطيسي بين لوحيه رغم أنه لا تعبر بينهما شحنات.',bq:'مجال كهربائي متغير يولّد مغناطيسيًا متغيرًا، وهذا يولّد كهربائيًا متغيرًا، وهكذا. ماذا ينتج عن هذه السلسلة؟',o:['موجة تنتشر في الفراغ','سكون تام للمجالين','تيار كهربائي في الفراغ'],ba:'موجة كهرومغناطيسية تنتشر في الفراغ دون أن تحتاج إلى وسط.'},
+{u:'emt/6.html',c:'النظرية الكهرومغناطيسية · الوحدة 6',t:'الموجات الكهرومغناطيسية',why:'المحطة الأخيرة: نرى الموجة نفسها.',task:'في محاكي «الموجة المستوية» لاحظ أن المجالين الكهربائي والمغناطيسي متعامدان، وكلاهما عمودي على اتجاه الانتشار. ثم غيّر فرق الطور في محاكي «الاستقطاب».'}]},
+{id:'arrow',n:'سهم الزمن',col:'#E58C6A',sub:'من المسعر إلى الإنتروبي',q:'لماذا لا يعود الشاي البارد ساخنًا وحده؟',
+a:'قانون حفظ الطاقة لا يمنع أن تنتقل الحرارة من هواء الغرفة إلى الشاي فيسخن. لكن عدد الترتيبات المجهرية التي تتوزع فيها الطاقة على الشاي والغرفة معًا أكبر بما لا يقاس من الترتيبات التي تتركز فيها الطاقة في الشاي وحده. لذلك يكاد احتمال أن يسخن الشاي تلقائيًا يكون صفرًا. هذا هو القانون الثاني للديناميكا الحرارية: الإنتروبي الكلية لنظام معزول لا تنقص، ومنه يأتي اتجاه الزمن.',
+s:[
+{u:'gp2/8.html',c:'الفيزياء العامة (2) · الفصل 8',t:'الطاقة الحرارية',why:'نبدأ بما نراه: الساخن يبرد والبارد يسخن.',task:'في محاكي «المسعر والسعة الحرارية» ضع جسمًا معدنيًا ساخنًا في ماء بارد، وسجّل درجة حرارة الاتزان، ثم كرر بمعدن آخر.',bq:'انتقلت الحرارة من الساخن إلى البارد. ما حقيقة الحرارة على مستوى الجزيئات؟',o:['طاقة حركة عشوائية للجزيئات','سائل غير مرئي اسمه الكالوريك','شحنة كهربائية'],ba:'الحرارة طاقة حركة عشوائية للجزيئات، وهذا ما تبيّنه النظرية الحركية.'},
+{u:'thermo/1.html',c:'الحرارة والديناميكا الحرارية · الفصل 1',t:'النظرية الحركية للغازات',why:'ندخل إلى عالم الجزيئات.',task:'في محاكي «غاز في صندوق» ارفع درجة الحرارة ولاحظ سرعة الجزيئات، ثم قارن توزيع ماكسويل للهيليوم والأرجون.',bq:'الطاقة محفوظة. فهل يمنع قانون حفظ الطاقة أن يسخن الشاي وحده؟',o:['لا، حفظ الطاقة يسمح بذلك فلا بد من قانون آخر','نعم، يمنعه تمامًا','لا، لأن الطاقة لا تُحفظ في الشاي'],ba:'حفظ الطاقة وحده لا يحدد اتجاه العملية؛ نحتاج قانونًا آخر.'},
+{u:'thermo/3.html',c:'الحرارة والديناميكا الحرارية · الفصل 3',t:'القانون الأول',why:'نحاسب الطاقة بدقة.',task:'في محاكي «القانون الأول» أدخل Q = 600 J وW = 250 J، وتحقق من تغير الطاقة الداخلية ΔU = Q − W.',bq:'القانون الأول يحاسب على كمية الطاقة فقط. ما الكمية التي تحدد اتجاه العمليات التلقائية؟',o:['الإنتروبي','الكتلة','الضغط'],ba:'الإنتروبي: في أي عملية تلقائية لا تنقص إنتروبي النظام المعزول.'},
+{u:'thermo/6.html',c:'الحرارة والديناميكا الحرارية · الفصل 6',t:'القانون الثاني والإنتروبي',why:'نقيس الإنتروبي ونرى اتجاهها.',task:'في محاكي «الإنتروبي وانتقال الحرارة» اخلط ماءً ساخنًا بماء بارد، ولاحظ أن إنتروبي الساخن تنقص وإنتروبي البارد تزيد بقدر أكبر، فيكون التغير الكلي موجبًا دائمًا.',bq:'لماذا تزداد الإنتروبي؟ ما معناها على مستوى الجزيئات؟',o:['تقيس عدد الحالات المجهرية الممكنة للنظام','تقيس سرعة الجزيئات فقط','تقيس حجم الإناء'],ba:'معادلة بولتزمان: S = k ln Ω، حيث Ω عدد الحالات المجهرية.'},
+{u:'stat/2.html',c:'الفيزياء الإحصائية · الوحدة 2',t:'الحالات المجهرية والعيانية',why:'المحطة الأخيرة: نعدّ الحالات بأنفسنا.',task:'في محاكي «نظامان يتبادلان الطاقة» وزّع الطاقة بين النظامين، ولاحظ أي توزيع يملك أكبر عدد من الحالات المجهرية.'}]},
+{id:'chip',n:'من الإلكترون إلى الحاسوب',col:'#7FE0A8',sub:'من التيار إلى البوابات المنطقية',q:'كيف تحسب قطعة من السيليكون؟',
+a:'السيليكون شبه موصل. بإضافة شوائب قليلة نصنع منه نوعين: n فيه إلكترونات زائدة، وp فيه فجوات. من وصلات هذين النوعين نصنع الترانزستور، وهو مفتاح يتحكم فيه تيار صغير، فيعمل بين حالتين: مغلق (0) ومفتوح (1). من بضعة ترانزستورات تُبنى البوابات المنطقية، ومن البوابات يُبنى الجامع الذي يجمع الأعداد الثنائية، ومن مليارات الترانزستورات في رقاقة واحدة يُبنى المعالج.',
+s:[
+{u:'gp1/8.html',c:'فيزياء عامة 1 · الفصل 8',t:'التيار والمقاومة',why:'نبدأ بالإلكترونات تتحرك في سلك.',task:'في محاكي «سرعة الانجراف» احسب سرعة انجراف الإلكترونات في سلك نحاس، ولاحظ كم هي صغيرة: أجزاء من الملليمتر في الثانية.',bq:'النحاس يوصل جيدًا والزجاج لا يكاد يوصل. ما الذي يحدد ذلك؟',o:['ترتيب مستويات طاقة الإلكترونات في المادة (الحزم)','لون المادة','كثافتها فقط'],ba:'ترتيب حزم الطاقة، وهو موضوع المحطتين التاليتين.'},
+{u:'ss1/5.html',c:'فيزياء الحالة الصلبة (1) · الوحدة 5',t:'الإلكترونات الحرة ومدخل لنظرية الحزم',why:'نرى لماذا تتصرف الإلكترونات في المواد تصرفات مختلفة.',task:'في محاكي «أنموذج درودة» غيّر زمن التصادم ولاحظ أثره في الموصلية، ثم في «مدخل لنظرية الحزم» لاحظ ظهور فجوة الطاقة.',bq:'ماذا لو كانت فجوة الطاقة صغيرة: لا كبيرة كالزجاج، ولا معدومة كالنحاس؟',o:['تصير المادة شبه موصل تتحكم الحرارة والشوائب في توصيله','تصير مغناطيسًا','تصير موصلًا فائقًا'],ba:'هذه أشباه الموصلات، كالسيليكون.'},
+{u:'ss2/2.html',c:'فيزياء الحالة الصلبة (2) · الوحدة 2',t:'تصنيف المواد حسب الحزم',why:'نميّز الموصل وشبه الموصل والعازل، ونوعي n وp.',task:'في محاكي «العازل وشبه الموصل والموصل» قارن الثلاثة، ثم في «تأثير هول» ميّز بين النوع n والنوع p من اتجاه جهد هول.',bq:'ماذا يحدث إذا وضعنا شبه موصل من النوع p ملاصقًا لآخر من النوع n؟',o:['تتكون وصلة تمرر التيار في اتجاه واحد (الثنائي)','يلغي كل منهما الآخر فيصير عازلًا','يصيران موصلًا عاديًا'],ba:'تتكون الوصلة p-n، وهي الثنائي.'},
+{u:'elec/2.html',c:'الإلكترونيات · الوحدة 2',t:'أشباه الموصلات والوصلة الثنائية',why:'نصنع أول بوابة باتجاه واحد.',task:'في محاكي «منحنى الثنائي» ارسم التيار مقابل الجهد في الانحياز الأمامي والعكسي، وحدّد جهد العتبة (نحو 0.7 فولت للسيليكون).',bq:'الثنائي بوابة في اتجاه واحد. كيف نصنع مفتاحًا يتحكم فيه تيار صغير؟',o:['بوصلتين متتاليتين: الترانزستور','بمقاومة كبيرة','بمكثف'],ba:'الترانزستور: وصلتان، يتحكم تيار القاعدة الصغير في تيار المجمع الكبير.'},
+{u:'elec/5.html',c:'الإلكترونيات · الوحدة 5',t:'الترانزستور ثنائي القطبية',why:'المفتاح الذي بُنيت عليه الحواسيب.',task:'في محاكي «منحنيات الخرج» غيّر تيار القاعدة ولاحظ كيف يتحكم في تيار المجمع، وحدّد منطقتي القطع والتشبع.',bq:'إذا شغّلنا الترانزستور بين القطع والتشبع فقط، فماذا يصبح؟',o:['مفتاحًا رقميًا: 0 أو 1','مكبرًا خطيًا فقط','مصباحًا'],ba:'مفتاحًا رقميًا، ومن هذه المفاتيح تُبنى البوابات المنطقية.'},
+{u:'elec/12.html',c:'الإلكترونيات · الوحدة 12',t:'الإلكترونيات الرقمية',why:'المحطة الأخيرة: الحساب نفسه.',task:'في محاكي «البوابات المنطقية والجامع» ركّب جامعًا نصفيًا واجمع 1 + 1 في النظام الثنائي، ولاحظ ناتج المجموع والمحمول.'}]},
+{id:'star',n:'نار النجوم',col:'#FFB347',sub:'من نواة الذرة إلى قلب الشمس',q:'من أين تأتي طاقة الشمس؟',
+a:'في قلب الشمس حرارة نحو 15 مليون كلفن وكثافة هائلة، فتتحرك البروتونات بسرعات كبيرة. بعضها، بمساعدة النفق الكمومي، يتغلب على التنافر الكهربائي (قمة غاموف) فيندمج. في سلسلة بروتون-بروتون تتحول أربعة بروتونات إلى نواة هيليوم، وكتلة الهيليوم أقل من كتلة البروتونات الأربعة بنحو 0.7%. هذا الفرق في الكتلة يتحول إلى طاقة وفق E = mc²، وهو مصدر طاقة الشمس.',
+s:[
+{u:'nuc/1.html',c:'الفيزياء النووية · الوحدة 1',t:'خواص النواة',why:'نبدأ بالسؤال: كم تتماسك النواة؟',task:'في محاكي «طاقة الربط لكل نيوكليون» حدّد النواة الأشد ارتباطًا (قرب الحديد)، ولاحظ شكل المنحنى للنوى الخفيفة والثقيلة.',bq:'النوى الخفيفة أقل ارتباطًا من الحديد. ماذا يحدث للطاقة إذا دمجنا نواتين خفيفتين؟',o:['تتحرر طاقة لأن الناتج أشد ارتباطًا','تُمتص طاقة دائمًا','لا تتغير الطاقة'],ba:'تتحرر طاقة، وهذا هو الاندماج. أما النوى الثقيلة فتحرر طاقة حين تنشطر.'},
+{u:'nuc/3.html',c:'الفيزياء النووية · الوحدة 3',t:'النشاط الإشعاعي',why:'نرى نوى تتغير وحدها.',task:'في محاكي «الاضمحلال العشوائي» شغّل الاضمحلال وقِس عمر النصف من المنحنى.',bq:'الاضمحلال يحدث تلقائيًا. فهل يحدث الاندماج تلقائيًا في درجة حرارة الغرفة؟',o:['لا، لأن تنافر الشحنات الموجبة يمنع اقتراب النوى','نعم، في كل لحظة','نعم، لكن في الماء فقط'],ba:'لا، فالنوى موجبة تتنافر، وتحتاج طاقة هائلة لتقترب.'},
+{u:'nuc/6.html',c:'الفيزياء النووية · الوحدة 6',t:'التفاعلات النووية',why:'نحسب طاقة التفاعل.',task:'في محاكي «قيمة Q والعتبة» احسب Q لتفاعل ²H(d,n)³He، وميّز بين التفاعل الطارد للطاقة والماص لها.',bq:'من أين يأتي فرق الطاقة Q في التفاعل النووي؟',o:['من فرق الكتلة بين المتفاعلات والنواتج','من حرارة المحيط','من الإلكترونات المدارية'],ba:'من فرق الكتلة: E = mc².'},
+{u:'nuc/7.html',c:'الفيزياء النووية · الوحدة 7',t:'الانشطار والاندماج',why:'المحطة الأخيرة: نرى الاندماج يحدث.',task:'في محاكي «الاندماج وقمة غاموف» قارن تفاعل p + p بتفاعل d + t، ولاحظ أي طاقات تسهم في الاندماج. ثم قارنه بالانشطار في محاكي «التفاعل المتسلسل».'}]},
+{id:'music',n:'موسيقى الفيزياء',col:'#C9B8FF',sub:'من الوتر إلى تحليل فورييه',q:'لماذا يختلف صوت العود عن صوت الكمان في النغمة نفسها؟',
+a:'النغمة نفسها تعني التردد الأساسي نفسه، لكن الآلة لا تهتز به وحده: تضيف إليه توافقيات (مضاعفات للتردد الأساسي) بشدات مختلفة. تحدد هذه الشدات طريقة إثارة الوتر (نقر في العود، وقوس في الكمان)، وصندوق الآلة الرنان. هذا الخليط يسمى «جرس الصوت»، ويكشفه تحليل فورييه: للصوتين القمة الأولى نفسها في الطيف، لكن بقية القمم مختلفة.',
+s:[
+{u:'vib/7.html',c:'الاهتزازات والموجات · الفصل 7',t:'الموجات المتنقلة',why:'نبدأ بموجة تجري على وتر.',task:'في محاكي «سرعة الموجة على الوتر» زد الشد ولاحظ زيادة السرعة (v = √(T/μ))، ثم أطلق نبضتين متعاكستين في محاكي «معادلة الموجة والنبضات».',bq:'موجتان متعاكستان على وتر مثبت الطرفين. ماذا تكوّنان؟',o:['موجة موقوفة بعقد وبطون','موجة متنقلة أسرع','لا شيء، فكل منهما تلغي الأخرى دائمًا'],ba:'موجة موقوفة، وهي التي تصنع نغمات الآلات الوترية.'},
+{u:'vib/8.html',c:'الاهتزازات والموجات · الفصل 8',t:'الموجات الموقوفة',why:'نسمع النغمات بأنفسنا.',task:'في محاكي «الأنماط العادية للوتر» اعرض الأنماط الأربعة الأولى واستمع إلى نغمة كل منها، ولاحظ أن تردداتها مضاعفات للتردد الأساسي.',bq:'حين ننقر وترًا، أي الأنماط يهتز؟',o:['عدة أنماط معًا بشدات مختلفة','النمط الأساسي وحده','النمط الأعلى وحده'],ba:'عدة أنماط معًا، وشداتها تحدد «لون» الصوت.'},
+{u:'gp2/10.html',c:'الفيزياء العامة (2) · الفصل 10',t:'موجات الصوت',why:'من الوتر إلى الهواء وآلات النفخ.',task:'في محاكي «الرنين في الأعمدة الهوائية» قارن عمودًا مغلقًا من طرف بعمود مفتوح الطرفين، ولاحظ أن المغلق لا يعطي إلا التوافقيات الفردية.',bq:'كيف نحلل صوتًا مركبًا إلى توافقياته؟',o:['بمتسلسلة فورييه','بقانون أوم','بقانون سنل'],ba:'بمتسلسلة فورييه: أي موجة دورية هي مجموع جيوب بترددات مضاعفة.'},
+{u:'mp2/1.html',c:'الفيزياء الرياضية (2) · الوحدة 1',t:'متسلسلة فورييه',why:'نبني الأصوات من جيوب بسيطة.',task:'في محاكي «المجاميع الجزئية» ابنِ الموجة المربعة من توافقياتها وزد عدد الحدود، ثم قارن طيف الموجة المربعة بطيف سن المنشار.',bq:'الحاسوب لا يعرف الصيغة الرياضية للصوت. كيف يستخرج طيف تسجيل صوت حقيقي؟',o:['بتحويل فورييه العددي (FFT)','بعدّ الذبذبات يدويًا','بقياس شدة الصوت فقط'],ba:'بتحويل فورييه العددي، وهو موضوع المحطة الأخيرة.'},
+{u:'ca2/9.html',c:'تطبيقات الحاسب في الفيزياء (2) · الفصل 9',t:'تحويل فورييه',why:'المحطة الأخيرة: نحلل الصوت بالحاسوب.',task:'في محاكي «طيف إشارة مركّبة» أدخل إشارة من عدة ترددات واعرض طيفها، ثم في «التركيب من التوافقيات» ركّب نغمة بشدات توافقيات مختلفة وقارن.'}]},
+{id:'matter',n:'سر المواد',col:'#5FC7B0',sub:'من البئر الكمومي إلى الموصلية الفائقة',q:'لماذا النحاس موصل والزجاج عازل؟',
+a:'في البلورة تتسع مستويات طاقة الذرات المنفردة إلى حزم. في النحاس تكون الحزمة العليا ممتلئة جزئيًا، فيجد الإلكترون مستويات فارغة قريبة جدًا، ويتحرك بأضعف مجال كهربائي: موصل. وفي الزجاج تكون الحزمة العليا ممتلئة تمامًا، وتفصلها عن الحزمة الفارغة فوقها فجوة كبيرة (عدة إلكترون فولت)، فلا يتحرك الإلكترون إلا إذا اكتسب طاقة كبيرة: عازل.',
+s:[
+{u:'qm1/3.html',c:'فيزياء الكم (1) · الوحدة 3',t:'تطبيقات معادلة شرودنغر',why:'نبدأ بإلكترون محبوس: مستويات طاقة منفصلة.',task:'في محاكي «الجسيم في صندوق» صغّر عرض الصندوق، ولاحظ تباعد مستويات الطاقة (E ∝ n²/L²).',bq:'في الذرة الواحدة مستويات طاقة منفصلة. ماذا يحدث لها حين تتجاور ملايين الذرات في بلورة؟',o:['تتسع إلى حزم طاقة','تختفي تمامًا','تبقى كما هي'],ba:'تتسع إلى حزم، لكن علينا أولًا أن نعرف كيف تترتب الذرات.'},
+{u:'ss1/1.html',c:'فيزياء الحالة الصلبة (1) · الوحدة 1',t:'التركيب البلوري',why:'نرتب الذرات في شبكة.',task:'في محاكي «الشبكات البلورية» اعرض المكعب البسيط ومتمركز الجسم ومتمركز الأوجه، ثم ابنِ بلورة كلوريد الصوديوم.',bq:'كيف نتحقق تجريبيًا من ترتيب ذرات أصغر من أن تُرى؟',o:['بحيود الأشعة السينية','بمجهر ضوئي عادي','بالوزن'],ba:'بحيود الأشعة السينية، لأن طول موجتها قريب من المسافات بين الذرات.'},
+{u:'ss1/3.html',c:'فيزياء الحالة الصلبة (1) · الوحدة 3',t:'حيود الأشعة السينية',why:'نقرأ ترتيب الذرات من نمط الحيود.',task:'في محاكي «قانون براغ» غيّر الزاوية حتى تحصل على انعكاس بنّاء، ثم في «حيود المسحوق» قارن أنماط SC وBCC وFCC.',bq:'الإلكترون في البلورة موجة تتحرك في جهد دوري. ماذا ينتج عن ذلك؟',o:['حزم طاقة مسموحة تفصلها فجوات ممنوعة','سرعة لا نهائية للإلكترون','اختفاء الإلكترونات'],ba:'حزم مسموحة وفجوات ممنوعة، كما يحدث للأشعة السينية في انعكاس براغ.'},
+{u:'ss2/1.html',c:'فيزياء الحالة الصلبة (2) · الوحدة 1',t:'نظرية الحزم',why:'هنا يُحل اللغز.',task:'في محاكي «من المستويات إلى الحزم» زد عدد الذرات ولاحظ تحوّل المستويات إلى حزم، ثم في «الإلكترون شبه الحر» لاحظ انفتاح الفجوة عند حدود منطقة بريلوان.',bq:'هل يمكن أن تفقد مادة مقاومتها الكهربائية تمامًا؟',o:['نعم، الموصلات الفائقة تحت درجة حرارة حرجة','لا، المقاومة لا تنعدم أبدًا','نعم، كل المعادن في درجة حرارة الغرفة'],ba:'نعم، في الموصلية الفائقة، وهي المحطة الأخيرة.'},
+{u:'ss2/4.html',c:'فيزياء الحالة الصلبة (2) · الوحدة 4',t:'الموصلية الفائقة',why:'المحطة الأخيرة: مقاومة صفر.',task:'في محاكي «المقاومة والمجال الحرج» برّد الزئبق تحت درجة الحرارة الحرجة ولاحظ انعدام المقاومة، ثم شاهد طرد المجال المغناطيسي في «تأثير مايسنر».'}]},
+{id:'fiber',n:'رسالة عبر المحيط',col:'#6FD6FF',sub:'رحلة الماجستير في الاتصالات الضوئية',q:'كيف تعبر رسالتك المحيط في ليف زجاجي؟',
+a:'تُحمَّل الرسالة على ضوء ليزر طوله الموجي نحو 1550 نانومترًا، حيث يكون فقد الزجاج في أدنى قيمه، بتعديل شدة الضوء أو طوره. ويبقى الضوء محبوسًا في قلب الليف بالانعكاس الكلي الداخلي. وكل 50 إلى 100 كيلومتر يعوّض مضخم ألياف الإربيوم الفقد ضوئيًا، دون تحويل الضوء إلى كهرباء. وفي الطرف الآخر يحوّل كاشف ضوئي النبضات إلى إشارة كهربائية، تُستخرج منها الرسالة بمعدل خطأ ضئيل جدًا.',
+s:[
+{u:'oe/1.html',c:'Optoelectronics · ماجستير',t:'Waveguides and Couplers',why:'نبدأ بالضوء محبوسًا في دليل موجي.',task:'في محاكي «Power exchange in a coupler» غيّر طول المقرن، ولاحظ انتقال القدرة بين الدليلين ذهابًا وإيابًا.',bq:'الضوء محبوس في الليف. كيف نحمّله الرسالة؟',o:['بتعديل شدته أو طوره بإشارة كهربائية','بزيادة قطر الليف','بتغيير لون الغلاف'],ba:'بالتعديل الضوئي، كما في مُعدِّل ماك-زندر.'},
+{u:'oe/2.html',c:'Optoelectronics · ماجستير',t:'Optical Modulation',why:'نكتب الرسالة على الضوء.',task:'في محاكي «Mach–Zehnder modulator» غيّر الجهد المطبق، ولاحظ تحوّل الخرج بين أعلى شدة وأدناها، ثم استعرض صيغ IQ.',bq:'يضعف الضوء في الليف نحو 0.2 ديسيبل لكل كيلومتر. ماذا نفعل بعد 80 كيلومترًا؟',o:['نضخمه ضوئيًا دون تحويله إلى كهرباء','نرسله بليزر أقوى في البداية فقط','لا شيء، فهو يصل كما هو'],ba:'نضخمه ضوئيًا بمضخم ألياف الإربيوم.'},
+{u:'laser/lab/7.html',c:'فيزياء الليزر وتطبيقاته · عملي',t:'مضخم ألياف الإربيوم المشوبة',why:'نرى التضخيم الضوئي في تجربة عملية.',task:'غيّر قدرة الضخ عند 980 نانومترًا، ولاحظ كسب الإشارة عند 1550 نانومترًا.',bq:'وصلت الإشارة الضعيفة إلى الشاطئ الآخر. كيف نعيدها رسالة كهربائية؟',o:['بكاشف ضوئي يحوّل الفوتونات إلى تيار','بمرآة','بعدسة فقط'],ba:'بكاشف ضوئي، وهو موضوع المحطة الأخيرة.'},
+{u:'oe/4.html',c:'Optoelectronics · ماجستير',t:'Optical Detection',why:'المحطة الأخيرة: نقرأ الرسالة.',task:'في محاكي «Noise, SNR and APD gain» ابحث عن كسب الصمام الانهياري الأمثل، ثم في «BER and sensitivity» حدّد القدرة اللازمة لمعدل خطأ قدره 10⁻⁹.'}]}
+
+,{id:'tunnel',n:'عبور الجدار',col:'#D4A5FF',sub:'من الشق المزدوج إلى النفق الكمومي',q:'كيف يعبر الإلكترون حاجزًا لا يملك طاقة كافية لتجاوزه؟',
+a:'في ميكانيكا الكم يوصف الإلكترون بدالة موجية، وهي لا تنعدم فجأة عند الحاجز بل تتضاءل داخله تضاؤلًا أسيًا. فإذا كان الحاجز رقيقًا بقي منها جزء عند جهته الأخرى، فيكون للإلكترون احتمال صغير، لكنه حقيقي، أن يظهر هناك دون أن «يتسلق» الحاجز. ويتناقص هذا الاحتمال أسيًا كلما زاد عرض الحاجز أو ارتفاعه. وعلى هذه الظاهرة يقوم اضمحلال ألفا، والمجهر النفقي الماسح، ووصلات جوزيفسون.',
+s:[
+{u:'optics/1.html',c:'البصريات الفيزيائية · الفصل 1',t:'طبيعة الضوء',why:'نبدأ بالضوء: موجة أم جسيم؟',task:'في محاكي «الشق المزدوج» أطلق الفوتونات، ولاحظ نمط التداخل يتشكل تدريجيًا، ثم أظهر المنحنى النظري وقارن.',bq:'الضوء موجة وجسيم معًا. فهل الإلكترون موجة أيضًا؟',o:['نعم، وطول موجته λ = h/p','لا، الإلكترون جسيم فقط','نعم، لكن داخل الذرة فقط'],ba:'نعم، هذه فرضية دي برولي، وأثبتتها تجربة دافيسون وجيرمر.'},
+{u:'mod/3.html',c:'الفيزياء الحديثة · الوحدة 3',t:'الطبيعة الموجية للجسيمات',why:'نرى المادة تتصرف كموجة.',task:'في محاكي «طول موجة دي برولي» قارن الإلكترون والبروتون وكرة التنس، ثم شاهد حيود الإلكترونات في «تجربة دافيسون وجيرمر».',bq:'إذا كان الإلكترون موجة، فما المعادلة التي تصف موجته؟',o:['معادلة شرودنغر','قانون أوم','قانون هوك'],ba:'معادلة شرودنغر، وهي موضوع المحطة التالية.'},
+{u:'qm1/2.html',c:'فيزياء الكم (1) · الوحدة 2',t:'مفاهيم ميكانيكا الكم',why:'نتعلم قواعد عالم الكم.',task:'في محاكي «تطور حزمة حرة» راقب انتشار الحزمة الموجية مع الزمن، ثم في «التراكب والقياس» لاحظ كيف يختار القياس حالة واحدة.',bq:'الحزمة الموجية ممتدة في المكان. ماذا يحدث لها حين تصطدم بحاجز أعلى من طاقتها؟',o:['ينفذ جزء صغير منها عبر الحاجز','ترتد كلها دائمًا','تتوقف داخل الحاجز'],ba:'يرتد معظمها، لكن جزءًا صغيرًا ينفذ: هذا هو النفق الكمومي.'},
+{u:'qm1/3.html',c:'فيزياء الكم (1) · الوحدة 3',t:'تطبيقات معادلة شرودنغر',why:'هنا نرى النفق بأعيننا.',task:'في محاكي «العتبة والحاجز» اختر «حاجز جهد» بطاقة إلكترون أقل من ارتفاع الحاجز، ثم زد عرض الحاجز ولاحظ احتمال النفاذ يتناقص بسرعة.',bq:'هل لظاهرة النفق تطبيقات حقيقية؟',o:['نعم، في وصلات جوزيفسون والمجهر النفقي','لا، هي فكرة نظرية فقط','نعم، في المرايا العادية'],ba:'نعم، ومنها وصلة جوزيفسون في المحطة الأخيرة.'},
+{u:'ss2/4.html',c:'فيزياء الحالة الصلبة (2) · الوحدة 4',t:'الموصلية الفائقة',why:'المحطة الأخيرة: النفق في جهاز حقيقي.',task:'في محاكي «تأثير جوزيفسون» غيّر فرق الطور φ ولاحظ مرور تيار فائق عبر الوصلة دون جهد، ثم طبّق جهدًا صغيرًا ولاحظ التيار المتردد بتردد f = 2eV/h.'}]},
+{id:'med',n:'الإشعاع في خدمة الطب',col:'#FF7FA8',sub:'من نفاذية الإشعاع إلى الطب النووي',q:'كيف يرى الطبيب داخل جسمك ويعالج الورم دون أن يؤذي ما حوله؟',
+a:'في التصوير بالأشعة السينية يمر الشعاع عبر الجسم فيضعف في العظم أكثر مما يضعف في النسيج الرخو، فيظهر الفرق صورة. وفي الطب النووي تُحقن مادة مشعة تتجمع في عضو معين، وتلتقط كاميرا غاما إشعاعها. وفي العلاج بالبروتونات يُستفاد من أن البروتونات تودع معظم طاقتها عند عمق محدد (قمة براغ)، فيُضبط هذا العمق على الورم. ويبقى الأذى في أدنى حد باختيار أقل جرعة كافية، وباتباع مبادئ الوقاية: الزمن والمسافة والتدريع.',
+s:[
+{u:'rad/1.html',c:'الفيزياء الإشعاعية · الوحدة 1',t:'طبيعة الإشعاع ومصادره',why:'نعرف أنواع الإشعاع وقدرتها على النفاذ.',task:'في محاكي «نفاذية أنواع الإشعاع» قارن ألفا وبيتا وغاما والنيوترونات أمام الحواجز المختلفة.',bq:'لماذا تنفذ أشعة غاما والأشعة السينية عبر الجسم، بينما تتوقف جسيمات ألفا عند الجلد؟',o:['لأن الفوتونات غير مشحونة فتتفاعل مع المادة أقل','لأن غاما أثقل من ألفا','لأن ألفا أسرع من الضوء'],ba:'الفوتونات متعادلة فتنفذ بعيدًا، أما ألفا فمشحونة وثقيلة فتفقد طاقتها بسرعة.'},
+{u:'rad/3.html',c:'الفيزياء الإشعاعية · الوحدة 3',t:'تفاعل الإشعاع مع المادة',why:'نرى كيف يودع الإشعاع طاقته.',task:'في محاكي «قمة براغ» قارن البروتونات وألفا بالفوتونات، ولاحظ أن البروتونات تودع معظم طاقتها عند عمق محدد، ثم في «تفاعلات الفوتونات» غيّر العدد الذري Z ولاحظ الظاهرة السائدة.',bq:'كيف تختلف الأشعة السينية بعد مرورها في عظم وفي نسيج رخو؟',o:['تضعف في العظم أكثر لأن توهينه أكبر، فيظهر الفرق صورة','تضعف بالقدر نفسه','تزداد شدتها في العظم'],ba:'يضعفها العظم أكثر، وهذا التباين هو صورة الأشعة.'},
+{u:'rad/4.html',c:'الفيزياء الإشعاعية · الوحدة 4',t:'توهين الإشعاع',why:'نقيس كم يضعف الشعاع في كل مادة.',task:'في محاكي «قانون التوهين» قارن الرصاص والحديد والخرسانة والماء، ولاحظ أن الشدة تقل أسيًا مع السمك، وأن الرصاص يحتاج أقل سمك.',bq:'كيف نقيس الأثر البيولوجي للإشعاع الذي يمتصه الجسم؟',o:['بالجرعة الفعالة (سيفرت) التي تراعي نوع الإشعاع والعضو','بعدد الصور فقط','بدرجة حرارة الجلد'],ba:'بالجرعة الفعالة، وهي موضوع المحطة التالية.'},
+{u:'rad/6.html',c:'الفيزياء الإشعاعية · الوحدة 6',t:'وحدات الجرعة',why:'ليس كل إشعاع متساويًا في أذاه.',task:'في محاكي «من الجرعة الممتصة إلى الفعالة» قارن جرعة متساوية من الفوتونات وجسيمات ألفا، ثم غيّر العضو المعرَّض.',bq:'كيف يحمي العاملون في الأشعة أنفسهم؟',o:['بتقليل الزمن وزيادة المسافة والتدريع','بشرب الماء','بإطفاء الأنوار'],ba:'بالمبادئ الثلاثة: الزمن والمسافة والتدريع.'},
+{u:'rad/8.html',c:'الفيزياء الإشعاعية · الوحدة 8',t:'مبادئ الوقاية من الإشعاع',why:'نطبّق مبادئ الوقاية بالأرقام.',task:'في محاكي «الزمن والمسافة والتدريع» ضاعف المسافة عن المصدر، ولاحظ أن معدل الجرعة يصير ربع قيمته.',bq:'كيف نصوّر عضوًا من الداخل بمصدر إشعاع موجود داخل الجسم؟',o:['بمادة مشعة تتجمع في العضو، وكاميرا غاما','بالمجهر الضوئي','بالموجات الصوتية فقط'],ba:'هذا هو الطب النووي.'},
+{u:'rad/9.html',c:'الفيزياء الإشعاعية · الوحدة 9',t:'الاستخدامات الطبية',why:'المحطة الأخيرة: الإشعاع يصوّر.',task:'في محاكي «التصوير بالطب النووي» احسب النشاط الواجب تحضيره قبل الحقن بحسب الزمن حتى الحقن، ولاحظ أن المادة المشعة تضمحل سريعًا فلا تبقى طويلًا في الجسم.'}]},
+{id:'starlight',n:'ضوء النجوم يتكلم',col:'#F4A6CD',sub:'من المحزوز إلى مطياف رامان',q:'كيف نعرف ممّ يتكون نجم بعيد دون أن نلمسه؟',
+a:'لكل ذرة وجزيء مستويات طاقة خاصة به، فيمتص أطوالًا موجية محددة ويبعثها كأنها بصمة. وحين يعبر ضوء النجم غلافه الخارجي، تمتص العناصر الموجودة فيه أطوالها الموجية، فتظهر خطوط مظلمة في طيفه (خطوط فراونهوفر). نحلل الضوء بمحزوز أو منشور، ثم نطابق مواضع الخطوط مع أطياف العناصر المقيسة في المختبر، فنعرف مكونات النجم. بل نعرف من شكل الخطوط وانزياحها حرارته وسرعة حركته أيضًا.',
+s:[
+{u:'optics/lab/6.html',c:'البصريات الفيزيائية · عملي',t:'المطياف ومحزوز الحيود',why:'نحلل الضوء إلى ألوانه ونقيسها.',task:'حلّل ضوء المصباح بالمحزوز، وقِس زاوية حيود كل خط، واحسب طوله الموجي.',bq:'كل عنصر يعطي خطوطًا محددة لا تتغير. لماذا؟',o:['لأن لكل ذرة مستويات طاقة خاصة بها','لأن الضوء الأبيض فيه ألوان العناصر','لأن المحزوز يختار الألوان عشوائيًا'],ba:'لكل ذرة مستويات طاقة خاصة، فخطوطها بصمتها.'},
+{u:'spec/1.html',c:'الأطياف الذرية والجزيئية · الفصل 1',t:'أساسيات الأطياف',why:'نقرأ طيف الشمس نفسها.',task:'في محاكي «الانبعاث والامتصاص» قارن طيف انبعاث عنصر بطيف امتصاصه، ثم اعرض «خطوط فراونهوفر في الشمس».',bq:'للذرات بصمات طيفية. فماذا عن الجزيئات، كالماء وثاني أكسيد الكربون؟',o:['لها أطياف دوران واهتزاز في الأشعة تحت الحمراء والموجات الدقيقة','ليس لها أطياف','لها طيف متصل فقط'],ba:'للجزيئات أطياف دوران واهتزاز، وبها نكشف الماء والغازات في أجواء الكواكب.'},
+{u:'spec/6.html',c:'الأطياف الذرية والجزيئية · الفصل 6',t:'الدوران والاهتزاز',why:'نقرأ بصمات الجزيئات.',task:'في محاكي «الطيف الاهتزازي الدوراني» اختر جزيئًا، ولاحظ الفرعين حول مركز الطيف والتباعد بين الخطوط.',bq:'كيف نقيس في المختبر تركيز مادة في محلول من طيفها؟',o:['بقياس الامتصاص وفق قانون بير-لامبرت','بوزن العينة','بقياس حرارتها'],ba:'الامتصاص يتناسب مع التركيز وطول المسار: قانون بير-لامبرت.'},
+{u:'optics/lab/9.html',c:'البصريات الفيزيائية · عملي',t:'جهاز UV-Vis',why:'نقيس الامتصاص كميًا.',task:'قِس امتصاص محاليل بتراكيز مختلفة، وارسم الامتصاص مقابل التركيز.',bq:'كيف يكشف ضوء ليزر واحد بصمة جزيء من الضوء المشتت عنه؟',o:['بمطيافية رامان: يُزاح تردد الضوء المشتت بقدر اهتزاز الجزيء','بقياس شدة الضوء فقط','بتغيير لون الليزر'],ba:'بمطيافية رامان، وهي المحطة الأخيرة.'},
+{u:'spec/7.html',c:'الأطياف الذرية والجزيئية · الفصل 7',t:'مطياف رامان',why:'المحطة الأخيرة: بصمة الجزيء من الضوء المشتت.',task:'في محاكي «مطياف رامان» اختر عينة، ولاحظ خطوط ستوكس وضد ستوكس المزاحة عن خط رايلي على جانبيه.'}]},
+{id:'power',n:'من المحطة إلى بيتك',col:'#F7B2AD',sub:'من المولد إلى المحول',q:'لماذا تُنقل الكهرباء في الأسلاك بجهد مئات الآلاف من الفولتات؟',
+a:'القدرة المنقولة P = IV، والقدرة الضائعة حرارةً في الأسلاك P = I²R. فإذا رفعنا الجهد مئة مرة بمحول رافع، انخفض التيار مئة مرة للقدرة نفسها، فانخفض الفقد عشرة آلاف مرة. لذلك تُرفع الجهود في المحطات إلى مئات آلاف الفولتات أثناء النقل، ثم تُخفض بمحولات خافضة قرب البيوت إلى جهد الاستخدام. وهذا ممكن لأن التيار متردد، فالمحول يعمل بالحث الكهرومغناطيسي الذي يحتاج تدفقًا مغناطيسيًا متغيرًا.',
+s:[
+{u:'em/6.html',c:'الكهربية والمغناطيسية · الوحدة 6',t:'المولد الكهربائي',why:'نبدأ من المحطة: كيف تتولد الكهرباء؟',task:'في محاكي «المولد الكهربائي» ضاعف تردد الدوران، ولاحظ أن القوة الدافعة القصوى تتضاعف، وأن الخرج جيبي متردد.',bq:'المولد يعطي تيارًا مترددًا. كيف يتصرف معه المكثف والملف؟',o:['تتغير ممانعتهما بتغير التردد','يتصرفان كمقاومة ثابتة','يوقف المكثف التيار المتردد دائمًا'],ba:'ممانعة الملف تزداد مع التردد، وممانعة المكثف تنقص معه.'},
+{u:'em/7.html',c:'الكهربية والمغناطيسية · الوحدة 7',t:'دوائر التيار المتردد',why:'نتعرف سلوك التيار المتردد.',task:'في محاكي «عنصر واحد في دائرة متردد» قارن فرق الطور بين التيار والجهد في المقاومة والمكثف والملف.',bq:'حين يمر تيار I في سلك مقاومته R، أين تذهب بعض الطاقة؟',o:['تتحول حرارة بمعدل I²R','تعود إلى المحطة','تختفي من الوجود'],ba:'تتحول حرارة في السلك، وهذا هو الفقد في خطوط النقل.'},
+{u:'gp1/8.html',c:'فيزياء عامة 1 · الفصل 8',t:'القدرة الكهربائية',why:'نحسب الفقد في الأسلاك.',task:'في محاكيي «المقاومة والحرارة» و«القدرة» ضاعف التيار، ولاحظ أن القدرة المتحولة حرارةً تصير أربعة أضعاف.',bq:'لننقل القدرة نفسها P = IV بتيار أصغر، ماذا نفعل؟',o:['نرفع الجهد','نخفض الجهد','نستخدم أسلاكًا أطول'],ba:'نرفع الجهد بالمحول، وهو المحطة الأخيرة.'},
+{u:'p2/lab/6.html',c:'Physics 2 · عملي',t:'المحول الكهربائي',why:'المحطة الأخيرة: الجهاز الذي يرفع الجهد ويخفضه.',task:'غيّر عدد لفات الملف الثانوي وقِس جهد الخرج، وتحقق من أن V₂/V₁ = N₂/N₁.'}]}
+];
+</script>
+<script>
+{
+const BASE='https://vl.najmalhosiny.com/';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let st={};try{st=JSON.parse(localStorage.getItem('marsad-trips2')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('marsad-trips2',JSON.stringify(st))}catch(e){}};
+const prog=id=>st[id]||(st[id]={done:0,ans:''});
+const app=document.getElementById('app');
+let anims=[];const stopAll=()=>{anims.forEach(a=>a.stop=true);anims=[]};
+
+// ---------- animated scenes ----------
+function scene(cv,kind,col){
+ const ctx=cv.getContext('2d');const A={stop:false};anims.push(A);
+ const fit=()=>{const r=cv.getBoundingClientRect();const d=Math.min(devicePixelRatio||1,2);cv.width=Math.max(1,r.width*d);cv.height=Math.max(1,r.height*d)};fit();
+ let t=0;
+ // light: two-source interference
+ const off=document.createElement('canvas');off.width=200;off.height=110;const ox=off.getContext('2d');const img=ox.createImageData(200,110);
+ // chaos: lorenz state
+ let L=[1,1,1],trail=[];
+ const draw=()=>{if(A.stop)return;const W=cv.width,H=cv.height;t+=1;
+  if(kind==='light'){
+   const s1=[60,-20],s2=[140,-20],k=.32;
+   for(let y=0;y<110;y++)for(let x=0;x<200;x++){const r1=Math.hypot(x-s1[0],y-s1[1]),r2=Math.hypot(x-s2[0],y-s2[1]);const I=Math.cos((r1-r2)*k/2)**2*(.55+.45*Math.cos((r1+r2)*k/2-t*.12)**2);const i=(y*200+x)*4;img.data[i]=40+I*87;img.data[i+1]=60+I*151;img.data[i+2]=110+I*122;img.data[i+3]=255}
+   ox.putImageData(img,0,0);ctx.imageSmoothingEnabled=true;ctx.drawImage(off,0,0,W,H);
+  }else if(kind==='chaos'){
+   ctx.fillStyle='rgba(10,20,48,.08)';ctx.fillRect(0,0,W,H);
+   const s=10,r=28,b=8/3,dt=.006;
+   for(let n=0;n<6;n++){const [x,y,z]=L;L=[x+dt*s*(y-x),y+dt*(x*(r-z)-y),z+dt*(x*y-b*z)];trail.push(L)}
+   if(trail.length>1600)trail.splice(0,trail.length-1600);
+   ctx.lineWidth=1.4*(W/600);ctx.strokeStyle=col;ctx.beginPath();
+   trail.forEach((p,i)=>{const X=W/2+p[0]/24*W*.42,Y=H*.96-p[2]/52*H*.9;i?ctx.lineTo(X,Y):ctx.moveTo(X,Y)});ctx.globalAlpha=.85;ctx.stroke();ctx.globalAlpha=1;
+   const p=trail[trail.length-1];ctx.fillStyle='#FFF3CC';ctx.beginPath();ctx.arc(W/2+p[0]/24*W*.42,H*.96-p[2]/52*H*.9,4*(W/600),0,7);ctx.fill();
+  }else{
+   ctx.fillStyle='#0A1430';ctx.fillRect(0,0,W,H);const cx=W*.5,cy=H*.5,u=Math.min(W,H);const lw=u/300;
+   const dot=(x,y,r,c)=>{ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill()};
+   if(kind==='atom'){const cy2=H*.55;const R=[u*.12,u*.24,u*.36];ctx.lineWidth=1.2*lw;
+    R.forEach(r=>{ctx.strokeStyle='rgba(159,179,224,.35)';ctx.beginPath();ctx.ellipse(cx,cy2,r*1.5,r,0,0,7);ctx.stroke()});dot(cx,cy2,u*.035,'#F0C35A');
+    const ph=(t%240)/240;const lvl=ph<.5?2:1;const a=t*.03;const er=R[lvl];dot(cx+er*1.5*Math.cos(a),cy2+er*Math.sin(a),u*.018,'#E8ECF6');
+    if(ph>=.5&&ph<.9){const q=(ph-.5)/.4;const x0=cx+R[1]*1.5*Math.cos(a),y0=cy2+R[1]*Math.sin(a);ctx.strokeStyle=col;ctx.lineWidth=2*lw;ctx.beginPath();
+     for(let i=0;i<=60;i++){const f=i/60;const X=x0+(W*.95-x0)*q*f,Y=y0+(H*.12-y0)*q*f+Math.sin(f*30-t*.4)*u*.02;i?ctx.lineTo(X,Y):ctx.moveTo(X,Y)}ctx.stroke()}}
+   else if(kind==='orbit'){const ex=cx,ey=cy+u*.05,R=u*.36;const g=ctx.createRadialGradient(ex-u*.03,ey-u*.03,u*.01,ex,ey,u*.12);g.addColorStop(0,'#7FB2FF');g.addColorStop(1,'#1D3E8A');ctx.fillStyle=g;ctx.beginPath();ctx.arc(ex,ey,u*.11,0,7);ctx.fill();
+    ctx.setLineDash([4*lw,6*lw]);ctx.strokeStyle='rgba(245,185,113,.4)';ctx.lineWidth=1.4*lw;ctx.beginPath();ctx.ellipse(ex,ey,R*1.35,R*.8,0,0,7);ctx.stroke();ctx.setLineDash([]);
+    const a=t*.012;const mx=ex+R*1.35*Math.cos(a),my=ey+R*.8*Math.sin(a);dot(mx,my,u*.04,'#E9E4D6');
+    ctx.strokeStyle=col;ctx.lineWidth=2*lw;ctx.beginPath();ctx.moveTo(mx,my);ctx.lineTo(mx+(ex-mx)*.28,my+(ey-my)*.28);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(mx,my);ctx.lineTo(mx-R*1.35*Math.sin(a)*.3,my+R*.8*Math.cos(a)*.3);ctx.strokeStyle='rgba(232,236,246,.6)';ctx.stroke();}
+   else if(kind==='field'){ctx.lineWidth=2*lw;for(let k=0;k<2;k++){ctx.strokeStyle=k?col:'#F0C35A';ctx.beginPath();for(let x=0;x<=W;x+=4){const y=cy+Math.sin(x/W*12-t*.06)*u*.22*(k?1:.7);k?ctx.lineTo(x,y):ctx.lineTo(x,cy+(y-cy))}ctx.globalAlpha=k?1:.6;ctx.stroke();ctx.globalAlpha=1}
+    for(let x=0;x<W;x+=W/24){const y=Math.sin(x/W*12-t*.06)*u*.22;ctx.strokeStyle='rgba(159,179,224,.35)';ctx.lineWidth=lw;ctx.beginPath();ctx.moveTo(x,cy);ctx.lineTo(x,cy+y);ctx.stroke()}}
+   else if(kind==='arrow'){if(!A.p){A.p=[];for(let i=0;i<70;i++)A.p.push({x:Math.random()*.45,y:Math.random(),vx:(Math.random()-.5)*.012,vy:(Math.random()-.5)*.012,h:1});for(let i=0;i<70;i++)A.p.push({x:.55+Math.random()*.45,y:Math.random(),vx:(Math.random()-.5)*.004,vy:(Math.random()-.5)*.004,h:0})}
+    A.p.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>1)p.vx*=-1;if(p.y<0||p.y>1)p.vy*=-1;dot(p.x*W,p.y*H,u*.012,p.h?col:'#7FD3E8')});
+    if(t%400===0)A.p=null;}
+   else if(kind==='chip'){const n=8,s=u*.09;for(let i=0;i<n;i++)for(let j=0;j<4;j++){const on=((i*7+j*3+Math.floor(t/20))%5)<2;const x=cx-(n/2)*s*1.3+i*s*1.3,y=cy-2*s*1.3+j*s*1.3;ctx.fillStyle=on?col:'#16264f';ctx.fillRect(x,y,s,s);ctx.fillStyle=on?'#0A1430':'#3B4F86';ctx.font=`${s*.6}px monospace`;ctx.textAlign='center';ctx.fillText(on?'1':'0',x+s/2,y+s*.72)}}
+   else if(kind==='star'){const r=u*.2*(1+.04*Math.sin(t*.05));const g=ctx.createRadialGradient(cx,cy,0,cx,cy,r*2.4);g.addColorStop(0,'#FFF3CC');g.addColorStop(.25,col);g.addColorStop(.6,'rgba(255,120,40,.25)');g.addColorStop(1,'rgba(10,20,48,0)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    for(let i=0;i<4;i++){const a=t*.02+i*1.57;const d=r*1.6*(1-((t*.01+i*.25)%1));dot(cx+d*Math.cos(a),cy+d*Math.sin(a),u*.015,'#FFE7A3')}}
+   else if(kind==='music'){for(let k=1;k<=4;k++){ctx.strokeStyle=col;ctx.globalAlpha=1-k*.18;ctx.lineWidth=2*lw;ctx.beginPath();const y0=H*(.18+k*.17);for(let x=0;x<=W;x+=3){const y=y0+Math.sin(k*Math.PI*x/W)*Math.cos(t*.05*k)*u*.06;x?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke()}ctx.globalAlpha=1}
+   else if(kind==='matter'){const s=u*.11;for(let i=-6;i<=6;i++)for(let j=-3;j<=3;j++){const x=cx+i*s,y=cy+j*s;dot(x+Math.sin(t*.05+i+j)*lw*2,y,u*.016,(i+j)%2?'#5FC7B0':'#9FB3E0')}
+    const ex=((t*3)%(W+40))-20;dot(ex,cy+Math.sin(t*.1)*s*.5,u*.012,'#FFE7A3');}
+   else if(kind==='tunnel'){const bx=cx-u*.04,bw=u*.08;ctx.fillStyle='rgba(212,165,255,.18)';ctx.fillRect(bx,H*.15,bw,H*.7);ctx.strokeStyle='rgba(212,165,255,.6)';ctx.lineWidth=1.5*lw;ctx.strokeRect(bx,H*.15,bw,H*.7);ctx.strokeStyle=col;ctx.lineWidth=2*lw;ctx.beginPath();for(let x=0;x<=W;x+=3){let a;if(x<bx)a=u*.2;else if(x<bx+bw)a=u*.2*Math.exp(-(x-bx)/(bw*.45));else a=u*.2*Math.exp(-bw/(bw*.45));const y=cy+a*Math.sin(x/(u*.05)-t*.08);x?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke()}
+   else if(kind==='med'){const n=3;for(let k=0;k<n;k++){const a=t*.01+k*2.094;const sx=cx+Math.cos(a)*u*.38,sy=cy+Math.sin(a)*u*.3;ctx.strokeStyle=col;ctx.globalAlpha=.5+.5*Math.sin(t*.1+k);ctx.lineWidth=1.5*lw;ctx.beginPath();ctx.moveTo(sx,sy);ctx.lineTo(cx,cy);ctx.stroke();dot(sx,sy,u*.025,col)}ctx.globalAlpha=1;const g=ctx.createRadialGradient(cx,cy,0,cx,cy,u*.09);g.addColorStop(0,'#FFE0EA');g.addColorStop(1,'rgba(255,127,168,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,u*.09*(1+.15*Math.sin(t*.1)),0,7);ctx.fill();ctx.strokeStyle='rgba(159,179,224,.5)';ctx.beginPath();ctx.ellipse(cx,cy,u*.16,u*.22,0,0,7);ctx.stroke()}
+   else if(kind==='starlight'){const y0=cy+u*.08,x0=W*.12,x1=W*.88;const gr=ctx.createLinearGradient(x0,0,x1,0);['#7B2CFF','#2B6BFF','#22D3EE','#3BE37F','#F7E14B','#FF9A3C','#FF3B3B'].forEach((c,k)=>gr.addColorStop(k/6,c));ctx.fillStyle=gr;ctx.fillRect(x0,y0-u*.06,x1-x0,u*.12);ctx.fillStyle='#0A1430';[.18,.33,.41,.62,.77].forEach(f=>ctx.fillRect(x0+(x1-x0)*f,y0-u*.06,Math.max(1.5*lw,u*.008),u*.12));const r=u*.06*(1+.06*Math.sin(t*.06));const g=ctx.createRadialGradient(cx,cy-u*.22,0,cx,cy-u*.22,r*2.5);g.addColorStop(0,'#FFF8E0');g.addColorStop(.4,col);g.addColorStop(1,'rgba(10,20,48,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy-u*.22,r*2.5,0,7);ctx.fill()}
+   else if(kind==='power'){ctx.strokeStyle='rgba(159,179,224,.6)';ctx.lineWidth=1.5*lw;const ys=cy-u*.1;const xs=[W*.1,W*.37,W*.63,W*.9];xs.forEach(x=>{ctx.beginPath();ctx.moveTo(x,cy+u*.25);ctx.lineTo(x,ys);ctx.moveTo(x-u*.05,ys+u*.04);ctx.lineTo(x+u*.05,ys+u*.04);ctx.stroke()});ctx.beginPath();for(let k=0;k<3;k++){ctx.moveTo(xs[k],ys);ctx.quadraticCurveTo((xs[k]+xs[k+1])/2,ys+u*.08,xs[k+1],ys)}ctx.stroke();for(let k=0;k<6;k++){const f=((t*.006+k/6)%1);const seg=Math.min(2,Math.floor(f*3)),q=f*3-seg;const x=xs[seg]+(xs[seg+1]-xs[seg])*q,y=ys+u*.08*4*q*(1-q)*.5*2;dot(x,y,u*.015,col)}}
+   else if(kind==='fiber'){ctx.strokeStyle='rgba(111,214,255,.35)';ctx.lineWidth=2*lw;ctx.beginPath();ctx.moveTo(0,cy-u*.16);ctx.lineTo(W,cy-u*.16);ctx.moveTo(0,cy+u*.16);ctx.lineTo(W,cy+u*.16);ctx.stroke();
+    ctx.strokeStyle=col;ctx.lineWidth=2.4*lw;ctx.beginPath();const L=W*.25;for(let x=0;x<=W;x+=4){const ph=((x+t*3)%L)/L;const y=cy+(ph<.5?(-1+4*ph):(3-4*ph))*u*.15;x?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke();
+    for(let i=0;i<6;i++){const x=((t*4+i*W/6)%W);dot(x,cy,u*.012,(i%2)?'#FFE7A3':'#6FD6FF')}}
+  }
+  if(!RM)requestAnimationFrame(draw)};
+ draw();if(RM){for(let i=0;i<300;i++){t++;}draw()}
+ new ResizeObserver(fit).observe(cv);
+}
+
+// ---------- home: pick a journey ----------
+function home(){
+ stopAll();
+ app.innerHTML=`<section class="wrap intro"><h1>الرحلات العلمية</h1><p class="lead">خمس عشرة مغامرة في قلب الفيزياء. في كل رحلة لغز كبير، ومحطات تُفتح واحدة بعد الأخرى. تنفّذ في كل محطة مهمة داخل معمل حقيقي، وتجيب عن سؤال يفتح لك الطريق، حتى تصل إلى حل اللغز وتنال وسام الرحلة.</p></section>
+ <section class="wrap cards">${TRIPS.map(t=>{const p=prog(t.id);const n=t.s.length;const pc=Math.round(100*Math.min(p.done,n)/n);
+  return `<a class="tcard" href="#${t.id}" style="--c:${t.col}"><canvas class="tcv" data-k="${t.id}" aria-hidden="true"></canvas><div class="tci"><p class="tag">${n} محطات · ${pc===100?'أُنجزت ✓':pc?`أنجزت ${pc}%`:'لم تبدأ بعد'}</p><h2>${esc(t.n)}</h2><p class="hook">${esc(t.q)}</p><span class="go">${p.done?'تابع الرحلة':'ابدأ الرحلة'} ←</span></div></a>`}).join('')}</section>`;
+ app.querySelectorAll('.tcv').forEach(c=>{const t=TRIPS.find(x=>x.id===c.dataset.k);scene(c,t.id,t.col)});
+}
+
+// ---------- journey ----------
+function journey(t){
+ stopAll();const p=prog(t.id);const n=t.s.length;
+ const sel=Math.min(p.sel??p.done,n);
+ app.innerHTML=`<section class="hero" style="--c:${t.col}"><canvas id="hcv" aria-hidden="true"></canvas><div class="wrap hin"><a class="back" href="#">← كل الرحلات</a><p class="tag">لغز الرحلة</p><h1>${esc(t.n)}</h1><p class="riddle">${esc(t.q)}</p><div class="pbar"><span style="width:${Math.round(100*Math.min(p.done,n)/n)}%"></span></div><p class="pc">${p.done>=n?'وصلت إلى بوابة اللغز':`المحطة ${Math.min(p.done+1,n)} من ${n}`}</p></div></section>
+ <section class="wrap jgrid" style="--c:${t.col}"><ol class="trail" id="trail">${t.s.map((s,i)=>{const state=i<p.done?'done':i===p.done?'now':'lock';
+   return `<li class="${state}${i===sel?' sel':''}"><button type="button" data-i="${i}" ${state==='lock'?'aria-disabled="true"':''}><span class="orb">${state==='done'?'✓':state==='lock'?'🔒︎':i+1}</span><span class="lb"><small>${esc(s.c)}</small>${esc(s.t)}</span></button></li>`}).join('')}
+   <li class="${p.done>=n?'now':'lock'} gate${sel===n?' sel':''}"><button type="button" data-i="${n}" ${p.done<n?'aria-disabled="true"':''}><span class="orb">★</span><span class="lb"><small>النهاية</small>بوابة اللغز</span></button></li></ol>
+  <div class="mission" id="mission" aria-live="polite"></div></section>`;
+ scene(document.getElementById('hcv'),t.id,t.col);
+ const trail=document.getElementById('trail');
+ trail.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.i;if(b.getAttribute('aria-disabled'))return;p.sel=i;save();journey(t);document.getElementById('mission').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})}));
+ showMission(t,sel);
+}
+function showMission(t,i){
+ const p=prog(t.id);const n=t.s.length;const m=document.getElementById('mission');
+ if(i>=n){
+  const won=p.done>=n;
+  m.innerHTML=`<div class="card final"><p class="tag">بوابة اللغز</p><h2>${esc(t.q)}</h2><p class="note">اكتب حلّك بكلماتك، مستعينًا بما اكتشفته في المحطات. ثم افتح الحل النموذجي وقارن.</p>
+   <label class="sr" for="ans">إجابتك</label><textarea id="ans" rows="5" placeholder="إجابتي...">${esc(p.ans||'')}</textarea>
+   <button class="btn" id="rev" type="button">اكشف الحل النموذجي</button><div id="model" hidden><p class="model">${esc(t.a)}</p>
+   <div class="medal"><svg viewBox="0 0 120 140" aria-hidden="true"><path d="M38 0h18l12 40H50zM82 0H64L52 40h18z" fill="${t.col}" opacity=".85"/><circle cx="60" cy="88" r="44" fill="#0A1430" stroke="#F0C35A" stroke-width="6"/><circle cx="60" cy="88" r="34" fill="none" stroke="${t.col}" stroke-width="2"/><path d="M60 66l6 15 16 1-12 10 4 16-14-9-14 9 4-16-12-10 16-1z" fill="#F0C35A"/></svg><div><b>وسام ${esc(t.n)}</b><span>أتممت ${n} محطات وحللت لغز الرحلة</span></div></div></div></div>`;
+  const ta=m.querySelector('#ans');ta.addEventListener('input',()=>{p.ans=ta.value;save()});
+  m.querySelector('#rev').addEventListener('click',()=>{m.querySelector('#model').hidden=false;p.won=1;save()});
+  if(p.won)m.querySelector('#model').hidden=false;
+  return;
+ }
+ const s=t.s[i];const solved=i<p.done;
+ const opts=s.o?s.o.map((o,k)=>({o,k})).sort((a,b)=>((a.k*7+(i+TRIPS.indexOf(t))*3)%5)-((b.k*7+(i+TRIPS.indexOf(t))*3)%5)):null;
+ m.innerHTML=`<div class="card"><p class="tag">المحطة ${i+1} · ${esc(s.c)}</p><h2>${esc(s.t)}</h2><p class="why">${esc(s.why)}</p>
+  <div class="task"><span class="ti">مهمتك</span><p>${esc(s.task)}</p>${s.u?`<a class="btn" href="${esc(s.m?s.u:BASE+s.u)}">${s.m?'افتح الصفحة':'افتح المعمل ↗'}</a>`:''}</div>
+  ${opts?`<div class="bridge"><span class="ti">سؤال الجسر</span><p class="bq">${esc(s.bq)}</p><div class="opts">${opts.map(x=>`<button type="button" data-k="${x.k}" ${solved?'disabled':''} class="${solved&&x.k===0?'right':''}">${esc(x.o)}</button>`).join('')}</div><p class="fb" id="fb">${solved?esc(s.ba):''}</p></div>`
+  :`<button class="btn" id="fin" type="button" ${solved?'disabled':''}>${solved?'أنجزت هذه المحطة ✓':'أنجزت المهمة، افتح بوابة اللغز'}</button>`}</div>`;
+ if(opts&&!solved)m.querySelectorAll('.opts button').forEach(b=>b.addEventListener('click',()=>{
+  const ok=b.dataset.k==='0';const fb=m.querySelector('#fb');
+  if(ok){b.classList.add('right');m.querySelectorAll('.opts button').forEach(x=>x.disabled=true);fb.innerHTML=esc(s.ba)+' <b class="unlock">فُتحت المحطة التالية!</b>';if(p.done<=i){p.done=i+1;p.sel=i+1}save();burst(b);setTimeout(()=>journey(t),1600)}
+  else{b.classList.add('wrong');b.disabled=true;fb.textContent='ليست هذه. ارجع إلى المعمل وجرّب مرة أخرى.'}}));
+ const fin=m.querySelector('#fin');if(fin&&!solved)fin.addEventListener('click',()=>{if(p.done<=i){p.done=i+1;p.sel=i+1}save();burst(fin);setTimeout(()=>journey(t),900)});
+}
+function burst(el){if(RM)return;const r=el.getBoundingClientRect();for(let i=0;i<18;i++){const d=document.createElement('i');d.className='spark';d.style.left=(r.left+r.width/2)+'px';d.style.top=(r.top+r.height/2)+'px';const a=i/18*6.28;d.style.setProperty('--x',Math.cos(a)*90+'px');d.style.setProperty('--y',Math.sin(a)*90+'px');document.body.appendChild(d);setTimeout(()=>d.remove(),900)}}
+function route(){const id=location.hash.slice(1);const t=TRIPS.find(x=>x.id===id);t?journey(t):home();scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>

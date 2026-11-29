@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحدي الأسبوع · مرصد الفيزياء</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: هادئ وفخم، مرصد ليلي
+   IDEA: لوحة مرصد فلكي: قبة ذهبية تطل على سماء المفاهيم
+   PICTURE: الشعار الذهبي (قبة فوق مدارات ذرة) في قلب الواجهة
+   COLOUR and TYPE: كحلي ليلي، ذهبي معدني، أزرق سماوي خافت؛ Reem Kufi للعناوين وIBM Plex Sans Arabic للنص
+   LAYOUT: رأس ثابت، واجهة بشعار وبحث، أبواب، مقررات بتبويبات، رحلات، تذييل */
+:root{color-scheme:dark;--bg:#0A1430;--bg2:#0F1B3C;--card:#111E42;--line:#22356A;--ink:#E8ECF6;--soft:#B5C2E2;--mute:#8FA0C8;--gold:#F0C35A;--gold2:#FFE7A3}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 'IBM Plex Sans Arabic',system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,16px)}
+h1,h2,h3{font-family:'Reem Kufi',sans-serif;line-height:1.2;margin:0;text-wrap:balance}
+header{position:sticky;top:0;z-index:10;background:rgba(10,20,48,.92);backdrop-filter:blur(8px);border-bottom:1px solid #16264f}
+.hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding-block:10px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand svg{width:54px;height:51px;flex:none}
+.brand b{display:block;font-family:'Reem Kufi',sans-serif;font-size:24px;line-height:1.2}
+.brand span{display:block;font-size:13px;color:var(--gold)}
+nav{display:flex;flex-wrap:wrap;gap:2px}
+nav a{text-decoration:none;padding:10px 12px;border-radius:10px;font-size:15px;min-height:44px;display:flex;align-items:center}
+nav a:hover,nav a:focus-visible{background:#16264f}
+.hero{position:relative;overflow:hidden;padding-block:clamp(36px,6vw,84px)}
+.stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.8}
+.hgrid{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,56px);align-items:center}
+.eyebrow{color:var(--gold);font-weight:600;margin:0 0 12px}
+.hero h1{font-size:clamp(40px,6vw,66px);font-weight:700}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--soft);max-width:34em;margin:18px 0 24px}
+.logoBig{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.logoBig svg{width:min(100%,380px);height:auto;filter:drop-shadow(0 18px 40px rgba(240,195,90,.18))}
+.logoBig b{font-family:'Reem Kufi',sans-serif;font-size:clamp(30px,3.4vw,42px)}
+.author{margin-top:6px;font-size:17px;font-weight:600;color:var(--ink);line-height:1.6}.author span{font-size:14px;font-weight:400;color:var(--soft)}
+.logoBig small{color:var(--mute);letter-spacing:.06em;font-size:13px}
+.search{position:relative;max-width:600px}
+.sbox{display:flex;gap:8px;background:#13224A;border:1px solid #2B3E70;border-radius:14px;padding:6px}
+.sbox:focus-within{border-color:var(--gold)}
+.sbox input{flex:1;background:transparent;border:0;color:var(--ink);font:inherit;font-size:16px;padding:10px 12px;outline:0}
+.sbox button,.btn{background:var(--gold);color:#0A1430;border:0;border-radius:10px;font:inherit;font-weight:600;padding:0 20px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.res{margin-top:10px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;max-height:380px;overflow:auto;display:none}
+.res.on{display:block}
+.res a{display:block;padding:10px 14px;text-decoration:none;border-bottom:1px solid #18295a}
+.res a:hover,.res a:focus-visible{background:#16264f}
+.res small{display:block;color:var(--mute);font-size:13px}
+.res mark{background:none;color:var(--gold2);font-weight:600}
+.res p{margin:0;padding:12px 14px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips button{background:transparent;border:1px solid var(--line);color:var(--soft);border-radius:999px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer;min-height:36px}
+.chips button:hover{border-color:var(--gold);color:var(--gold)}
+.band{padding-block:clamp(32px,5vw,64px)}
+.band h2{font-size:clamp(28px,3vw,38px);margin-bottom:8px}
+.sub{color:var(--soft);margin:0 0 24px}
+.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px}
+.door{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;text-decoration:none;display:flex;flex-direction:column;gap:8px;transition:border-color .2s,transform .2s}
+a.door:hover{border-color:var(--gold);transform:translateY(-2px)}
+.door h3{font-size:22px}
+.door p{margin:0;color:var(--soft);font-size:15px}
+.soon{align-self:flex-start;font-size:12px;color:#0A1430;background:#9FB3E0;border-radius:999px;padding:2px 10px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.tabs button{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:8px 18px;font:inherit;font-weight:600;cursor:pointer;min-height:44px}
+.tabs button[aria-selected=true]{background:var(--gold);color:#0A1430;border-color:var(--gold)}
+.lvl{font-family:'Reem Kufi',sans-serif;color:var(--gold);font-size:18px;margin:18px 0 10px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
+.course{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.course b{font-size:17px}
+.course small{color:var(--mute);font-size:13px}
+.course .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.course .row a{font-size:14px;text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:6px 12px;min-height:36px;display:inline-flex;align-items:center}
+.course .row a:hover{border-color:var(--gold);color:var(--gold)}
+.course .row a.th{background:#16264f}
+.trips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.trip{background:var(--bg2);border-top:3px solid var(--gold);border-radius:6px 6px 18px 18px;padding:22px}
+.trip h3{font-size:22px;margin-bottom:12px}
+.trip ol{margin:0;padding:0;list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:6px}
+.trip li{counter-increment:s;display:flex;gap:10px;align-items:baseline}
+.trip li::before{content:counter(s);flex:none;width:24px;height:24px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);font-size:13px;display:grid;place-items:center}
+.trip li a{text-decoration:none;color:var(--soft)}
+.trip li a:hover{color:var(--gold2)}
+.trip .q{margin:14px 0 0;color:var(--gold2);font-size:15px;border-top:1px solid var(--line);padding-top:12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px;border:1px solid var(--line);border-radius:18px;padding:24px;text-align:center}
+.stats b{display:block;font-family:'Reem Kufi',sans-serif;font-size:clamp(30px,4vw,42px);color:var(--gold)}
+.stats span{color:var(--soft)}
+footer{border-top:1px solid #1E2E5C;padding:28px 0;color:var(--mute);font-size:14px;text-align:center}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media(max-width:760px){.hgrid{grid-template-columns:1fr}.logoBig{order:-1}.logoBig svg{width:min(70%,260px)}nav{width:100%;overflow-x:auto;flex-wrap:nowrap}nav a{flex:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}a.door{transition:none}}
+/*NAV2*/
+html{scroll-padding-top:84px}
+.hd{flex-wrap:nowrap}
+nav.mnav{display:flex;align-items:center;gap:2px;width:auto;overflow:visible;flex-wrap:nowrap}
+nav.mnav>a,.dd>button{text-decoration:none;padding:10px 12px;border-radius:10px;font:inherit;font-size:15px;min-height:44px;display:flex;align-items:center;gap:6px;background:none;border:0;color:var(--ink);cursor:pointer;white-space:nowrap}
+nav.mnav>a:hover,nav.mnav>a:focus-visible,.dd>button:hover,.dd>button:focus-visible,.dd.open>button{background:#16264f}
+nav.mnav a[aria-current=page],.dd.cur>button{color:var(--gold)}
+.dd{position:relative}
+.dd>button::after{content:'';width:6px;height:6px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.dd.open>button::after{transform:translateY(2px) rotate(225deg)}
+.ddm{position:absolute;top:calc(100% + 6px);inset-inline-start:0;min-width:270px;background:#0F1B3C;border:1px solid #22356A;border-radius:14px;padding:8px;box-shadow:0 18px 40px rgba(0,0,0,.5);display:none;gap:2px;z-index:40}
+.dd.open .ddm{display:grid}
+.ddm a{display:block;padding:9px 12px;border-radius:10px;text-decoration:none;color:var(--ink);font-size:15px}
+.ddm a small{display:block;color:var(--mute);font-size:12.5px;margin-top:1px}
+.ddm a:hover,.ddm a:focus-visible{background:#16264f}
+.ddm a[aria-current=page]{color:var(--gold);background:#13224A}
+.burger{display:none;flex-direction:column;justify-content:center;gap:5px;width:46px;height:46px;border-radius:12px;background:#13224A;border:1px solid #2B3E70;cursor:pointer;padding:0 12px;flex:none}
+.burger span{display:block;height:2px;background:var(--ink);border-radius:2px;transition:transform .2s,opacity .2s}
+header.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}header.open .burger span:nth-child(2){opacity:0}header.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media (max-width:900px){
+ html{scroll-padding-top:76px}
+ .hd{padding-block:8px}
+ .brand svg{width:40px;height:38px}.brand b{font-size:20px}.brand span span{font-size:11.5px}
+ .burger{display:flex}
+ nav.mnav{display:none}
+ header.open nav.mnav{display:flex;flex-direction:column;align-items:stretch;position:absolute;top:100%;inset-inline:0;background:#0A1430;border-bottom:1px solid #16264f;max-height:calc(100vh - 70px);overflow-y:auto;padding:10px 16px 22px;gap:2px;box-shadow:0 20px 40px rgba(0,0,0,.5)}
+ header.open .dd>button{pointer-events:none;color:var(--gold2);font-size:13px;min-height:30px;padding:12px 12px 2px}
+ header.open .dd>button::after{display:none}
+ header.open .ddm{display:grid;position:static;min-width:0;box-shadow:none;border:0;background:none;padding:0}
+ header.open nav.mnav>a{font-size:16px}
+}
+@media (max-width:420px){.brand span span{display:none}}
+.cw{max-width:860px;padding-bottom:40px}
+.cw h1{margin:6px 0 4px}
+.chc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,26px);margin:18px 0}
+.chc.old{border-color:#2B3E70;background:var(--bg2)}
+.chh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.tag{display:inline-block;background:#13224A;border:1px solid #2B3E70;border-radius:999px;padding:2px 12px;font-size:13px;color:var(--gold)}
+.cnt{font-size:13px;color:var(--mute)}
+.chc h2{font-size:clamp(19px,2.6vw,24px);line-height:1.7;margin:12px 0}
+.opts{display:grid;gap:10px}
+.opts button{display:flex;gap:12px;align-items:center;text-align:start;background:#13224A;border:1px solid #2B3E70;color:var(--ink);border-radius:12px;padding:10px 14px;min-height:48px;font:inherit;cursor:pointer}
+.opts button b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#0A1430;color:var(--gold);font-size:14px}
+.opts button:hover,.opts button:focus-visible{border-color:var(--gold)}
+.opts button[aria-checked=true]{border-color:var(--gold);background:#1D2D5C}
+.opts button[aria-checked=true] b{background:var(--gold);color:#0A1430}
+.msg{color:var(--soft);font-size:15px;min-height:1em}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.btn2{background:transparent;color:var(--gold);border:1px solid var(--gold);border-radius:10px;font:inherit;font-weight:600;padding:0 16px;min-height:44px;cursor:pointer}
+.hint{background:#13224A;border-radius:12px;padding:10px 14px;color:var(--soft)}
+.ans b{color:var(--gold2)}
+.you{border-radius:10px;padding:8px 12px;display:inline-block}.you.ok{background:rgba(123,228,149,.12);color:#7BE495}.you.no{background:rgba(255,159,90,.12);color:#FFB88A}
+.arch{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 18px}
+.arch summary{cursor:pointer;font-weight:600;min-height:40px;display:flex;align-items:center}
+.arch li{margin:12px 0;color:var(--soft)}.arch li b{color:var(--ink)}.arch a{color:var(--gold)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF1C9"/><stop offset=".35" stop-color="#E9C278"/><stop offset=".6" stop-color="#B98A3E"/><stop offset=".85" stop-color="#F3D9A0"/><stop offset="1" stop-color="#8E6328"/></linearGradient>
+<linearGradient id="mgv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF1C9"/><stop offset=".45" stop-color="#D9AE62"/><stop offset="1" stop-color="#7E5622"/></linearGradient>
+<linearGradient id="dome" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7E5622"/><stop offset=".3" stop-color="#E9C278"/><stop offset=".55" stop-color="#FFF1C9"/><stop offset=".8" stop-color="#C79B52"/><stop offset="1" stop-color="#6E4A1C"/></linearGradient>
+<radialGradient id="gal" cx="45%" cy="40%" r="70%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".15" stop-color="#C9B8FF"/><stop offset=".45" stop-color="#4C4FC4"/><stop offset=".8" stop-color="#151A4A"/><stop offset="1" stop-color="#0A0E2C"/></radialGradient>
+<radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFE7A3" stop-opacity=".9"/><stop offset="1" stop-color="#FFE7A3" stop-opacity="0"/></radialGradient>
+<clipPath id="slit"><path d="M118 36 L140 40 L146 92 L114 92 Z"/></clipPath>
+</defs><symbol id="logo" viewBox="0 24 240 226">
+
+
+<g fill="none" stroke="url(#mg)" stroke-width="5">
+<ellipse cx="120" cy="150" rx="92" ry="34"/>
+<ellipse cx="120" cy="150" rx="92" ry="34" transform="rotate(60 120 150)"/>
+<ellipse cx="120" cy="150" rx="92" ry="34" transform="rotate(-60 120 150)"/>
+</g>
+
+
+<path d="M52 98 A68 66 0 0 1 188 98 Z" fill="url(#dome)"/>
+<g fill="none" stroke="#7E5622" stroke-width="1.6" opacity=".7"><path d="M78 98 A44 64 0 0 1 120 33"/><path d="M162 98 A44 64 0 0 0 120 33"/><path d="M57 80 H183"/><path d="M66 62 H174"/></g>
+<path d="M118 36 L140 40 L146 92 L114 92 Z" fill="#0A0E2C"/>
+<g clip-path="url(#slit)"><rect x="100" y="30" width="60" height="70" fill="url(#gal)"/><g fill="#fff"><circle cx="122" cy="52" r="1"/><circle cx="136" cy="70" r=".8"/><circle cx="128" cy="82" r="1.1"/></g></g>
+<path d="M114 92 L118 36" stroke="url(#mgv)" stroke-width="3"/><path d="M146 92 L140 40" stroke="url(#mgv)" stroke-width="3"/>
+<rect x="44" y="96" width="152" height="12" rx="3" fill="url(#mg)"/>
+<rect x="56" y="108" width="128" height="6" rx="2" fill="#7E5622"/>
+<g fill="url(#mgv)"><circle cx="212" cy="150" r="7"/><circle cx="166" cy="229.7" r="7"/><circle cx="74" cy="229.7" r="7"/></g>
+
+<circle cx="120" cy="158" r="26" fill="url(#glow)"/>
+<path d="M120 138 L124.5 153.5 L140 158 L124.5 162.5 L120 178 L115.5 162.5 L100 158 L115.5 153.5 Z" fill="url(#mg)"/>
+<path d="M120 146 L122 156 L132 158 L122 160 L120 170 L118 160 L108 158 L118 156 Z" transform="rotate(45 120 158)" fill="#FFF1C9"/>
+</symbol></svg>
+<header>
+<div class="wrap hd">
+<a class="brand" href="index.html" aria-label="مرصد الفيزياء، الصفحة الرئيسية">
+<svg viewBox="0 0 240 226" aria-hidden="true"><use href="#logo"/></svg>
+<span><b>مرصد الفيزياء</b><span>من السؤال إلى القياس · أ.د. نجم الحصيني</span></span>
+</a>
+<nav aria-label="أقسام المرصد" class="mnav" id="mnav">
+<a href="index.html">الرئيسية</a>
+<div class="dd"><button type="button" aria-expanded="false" aria-controls="dd-learn">تعلّم</button><div class="ddm" id="dd-learn"><a href="sec3.html">الثالث الثانوي<small>دروس فيزياء 3 بمعاملها</small></a><a href="index.html#courses">المعامل الجامعية<small>32 مقررًا نظريًا</small></a><a href="index.html#practical">المعامل العملية<small>48 تجربة</small></a><a href="trips.html">الرحلات العلمية<small>15 رحلة بين المقررات</small></a><a href="sky.html">سماء المفاهيم<small>خريطة المفاهيم وروابطها</small></a></div></div>
+<div class="dd cur"><button type="button" aria-expanded="false" aria-controls="dd-explore">استكشف</button><div class="ddm" id="dd-explore"><a href="public.html">الفيزياء للجميع<small>أسئلة «ليش؟» بمحاكيات</small></a><a href="phone.html">معمل الجوال<small>جوالك جهاز قياس</small></a><a href="challenge.html" aria-current="page">تحدي الأسبوع<small>لغز جديد كل أحد</small></a><a href="heritage.html">ابن الهيثم ورفاقه<small>محطات من تراثنا العلمي</small></a><a href="ksa.html">فيزياء من المملكة<small>ظواهر من بيئتنا</small></a></div></div>
+<a href="teacher.html">ركن المعلم</a>
+<a href="research.html" title="من المعمل إلى البحث">البحث</a>
+</nav>
+<button type="button" class="burger" aria-expanded="false" aria-controls="mnav" aria-label="القائمة"><span></span><span></span><span></span></button>
+</div>
+</header>
+<!--NAVJS--><script>(()=>{const h=document.querySelector("header");if(!h)return;const b=h.querySelector(".burger"),D=[...h.querySelectorAll(".dd")];const shut=()=>D.forEach(x=>{x.classList.remove("open");x.firstElementChild.setAttribute("aria-expanded","false")});b.onclick=e=>{const o=h.classList.toggle("open");b.setAttribute("aria-expanded",o);e.stopPropagation()};D.forEach(d=>{const t=d.firstElementChild;t.onclick=e=>{if(h.classList.contains("open"))return;const o=!d.classList.contains("open");shut();if(o){d.classList.add("open");t.setAttribute("aria-expanded","true")}e.stopPropagation()}});document.addEventListener("click",e=>{if(!h.contains(e.target)){shut();h.classList.remove("open");b.setAttribute("aria-expanded","false")}});document.addEventListener("keydown",e=>{if(e.key==="Escape"){shut();h.classList.remove("open");b.setAttribute("aria-expanded","false")}});h.querySelectorAll("nav.mnav a").forEach(a=>a.addEventListener("click",()=>{shut();h.classList.remove("open")}))})()</script>
+<main class="wrap cw" id="app"></main>
+<footer><div class="wrap">مرصد الفيزياء · بُني بالذكاء الاصطناعي تحت إشراف أ.د. نجم الحصيني · استخدام تعليمي مجاني مع نسبة العمل إلى صاحبه</div></footer>
+<script>const CH=[
+{q:'علّقت ثقلًا بنابض فاهتز بدورة معينة. استبدلته بثقل كتلته أربعة أضعافه. ماذا يحدث للدورة؟',o:['لا تتغير','تتضاعف (تصبح مثلين)','تصبح أربعة أضعاف','تنقص إلى النصف'],k:1,h:'الدورة تتناسب مع الجذر التربيعي للكتلة.',ex:'دورة الكتلة المعلقة بنابض T = 2π√(m/k). مضاعفة الكتلة أربع مرات تضاعف الدورة مرتين فقط لأن √4 = 2.',l:['2-1','الكتلة المعلقة بنابض']},
+{q:'مصباحان مكتوب عليهما 60 W و100 W (لجهد 220 V)، وصلتهما على التوالي بمصدر 220 V. أيهما يضيء أكثر؟',o:['مصباح 100 W','مصباح 60 W','يضيئان بالتساوي','لا يضيء أيٌّ منهما'],k:1,h:'احسب مقاومة كل مصباح من R = V²/P، ثم تذكّر أن التيار واحد في التوالي.',ex:'مقاومة مصباح 60 W أكبر (نحو 807 Ω مقابل 484 Ω). وفي التوالي يمر التيار نفسه فيهما، فالقدرة I²R أكبر في المقاومة الأكبر: مصباح 60 W هو الأشد إضاءة.',l:['b2-1','دائرة التوالي']},
+{q:'ينفخ أحمد بين ورقتين معلقتين متوازيتين. ماذا يحدث للورقتين؟',o:['تتباعدان','تقتربان من بعضهما','لا تتحركان','تدوران حول نفسيهما'],k:1,h:'ماذا يحدث لضغط الهواء حين تزداد سرعته؟',ex:'وفق مبدأ برنولي يقل ضغط الهواء المندفع بين الورقتين، فيدفعهما الضغط الأكبر من الخارج نحو بعضهما.',l:['1-3','مبدأ برنولي']},
+{q:'وضعت مرشحي استقطاب متعامدين فأظلمت الرؤية تمامًا. ماذا يحدث إذا أدخلت مرشحًا ثالثًا بينهما مائلًا بزاوية 45°؟',o:['تبقى الرؤية مظلمة','يعود بعض الضوء ويمر','يعود الضوء كاملًا','يتحول الضوء إلى لون آخر'],k:1,h:'طبّق قانون مالوس مرتين: cos²45° في كل مرة.',ex:'المرشح الأوسط يدير اتجاه الاستقطاب، فيمر من الضوء غير المستقطب نحو الثُّمن: النصف بعد الأول، ثم ربع بعد الأوسط (cos²45° = ½)، ثم ثُمن بعد الأخير. إضافة مرشح تزيد الضوء!',l:['4-2','قانون مالوس']},
+{q:'سيارة إسعاف تتجه نحوك مباشرة بسرعة ثابتة. كيف تسمع صوت صفارتها وهي تقترب؟',o:['أعلى من الحقيقي ويرتفع تدريجيًا','أعلى من الحقيقي وثابت','أخفض من الحقيقي','مطابق للحقيقي حتى تمر'],k:1,h:'تأثير دوبلر يعتمد على السرعة لا على المسافة.',ex:'ما دامت السرعة ثابتة فالتردد المسموع ثابت وأعلى من الحقيقي. الذي يتغير مع الاقتراب هو شدة الصوت لا حدّته، وتنخفض الحدة فجأة لحظة مرورها.',l:['3-1','تأثير دوبلر']},
+{q:'ما أقصر مرآة مستوية معلقة على الحائط تكفي لترى فيها جسمك كاملًا من رأسك إلى قدميك؟',o:['بطول جسمك كاملًا','نصف طول جسمك','ربع طول جسمك','يعتمد على بعدك عن المرآة'],k:1,h:'ارسم الشعاع من قدميك إلى عينيك عبر المرآة.',ex:'زاوية السقوط تساوي زاوية الانعكاس، فالشعاع من القدم يصل العين بعد انعكاسه عند منتصف المسافة الرأسية بينهما. لذلك يكفي نصف طولك، ولا يعتمد ذلك على بعدك عن المرآة.',l:['5-1','الصورة في المرآة المستوية']},
+{q:'نصف عمر مادة مشعة 8 أيام. ما الكسر الذي يبقى منها بعد 24 يومًا؟',o:['الثلث','الربع','الثُّمن','لا يبقى شيء'],k:2,h:'كم عمر نصف في 24 يومًا؟',ex:'24 يومًا = ثلاثة أعمار نصف، فيبقى ½ × ½ × ½ = ⅛. لا تختفي المادة كليًا أبدًا، بل تتناقص إلى النصف في كل عمر نصف.',l:['b9-2','عمر النصف']},
+{q:'أسقطت مغناطيسًا قويًا داخل أنبوب نحاسي رأسي (والنحاس لا ينجذب للمغناطيس). كيف يسقط؟',o:['يسقط سقوطًا حرًا عاديًا','يسقط ببطء واضح','يلتصق بجدار الأنبوب','يرتد إلى أعلى'],k:1,h:'المجال المتغير يولّد تيارات في النحاس. ما اتجاه أثرها؟',ex:'حركة المغناطيس تولّد تيارات دوامية في النحاس، ووفق قانون لنز تولّد هذه التيارات مجالًا يعاكس الحركة، فيهبط المغناطيس ببطء.',l:['b4-2','التيارات الدوامية']},
+{q:'لتضاعف دورة بندول بسيط (أي تصبح مثلين)، ماذا تفعل بطول خيطه؟',o:['تضاعفه مرتين','تضربه في أربعة','تقسمه على اثنين','تضاعف كتلة الثقل بدل الطول'],k:1,h:'T = 2π√(L/g).',ex:'الدورة تتناسب مع الجذر التربيعي للطول، فمضاعفتها تحتاج طولًا أكبر أربع مرات. أما الكتلة فلا تؤثر في دورة البندول البسيط.',l:['2-1','البندول البسيط']},
+{q:'سقط ضوء أحمر خافت جدًا على صفيحة خارصين فلم تنبعث إلكترونات. ماذا يحدث لو استبدلته بضوء أحمر شديد جدًا؟',o:['تنبعث إلكترونات كثيرة','تنبعث إلكترونات بطيئة','لا تنبعث إلكترونات أيضًا','تنبعث بعد تأخر زمني'],k:2,h:'طاقة الفوتون الواحد تعتمد على التردد فقط.',ex:'في التأثير الكهروضوئي يعطي الفوتون الواحد طاقته hf لإلكترون واحد. إذا كان تردد الضوء الأحمر أقل من تردد العتبة فلن يحرر أي إلكترون مهما زادت شدته.',l:['b6-1','التأثير الكهروضوئي']},
+{q:'جبل جليدي يطفو في الماء العذب. ما الجزء الظاهر منه فوق سطح الماء تقريبًا؟',o:['نحو النصف','نحو الربع','نحو العُشر','لا يظهر منه شيء'],k:2,h:'كثافة الجليد نحو 0.92 g/cm³.',ex:'وفق مبدأ أرخميدس يغمر الجسم الطافي حجمًا وزنه من الماء يساوي وزنه. الجليد أخف من الماء بنحو 8–10٪، فيظهر منه نحو العُشر فقط.',l:['1-3','مبدأ أرخميدس']},
+{q:'أضفت مقاومة جديدة على التوازي مع مقاومات دائرة. ماذا يحدث للتيار الكلي الخارج من البطارية؟',o:['يزيد','يقل','لا يتغير','ينعدم'],k:0,h:'كل فرع جديد في التوازي طريق إضافي للتيار.',ex:'إضافة فرع على التوازي تقلل المقاومة المكافئة، فيزداد التيار الكلي. لهذا يرتفع تيار البيت مع تشغيل كل جهاز جديد.',l:['b2-1','دائرة التوازي']},
+{q:'سباح تحت الماء ينظر إلى أعلى نحو السطح بزاوية مائلة جدًا (بعيدًا عن العمودي). ماذا يرى؟',o:['السماء بوضوح','انعكاس قاع المسبح كأن السطح مرآة','ظلامًا تامًا','قوس قزح'],k:1,h:'الزاوية الحرجة بين الماء والهواء نحو 49°.',ex:'إذا زادت زاوية سقوط الضوء داخل الماء على الزاوية الحرجة ينعكس الضوء كليًا عن السطح، فيبدو السطح للسباح مرآة تعكس القاع.',l:['6-1','الانعكاس الكلي الداخلي']},
+{q:'في أنبوب رنين مغلق من طرف واحد، سمعت الرنين الأول عند تردد f. عند أي تردد يحدث الرنين التالي؟',o:['2f','3f','4f','f/2'],k:1,h:'الطرف المغلق عقدة والمفتوح بطن.',ex:'الأنبوب المغلق لا يرن إلا بالتوافقيات الفردية: f و3f و5f… لأن طوله يجب أن يساوي عددًا فرديًا من أرباع الطول الموجي.',l:['3-2','أنبوب الرنين المغلق']},
+{q:'شحنتان بينهما قوة تنافر F. ضاعفت كلًّا من الشحنتين وضاعفت المسافة بينهما. كم تصبح القوة؟',o:['F','2F','4F','F/4'],k:0,h:'F = kq₁q₂/r².',ex:'مضاعفة الشحنتين تضرب البسط في 4، ومضاعفة المسافة تضرب المقام في 4، فتبقى القوة F كما هي.',l:['8-2','قانون كولوم']},
+{q:'مكثف مشحون ومفصول عن البطارية. أبعدت لوحيه حتى صارت المسافة بينهما مثلين. ماذا يحدث للجهد بين لوحيه؟',o:['يبقى ثابتًا','ينقص إلى النصف','يتضاعف','ينعدم'],k:2,h:'الشحنة لا تجد طريقًا للخروج، فهي ثابتة.',ex:'السعة C تتناسب عكسيًا مع المسافة فتنقص إلى النصف، والشحنة Q ثابتة لأن المكثف معزول، فالجهد V = Q/C يتضاعف.',l:['9-2','المكثف الكهربائي']},
+{q:'أي الألوان ينحرف أكثر عند مرور الضوء الأبيض في منشور زجاجي؟',o:['الأحمر','الأصفر','الأخضر','البنفسجي'],k:3,h:'معامل انكسار الزجاج يزداد كلما قصر الطول الموجي.',ex:'معامل الانكسار للبنفسجي أكبر منه للأحمر، فينحرف البنفسجي أكثر. هذا التفريق هو ما يصنع ألوان الطيف.',l:['6-1','التفريق في المنشور']},
+{q:'سخان كهربائي قدرته 2000 W يعمل 3 ساعات يوميًا. كم كيلوواط·ساعة يستهلك في اليوم؟',o:['0.6','6','600','6000'],k:1,h:'حوّل القدرة إلى كيلوواط أولًا.',ex:'الطاقة = القدرة × الزمن = 2 kW × 3 h = 6 kWh. وهي الوحدة التي تُحسب بها فاتورة الكهرباء.',l:['b1-2','الكيلوواط.ساعة']},
+{q:'في تجربة الشقين، استبدلت الليزر الأخضر بليزر أحمر دون تغيير شيء آخر. ماذا يحدث للأهداب؟',o:['تتباعد (تتسع)','تتقارب (تضيق)','تبقى كما هي','تختفي'],k:0,h:'Δy = λL/d.',ex:'المسافة بين الأهداب تتناسب طرديًا مع الطول الموجي، والأحمر أطول موجيًا من الأخضر، فتتسع الأهداب.',l:['7-1','التداخل من شقين']},
+{q:'قسمت مغناطيسًا مستقيمًا إلى نصفين. ماذا تحصل؟',o:['قطب شمالي منفرد وقطب جنوبي منفرد','مغناطيسين لكل منهما قطبان','قطعتين بلا مغناطيسية','قطعة مغناطيسية وأخرى لا'],k:1,h:'المغناطيسية مصدرها المجالات الصغيرة داخل المادة.',ex:'لا يوجد قطب مغناطيسي منفرد؛ كل قطعة مهما صغرت تصبح مغناطيسًا كاملًا له شمال وجنوب.',l:['b3-1','خطوط المجال']},
+{q:'جسم موضوع بين المرآة المقعرة وبؤرتها. ما صفات صورته؟',o:['حقيقية مقلوبة مصغرة','حقيقية مقلوبة مكبرة','تقديرية معتدلة مكبرة','لا تتكون صورة'],k:2,h:'هذه هي حالة مرآة الحلاقة والتجميل.',ex:'داخل البعد البؤري تتباعد الأشعة المنعكسة، فتتكون خلف المرآة صورة تقديرية معتدلة مكبرة، ولهذا تُستعمل المرآة المقعرة للتجميل.',l:['5-2','المرآة المقعرة']},
+{q:'جسيم مشحون يتحرك موازيًا تمامًا لخطوط مجال مغناطيسي منتظم. ما القوة المغناطيسية عليه؟',o:['قصوى','صفر','نصف القصوى','تعتمد على شحنته فقط'],k:1,h:'F = qvB sinθ.',ex:'عندما تكون السرعة موازية للمجال تكون الزاوية صفرًا وsin 0 = 0، فلا قوة، ويستمر الجسيم في خط مستقيم.',l:['b3-2','جسيم مشحون']},
+{q:'تضاعفت المسافة بينك وبين مصباح صغير. كم تصبح الاستضاءة على كتابك؟',o:['النصف','الربع','الثلث','لا تتغير'],k:1,h:'الضوء ينتشر على كرة مساحتها تتناسب مع r².',ex:'الاستضاءة تتناسب عكسيًا مع مربع البعد، فمضاعفة البعد تجعلها ربع ما كانت.',l:['4-1','الاستضاءة']},
+{q:'تحرك مغناطيس داخل ملف ثم توقف وبقي داخله ساكنًا. ماذا يقرأ الجلفانومتر وهو ساكن؟',o:['أكبر قراءة','قراءة ثابتة','صفرًا','قراءة متذبذبة'],k:2,h:'المهم هو تغير التدفق لا وجوده.',ex:'القوة الدافعة الحثية تنشأ من تغير التدفق المغناطيسي. حين يسكن المغناطيس لا يتغير التدفق، فلا تيار.',l:['b4-1','تجربة فاراداي']},
+{q:'وتر يهتز بتردد معين. ضاعفت قوة الشد فيه مع بقاء طوله. كم يصبح تردده؟',o:['يتضاعف','يزيد بنحو 1.4 مرة','يصبح أربعة أضعاف','لا يتغير'],k:1,h:'سرعة الموجة في الوتر تتناسب مع √(الشد).',ex:'السرعة v = √(T/μ) والتردد f = v/2L، فمضاعفة الشد تضرب التردد في √2 ≈ 1.41.',l:['3-2','الأوتار']},
+{q:'محول كهربائي يعمل جيدًا مع التيار المتردد. ماذا يحدث لو وصلت ملفه الابتدائي ببطارية؟',o:['يرفع جهد البطارية','يخفض جهد البطارية','لا يظهر جهد مستمر في الملف الثانوي','يعكس قطبية البطارية'],k:2,h:'المحول يعمل بالحث، والحث يحتاج تغيرًا.',ex:'التيار المستمر يولّد مجالًا ثابتًا، والمجال الثابت لا يحث جهدًا. لذلك لا يعمل المحول مع البطارية (إلا لحظة التوصيل والفصل).',l:['b4-2','المحول']},
+{q:'غوّاص على عمق 10 أمتار في الماء. كم الضغط الكلي عليه تقريبًا؟',o:['1 ضغط جوي','2 ضغط جوي','10 ضغط جوي','0.1 ضغط جوي'],k:1,h:'كل 10 أمتار من الماء تضيف نحو ضغط جوي واحد.',ex:'ضغط الماء ρgh ≈ 1000 × 9.8 × 10 ≈ 1 × 10⁵ Pa، أي نحو ضغط جوي، يضاف إلى الضغط الجوي فوق السطح فيصبح المجموع نحو 2 ضغط جوي.',l:['1-3','الضغط والعمق']},
+{q:'جهد الكهرباء في البيت 220 V (قيمة فعالة). ما أعلى قيمة يصلها الجهد في كل دورة؟',o:['220 V','نحو 311 V','110 V','440 V'],k:1,h:'القيمة العظمى = القيمة الفعالة × √2.',ex:'الجهد المتردد يتغير جيبيًا، وقيمته العظمى 220 × √2 ≈ 311 V. القيمة الفعالة هي التي تعطي التأثير الحراري نفسه للتيار المستمر.',l:['b4-1','المولد والقيم الفعالة']},
+{q:'إلكترون وبروتون يتحركان بالسرعة نفسها. أيهما طول موجة دي برولي له أكبر؟',o:['الإلكترون','البروتون','متساويان','لا موجة لهما'],k:0,h:'λ = h/mv.',ex:'طول موجة دي برولي يتناسب عكسيًا مع الزخم. كتلة الإلكترون أصغر بنحو 1836 مرة، فطول موجته أكبر بالنسبة نفسها.',l:['b6-2','طول موجة دي برولي']},
+{q:'يقترب غشاء فقاعة الصابون من الانفجار فيرقّ جدًا. بأي لون يظهر أعلاه قبل الانفجار مباشرة؟',o:['أبيض لامع','أحمر','أسود (معتم)','أزرق'],k:2,h:'أحد الشعاعين المنعكسين يحدث له انقلاب في الطور.',ex:'حين يصبح الغشاء أرق كثيرًا من الطول الموجي، يتداخل الشعاعان المنعكسان تداخلًا هدامًا لكل الألوان بسبب انقلاب طور أحدهما، فيبدو الغشاء أسود.',l:['7-1','الأغشية الرقيقة']},
+{q:'مكبر صوت واحد يعطي 60 dB. كم يصبح مستوى الصوت إذا شغّلت عشرة مكبرات متماثلة معًا؟',o:['600 dB','70 dB','66 dB','120 dB'],k:1,h:'الديسيبل مقياس لوغاريتمي: كل زيادة 10 أضعاف في الشدة تضيف 10 dB.',ex:'عشرة مكبرات تعطي شدة أكبر عشر مرات، أي زيادة 10 log₁₀10 = 10 dB، فيصبح المستوى 70 dB لا 600.',l:['3-1','مستوى الصوت']},
+{q:'أضفت ذرات فوسفور (خماسية التكافؤ) إلى بلورة سيليكون. أي نوع من أشباه الموصلات تحصل عليه؟',o:['من النوع n','من النوع p','عازل','موصل فائق'],k:0,h:'كم إلكترون تكافؤ للفوسفور؟ وكم يحتاج السيليكون للروابط؟',ex:'الفوسفور له خمسة إلكترونات تكافؤ، يشارك بأربعة في الروابط ويبقى الخامس حرًا، فتكثر الإلكترونات السالبة وتصبح البلورة من النوع n.',l:['b8-1','المعالجة بالشوائب']},
+{q:'ضيّقت الشق في تجربة الحيود بشق مفرد. ماذا يحدث للهدب المركزي المضيء؟',o:['يضيق','يتسع','يبقى كما هو','يختفي'],k:1,h:'sinθ = λ/a لأول هدب مظلم.',ex:'زاوية أول هدب مظلم تتناسب عكسيًا مع عرض الشق، فكلما ضاق الشق اتسع الهدب المركزي. هذا ما يجعل الحيود أوضح مع الفتحات الضيقة.',l:['7-2','حيود الشق المفرد']},
+{q:'جسم متوهج تزداد درجة حرارته تدريجيًا. كيف يتغير لونه؟',o:['من الأزرق إلى الأحمر','من الأحمر إلى البرتقالي ثم الأبيض المائل للزرقة','يبقى أحمر لكنه يشتد','من الأبيض إلى الأحمر'],k:1,h:'قمة طيف الإشعاع تنزاح نحو الأطوال الموجية القصيرة مع ارتفاع الحرارة.',ex:'مع ارتفاع درجة الحرارة تنزاح قمة الإشعاع نحو الأطوال الموجية الأقصر، فيتوهج الجسم أحمر ثم برتقاليًا ثم أبيض مائلًا للزرقة.',l:['b6-1','الجسم المتوهج']},
+{q:'منصهر (فيوز) سعته 15 A في دائرة جهدها 220 V. شغّلت عليها مكواة 1500 W وغلاية 1200 W ومدفأة 1000 W معًا. ماذا يحدث؟',o:['تعمل الأجهزة بأمان','ينصهر المنصهر','تضعف الأجهزة فقط','تحترق المدفأة وحدها'],k:1,h:'احسب التيار الكلي I = P/V.',ex:'القدرة الكلية 3700 W، والتيار 3700 ÷ 220 ≈ 16.8 A، وهو أكبر من 15 A، فينصهر المنصهر ويقطع الدائرة حماية لها.',l:['b2-2','المنصهر والأحمال']},
+{q:'قِسنا شحنات عدة قطرات زيت في تجربة ميليكان فكانت: 3.2، 4.8، 8.0 (× 10⁻¹⁹ C). ما أصغر شحنة تفسر كل القراءات؟',o:['0.8 × 10⁻¹⁹ C','1.6 × 10⁻¹⁹ C','3.2 × 10⁻¹⁹ C','4.8 × 10⁻¹⁹ C'],k:1,h:'ابحث عن أكبر قاسم مشترك.',ex:'كل القراءات مضاعفات صحيحة لـ 1.6 × 10⁻¹⁹ C (2 و3 و5 مرات)، وهي شحنة الإلكترون: الشحنة مكمّاة.',l:['9-2','تجربة ميليكان']},
+{q:'دائرة كهربائية تنقل قدرة ثابتة عبر خطوط طويلة. ضاعفنا جهد النقل. ماذا يحدث للطاقة الضائعة حرارةً في الأسلاك؟',o:['تتضاعف','تنقص إلى النصف','تنقص إلى الربع','لا تتغير'],k:2,h:'القدرة الثابتة P = IV، والضياع I²R.',ex:'مضاعفة الجهد تنصّف التيار للقدرة نفسها، والضياع يتناسب مع مربع التيار فيصبح الربع. لذلك تُنقل الكهرباء بجهود عالية جدًا.',l:['b1-2','نقل الطاقة الكهربائية']},
+{q:'أي انتقال للإلكترون في ذرة الهيدروجين يُطلق فوتونًا بأكبر طاقة؟',o:['من n=4 إلى n=3','من n=3 إلى n=2','من n=2 إلى n=1','كلها متساوية'],k:2,h:'المستويات تتقارب كلما ابتعدنا عن النواة.',ex:'الطاقة En = −13.6/n² eV. الفرق بين n=2 وn=1 هو 10.2 eV، وهو أكبر بكثير من الفروق بين المستويات العليا (1.9 eV و0.66 eV).',l:['b7-1','مستويات الطاقة']},
+{q:'سلك طويل مستقيم يمر فيه تيار. ابتعدت عنه إلى ضعف المسافة. كم يصبح المجال المغناطيسي؟',o:['النصف','الربع','لا يتغير','الضعف'],k:0,h:'B = μ₀I/2πr.',ex:'مجال السلك المستقيم يتناسب عكسيًا مع البعد (لا مع مربعه)، فمضاعفة البعد تجعله النصف.',l:['b3-1','مجال سلك مستقيم']},
+{q:'جسم على بعد 2f من عدسة محدبة. أين تتكون صورته وما حجمها؟',o:['على بعد f، مصغرة','على بعد 2f، مساوية مقلوبة','على بعد 4f، مكبرة','لا تتكون صورة'],k:1,h:'1/f = 1/do + 1/di.',ex:'بالتعويض do = 2f نحصل على di = 2f، والتكبير −1: صورة حقيقية مقلوبة مساوية للجسم على الجهة الأخرى.',l:['6-2','العدسة المحدبة']},
+{q:'وصلت ثنائيًا باعثًا للضوء (LED) بالبطارية في الاتجاه العكسي. ماذا يحدث؟',o:['يضيء بشدة','يضيء خافتًا','لا يضيء','يضيء بلون آخر'],k:2,h:'الوصلة الثنائية تسمح بمرور التيار في اتجاه واحد.',ex:'في الانحياز العكسي تتسع منطقة النضوب ولا يمر تيار يُذكر، فلا يحدث إعادة اتحاد للإلكترونات والفجوات ولا ينبعث ضوء.',l:['b8-2','الدايود المشع للضوء']},
+{q:'في مطياف الكتلة دخلت أيونات نظيرين للعنصر نفسه بالسرعة نفسها. أيهما يرسم مسارًا دائريًا أكبر؟',o:['النظير الأخف','النظير الأثقل','متساويان','لا ينحرف أي منهما'],k:1,h:'r = mv/qB.',ex:'نصف قطر المسار يتناسب طرديًا مع الكتلة عند تساوي الشحنة والسرعة، فيرسم النظير الأثقل دائرة أكبر، وبهذا تُفصل النظائر.',l:['b5-1','مطياف الكتلة']},
+{q:'في رافعة هيدروليكية مساحة المكبس الكبير 50 ضعف الصغير. ما القوة التي تؤثر بها على المكبس الصغير لرفع سيارة وزنها 15000 N؟',o:['15000 N','750 N','300 N','50 N'],k:2,h:'الضغط ينتقل كما هو: F₁/A₁ = F₂/A₂.',ex:'وفق مبدأ باسكال القوة على المكبس الصغير = 15000 ÷ 50 = 300 N. تكسب قوة لكنك تحرك المكبس الصغير مسافة أطول بخمسين مرة.',l:['1-3','مبدأ باسكال']},
+{q:'شريط ثنائي الفلز من النحاس والحديد (النحاس يتمدد أكثر) سُخّن. إلى أي جهة ينحني؟',o:['نحو جهة النحاس','نحو جهة الحديد','لا ينحني','يستطيل فقط دون انحناء'],k:1,h:'الفلز الأكثر تمددًا يصبح الأطول، فأين يكون: في الداخل أم الخارج؟',ex:'النحاس يتمدد أكثر فيصبح أطول، فيقع على الجهة الخارجية من الانحناء، أي ينحني الشريط نحو الحديد. بهذا تعمل منظمات الحرارة.',l:['1-4','الشريط الثنائي الفلز']},
+{q:'بالون فيه هواء عند ضغط جوي واحد. رُفع إلى مكان ضغطه نصف ضغط جوي مع ثبات درجة الحرارة. ماذا يحدث لحجمه؟',o:['ينقص إلى النصف','يتضاعف','لا يتغير','يصبح أربعة أضعاف'],k:1,h:'PV ثابت عند ثبوت درجة الحرارة.',ex:'وفق قانون بويل P₁V₁ = P₂V₂، فإذا نقص الضغط إلى النصف تضاعف الحجم. لهذا تنتفخ أكياس الوجبات الخفيفة في الطائرة.',l:['1-1','قانون بويل']},
+{q:'تلسكوبان متماثلان إلا أن قطر عدسة الأول 10 cm والثاني 20 cm. أيهما يفصل نجمين متقاربين جدًا بوضوح أكبر؟',o:['الأول','الثاني','متساويان','يعتمد على التكبير فقط'],k:1,h:'معيار رايلي: θ = 1.22 λ/D.',ex:'أصغر زاوية يمكن تمييزها تتناسب عكسيًا مع قطر الفتحة، فالتلسكوب الأكبر قطرًا يفصل تفاصيل أدق. لذلك تُبنى التلسكوبات بمرايا ضخمة.',l:['7-2','معيار رايلي']},
+{q:'شخص لا يرى الأشياء البعيدة بوضوح (قصر نظر). أي عدسة تصحح رؤيته؟',o:['محدبة','مقعرة','أسطوانية فقط','لا تصحح بالعدسات'],k:1,h:'في قصر النظر تتجمع الأشعة قبل الشبكية.',ex:'عين قصير النظر تجمع الأشعة أمام الشبكية، والعدسة المقعرة تفرّق الأشعة قليلًا قبل دخولها العين فتتجمع على الشبكية.',l:['6-3','العين وعيوب الإبصار']},
+{q:'ما سرعة موجات الراديو في الفراغ مقارنة بسرعة الضوء المرئي؟',o:['أبطأ كثيرًا','أسرع','مساوية لها','تعتمد على المحطة'],k:2,h:'كلاهما من الطيف الكهرومغناطيسي.',ex:'كل الموجات الكهرومغناطيسية، من الراديو إلى أشعة جاما، تسير في الفراغ بالسرعة نفسها c ≈ 3 × 10⁸ m/s، وتختلف فقط في التردد والطول الموجي.',l:['b5-2','الطيف الكهرومغناطيسي']},
+{q:'قرّبت ساقًا مشحونة بشحنة سالبة من قرص كشّاف كهربائي غير مشحون دون أن تلمسه. ماذا يحدث لورقتيه؟',o:['تبقيان منطبقتين','تنفرجان','تنفرجان ثم تنطبقان فورًا مع بقاء الساق','تلتصقان بالساق'],k:1,h:'الإلكترونات الحرة في المعدن تتحرك داخل الكشاف.',ex:'تتنافر إلكترونات القرص مع الساق فتتجه إلى الورقتين، فتصبح الورقتان سالبتين وتتنافران فتنفرجان، مع أن الكشاف في مجموعه متعادل.',l:['8-2','الكشّاف الكهربائي']},
+{q:'لماذا يبقى شعاع الليزر ضيقًا لمسافات بعيدة بينما ينتشر ضوء المصباح؟',o:['لأن الليزر أشد فقط','لأن موجاته مترابطة وتخرج متوازية من التجويف','لأن الليزر أحمر دائمًا','لأن الليزر لا يتأثر بالهواء'],k:1,h:'فكّر في دور المرآتين في تجويف الليزر.',ex:'التجويف بمرآتيه يختار الضوء الذي يسير على محوره، فيخرج الشعاع مترابطًا ومتوازيًا تقريبًا، بينما يشع المصباح في كل الاتجاهات بموجات غير مترابطة.',l:['b7-2','الترابط']},
+{q:'وصلت جهاز أميتر على التوازي مع مصباح بالخطأ بدل التوالي. ماذا يحدث غالبًا؟',o:['يقيس تيار المصباح بدقة','يمر فيه تيار كبير قد يتلفه وينطفئ المصباح تقريبًا','يقيس الجهد بدل التيار','لا يحدث شيء'],k:1,h:'مقاومة الأميتر صغيرة جدًا.',ex:'الأميتر مقاومته صغيرة جدًا، فإذا وُصل على التوازي صار طريقًا مختصرًا يمر فيه معظم التيار، فينطفئ المصباح تقريبًا وقد يتلف الأميتر.',l:['b2-2','الأميتر والفولتمتر']},
+{q:'طائر يقف بقدميه على سلك كهرباء عارٍ عالي الجهد. لماذا لا يُصعق؟',o:['لأن قدميه عازلتان تمامًا','لأنه لا يوجد فرق جهد بين قدميه','لأن التيار ضعيف في الأسلاك','لأن الطيور لا تتأثر بالكهرباء'],k:1,h:'التيار يحتاج فرق جهد ليمر.',ex:'قدما الطائر على السلك نفسه وعند الجهد نفسه تقريبًا، فلا يمر فيه تيار يُذكر. الخطر أن يلمس سلكين أو سلكًا وعمودًا مؤرضًا معًا.',l:['public:19','الطيور على أسلاك الكهرباء']}
+];
+</script>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fx=s=>esc(s).replace(/[A-Za-z0-9π√½(lλθΔαβμρ−][A-Za-z0-9 .=×÷+\-−²³⁻¹⁰⁴⁵⁶⁷⁸⁹√()πθλΔαβμρ/½≈°_'′₀₁₂ₛₚ·,%]*[A-Za-z0-9)²³⁻¹⁰⁴⁵⁶⁷⁸⁹°₀₁₂ₛₚ'′%]|[A-Za-z0-9]/g,m=>'<bdi dir="ltr">'+m+'</bdi>');
+const DAY=864e5,EP=Date.UTC(2026,10,29),OFF=3*36e5;
+const wk=()=>Math.max(0,Math.floor((Date.now()+OFF-EP)/(7*DAY)));
+const pz=w=>CH[w%CH.length];
+const ord=w=>{const i=w%CH.length,n=CH[i].o.length,r=(i*7+3)%n;return Array.from({length:n},(_,j)=>(j+r)%n)};
+const pos=(w,k)=>ord(w).indexOf(k);
+const ld=k=>{try{const v=localStorage.getItem(k);return v===null?null:+v}catch(e){return null}};
+const sv=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const AR=['أ','ب','ج','د'];
+const date=w=>new Date(EP+w*7*DAY+12*36e5).toLocaleDateString('ar-SA-u-ca-gregory-nu-latn',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+const lab=p=>{const[id,t]=p.l;return id.startsWith('public:')?{u:'public.html#q-'+id.slice(7),t:'الفيزياء للجميع · '+t}:{u:'sec3.html#l'+id,t:'الدرس '+id.replace(/^b/,'')+' · '+t}};
+const app=document.getElementById('app');
+function left(){const nx=EP+(wk()+1)*7*DAY-OFF-Date.now(),d=Math.floor(nx/DAY),h=Math.floor(nx%DAY/36e5);const H=h===1?'ساعة':h===2?'ساعتين':h<11?h+' ساعات':h+' ساعة',D=d===1?'يوم':d===2?'يومين':d+' أيام';return d>0?(h?`${D} و${H}`:D):(h?H:'أقل من ساعة')}
+function draw(){
+ const w=wk(),p=pz(w),mine=ld('marsad-ch-'+w),L=lab(p);
+ const prev=w>0?pz(w-1):null,pm=w>0?ld('marsad-ch-'+(w-1)):null,PL=prev?lab(prev):null;
+ app.innerHTML=`<p class="crumb"><a href="index.html">الرئيسية</a> › تحدي الأسبوع</p>
+ <h1>تحدي الأسبوع</h1>
+ <p class="intro">لغز فيزيائي جديد كل يوم أحد. اختر إجابتك، وتحقق منها بنفسك في المعمل المرتبط باللغز، ثم ارجع الأحد القادم لترى الحل وهل أصبت.</p>
+ <section class="chc" aria-labelledby="cq"><div class="chh"><span class="tag">الأسبوع ${w+1}</span><span class="cnt">اللغز التالي بعد ${left()}</span></div>
+  <h2 id="cq">${fx(p.q)}</h2>
+  <div class="opts" role="radiogroup" aria-label="الخيارات">${ord(w).map((i,j)=>`<button type="button" role="radio" aria-checked="${mine===i}" data-i="${i}"><b>${AR[j]}</b><span>${fx(p.o[i])}</span></button>`).join('')}</div>
+  <p class="msg" aria-live="polite">${mine!==null?'سُجّلت إجابتك على هذا الجهاز. يظهر الحل يوم الأحد القادم، ويمكنك تغيير إجابتك حتى ذلك الحين.':''}</p>
+  <div class="row"><a class="btn" href="${L.u}">تحقق في المعمل ↗</a><button type="button" class="btn2" id="hn">تلميح</button><button type="button" class="btn2" id="sh">شارك اللغز</button></div>
+  <p class="hint" id="ht" hidden>${fx(p.h)}</p>
+  <p class="crumb">المعمل: ${fx(L.t)}</p>
+ </section>
+ ${prev?`<section class="chc old" aria-labelledby="pq"><div class="chh"><span class="tag">حل الأسبوع الماضي</span></div>
+  <h2 id="pq">${fx(prev.q)}</h2>
+  <p class="ans">الإجابة: <b>${AR[pos(w-1,prev.k)]}) ${fx(prev.o[prev.k])}</b></p>
+  ${pm!==null?`<p class="you ${pm===prev.k?'ok':'no'}">${pm===prev.k?'✓ أصبت! كانت إجابتك صحيحة.':`إجابتك كانت: ${AR[pos(w-1,pm)]}) ${fx(prev.o[pm])}`}</p>`:''}
+  <p>${fx(prev.ex)}</p><p class="crumb">جرّبه في: <a href="${PL.u}">${fx(PL.t)}</a></p></section>`:''}
+ ${w>1?`<details class="arch"><summary>أرشيف الألغاز السابقة (${Math.min(w-1,CH.length)})</summary><ol reversed start="${w-1}">${Array.from({length:Math.min(w-1,CH.length)},(_,j)=>w-2-j).map(i=>{const q=pz(i),Q=lab(q);return `<li><p><b>${fx(q.q)}</b><small> · ${date(i)}</small></p><p>الإجابة: ${fx(q.o[q.k])}. ${fx(q.ex)} <a href="${Q.u}">المعمل</a></p></li>`}).join('')}</ol></details>`:''}`;
+ app.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{sv('marsad-ch-'+w,b.dataset.i);draw()});
+ document.getElementById('hn').onclick=()=>{const t=document.getElementById('ht');t.hidden=!t.hidden};
+ document.getElementById('sh').onclick=async()=>{const u='https://marsad.najmalhosiny.com/challenge.html',t='تحدي الأسبوع في مرصد الفيزياء: '+p.q;try{if(navigator.share){await navigator.share({title:'تحدي الأسبوع',text:t,url:u});return}await navigator.clipboard.writeText(t+'\n'+u);app.querySelector('.msg').textContent='نُسخ اللغز والرابط، الصقه حيث تشاء.'}catch(e){}};
+}
+draw();
+}
+</script>
+</body>
+</html>

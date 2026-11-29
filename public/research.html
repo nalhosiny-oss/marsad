@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>من المعمل إلى البحث · مرصد الفيزياء</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: هادئ وفخم، مرصد ليلي
+   IDEA: لوحة مرصد فلكي: قبة ذهبية تطل على سماء المفاهيم
+   PICTURE: الشعار الذهبي (قبة فوق مدارات ذرة) في قلب الواجهة
+   COLOUR and TYPE: كحلي ليلي، ذهبي معدني، أزرق سماوي خافت؛ Reem Kufi للعناوين وIBM Plex Sans Arabic للنص
+   LAYOUT: رأس ثابت، واجهة بشعار وبحث، أبواب، مقررات بتبويبات، رحلات، تذييل */
+:root{color-scheme:dark;--bg:#0A1430;--bg2:#0F1B3C;--card:#111E42;--line:#22356A;--ink:#E8ECF6;--soft:#B5C2E2;--mute:#8FA0C8;--gold:#F0C35A;--gold2:#FFE7A3}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 'IBM Plex Sans Arabic',system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,16px)}
+h1,h2,h3{font-family:'Reem Kufi',sans-serif;line-height:1.2;margin:0;text-wrap:balance}
+header{position:sticky;top:0;z-index:10;background:rgba(10,20,48,.92);backdrop-filter:blur(8px);border-bottom:1px solid #16264f}
+.hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding-block:10px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand svg{width:54px;height:51px;flex:none}
+.brand b{display:block;font-family:'Reem Kufi',sans-serif;font-size:24px;line-height:1.2}
+.brand span{display:block;font-size:13px;color:var(--gold)}
+nav{display:flex;flex-wrap:wrap;gap:2px}
+nav a{text-decoration:none;padding:10px 12px;border-radius:10px;font-size:15px;min-height:44px;display:flex;align-items:center}
+nav a:hover,nav a:focus-visible{background:#16264f}
+.hero{position:relative;overflow:hidden;padding-block:clamp(36px,6vw,84px)}
+.stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.8}
+.hgrid{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,56px);align-items:center}
+.eyebrow{color:var(--gold);font-weight:600;margin:0 0 12px}
+.hero h1{font-size:clamp(40px,6vw,66px);font-weight:700}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--soft);max-width:34em;margin:18px 0 24px}
+.logoBig{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.logoBig svg{width:min(100%,380px);height:auto;filter:drop-shadow(0 18px 40px rgba(240,195,90,.18))}
+.logoBig b{font-family:'Reem Kufi',sans-serif;font-size:clamp(30px,3.4vw,42px)}
+.author{margin-top:6px;font-size:17px;font-weight:600;color:var(--ink);line-height:1.6}.author span{font-size:14px;font-weight:400;color:var(--soft)}
+.logoBig small{color:var(--mute);letter-spacing:.06em;font-size:13px}
+.search{position:relative;max-width:600px}
+.sbox{display:flex;gap:8px;background:#13224A;border:1px solid #2B3E70;border-radius:14px;padding:6px}
+.sbox:focus-within{border-color:var(--gold)}
+.sbox input{flex:1;background:transparent;border:0;color:var(--ink);font:inherit;font-size:16px;padding:10px 12px;outline:0}
+.sbox button,.btn{background:var(--gold);color:#0A1430;border:0;border-radius:10px;font:inherit;font-weight:600;padding:0 20px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.res{margin-top:10px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;max-height:380px;overflow:auto;display:none}
+.res.on{display:block}
+.res a{display:block;padding:10px 14px;text-decoration:none;border-bottom:1px solid #18295a}
+.res a:hover,.res a:focus-visible{background:#16264f}
+.res small{display:block;color:var(--mute);font-size:13px}
+.res mark{background:none;color:var(--gold2);font-weight:600}
+.res p{margin:0;padding:12px 14px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips button{background:transparent;border:1px solid var(--line);color:var(--soft);border-radius:999px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer;min-height:36px}
+.chips button:hover{border-color:var(--gold);color:var(--gold)}
+.band{padding-block:clamp(32px,5vw,64px)}
+.band h2{font-size:clamp(28px,3vw,38px);margin-bottom:8px}
+.sub{color:var(--soft);margin:0 0 24px}
+.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px}
+.door{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;text-decoration:none;display:flex;flex-direction:column;gap:8px;transition:border-color .2s,transform .2s}
+a.door:hover{border-color:var(--gold);transform:translateY(-2px)}
+.door h3{font-size:22px}
+.door p{margin:0;color:var(--soft);font-size:15px}
+.soon{align-self:flex-start;font-size:12px;color:#0A1430;background:#9FB3E0;border-radius:999px;padding:2px 10px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.tabs button{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:8px 18px;font:inherit;font-weight:600;cursor:pointer;min-height:44px}
+.tabs button[aria-selected=true]{background:var(--gold);color:#0A1430;border-color:var(--gold)}
+.lvl{font-family:'Reem Kufi',sans-serif;color:var(--gold);font-size:18px;margin:18px 0 10px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
+.course{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.course b{font-size:17px}
+.course small{color:var(--mute);font-size:13px}
+.course .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.course .row a{font-size:14px;text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:6px 12px;min-height:36px;display:inline-flex;align-items:center}
+.course .row a:hover{border-color:var(--gold);color:var(--gold)}
+.course .row a.th{background:#16264f}
+.trips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.trip{background:var(--bg2);border-top:3px solid var(--gold);border-radius:6px 6px 18px 18px;padding:22px}
+.trip h3{font-size:22px;margin-bottom:12px}
+.trip ol{margin:0;padding:0;list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:6px}
+.trip li{counter-increment:s;display:flex;gap:10px;align-items:baseline}
+.trip li::before{content:counter(s);flex:none;width:24px;height:24px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);font-size:13px;display:grid;place-items:center}
+.trip li a{text-decoration:none;color:var(--soft)}
+.trip li a:hover{color:var(--gold2)}
+.trip .q{margin:14px 0 0;color:var(--gold2);font-size:15px;border-top:1px solid var(--line);padding-top:12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px;border:1px solid var(--line);border-radius:18px;padding:24px;text-align:center}
+.stats b{display:block;font-family:'Reem Kufi',sans-serif;font-size:clamp(30px,4vw,42px);color:var(--gold)}
+.stats span{color:var(--soft)}
+footer{border-top:1px solid #1E2E5C;padding:28px 0;color:var(--mute);font-size:14px;text-align:center}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media(max-width:760px){.hgrid{grid-template-columns:1fr}.logoBig{order:-1}.logoBig svg{width:min(70%,260px)}nav{width:100%;overflow-x:auto;flex-wrap:nowrap}nav a{flex:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}a.door{transition:none}}
+/*NAV2*/
+html{scroll-padding-top:84px}
+.hd{flex-wrap:nowrap}
+nav.mnav{display:flex;align-items:center;gap:2px;width:auto;overflow:visible;flex-wrap:nowrap}
+nav.mnav>a,.dd>button{text-decoration:none;padding:10px 12px;border-radius:10px;font:inherit;font-size:15px;min-height:44px;display:flex;align-items:center;gap:6px;background:none;border:0;color:var(--ink);cursor:pointer;white-space:nowrap}
+nav.mnav>a:hover,nav.mnav>a:focus-visible,.dd>button:hover,.dd>button:focus-visible,.dd.open>button{background:#16264f}
+nav.mnav a[aria-current=page],.dd.cur>button{color:var(--gold)}
+.dd{position:relative}
+.dd>button::after{content:'';width:6px;height:6px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.dd.open>button::after{transform:translateY(2px) rotate(225deg)}
+.ddm{position:absolute;top:calc(100% + 6px);inset-inline-start:0;min-width:270px;background:#0F1B3C;border:1px solid #22356A;border-radius:14px;padding:8px;box-shadow:0 18px 40px rgba(0,0,0,.5);display:none;gap:2px;z-index:40}
+.dd.open .ddm{display:grid}
+.ddm a{display:block;padding:9px 12px;border-radius:10px;text-decoration:none;color:var(--ink);font-size:15px}
+.ddm a small{display:block;color:var(--mute);font-size:12.5px;margin-top:1px}
+.ddm a:hover,.ddm a:focus-visible{background:#16264f}
+.ddm a[aria-current=page]{color:var(--gold);background:#13224A}
+.burger{display:none;flex-direction:column;justify-content:center;gap:5px;width:46px;height:46px;border-radius:12px;background:#13224A;border:1px solid #2B3E70;cursor:pointer;padding:0 12px;flex:none}
+.burger span{display:block;height:2px;background:var(--ink);border-radius:2px;transition:transform .2s,opacity .2s}
+header.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}header.open .burger span:nth-child(2){opacity:0}header.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media (max-width:900px){
+ html{scroll-padding-top:76px}
+ .hd{padding-block:8px}
+ .brand svg{width:40px;height:38px}.brand b{font-size:20px}.brand span span{font-size:11.5px}
+ .burger{display:flex}
+ nav.mnav{display:none}
+ header.open nav.mnav{display:flex;flex-direction:column;align-items:stretch;position:absolute;top:100%;inset-inline:0;background:#0A1430;border-bottom:1px solid #16264f;max-height:calc(100vh - 70px);overflow-y:auto;padding:10px 16px 22px;gap:2px;box-shadow:0 20px 40px rgba(0,0,0,.5)}
+ header.open .dd>button{pointer-events:none;color:var(--gold2);font-size:13px;min-height:30px;padding:12px 12px 2px}
+ header.open .dd>button::after{display:none}
+ header.open .ddm{display:grid;position:static;min-width:0;box-shadow:none;border:0;background:none;padding:0}
+ header.open nav.mnav>a{font-size:16px}
+}
+@media (max-width:420px){.brand span span{display:none}}
+.rw{padding-block:28px 56px}
+.crumb{color:var(--mute);font-size:14px;margin:0 0 10px}.crumb a{color:var(--gold);text-decoration:none}
+.rw h1{font-size:clamp(30px,4.4vw,46px);margin-bottom:10px}
+.rw h2{font-size:clamp(22px,2.6vw,28px);margin:0 0 10px}
+.intro{color:var(--soft);max-width:52em;margin:0 0 18px;line-height:1.9}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.toc a{background:#13224A;border:1px solid #2B3E70;border-radius:999px;padding:6px 14px;text-decoration:none;font-size:14px}
+.blk{margin-top:34px}.blk>p{color:var(--soft);max-width:52em}
+.lab{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-top:12px}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 18px;margin-bottom:12px}
+.lb{display:block;color:var(--soft);font-size:14px;margin-bottom:4px}
+.rng input{width:100%;accent-color:var(--gold);min-height:32px}.rng output{color:var(--gold);font-weight:600;unicode-bidi:plaintext}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg .lb{width:100%}
+.seg button{flex:1 1 auto;background:#13224A;border:1px solid #2B3E70;color:var(--ink);border-radius:10px;font:inherit;font-size:14px;padding:6px 10px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{border-color:var(--gold);color:var(--gold);font-weight:600}
+.plots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.plots figure{margin:0}.plots figcaption{color:var(--mute);font-size:13px;margin-bottom:4px}
+.plots canvas{width:100%;height:220px;display:block;border-radius:10px}
+.verdict{margin:12px 0 0;color:var(--soft);line-height:1.8}.verdict b{color:var(--ink)}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:middle;margin-inline-end:4px}
+.mapwrap canvas{width:100%;height:min(62vh,460px);display:block;border-radius:10px;cursor:crosshair}
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0;color:var(--soft);font-size:14px}.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-inline-end:6px;vertical-align:middle}
+.mapctl{display:flex;flex-wrap:wrap;gap:12px;align-items:center;color:var(--soft)}
+.gl{display:grid;grid-template-columns:minmax(120px,max-content) 1fr;gap:8px 18px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:0}
+.gl dt{color:var(--gold);font-weight:600}.gl dd{margin:0;color:var(--soft)}
+.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.apps>div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}.apps h3{margin:0 0 6px;font-size:17px;color:var(--gold2)}.apps p{margin:0;color:var(--soft);font-size:15px}
+.pl{list-style:none;padding:0;margin:12px 0;display:grid;gap:8px}
+.pp{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;text-decoration:none}
+a.pp:hover,a.pp:focus-visible{border-color:var(--gold)}
+.pp .yr{grid-row:span 2;color:var(--gold);font-weight:600;align-self:center}
+.pp .ti{color:var(--ink);text-align:left;font-family:"IBM Plex Sans",sans-serif}
+.pp .jr{color:var(--mute);font-size:13px;text-align:left}
+.more{color:var(--soft)}.more a{color:var(--gold)}
+.model{margin-top:30px;color:var(--mute);font-size:13px;line-height:1.8;border-top:1px solid var(--line);padding-top:12px}
+@media(max-width:900px){.plots{grid-template-columns:1fr}.plots canvas{height:200px}.gl{grid-template-columns:1fr}.gl dd{margin-bottom:6px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF1C9"/><stop offset=".35" stop-color="#E9C278"/><stop offset=".6" stop-color="#B98A3E"/><stop offset=".85" stop-color="#F3D9A0"/><stop offset="1" stop-color="#8E6328"/></linearGradient>
+<linearGradient id="mgv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF1C9"/><stop offset=".45" stop-color="#D9AE62"/><stop offset="1" stop-color="#7E5622"/></linearGradient>
+<linearGradient id="dome" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7E5622"/><stop offset=".3" stop-color="#E9C278"/><stop offset=".55" stop-color="#FFF1C9"/><stop offset=".8" stop-color="#C79B52"/><stop offset="1" stop-color="#6E4A1C"/></linearGradient>
+<radialGradient id="gal" cx="45%" cy="40%" r="70%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".15" stop-color="#C9B8FF"/><stop offset=".45" stop-color="#4C4FC4"/><stop offset=".8" stop-color="#151A4A"/><stop offset="1" stop-color="#0A0E2C"/></radialGradient>
+<radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFE7A3" stop-opacity=".9"/><stop offset="1" stop-color="#FFE7A3" stop-opacity="0"/></radialGradient>
+<clipPath id="slit"><path d="M118 36 L140 40 L146 92 L114 92 Z"/></clipPath>
+</defs><symbol id="logo" viewBox="0 24 240 226">
+
+
+<g fill="none" stroke="url(#mg)" stroke-width="5">
+<ellipse cx="120" cy="150" rx="92" ry="34"/>
+<ellipse cx="120" cy="150" rx="92" ry="34" transform="rotate(60 120 150)"/>
+<ellipse cx="120" cy="150" rx="92" ry="34" transform="rotate(-60 120 150)"/>
+</g>
+
+
+<path d="M52 98 A68 66 0 0 1 188 98 Z" fill="url(#dome)"/>
+<g fill="none" stroke="#7E5622" stroke-width="1.6" opacity=".7"><path d="M78 98 A44 64 0 0 1 120 33"/><path d="M162 98 A44 64 0 0 0 120 33"/><path d="M57 80 H183"/><path d="M66 62 H174"/></g>
+<path d="M118 36 L140 40 L146 92 L114 92 Z" fill="#0A0E2C"/>
+<g clip-path="url(#slit)"><rect x="100" y="30" width="60" height="70" fill="url(#gal)"/><g fill="#fff"><circle cx="122" cy="52" r="1"/><circle cx="136" cy="70" r=".8"/><circle cx="128" cy="82" r="1.1"/></g></g>
+<path d="M114 92 L118 36" stroke="url(#mgv)" stroke-width="3"/><path d="M146 92 L140 40" stroke="url(#mgv)" stroke-width="3"/>
+<rect x="44" y="96" width="152" height="12" rx="3" fill="url(#mg)"/>
+<rect x="56" y="108" width="128" height="6" rx="2" fill="#7E5622"/>
+<g fill="url(#mgv)"><circle cx="212" cy="150" r="7"/><circle cx="166" cy="229.7" r="7"/><circle cx="74" cy="229.7" r="7"/></g>
+
+<circle cx="120" cy="158" r="26" fill="url(#glow)"/>
+<path d="M120 138 L124.5 153.5 L140 158 L124.5 162.5 L120 178 L115.5 162.5 L100 158 L115.5 153.5 Z" fill="url(#mg)"/>
+<path d="M120 146 L122 156 L132 158 L122 160 L120 170 L118 160 L108 158 L118 156 Z" transform="rotate(45 120 158)" fill="#FFF1C9"/>
+</symbol></svg>
+<header>
+<div class="wrap hd">
+<a class="brand" href="index.html" aria-label="مرصد الفيزياء، الصفحة الرئيسية">
+<svg viewBox="0 0 240 226" aria-hidden="true"><use href="#logo"/></svg>
+<span><b>مرصد الفيزياء</b><span>من السؤال إلى القياس · أ.د. نجم الحصيني</span></span>
+</a>
+<nav aria-label="أقسام المرصد" class="mnav" id="mnav">
+<a href="index.html">الرئيسية</a>
+<div class="dd"><button type="button" aria-expanded="false" aria-controls="dd-learn">تعلّم</button><div class="ddm" id="dd-learn"><a href="sec3.html">الثالث الثانوي<small>دروس فيزياء 3 بمعاملها</small></a><a href="index.html#courses">المعامل الجامعية<small>32 مقررًا نظريًا</small></a><a href="index.html#practical">المعامل العملية<small>48 تجربة</small></a><a href="trips.html">الرحلات العلمية<small>15 رحلة بين المقررات</small></a><a href="sky.html">سماء المفاهيم<small>خريطة المفاهيم وروابطها</small></a></div></div>
+<div class="dd"><button type="button" aria-expanded="false" aria-controls="dd-explore">استكشف</button><div class="ddm" id="dd-explore"><a href="public.html">الفيزياء للجميع<small>أسئلة «ليش؟» بمحاكيات</small></a><a href="phone.html">معمل الجوال<small>جوالك جهاز قياس</small></a><a href="challenge.html">تحدي الأسبوع<small>لغز جديد كل أحد</small></a><a href="heritage.html">ابن الهيثم ورفاقه<small>محطات من تراثنا العلمي</small></a><a href="ksa.html">فيزياء من المملكة<small>ظواهر من بيئتنا</small></a></div></div>
+<a href="teacher.html">ركن المعلم</a>
+<a href="research.html" aria-current="page" title="من المعمل إلى البحث">البحث</a>
+</nav>
+<button type="button" class="burger" aria-expanded="false" aria-controls="mnav" aria-label="القائمة"><span></span><span></span><span></span></button>
+</div>
+</header>
+<!--NAVJS--><script>(()=>{const h=document.querySelector("header");if(!h)return;const b=h.querySelector(".burger"),D=[...h.querySelectorAll(".dd")];const shut=()=>D.forEach(x=>{x.classList.remove("open");x.firstElementChild.setAttribute("aria-expanded","false")});b.onclick=e=>{const o=h.classList.toggle("open");b.setAttribute("aria-expanded",o);e.stopPropagation()};D.forEach(d=>{const t=d.firstElementChild;t.onclick=e=>{if(h.classList.contains("open"))return;const o=!d.classList.contains("open");shut();if(o){d.classList.add("open");t.setAttribute("aria-expanded","true")}e.stopPropagation()}});document.addEventListener("click",e=>{if(!h.contains(e.target)){shut();h.classList.remove("open");b.setAttribute("aria-expanded","false")}});document.addEventListener("keydown",e=>{if(e.key==="Escape"){shut();h.classList.remove("open");b.setAttribute("aria-expanded","false")}});h.querySelectorAll("nav.mnav a").forEach(a=>a.addEventListener("click",()=>{shut();h.classList.remove("open")}))})()</script>
+<main class="wrap rw">
+<p class="crumb"><a href="index.html">الرئيسية</a> › من المعمل إلى البحث</p>
+<h1>من المعمل إلى البحث</h1>
+<p class="intro">ماذا يحدث عندما نُسقط ضوء ليزر على ليزر آخر؟ قد يتبعه ويهدأ، وقد ينبض بانتظام، وقد يدخل في الفوضى. هذا هو سؤال البحث الذي يعمل عليه أ.د. نجم الحصيني منذ رسالة الدكتوراه في جامعة إسكس (2007) عن ديناميكا ليزر أشباه الموصلات تحت الحقن الضوئي المفرد والمزدوج، ثم في مشروع بحثي بدعم من مدينة الملك عبدالعزيز للعلوم والتقنية عن الفوضى في الليزرات المحقونة ضوئيًا لاستخدامها في الاتصالات المشفرة، وصولًا إلى أبحاثه الحالية في الحقن بالأمشاط الترددية الضوئية. هنا تجرّب النموذج نفسه المستخدم في هذه الأبحاث.</p>
+
+<nav class="toc" aria-label="محتويات الصفحة"><a href="#s1">الحقن الضوئي</a><a href="#s2">خريطة الديناميكا</a><a href="#s3">الحقن بمشط ترددي</a><a href="#s4">معادلات المعدل</a><a href="#s5">ليزر لورنز–هاكن</a><a href="#ideas">مفاهيم</a><a href="#apps">لماذا يهمّنا؟</a><a href="#papers">الأبحاث</a></nav>
+
+<section id="s1" class="blk">
+<h2>1. ليزر يُحقن بضوء ليزر آخر</h2>
+<p>ليزر «سيّد» يرسل ضوءه إلى ليزر «تابع» من أشباه الموصلات. تتحكم في أمرين: <b>شدة الحقن</b> (نسبة الضوء المحقون إلى ضوء التابع، بالديسيبل) و<b>فرق التردد</b> بين الليزرين. ويمكنك تغيير <b>معامل هنري α</b> الذي يربط تغيّر الكسب بتغيّر الطور.</p>
+<div class="lab">
+ <div class="ctl" id="c1"></div>
+ <div class="plots"><figure><figcaption>شدة الخرج مع الزمن</figcaption><canvas id="p1t"></canvas></figure><figure><figcaption>صورة الطور: كثافة الحاملات مقابل الشدة</figcaption><canvas id="p1p"></canvas></figure><figure><figcaption>طيف الشدة (تردد التذبذبات)</figcaption><canvas id="p1f"></canvas></figure></div>
+ <p class="verdict" id="v1" aria-live="polite"></p>
+</div>
+</section>
+
+<section id="s2" class="blk">
+<h2>2. خريطة الديناميكا</h2>
+<p>في الأبحاث لا نكتفي بنقطة واحدة؛ بل نحسب سلوك الليزر عند مئات القيم من شدة الحقن وفرق التردد، فنرسم خريطة. كل خلية هنا محاكاة كاملة. اضغط أي خلية لتنقل قيمتها إلى المعمل الأول.</p>
+<div class="lab">
+ <div class="mapwrap"><canvas id="map" aria-label="خريطة الديناميكا: شدة الحقن مقابل فرق التردد"></canvas></div>
+ <div class="legend" id="leg"></div>
+ <div class="mapctl"><button class="btn" id="mapgo">ارسم الخريطة</button><span id="mapst" aria-live="polite"></span></div>
+</div>
+</section>
+
+<section id="s3" class="blk">
+<h2>3. الحقن بمشط ترددي ضوئي</h2>
+<p>المشط الترددي ضوء فيه عدة ترددات متساوية التباعد كأسنان المشط. في أبحاثه الحديثة يحقن أ.د. نجم الحصيني الليزر بمشط بدل خط واحد، مع تثبيت القدرة الكلية المحقونة وتوزيعها على الخطوط، فيدرس كيف تغيّر عدد الخطوط والمسافة بينها من مناطق الفوضى، تقليلًا أو تعزيزًا.</p>
+<div class="lab">
+ <div class="ctl" id="c3"></div>
+ <div class="plots"><figure><figcaption>المشط المحقون</figcaption><canvas id="p3c"></canvas></figure><figure><figcaption>شدة الخرج مع الزمن</figcaption><canvas id="p3t"></canvas></figure><figure><figcaption>طيف الشدة</figcaption><canvas id="p3f"></canvas></figure></div>
+ <p class="verdict" id="v3" aria-live="polite"></p>
+</div>
+</section>
+
+<section id="s4" class="blk">
+<h2>4. معادلات المعدل: كيف يبدأ الليزر؟</h2>
+<p>قبل الحقن والفوضى، كيف يتصرف ليزر أشباه الموصلات وحده؟ معادلتا المعدل تصفان تبادل الطاقة بين <b>الحاملات</b> (الإلكترونات والفجوات) و<b>الفوتونات</b> في التجويف. شغّل التيار فجأة وراقب: تتأخر الإضاءة قليلًا حتى تبلغ الحاملات العتبة، ثم تتذبذب الشدة تذبذبات مخمدة تسمى <b>تذبذبات الاسترخاء</b> قبل أن تستقر.</p>
+<div class="lab">
+ <div class="ctl" id="c4"></div>
+ <div class="plots"><figure><figcaption>الشدة بعد تشغيل التيار</figcaption><canvas id="p4t"></canvas></figure><figure><figcaption>كثافة الحاملات (نسبة إلى العتبة)</figcaption><canvas id="p4n"></canvas></figure><figure><figcaption>منحنى الخرج مع التيار</figcaption><canvas id="p4l"></canvas></figure></div>
+ <p class="verdict" id="v4" aria-live="polite"></p>
+</div>
+</section>
+
+<section id="s5" class="blk">
+<h2>5. ليزر لورنز–هاكن: فوضى من ثلاث معادلات</h2>
+<p>عام 1975 بيّن هيرمان هاكن أن معادلات ليزر أحادي النمط (المجال، والاستقطاب، وانقلاب الإسكان) تطابق معادلات لورنز الشهيرة في الطقس. فالفوضى ليست خاصة بالليزر المحقون، بل تظهر في أبسط ليزر حين يكون فقد التجويف كبيرًا والضخ قويًا. غيّر <b>الضخ r</b> (نسبة إلى العتبة)، وراقب مسارين يبدآن من نقطتين لا يفصل بينهما إلا جزء من مليون.</p>
+<div class="lab">
+ <div class="ctl" id="c5"></div>
+ <div class="plots"><figure><figcaption>المجال مع الزمن (مساران)</figcaption><canvas id="p5t"></canvas></figure><figure><figcaption>الجاذب: المجال مقابل الانقلاب</figcaption><canvas id="p5a"></canvas></figure><figure><figcaption>تباعد المسارين (مقياس لوغاريتمي)</figcaption><canvas id="p5d"></canvas></figure></div>
+ <p class="verdict" id="v5" aria-live="polite"></p>
+</div>
+</section>
+
+<section id="ideas" class="blk">
+<h2>مفاهيم في سطور</h2>
+<dl class="gl">
+<dt>الحقن الضوئي</dt><dd>إدخال ضوء ليزر خارجي في تجويف ليزر آخر، فيتفاعل الضوءان داخل الوسط الفعّال.</dd>
+<dt>الإقفال الحقني</dt><dd>حين يكون الحقن قويًا وفرق التردد صغيرًا، يتبع التابع تردد السيد ويستقر خرجه.</dd>
+<dt>التذبذب الدوري</dt><dd>تنبض الشدة بتردد واحد (P1) أو بتردد ونصفه (P2 بعد مضاعفة الدورة)، وهي طرق تقود إلى الفوضى.</dd>
+<dt>الفوضى</dt><dd>تذبذب غير دوري حساس جدًا للشروط الابتدائية، طيفه عريض متصل، مع أن المعادلات حتمية تمامًا.</dd>
+<dt>معامل هنري α</dt><dd>معامل توسّع عرض الخط: يربط تغيّر كسب الليزر بتغيّر ترددِه، وهو سبب كثير من عدم الاستقرار في ليزرات أشباه الموصلات.</dd>
+<dt>تذبذبات الاسترخاء</dt><dd>تذبذبات مخمدة في شدة الليزر بعد أي اضطراب، سببها تبادل الطاقة بين الحاملات والفوتونات؛ ترددها بالجيجاهيرتز ويزداد مع التيار.</dd>
+<dt>الجاذب الغريب</dt><dd>الشكل الذي يرسمه نظام فوضوي في فضاء متغيراته، كجناحي الفراشة في ليزر لورنز–هاكن: المسار لا يغادره ولا يكرر نفسه أبدًا.</dd>
+<dt>كثافة الحاملات</dt><dd>عدد الإلكترونات والفجوات في وحدة الحجم داخل الوسط الفعّال؛ تتبادل الطاقة مع الضوء فتصنع التذبذبات.</dd>
+</dl>
+</section>
+
+<section id="apps" class="blk">
+<h2>لماذا يهمّنا هذا؟</h2>
+<div class="apps">
+<div><h3>الاتصالات المشفرة</h3><p>يمكن إخفاء رسالة داخل ضوء فوضوي، ولا يستخرجها إلا مستقبل يتزامن مع المرسل.</p></div>
+<div><h3>توليد أرقام عشوائية</h3><p>الفوضى الضوئية مصدر سريع جدًا لأرقام عشوائية تحتاجها أنظمة الأمان.</p></div>
+<div><h3>الحوسبة بالمكمن الضوئي</h3><p>يُستعمل الليزر المحقون عقلًا صغيرًا لمعالجة الإشارات بسرعة الضوء (Reservoir Computing).</p></div>
+<div><h3>الفوتونيات الميكروية</h3><p>التذبذب الدوري يولّد إشارات ميكروية نقية ترددها عشرات الجيجاهيرتز.</p></div>
+</div>
+</section>
+
+<section id="papers" class="blk">
+<h2>أبحاث على هذا الخط</h2>
+<p>أبحاث أ.د. نجم الحصيني في ديناميكا الليزرات المحقونة ضوئيًا، من الأحدث إلى الأقدم. تفتح كل بطاقة بحثًا عن الورقة في Google Scholar.</p>
+<div id="plist"></div>
+<p class="more">وله أبحاث أخرى في الخلايا الشمسية بالنقاط الكمية، وليزرات الحالة الصلبة والألياف، والمواد النانوية. القائمة الكاملة في <a href="https://scholar.google.com/citations?user=Us-tmYMAAAAJ" target="_blank" rel="noopener">الملف على Google Scholar</a> و<a href="https://orcid.org/0000-0002-9347-4074" target="_blank" rel="noopener">ORCID</a>.</p>
+</section>
+<p class="model">النموذج: معادلات المعدّل لسعة المجال وطوره وكثافة الحاملات، بمعاملات ليزر حقيقية (عمر الانبعاث التلقائي 0.43 ns، عمر الفوتون 1.8 ps، معامل الكسب 1.4×10⁻¹² m³/s، تيار الحقن ضعف تيار العتبة، معامل الحقن 90 GHz)، وتُحل في المتصفح بطريقة رونج-كوتا من الرتبة الرابعة.</p>
+</main>
+<footer><div class="wrap">مرصد الفيزياء · بُني بالذكاء الاصطناعي تحت إشراف أ.د. نجم الحصيني · استخدام تعليمي مجاني مع نسبة العمل إلى صاحبه</div></footer>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fx=s=>esc(s).replace(/[A-Za-z0-9][A-Za-z0-9 .,:\-−+×/()%°²]*[A-Za-z0-9)%°²]|[A-Za-z0-9]/g,m=>'<bdi dir="ltr">'+m+'</bdi>');
+/* ===== model (star4) ===== */
+const ts=0.43e-9,tp=1.8e-12,fd=90e9,Gn=1.4e-12,No=0.5e24,Nth=No+1/(Gn*tp),Eos=Math.sqrt(tp*Nth/ts),J=2*Nth/ts;
+function sim(o){const{K,f,a=3,n=1,sp=0,T=7e-9,dt=0.2e-12,rec=4.096e-9,every=5}=o;const L=[];for(let k=0;k<n;k++)L.push([Eos*Math.pow(10,(K-10*Math.log10(n))/20),2*Math.PI*(f+(k-(n-1)/2)*sp)*1e9]);
+ let E=Eos,ph=0,N=Nth,t=0;const F=(t,E,ph,N)=>{let sc=0,ss=0;for(let i=0;i<L.length;i++){const x=L[i][1]*t-ph;sc+=L[i][0]*Math.cos(x);ss+=L[i][0]*Math.sin(x)}const g=Gn*(N-Nth);return[0.5*g*E+fd*sc,0.5*a*g+fd*ss/E,J-N/ts-Gn*(N-No)*E*E]};
+ const I=[],Nn=[];const steps=Math.round(T/dt),r0=steps-Math.round(rec/dt);
+ for(let i=0;i<steps;i++){const k1=F(t,E,ph,N),k2=F(t+dt/2,E+dt/2*k1[0],ph+dt/2*k1[1],N+dt/2*k1[2]),k3=F(t+dt/2,E+dt/2*k2[0],ph+dt/2*k2[1],N+dt/2*k2[2]),k4=F(t+dt,E+dt*k3[0],ph+dt*k3[1],N+dt*k3[2]);
+  E+=dt/6*(k1[0]+2*k2[0]+2*k3[0]+k4[0]);ph+=dt/6*(k1[1]+2*k2[1]+2*k3[1]+k4[1]);N+=dt/6*(k1[2]+2*k2[2]+2*k3[2]+k4[2]);t+=dt;if(E<1)E=1;if(i>=r0&&(i-r0)%every===0){I.push((E/Eos)**2);Nn.push(N/Nth)}}
+ return{I,N:Nn,ds:dt*every}}
+function classify(x){const m=x.reduce((s,v)=>s+v,0)/x.length,sd=Math.sqrt(x.reduce((s,v)=>s+(v-m)**2,0)/x.length);if(sd/m<0.01)return'lock';const pk=[];for(let i=1;i<x.length-1;i++)if(x[i]>x[i-1]&&x[i]>=x[i+1])pk.push(x[i]);pk.sort((p,q)=>p-q);let c=1;for(let i=1;i<pk.length;i++)if(pk[i]-pk[i-1]>0.02*pk[pk.length-1])c++;return c===1?'P1':c===2?'P2':c<=6?'Pn':'chaos'}
+const CL={lock:['إقفال: خرج ثابت','#4A6FD8'],P1:['تذبذب دوري P1','#7BE495'],P2:['مضاعفة الدورة P2','#F0C35A'],Pn:['تذبذب متعدد الدورات','#FF9F5A'],chaos:['فوضى','#FF4D6D']};
+function fft(re){const n=re.length,im=new Float64Array(n);for(let i=1,j=0;i<n;i++){let b=n>>1;for(;j&b;b>>=1)j^=b;j^=b;if(i<j){[re[i],re[j]]=[re[j],re[i]]}}for(let len=2;len<=n;len<<=1){const a=-2*Math.PI/len;for(let i=0;i<n;i+=len)for(let k=0;k<len/2;k++){const c=Math.cos(a*k),s=Math.sin(a*k),xr=re[i+k+len/2]*c-im[i+k+len/2]*s,xi=re[i+k+len/2]*s+im[i+k+len/2]*c;re[i+k+len/2]=re[i+k]-xr;im[i+k+len/2]=im[i+k]-xi;re[i+k]+=xr;im[i+k]+=xi}}return re.map((r,i)=>Math.hypot(r,im[i]))}
+/* ===== drawing ===== */
+const DPR=()=>Math.min(2,devicePixelRatio||1);
+function prep(cv){const d=DPR(),W=Math.round(cv.clientWidth*d),H=Math.round(cv.clientHeight*d);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}const c=cv.getContext('2d');c.fillStyle='#0B1736';c.fillRect(0,0,W,H);return{c,W,H,d}}
+function axes(c,W,H,d,xl,yl){c.strokeStyle='#2B3E70';c.lineWidth=d;c.strokeRect(34*d,8*d,W-42*d,H-36*d);c.fillStyle='#9FB3E0';c.font=`${11*d}px "IBM Plex Sans Arabic",sans-serif`;c.textAlign='center';c.direction='rtl';c.fillText(xl,W/2+17*d,H-8*d);c.save();c.translate(12*d,H/2);c.rotate(-Math.PI/2);c.fillText(yl,0,0);c.restore()}
+function line(cv,ys,xl,yl,col,xmax){const{c,W,H,d}=prep(cv);axes(c,W,H,d,xl,yl);const x0=34*d,w=W-42*d,y0=8*d,h=H-36*d;let mx=Math.max(...ys)*1.05||1;c.strokeStyle=col;c.lineWidth=1.5*d;c.beginPath();ys.forEach((v,i)=>{const X=x0+w*i/(ys.length-1),Y=y0+h*(1-v/mx);i?c.lineTo(X,Y):c.moveTo(X,Y)});c.stroke();
+ c.fillStyle='#9FB3E0';c.font=`${10*d}px sans-serif`;c.direction='ltr';c.textAlign='left';c.fillText('0',x0+2*d,y0+h+12*d);c.textAlign='right';c.fillText(xmax,x0+w,y0+h+12*d)}
+function portrait(cv,I,N){const{c,W,H,d}=prep(cv);axes(c,W,H,d,'الشدة (نسبة إلى الحرة)','كثافة الحاملات');const x0=34*d,w=W-42*d,y0=8*d,h=H-36*d,ix=Math.max(...I)*1.05,in0=Math.min(...I)*.95,n1=Math.max(...N),n0=Math.min(...N),dn=(n1-n0)||1e-3;
+ c.strokeStyle='rgba(111,214,255,.7)';c.lineWidth=1*d;c.beginPath();I.forEach((v,i)=>{const X=x0+w*(v-in0)/((ix-in0)||1),Y=y0+h*(1-(N[i]-n0+dn*.05)/(dn*1.1));i?c.lineTo(X,Y):c.moveTo(X,Y)});c.stroke();if(ix-in0<0.02*ix){c.fillStyle='#F0C35A';c.beginPath();c.arc(x0+w/2,y0+h/2,5*d,0,7);c.fill()}}
+function spectrum(cv,I,ds){const n=4096,a=new Float64Array(n);const m=I.reduce((s,v)=>s+v,0)/I.length;for(let i=0;i<Math.min(n,I.length);i++)a[i]=(I[i]-m)*(0.5-0.5*Math.cos(2*Math.PI*i/(n-1)));const S=fft(a),df=1/(n*ds)/1e9,kmax=Math.min(n/2,Math.round(40/df));const db=[];for(let k=1;k<kmax;k++)db.push(20*Math.log10(S[k]+1e-9));const top=Math.max(...db),y=db.map(v=>Math.max(0,v-(top-60)));line(cv,y,'التردد (GHz)','القدرة (dB)','#F0C35A','40 GHz')}
+/* ===== controls ===== */
+function controls(root,spec,v,onch){root.innerHTML=spec.map(k=>k.opt?`<div class="seg" role="group" aria-label="${esc(k.l)}"><span class="lb">${esc(k.l)}</span>${k.opt.map(o=>`<button type="button" data-c="${k.id}" data-v="${o[0]}" aria-pressed="${o[0]===v[k.id]}">${esc(o[1])}</button>`).join('')}</div>`:`<label class="rng"><span class="lb">${esc(k.l)}: <output id="o-${root.id}-${k.id}"></output></span><input type="range" data-c="${k.id}" min="${k.min}" max="${k.max}" step="${k.step}" value="${v[k.id]}"></label>`).join('');
+ const out=()=>spec.forEach(k=>{if(!k.opt)root.querySelector(`#o-${root.id}-${k.id}`).textContent=(+v[k.id]).toLocaleString('en-US',{maximumFractionDigits:k.dec||0,minimumFractionDigits:k.dec||0})+' '+(k.u||'')});
+ let tm;root.querySelectorAll('input').forEach(i=>i.oninput=()=>{v[i.dataset.c]=+i.value;out();clearTimeout(tm);tm=setTimeout(onch,60)});
+ root.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{v[b.dataset.c]=+b.dataset.v;root.querySelectorAll(`.seg button[data-c="${b.dataset.c}"]`).forEach(x=>x.setAttribute('aria-pressed',x===b));onch()});out();
+ return{set(k,val){v[k]=val;const i=root.querySelector(`input[data-c="${k}"]`);if(i)i.value=val;out()}}}
+/* lab 1 */
+const v1={K:-12,f:6,a:3};
+function run1(){const r=sim({K:v1.K,f:v1.f,a:v1.a}),cl=classify(r.I);const show=r.I.slice(-2000),Ns=r.N.slice(-2000);line(document.getElementById('p1t'),show,'الزمن','الشدة','#6FD6FF','2 ns');portrait(document.getElementById('p1p'),show,Ns);spectrum(document.getElementById('p1f'),r.I,r.ds);
+ document.getElementById('v1').innerHTML=`<span class="dot" style="background:${CL[cl][1]}"></span> النتيجة: <b>${CL[cl][0]}</b>. ${({lock:'الليزر التابع أُقفل على تردد السيد فخرجه ثابت.',P1:'الشدة تنبض بتردد واحد يظهر قمةً حادة في الطيف.',P2:'تضاعفت الدورة: قمة جديدة في منتصف التردد، وهي خطوة على طريق الفوضى.',Pn:'تذبذب أعقد بعدة ترددات: قريب من حدود الفوضى.',chaos:'الطيف عريض متصل وصورة الطور لا تتكرر: هذه فوضى حتمية.'})[cl]}`}
+const C1=controls(document.getElementById('c1'),[{id:'K',l:'شدة الحقن',min:-30,max:0,step:0.5,u:'dB',dec:1},{id:'f',l:'فرق التردد',min:-20,max:20,step:0.5,u:'GHz',dec:1},{id:'a',l:'معامل هنري α',min:0,max:5,step:0.5,dec:1}],v1,run1);
+/* map */
+const KS=[],FS=[];for(let K=0;K>=-30;K-=1.5)KS.push(K);for(let f=-20;f<=20;f+=1)FS.push(f);let grid=null,job=0;
+function drawMap(){const cv=document.getElementById('map'),{c,W,H,d}=prep(cv);const x0=46*d,y0=8*d,w=W-56*d,h=H-44*d,cw=w/FS.length,ch=h/KS.length;
+ if(grid)grid.forEach((row,j)=>row.forEach((cl,i)=>{if(cl){c.fillStyle=CL[cl][1];c.fillRect(x0+i*cw,y0+j*ch,cw+.5,ch+.5)}}));c.strokeStyle='#2B3E70';c.strokeRect(x0,y0,w,h);
+ c.fillStyle='#9FB3E0';c.font=`${10*d}px sans-serif`;c.direction='ltr';c.textAlign='center';[-20,-10,0,10,20].forEach(f=>c.fillText(f,x0+cw*(f+20.5),y0+h+14*d));c.textAlign='right';[0,-9,-18,-27].forEach(K=>c.fillText(K,x0-4*d,y0+ch*(-K/1.5+.5)+4*d));
+ c.font=`${11*d}px "IBM Plex Sans Arabic",sans-serif`;c.direction='rtl';c.textAlign='center';c.fillText('فرق التردد (GHz)',x0+w/2,H-6*d);c.save();c.translate(12*d,y0+h/2);c.rotate(-Math.PI/2);c.fillText('شدة الحقن (dB)',0,0);c.restore();
+ const kx=FS.indexOf(Math.round(v1.f)),ky=KS.findIndex(K=>Math.abs(K-v1.K)<.76);if(kx>=0&&ky>=0){c.strokeStyle='#fff';c.lineWidth=2*d;c.strokeRect(x0+kx*cw,y0+ky*ch,cw,ch)}
+ cv.onclick=e=>{const r=cv.getBoundingClientRect(),X=(e.clientX-r.left)*d,Y=(e.clientY-r.top)*d,i=Math.floor((X-x0)/cw),j=Math.floor((Y-y0)/ch);if(i<0||j<0||i>=FS.length||j>=KS.length)return;C1.set('K',KS[j]);C1.set('f',FS[i]);run1();drawMap();document.getElementById('s1').scrollIntoView({behavior:'smooth'})}}
+document.getElementById('leg').innerHTML=Object.values(CL).map(([t,c])=>`<span><i style="background:${c}"></i>${t}</span>`).join('');
+document.getElementById('mapgo').onclick=()=>{const my=++job;grid=KS.map(()=>FS.map(()=>null));let idx=0;const tot=KS.length*FS.length,st=document.getElementById('mapst');const a=v1.a;
+ (function step(){if(my!==job)return;const t0=performance.now();while(idx<tot&&performance.now()-t0<30){const j=Math.floor(idx/FS.length),i=idx%FS.length;grid[j][i]=classify(sim({K:KS[j],f:FS[i],a,T:5e-9,rec:2.5e-9}).I);idx++}drawMap();st.innerHTML=idx<tot?`جارٍ الحساب: <bdi dir="ltr">${Math.round(100*idx/tot)}%</bdi> (<bdi dir="ltr">α = ${a}</bdi>)`:`اكتملت ${tot} محاكاة (<bdi dir="ltr">α = ${a}</bdi>). اضغط خلية لتجربتها.`;if(idx<tot)requestAnimationFrame(step)})()};
+/* lab 3 */
+const v3={n:5,sp:2,f:4,K:-10};
+function run3(){const r=sim({K:v3.K,f:v3.f,n:v3.n,sp:v3.sp}),cl=classify(r.I);
+ const cv=document.getElementById('p3c'),{c,W,H,d}=prep(cv);axes(c,W,H,d,'التردد نسبة إلى الليزر التابع (GHz)','الشدة');const x0=34*d,w=W-42*d,y0=8*d,h=H-36*d,X=f=>x0+w*(f+25)/50;c.strokeStyle='#2B3E70';c.setLineDash([4*d,4*d]);c.beginPath();c.moveTo(X(0),y0);c.lineTo(X(0),y0+h);c.stroke();c.setLineDash([]);
+ for(let k=0;k<v3.n;k++){const f=v3.f+(k-(v3.n-1)/2)*v3.sp,hh=h*.85/Math.sqrt(v3.n);c.strokeStyle='#F0C35A';c.lineWidth=3*d;c.beginPath();c.moveTo(X(f),y0+h);c.lineTo(X(f),y0+h-hh);c.stroke()}c.fillStyle='#9FB3E0';c.font=`${10*d}px sans-serif`;c.direction='ltr';c.textAlign='center';[-20,0,20].forEach(f=>c.fillText(f,X(f),y0+h+12*d));
+ line(document.getElementById('p3t'),r.I.slice(-2000),'الزمن','الشدة','#6FD6FF','2 ns');spectrum(document.getElementById('p3f'),r.I,r.ds);
+ document.getElementById('v3').innerHTML=`<span class="dot" style="background:${CL[cl][1]}"></span> النتيجة: <b>${CL[cl][0]}</b>. القدرة الكلية المحقونة ثابتة (${v3.K} dB)، وتتوزع بالتساوي على ${v3.n} ${v3.n===1?'خط':'خطوط'}.`}
+controls(document.getElementById('c3'),[{id:'n',l:'عدد خطوط المشط',opt:[[1,'1'],[3,'3'],[5,'5'],[7,'7']]},{id:'sp',l:'المسافة بين الخطوط',min:0.2,max:8,step:0.2,u:'GHz',dec:1},{id:'f',l:'فرق تردد مركز المشط',min:-20,max:20,step:0.5,u:'GHz',dec:1},{id:'K',l:'شدة الحقن الكلية',min:-30,max:0,step:0.5,u:'dB',dec:1}],v3,run3);
+
+/* ===== generic xy plot ===== */
+function plotXY(cv,S,xl,yl,xr,yr,xt,yt,log){const{c,W,H,d}=prep(cv);axes(c,W,H,d,xl,yl);const x0=34*d,w=W-42*d,y0=8*d,h=H-36*d;
+ const X=x=>x0+w*(x-xr[0])/(xr[1]-xr[0]),Y=y=>y0+h*(1-((log?Math.log10(y):y)-yr[0])/(yr[1]-yr[0]));
+ c.save();c.beginPath();c.rect(x0,y0,w,h);c.clip();
+ S.forEach(s=>{if(s.dot){c.fillStyle=s.col;c.beginPath();c.arc(X(s.x[0]),Y(s.y[0]),4*d,0,7);c.fill();return}c.strokeStyle=s.col;c.lineWidth=(s.lw||1.5)*d;if(s.dash)c.setLineDash([4*d,4*d]);c.beginPath();for(let i=0;i<s.x.length;i++){const px=X(s.x[i]),py=Y(Math.max(s.y[i],log?1e-12:-1e9));i?c.lineTo(px,py):c.moveTo(px,py)}c.stroke();c.setLineDash([])});
+ c.restore();c.fillStyle='#9FB3E0';c.font=`${10*d}px sans-serif`;c.direction='ltr';
+ c.textAlign='left';c.fillText(xt[0],x0+2*d,y0+h+12*d);c.textAlign='right';c.fillText(xt[1],x0+w,y0+h+12*d);
+ if(yt){c.textAlign='left';c.fillText(yt[1],x0+3*d,y0+11*d);c.fillText(yt[0],x0+3*d,y0+h-3*d)}}
+/* lab 4: rate equations (free-running laser, same parameters) */
+const v4={p:2};const Jth=Nth/ts,S0=p=>Math.max(0,(p-1)*Jth)/(Gn*(Nth-No));
+function run4(){const p=v4.p,Jp=p*Jth,dt=0.2e-12,T=5e-9,ev=10;let E=1,N=0;const ti=[],I=[],Nn=[];
+ const F=(E,N)=>[0.5*Gn*(N-Nth)*E,Jp-N/ts-Gn*(N-No)*E*E];
+ for(let i=0;i<T/dt;i++){const k1=F(E,N),k2=F(E+dt/2*k1[0],N+dt/2*k1[1]),k3=F(E+dt/2*k2[0],N+dt/2*k2[1]),k4=F(E+dt*k3[0],N+dt*k3[1]);E+=dt/6*(k1[0]+2*k2[0]+2*k3[0]+k4[0]);N+=dt/6*(k1[1]+2*k2[1]+2*k3[1]+k4[1]);if(E<1)E=1;if(i%ev===0){ti.push(i*dt*1e9);I.push(E*E/(Eos*Eos));Nn.push(N/Nth)}}
+ const Iss=S0(p)/(Eos*Eos),im=Math.max(...I,1e-9);
+ plotXY(document.getElementById('p4t'),[{x:ti,y:I,col:'#6FD6FF'},...(p>1?[{x:[0,5],y:[Iss,Iss],col:'#F0C35A',dash:1,lw:1}]:[])],'الزمن (ns)','الشدة',[0,5],[0,im*1.1],['0','5'],null);
+ const nm=Math.max(...Nn);plotXY(document.getElementById('p4n'),[{x:ti,y:Nn,col:'#7BE495'},{x:[0,5],y:[1,1],col:'#F0C35A',dash:1,lw:1}],'الزمن (ns)','N / Nth',[0,5],[0,Math.max(1.2,nm*1.1)],['0','5'],['0',(Math.max(1.2,nm*1.1)).toFixed(1)]);
+ const px=[],py=[];for(let q=0;q<=4.001;q+=0.05){px.push(q);py.push(S0(q)/(Eos*Eos))}
+ plotXY(document.getElementById('p4l'),[{x:px,y:py,col:'#6FD6FF'},{x:[p],y:[Iss],col:'#FF4D6D',dot:1}],'التيار نسبة إلى العتبة','الشدة',[0,4],[0,py[py.length-1]*1.1],['0','4'],null);
+ let td=null;for(let i=0;i<I.length;i++)if(I[i]>0.5*Iss&&p>1){td=ti[i];break}
+ const pk=[];for(let i=1;i<I.length-1;i++)if(I[i]>I[i-1]&&I[i]>=I[i+1]&&I[i]>Iss*1.02)pk.push(ti[i]);
+ const fm=pk.length>=6?4/(pk[pk.length-1]-pk[pk.length-5]):null,fth=Math.sqrt(Gn*S0(p)/tp)/(2*Math.PI)/1e9;
+ const V=document.getElementById('v4');
+ if(p<=1){V.innerHTML='<span class="dot" style="background:#4A6FD8"></span> التيار <b>تحت العتبة</b>: الحاملات تزداد لكنها لا تبلغ قيمة العتبة، فالكسب أقل من الفقد ولا يحدث فعل ليزري. ارفع التيار فوق 1.';return}
+ V.innerHTML=`<span class="dot" style="background:#7BE495"></span> فوق العتبة بـ <bdi dir="ltr">${p.toFixed(2)}</bdi> مرة: تأخر بدء الإضاءة نحو <b><bdi dir="ltr">${td!==null?td.toFixed(2):'—'} ns</bdi></b>، وتردد تذبذبات الاسترخاء المقيس <b><bdi dir="ltr">${fm?fm.toFixed(1):'—'} GHz</bdi></b> مقابل <bdi dir="ltr">${fth.toFixed(1)} GHz</bdi> من العلاقة التقريبية <bdi dir="ltr" style="white-space:nowrap">f<sub>R</sub> ≈ (1/2π)√(G<sub>N</sub>S<sub>0</sub>/τ<sub>p</sub>)</bdi>. لاحظ أن زيادة التيار تقصّر التأخر وتسرّع التذبذبات، ولهذا يرتبط عرض نطاق تعديل الليزر بتيار تشغيله. وبعد الاستقرار تبقى الحاملات مثبتة عند العتبة مهما زاد التيار، والزيادة كلها تذهب إلى الضوء.`}
+controls(document.getElementById('c4'),[{id:'p',l:'تيار الحقن نسبة إلى العتبة',min:0.5,max:4,step:0.1,dec:1}],v4,run4);
+/* lab 5: Lorenz–Haken laser */
+const v5={r:28};
+function run5(){const r=v5.r,sg=10,b=8/3,dt=0.004,n=10000,ev=4;
+ const F=(x,y,z)=>[sg*(y-x),r*x-y-x*z,x*y-b*z];
+ const st=(u)=>{const k1=F(...u),k2=F(u[0]+dt/2*k1[0],u[1]+dt/2*k1[1],u[2]+dt/2*k1[2]),k3=F(u[0]+dt/2*k2[0],u[1]+dt/2*k2[1],u[2]+dt/2*k2[2]),k4=F(u[0]+dt*k3[0],u[1]+dt*k3[1],u[2]+dt*k3[2]);return u.map((v,i)=>v+dt/6*(k1[i]+2*k2[i]+2*k3[i]+k4[i]))};
+ let A=[1,1,1],B=[1+1e-6,1,1];const t=[],xa=[],xb=[],za=[],dd=[];
+ for(let i=0;i<n;i++){A=st(A);B=st(B);if(i%ev===0){t.push(i*dt);xa.push(A[0]);xb.push(B[0]);za.push(A[2]);dd.push(Math.max(1e-12,Math.hypot(A[0]-B[0],A[1]-B[1],A[2]-B[2])))}}
+ const T=n*dt,xm=Math.max(2,...xa.map(Math.abs))*1.1,zm=Math.max(2,...za)*1.1;
+ plotXY(document.getElementById('p5t'),[{x:t,y:xa,col:'#6FD6FF',lw:1.2},{x:t,y:xb,col:'#FF9F5A',lw:1.2,dash:1}],'الزمن','المجال x',[0,T],[-xm,xm],['0',String(T)],null);
+ const h=Math.floor(xa.length/5);plotXY(document.getElementById('p5a'),[{x:xa.slice(h),y:za.slice(h),col:'rgba(111,214,255,.75)',lw:1}],'المجال x','الانقلاب z',[-xm,xm],[0,zm],[(-xm).toFixed(0),xm.toFixed(0)],null);
+ plotXY(document.getElementById('p5d'),[{x:t,y:dd,col:'#FF4D6D'}],'الزمن','|Δ|',[0,T],[-12,2],['0',String(T)],['10⁻¹²','10²'],true);
+ const rH=sg*(sg+b+3)/(sg-b-1),tail=xa.slice(-Math.floor(xa.length/4)),m=tail.reduce((s,v)=>s+v,0)/tail.length,sd=Math.sqrt(tail.reduce((s,v)=>s+(v-m)**2,0)/tail.length),fin=dd[dd.length-1];
+ let k,txt;if(r<1){k=['#4A6FD8','لا ليزر'];txt='الضخ تحت العتبة (r < 1): المجال يخمد إلى الصفر.'}
+ else if(sd<0.05){k=['#7BE495','ليزر مستقر'];txt=`المجال يستقر عند قيمة ثابتة ${r>1?'(الموجبة أو السالبة حسب البداية)':''}، والمساران يلتقيان فيتلاشى الفرق بينهما.`+(r>13.9&&r<rH?' قد ترى قبل الاستقرار فترة اضطراب مؤقتة.':'')}
+ else if(r<rH){k=['#FF4D6D','فوضى'];txt=`مع أن الضخ أقل قليلًا من عتبة عدم الاستقرار الثانية <bdi dir="ltr">r ≈ ${rH.toFixed(1)}</bdi>، فهذه منطقة ضيقة (<bdi dir="ltr">24.06 &lt; r &lt; 24.74</bdi>) يتعايش فيها الليزر المستقر والفوضى، ونقطة البداية هي التي تحدد أيهما يظهر. وهنا ظهرت الفوضى، والمساران يتباعدان.`}
+ else{k=['#FF4D6D','فوضى'];txt=`الضخ فوق عتبة عدم الاستقرار الثانية <bdi dir="ltr">r ≈ ${rH.toFixed(1)}</bdi>: المجال يقفز بين الجناحين بلا انتظام، والفرق الابتدائي <bdi dir="ltr">10⁻⁶</bdi> ينمو أُسّيًا (خطًا مستقيمًا صاعدًا على المقياس اللوغاريتمي) حتى يصير المساران مختلفين تمامًا.`}
+ document.getElementById('v5').innerHTML=`<span class="dot" style="background:${k[0]}"></span> النتيجة: <b>${k[1]}</b>. ${txt}`}
+controls(document.getElementById('c5'),[{id:'r',l:'الضخ r',min:0.5,max:40,step:0.5,dec:1}],v5,run5);
+/* papers */
+const P=[
+['2026','Multi-Parameter Control of Chaos in Cascaded Comb-Injected Semiconductor Lasers for Deep Photonic Reservoir Computing','Optics and Spectroscopy (مقبول للنشر)'],
+['2026','Attractor Selection and Bifurcation Control in Frequency-Comb-Cascaded Injected Semiconductor Lasers via Structured Phase Modulation','Opto-Electronics Review (مقبول للنشر)'],
+['2026','Finite-time dynamical complexity mapping of frequency-comb-injected semiconductor lasers under different comb-spacing patterns','Int. J. Modern Physics B, 2650246','https://doi.org/10.1142/S0217979226502462'],
+['2026','Spectral control of chaos in semiconductor lasers via dual frequency comb injection','Physica Scripta 101, 265102'],
+['2026','Effects of optical injected comb in semiconductor lasers','Physica Scripta 101(13), 135104'],
+['2025','Effect of optical comb profile in optically injected semiconductor lasers','J. Optoelectronics and Advanced Materials 27(7-8), 283-296'],
+['2025','Chaos Suppression in Optically Injected Semiconductor Lasers Through an Unequally Spaced Optical Frequency Comb','Photonics 12(4), 357'],
+['2025','Frequency Comb Effect on Chaos in Semiconductor Lasers, a Bifurcation Study','International Journal of Optics 2025, 1560108'],
+['2025','Carrier density dynamics and frequency shift in optically injected VCSELs','Optics Communications 574, 131227'],
+['2024','Dual Optical Injection in Semiconductor Lasers with Zero Henry Factor','International Journal of Optics 2024, 6658471'],
+['2024','Frequency pushing and pulling in semiconductor lasers subject to optical frequency comb injection','Results in Engineering 23, 102812'],
+['2023','Dynamics of optically injected semiconductor lasers with zero linewidth enhancement factor','J. Taibah University for Science 17(1), 2163607'],
+['2022','Dynamics of the Frequency Shifts in Semiconductor Lasers under the Injection of a Frequency Comb','Photonics 9, 886'],
+['2022','Frequency Pulling and the Linewidth Enhancement Factor in Optically Injected Semiconductor Laser','Photonics 9(11), 866'],
+['2022','Carrier density variation and linewidth enhancement factor in optically injection locked semiconductor lasers','Laser Physics 32(9), 095401'],
+['2021','3D injection-locking maps of semiconductor laser under multiple optical injections','Journal of Optics (India) 50, 629-636'],
+['2021','Effect of linewidth enhancement factor (LEF) on routes to chaos in optically injected semiconductor lasers','Optica Applicata 51(4), 621-632'],
+['2014','Sensitivity of routes to chaos in optically injected semiconductor lasers','J. Nonlinear Optical Physics & Materials 23(03), 1450036'],
+['2014','Effect of linewidth enhancement factor on the stability map of optically injected distributed feedback laser','Optical Review 21(3), 261-264'],
+['2010','Distributed feedback (DFB) laser under strong optical injection','Optics Communications 283(4), 579-582'],
+['2008','Electron density dynamics in semiconductor lasers under relatively strong dual optical injection','Optics Communications 281(17), 4488-4492'],
+['2007','Tailoring enhanced chaos in optically injected semiconductor lasers','Optics Communications 269, 166-173'],
+['2006','Secondary locking regions in laser diode subject to optical injection from two lasers','Electronics Letters 42, 759'],
+['2006','Correlation of Electron Density Changes With Optical Frequency Shifts in Optically Injected Semiconductor Lasers','IEEE J. Quantum Electronics 42(6), 570-580']];
+document.getElementById('plist').innerHTML='<ol class="pl">'+P.map(p=>{const acc=p[2].includes('مقبول');const u=p[3]||'https://scholar.google.com/scholar?q='+encodeURIComponent('"'+p[1]+'"');return `<li>${acc?`<div class="pp"><span class="yr">${p[0]}</span><span class="ti" dir="ltr">${esc(p[1])}</span><span class="jr">${fx(p[2])}</span></div>`:`<a class="pp" href="${esc(u)}" target="_blank" rel="noopener"><span class="yr">${p[0]}</span><span class="ti" dir="ltr">${esc(p[1])}</span><span class="jr" dir="ltr">${esc(p[2])}${p[3]?' · DOI':''}</span></a>`}</li>`}).join('')+'</ol>';
+/* start */
+let started=false;const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&!started){started=true;run1();run3();run4();run5();drawMap()}})});io.observe(document.getElementById('s1'));
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(started){run1();run3();run4();run5();drawMap()}},200)});
+}
+</script>
+</body>
+</html>

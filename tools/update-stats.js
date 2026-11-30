@@ -36,6 +36,8 @@ const S = {
   learnPre: LT.pre,
   learnPoe: LT.poe,
   learnPost: LT.post,
+  inquiry: arr(P('inquiry.html'), 'ACTS').length,
+  mis: arr(P('inquiry.html'), 'MIS').length,
   updated: new Date().toISOString().slice(0, 10)
 };
 for (const [k, v] of Object.entries(S)) if (k !== 'updated' && !(Number.isInteger(v) && v > 0)) throw new Error('عدّ غير صحيح: ' + k + ' = ' + v);

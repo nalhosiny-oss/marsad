@@ -84,7 +84,7 @@ a.door:hover{border-color:var(--gold);transform:translateY(-2px)}
 .trip li a{text-decoration:none;color:var(--soft)}
 .trip li a:hover{color:var(--gold2)}
 .trip .q{margin:14px 0 0;color:var(--gold2);font-size:15px;border-top:1px solid var(--line);padding-top:12px}
-.stats{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:16px;border:1px solid var(--line);border-radius:18px;padding:20px;text-align:center}
+.stats{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:16px;border:1px solid var(--line);border-radius:18px;padding:20px;text-align:center}
 .stats b{display:block;font-family:'Reem Kufi',sans-serif;font-size:clamp(26px,3.3vw,40px);color:var(--gold)}
 .stats span{font-size:14px;line-height:1.35;display:block}
 .stats span{color:var(--soft)}
@@ -125,7 +125,7 @@ header.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}he
 }
 @media (max-width:420px){.brand span span{display:none}}
 .statband{padding:0 0 8px;margin-top:-8px}
-@media(max-width:640px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:640px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -167,7 +167,7 @@ header.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}he
 </a>
 <nav aria-label="أقسام المرصد" class="mnav" id="mnav">
 <a href="index.html" aria-current="page">الرئيسية</a>
-<div class="dd"><button type="button" aria-expanded="false" aria-controls="dd-learn">تعلّم</button><div class="ddm" id="dd-learn"><a href="sec3.html">الثالث الثانوي<small>دروس فيزياء 3 بمعاملها</small></a><a href="index.html#courses">المعامل الجامعية<small><span data-stat="courses">32</span> مقررًا نظريًا</small></a><a href="index.html#practical">المعامل العملية<small><span data-stat="practical">48</span> تجربة</small></a><a href="trips.html">الرحلات العلمية<small><span data-stat="trips">15</span> رحلة بين المقررات</small></a><a href="sky.html">سماء المفاهيم<small>خريطة المفاهيم وروابطها</small></a><a href="learn.html">تعلّم بالتجربة<small>قبل المعمل، وتوقّع ثم جرّب، وبعده</small></a></div></div>
+<div class="dd"><button type="button" aria-expanded="false" aria-controls="dd-learn">تعلّم</button><div class="ddm" id="dd-learn"><a href="sec3.html">الثالث الثانوي<small>دروس فيزياء 3 بمعاملها</small></a><a href="index.html#courses">المعامل الجامعية<small><span data-stat="courses">32</span> مقررًا نظريًا</small></a><a href="index.html#practical">المعامل العملية<small><span data-stat="practical">48</span> تجربة</small></a><a href="trips.html">الرحلات العلمية<small><span data-stat="trips">15</span> رحلة بين المقررات</small></a><a href="sky.html">سماء المفاهيم<small>خريطة المفاهيم وروابطها</small></a><a href="learn.html">تعلّم بالتجربة<small>قبل المعمل، وتوقّع ثم جرّب، وبعده</small></a><a href="inquiry.html">المختبر الاستقصائي<small>توقّع، جرّب، تحقّق، فسّر، انقل</small></a></div></div>
 <div class="dd"><button type="button" aria-expanded="false" aria-controls="dd-explore">استكشف</button><div class="ddm" id="dd-explore"><a href="public.html">الفيزياء للجميع<small>أسئلة «ليش؟» بمحاكيات</small></a><a href="phone.html">معمل الجوال<small>جوالك جهاز قياس</small></a><a href="challenge.html">تحدي الأسبوع<small>لغز جديد كل أحد</small></a><a href="heritage.html">ابن الهيثم ورفاقه<small>محطات من تراثنا العلمي</small></a><a href="ksa.html">فيزياء من المملكة<small>ظواهر من بيئتنا</small></a></div></div>
 <div class="dd"><button type="button" aria-expanded="false" aria-controls="dd-afaq">آفاق</button><div class="ddm" id="dd-afaq"><a href="nobel.html">منصة نوبل<small>فائزو نوبل في الفيزياء</small></a><a href="huna.html">هنا وقف العلم<small>ألغاز تنتظر الإثبات</small></a><a href="news.html">أخبار الفيزياء<small>أحدث الاكتشافات كل شهر</small></a></div></div><a href="teacher.html">ركن المعلم</a>
 <a href="research.html" title="من المعمل إلى البحث">البحث</a>
@@ -214,7 +214,7 @@ header.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}he
 <a class="door" href="#practical"><h3>المعمل العملي</h3><p><span data-stat="practical">48</span> تجربة بفيديو تجهيز وأسئلة تحضير ومحاكاة وتحقق ذاتي من قراءاتك.</p></a>
 <a class="door" href="sec3.html"><h3>طالب الثانوي</h3><p>دروس فيزياء الثالث الثانوي: توقّع، ومعمل تقيس فيه بنفسك، وأسئلة بنمط التحصيلي بتلميحات وحلول.</p></a>
 <a class="door" href="teacher.html"><h3>ركن المعلم</h3><p>وضع العرض في القاعة لكل المعامل، وحزم دروس الثالث الثانوي للطباعة، ودليل التدريس بالمحاكي.</p></a>
-<a class="door" href="public.html"><h3>الفيزياء للجميع</h3><p><span data-stat="why">34</span> سؤال «ليش..؟» من حياتنا اليومية، لكل سؤال تجربة قصيرة بلا معادلات، وتجربة جديدة كل يوم.</p></a><a class="door" href="learn.html"><h3>تعلّم بالتجربة</h3><p>في <span data-stat="learnCh">195</span> فصلًا جامعيًا مسار من ثلاث مراحل: اختبار قبل المعمل، ثم توقّع ثم جرّب، ثم مناقشة بعده.</p></a><a class="door" href="phone.html"><h3>معمل الجوال</h3><p><span data-stat="phone">20</span> تجربة تجعل جوالك جهاز قياس: البندول، والاحتكاك، وحفظ الزخم الزاوي، وفيزياء المشي، والوتر المهتز، وأثر دوبلر.</p></a>
+<a class="door" href="public.html"><h3>الفيزياء للجميع</h3><p><span data-stat="why">34</span> سؤال «ليش..؟» من حياتنا اليومية، لكل سؤال تجربة قصيرة بلا معادلات، وتجربة جديدة كل يوم.</p></a><a class="door" href="inquiry.html"><h3>المختبر الاستقصائي</h3><p><span data-stat="inquiry">5</span> أنشطة تبدأ بسؤال من الحياة: توقّع، وجرّب، وتحقّق بقياسك، وفسّر، وانقل المعرفة، مع «المعمل الحقيقي» و«تحدي الخبير».</p></a><a class="door" href="learn.html"><h3>تعلّم بالتجربة</h3><p>في <span data-stat="learnCh">195</span> فصلًا جامعيًا مسار من ثلاث مراحل: اختبار قبل المعمل، ثم توقّع ثم جرّب، ثم مناقشة بعده.</p></a><a class="door" href="phone.html"><h3>معمل الجوال</h3><p><span data-stat="phone">20</span> تجربة تجعل جوالك جهاز قياس: البندول، والاحتكاك، وحفظ الزخم الزاوي، وفيزياء المشي، والوتر المهتز، وأثر دوبلر.</p></a>
 <a class="door" href="challenge.html"><h3>تحدي الأسبوع</h3><p>لغز فيزيائي جديد كل يوم أحد: اختر إجابتك، وتحقق منها في المعمل، وارجع الأحد القادم لترى الحل.</p></a>
 <a class="door" href="heritage.html"><h3>ابن الهيثم ورفاقه</h3><p>عشر محطات من تراث العلماء المسلمين، من غرفة ابن الهيثم المظلمة إلى سفّود تقي الدين البخاري، ولكل محطة محاكٍ.</p></a>
 <a class="door" href="ksa.html"><h3>فيزياء من المملكة</h3><p>عشر ظواهر من بيئتنا: سراب الطريق، ونسيم جدة، والألواح الشمسية، وبرودة الطائف، والزير، وتحلية المياه، وقطار الحرمين وغيرها.</p></a>
@@ -302,7 +302,7 @@ document.getElementById('tlist').innerHTML=TL.map(t=>`<a class="trip" href="trip
 
 // stats
 const nCourses=C.length;
-const ST=window.MARSAD_STATS||{};const stv=(k,d)=>ST[k]!=null?ST[k]:d;document.getElementById('stats').innerHTML=[[stv('labs',L.length+P.length),'معملًا تفاعليًا'],[stv('courses',nCourses),'مقررًا'],[stv('practical',P.length),'تجربة عملية'],[stv('sec3',41),'درسًا للثالث الثانوي'],[stv('why',34),'سؤال «ليش..؟»'],[stv('trips',15),'رحلة علمية'],[stv('phone',10),'تجارب بجوالك'],[stv('stations',20),'محطة من تراثنا وبيئتنا'],[stv('puzzles',52),'لغزًا أسبوعيًا'],[stv('nobel',5),'جوائز نوبل مشروحة'],[stv('mysteries',7),'ألغاز تنتظر الإثبات'],[stv('news',10),'خبرًا علميًا'],[stv('learnPoe',604),'موقفًا: توقّع ثم جرّب'],[stv('learnPre',904),'سؤالًا قبل المعمل']].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+const ST=window.MARSAD_STATS||{};const stv=(k,d)=>ST[k]!=null?ST[k]:d;document.getElementById('stats').innerHTML=[[stv('labs',L.length+P.length),'معملًا تفاعليًا'],[stv('courses',nCourses),'مقررًا'],[stv('practical',P.length),'تجربة عملية'],[stv('sec3',41),'درسًا للثالث الثانوي'],[stv('why',34),'سؤال «ليش..؟»'],[stv('trips',15),'رحلة علمية'],[stv('phone',10),'تجارب بجوالك'],[stv('stations',20),'محطة من تراثنا وبيئتنا'],[stv('puzzles',52),'لغزًا أسبوعيًا'],[stv('nobel',5),'جوائز نوبل مشروحة'],[stv('mysteries',7),'ألغاز تنتظر الإثبات'],[stv('news',10),'خبرًا علميًا'],[stv('learnPoe',604),'موقفًا: توقّع ثم جرّب'],[stv('learnPre',904),'سؤالًا قبل المعمل'],[stv('inquiry',5),'أنشطة استقصائية'],[stv('mis',13),'خطأً مفاهيميًا نعالجه']].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
 
 // search
 const ALL=L.map(l=>({t:l.t,c:l.c,u:l.u,x:l.x})).concat(P.map(p=>({t:p.t,c:p.c,u:p.u,x:''})));

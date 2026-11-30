@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المختبر الاستقصائي · مرصد الفيزياء</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: هادئ وفخم، مرصد ليلي
+   IDEA: لوحة مرصد فلكي: قبة ذهبية تطل على سماء المفاهيم
+   PICTURE: الشعار الذهبي (قبة فوق مدارات ذرة) في قلب الواجهة
+   COLOUR and TYPE: كحلي ليلي، ذهبي معدني، أزرق سماوي خافت؛ Reem Kufi للعناوين وIBM Plex Sans Arabic للنص
+   LAYOUT: رأس ثابت، واجهة بشعار وبحث، أبواب، مقررات بتبويبات، رحلات، تذييل */
+:root{color-scheme:dark;--bg:#0A1430;--bg2:#0F1B3C;--card:#111E42;--line:#22356A;--ink:#E8ECF6;--soft:#B5C2E2;--mute:#8FA0C8;--gold:#F0C35A;--gold2:#FFE7A3}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 'IBM Plex Sans Arabic',system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1560px;margin:0 auto;padding:0 max(3vw,16px)}
+h1,h2,h3{font-family:'Reem Kufi',sans-serif;line-height:1.2;margin:0;text-wrap:balance}
+header{position:sticky;top:0;z-index:10;background:rgba(10,20,48,.92);backdrop-filter:blur(8px);border-bottom:1px solid #16264f}
+.hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding-block:10px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand svg{width:54px;height:51px;flex:none}
+.brand b{display:block;font-family:'Reem Kufi',sans-serif;font-size:24px;line-height:1.2}
+.brand span{display:block;font-size:13px;color:var(--gold)}
+nav{display:flex;flex-wrap:wrap;gap:2px}
+nav a{text-decoration:none;padding:10px 12px;border-radius:10px;font-size:15px;min-height:44px;display:flex;align-items:center}
+nav a:hover,nav a:focus-visible{background:#16264f}
+.hero{position:relative;overflow:hidden;padding-block:clamp(36px,6vw,84px)}
+.stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.8}
+.hgrid{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,56px);align-items:center}
+.eyebrow{color:var(--gold);font-weight:600;margin:0 0 12px}
+.hero h1{font-size:clamp(40px,6vw,66px);font-weight:700}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--soft);max-width:34em;margin:18px 0 24px}
+.logoBig{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.logoBig svg{width:min(100%,380px);height:auto;filter:drop-shadow(0 18px 40px rgba(240,195,90,.18))}
+.logoBig b{font-family:'Reem Kufi',sans-serif;font-size:clamp(30px,3.4vw,42px)}
+.author{margin-top:6px;font-size:17px;font-weight:600;color:var(--ink);line-height:1.6}.author span{font-size:14px;font-weight:400;color:var(--soft)}
+.logoBig small{color:var(--mute);letter-spacing:.06em;font-size:13px}
+.search{position:relative;max-width:600px}
+.sbox{display:flex;gap:8px;background:#13224A;border:1px solid #2B3E70;border-radius:14px;padding:6px}
+.sbox:focus-within{border-color:var(--gold)}
+.sbox input{flex:1;background:transparent;border:0;color:var(--ink);font:inherit;font-size:16px;padding:10px 12px;outline:0}
+.sbox button,.btn{background:var(--gold);color:#0A1430;border:0;border-radius:10px;font:inherit;font-weight:600;padding:0 20px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.res{margin-top:10px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;max-height:380px;overflow:auto;display:none}
+.res.on{display:block}
+.res a{display:block;padding:10px 14px;text-decoration:none;border-bottom:1px solid #18295a}
+.res a:hover,.res a:focus-visible{background:#16264f}
+.res small{display:block;color:var(--mute);font-size:13px}
+.res mark{background:none;color:var(--gold2);font-weight:600}
+.res p{margin:0;padding:12px 14px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips button{background:transparent;border:1px solid var(--line);color:var(--soft);border-radius:999px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer;min-height:36px}
+.chips button:hover{border-color:var(--gold);color:var(--gold)}
+.band{padding-block:clamp(32px,5vw,64px)}
+.band h2{font-size:clamp(28px,3vw,38px);margin-bottom:8px}
+.sub{color:var(--soft);margin:0 0 24px}
+.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px}
+.door{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;text-decoration:none;display:flex;flex-direction:column;gap:8px;transition:border-color .2s,transform .2s}
+a.door:hover{border-color:var(--gold);transform:translateY(-2px)}
+.door h3{font-size:22px}
+.door p{margin:0;color:var(--soft);font-size:15px}
+.soon{align-self:flex-start;font-size:12px;color:#0A1430;background:#9FB3E0;border-radius:999px;padding:2px 10px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.tabs button{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:8px 18px;font:inherit;font-weight:600;cursor:pointer;min-height:44px}
+.tabs button[aria-selected=true]{background:var(--gold);color:#0A1430;border-color:var(--gold)}
+.lvl{font-family:'Reem Kufi',sans-serif;color:var(--gold);font-size:18px;margin:18px 0 10px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
+.course{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.course b{font-size:17px}
+.course small{color:var(--mute);font-size:13px}
+.course .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.course .row a{font-size:14px;text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:6px 12px;min-height:36px;display:inline-flex;align-items:center}
+.course .row a:hover{border-color:var(--gold);color:var(--gold)}
+.course .row a.th{background:#16264f}
+.trips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.trip{background:var(--bg2);border-top:3px solid var(--gold);border-radius:6px 6px 18px 18px;padding:22px}
+.trip h3{font-size:22px;margin-bottom:12px}
+.trip ol{margin:0;padding:0;list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:6px}
+.trip li{counter-increment:s;display:flex;gap:10px;align-items:baseline}
+.trip li::before{content:counter(s);flex:none;width:24px;height:24px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);font-size:13px;display:grid;place-items:center}
+.trip li a{text-decoration:none;color:var(--soft)}
+.trip li a:hover{color:var(--gold2)}
+.trip .q{margin:14px 0 0;color:var(--gold2);font-size:15px;border-top:1px solid var(--line);padding-top:12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px;border:1px solid var(--line);border-radius:18px;padding:24px;text-align:center}
+.stats b{display:block;font-family:'Reem Kufi',sans-serif;font-size:clamp(30px,4vw,42px);color:var(--gold)}
+.stats span{color:var(--soft)}
+footer{border-top:1px solid #1E2E5C;padding:28px 0;color:var(--mute);font-size:14px;text-align:center}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media(max-width:760px){.hgrid{grid-template-columns:1fr}.logoBig{order:-1}.logoBig svg{width:min(70%,260px)}nav{width:100%;overflow-x:auto;flex-wrap:nowrap}nav a{flex:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}a.door{transition:none}}
+/*NAV2*/
+html{scroll-padding-top:84px}
+.hd{flex-wrap:nowrap}
+nav.mnav{display:flex;align-items:center;gap:2px;width:auto;overflow:visible;flex-wrap:nowrap}
+nav.mnav>a,.dd>button{text-decoration:none;padding:10px 12px;border-radius:10px;font:inherit;font-size:15px;min-height:44px;display:flex;align-items:center;gap:6px;background:none;border:0;color:var(--ink);cursor:pointer;white-space:nowrap}
+nav.mnav>a:hover,nav.mnav>a:focus-visible,.dd>button:hover,.dd>button:focus-visible,.dd.open>button{background:#16264f}
+nav.mnav a[aria-current=page],.dd.cur>button{color:var(--gold)}
+.dd{position:relative}
+.dd>button::after{content:'';width:6px;height:6px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.dd.open>button::after{transform:translateY(2px) rotate(225deg)}
+.ddm{position:absolute;top:calc(100% + 6px);inset-inline-start:0;min-width:270px;background:#0F1B3C;border:1px solid #22356A;border-radius:14px;padding:8px;box-shadow:0 18px 40px rgba(0,0,0,.5);display:none;gap:2px;z-index:40}
+.dd.open .ddm{display:grid}
+.ddm a{display:block;padding:9px 12px;border-radius:10px;text-decoration:none;color:var(--ink);font-size:15px}
+.ddm a small{display:block;color:var(--mute);font-size:12.5px;margin-top:1px}
+.ddm a:hover,.ddm a:focus-visible{background:#16264f}
+.ddm a[aria-current=page]{color:var(--gold);background:#13224A}
+.burger{display:none;flex-direction:column;justify-content:center;gap:5px;width:46px;height:46px;border-radius:12px;background:#13224A;border:1px solid #2B3E70;cursor:pointer;padding:0 12px;flex:none}
+.burger span{display:block;height:2px;background:var(--ink);border-radius:2px;transition:transform .2s,opacity .2s}
+header.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}header.open .burger span:nth-child(2){opacity:0}header.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media (max-width:900px){
+ html{scroll-padding-top:76px}
+ .hd{padding-block:8px}
+ .brand svg{width:40px;height:38px}.brand b{font-size:20px}.brand span span{font-size:11.5px}
+ .burger{display:flex}
+ nav.mnav{display:none}
+ header.open nav.mnav{display:flex;flex-direction:column;align-items:stretch;position:absolute;top:100%;inset-inline:0;background:#0A1430;border-bottom:1px solid #16264f;max-height:calc(100vh - 70px);overflow-y:auto;padding:10px 16px 22px;gap:2px;box-shadow:0 20px 40px rgba(0,0,0,.5)}
+ header.open .dd>button{pointer-events:none;color:var(--gold2);font-size:13px;min-height:30px;padding:12px 12px 2px}
+ header.open .dd>button::after{display:none}
+ header.open .ddm{display:grid;position:static;min-width:0;box-shadow:none;border:0;background:none;padding:0}
+ header.open nav.mnav>a{font-size:16px}
+}
+@media (max-width:420px){.brand span span{display:none}}
+.pw{max-width:980px;padding-bottom:40px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.toc a{background:#13224A;border:1px solid #2B3E70;border-radius:999px;padding:6px 14px;text-decoration:none;font-size:14px}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,26px);margin:18px 0}
+.ex h2{margin-top:4px}
+.who{margin:0;color:var(--gold);font-size:14px}
+.lab{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:12px}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 18px;margin-bottom:12px}
+.lb{display:block;color:var(--soft);font-size:14px;margin-bottom:4px}.lb b{color:var(--gold2)}
+.sl input{width:100%;accent-color:#F0C35A;min-height:32px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg .lb{width:100%}
+.seg button{flex:1 1 auto;background:#13224A;border:1px solid #2B3E70;color:var(--ink);border-radius:10px;font:inherit;font-size:14px;padding:6px 10px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{border-color:var(--gold);color:var(--gold);font-weight:600}
+canvas.big{width:100%;height:300px;display:block;border-radius:12px}
+canvas.small{width:100%;height:220px;display:block;border-radius:12px;margin-top:10px}
+.out{color:var(--soft);line-height:1.9;margin:12px 0 0}.out b{color:var(--gold2)}
+.ex .crumb a{color:var(--gold)}
+@media(max-width:560px){canvas.big{height:260px}}
+
+.pw h1{font-size:clamp(32px,4.4vw,48px);margin:6px 0 4px}
+.intro{color:var(--soft);font-size:17px;max-width:48em}
+.crumb{color:var(--mute);font-size:14px;margin:12px 0 6px}.crumb a{color:var(--gold);text-decoration:none}
+.acts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:16px 0}
+.act{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-height:96px}
+.act small{color:var(--mute);font-size:13px}.act small b{color:#8FE3B5;font-weight:600}
+.act span{font-weight:600;line-height:1.45}
+.act.on{border-color:var(--gold);background:linear-gradient(180deg,#1B2C5C,var(--card))}
+@media(max-width:1000px){.acts{grid-template-columns:repeat(2,minmax(0,1fr))}.act:last-child{grid-column:1/-1}}
+@media(max-width:520px){.acts{grid-template-columns:1fr}}
+.ws{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:clamp(12px,2vw,20px);scroll-margin-top:80px}
+.wsh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px 20px;margin-bottom:12px}
+.wsh h2{margin:0;font-size:clamp(22px,2.6vw,28px)}
+.life{color:var(--gold2);margin:4px 0 0;font-size:17px}
+.wsc{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.modes{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.modes button{font:inherit;font-size:14px;background:transparent;color:var(--soft);border:0;padding:8px 14px;min-height:42px;cursor:pointer}
+.modes button+button{border-inline-start:1px solid var(--line)}
+.modes button[aria-selected=true]{background:var(--gold);color:#0A1430;font-weight:600}
+.swt{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:15px;min-height:42px}
+.swt input{position:absolute;opacity:0;width:1px;height:1px}
+.knob{width:42px;height:24px;border-radius:12px;background:#2B3E70;position:relative;transition:background .2s}
+.knob::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:18px;height:18px;border-radius:50%;background:#B5C2E2;transition:transform .2s}
+.swt input:checked+.knob{background:#B8862B}.swt input:checked+.knob::after{transform:translateX(-18px);background:#FFE7A6}
+.swt input:focus-visible+.knob{outline:2px solid var(--gold);outline-offset:2px}
+.wsg{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:900px){.wsg{grid-template-columns:1fr}}
+.cv{width:100%;height:clamp(260px,34vw,380px);display:block;border-radius:12px;border:1px solid #22356A;background:#0B1736;cursor:crosshair}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tb,.tools button{font:inherit;font-size:14px;border:1px solid var(--line);background:#13224A;color:var(--ink);border-radius:10px;padding:6px 12px;min-height:40px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px 16px;margin-top:10px}
+.sl .lb,.seg .lb{display:block;font-size:14px;color:var(--soft);margin-bottom:2px}.sl b{color:var(--gold2)}
+.sl input{width:100%;accent-color:var(--gold);min-height:28px}
+.seg{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.seg .lb{width:100%}
+.seg button{font:inherit;font-size:13.5px;border:1px solid var(--line);background:transparent;color:var(--soft);border-radius:999px;padding:5px 12px;min-height:36px;cursor:pointer}
+.seg button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+.seg .hid{color:var(--gold2);font-size:14px}
+.reads{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:8px;margin:12px 0 0}
+.reads div{background:#13224A;border-radius:10px;padding:8px 12px}.reads dt{color:var(--mute);font-size:13px}.reads dd{margin:2px 0 0;font-size:16px;font-weight:600}
+.realn{background:#2A2210;border:1px solid #6B5320;border-radius:12px;padding:10px 14px;margin-top:10px;font-size:14px;color:#F1DDB0}.realn ul{margin:6px 0 0;padding-inline-start:20px}
+.rech{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+.btn{font:inherit;font-size:15px;font-weight:600;border:0;background:var(--gold);color:#0A1430;border-radius:10px;padding:8px 16px;min-height:42px;cursor:pointer}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.scroll{overflow-x:auto}.rt{border-collapse:collapse;margin-top:8px;font-size:14px;min-width:260px}.rt th,.rt td{border-bottom:1px solid var(--line);padding:4px 12px;text-align:center}
+.rp{width:100%;height:200px;display:block;margin-top:8px;border-radius:10px;background:#0B1736}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.panel h3{margin:10px 0 6px;font-size:19px;color:var(--gold2)}
+.stps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.stp{font:inherit;font-size:12.5px;display:flex;flex-direction:column;align-items:center;gap:3px;background:transparent;border:0;color:var(--mute);cursor:pointer;padding:4px 0}
+.stp span{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1px solid #2B3E70;font-weight:700}
+.stp.done span{background:#123A2A;border-color:#2E7A55;color:#8FE3B5}.stp.cur span{background:var(--gold);color:#0A1430;border-color:var(--gold)}.stp.cur{color:var(--ink)}
+.stp:disabled{cursor:default;opacity:.55}
+.qq{font-weight:600;font-size:17px}
+.opts{display:grid;gap:8px;margin:8px 0}
+.opts button{font:inherit;text-align:start;background:#13224A;border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer}
+.opts button[aria-pressed=true]{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.opts button.ok{border-color:#2E7A55;background:#123A2A;color:#BFF2D3}.opts button.no{border-color:#8A3A2E;background:#3A1A16;color:#F3C2B6}
+.opts button:disabled{cursor:default}
+.panel textarea{width:100%;font:inherit;font-size:16px;background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:4px 0 8px}
+.panel .lb{display:block;color:var(--soft);font-size:14px;margin-top:6px}
+.ans{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}.ans label{width:100%;color:var(--soft);font-size:14px}
+.inu{display:inline-flex;align-items:center;gap:6px;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:0 10px}
+.inu input{font:inherit;font-size:16px;width:7.5em;background:transparent;border:0;color:var(--ink);padding:8px 0;direction:ltr;text-align:left}
+.inu input:focus{outline:none}.inu:focus-within{border-color:var(--gold)}
+.fb{border-radius:10px;padding:0;margin:8px 0}.fb.ok,.fb.no,.fb.mid{padding:8px 12px}
+.fb.ok{background:#123A2A;color:#BFF2D3}.fb.no{background:#3A1A16;color:#F3C2B6}.fb.mid{background:#2A2210;color:#F1DDB0}
+.ex2{background:#13224A;border-radius:12px;padding:10px 14px}.ex2 b{color:var(--gold2)}
+.mis{border:1px dashed #8A6424;border-radius:12px;padding:10px 14px;margin:8px 0;background:#1E1A10}.mis b{color:#F7C873}.mis p{margin:4px 0}.mis span{color:var(--mute)}
+.fin{border-top:1px solid var(--line);margin-top:10px;padding-top:8px}
+.row2{display:flex;flex-wrap:wrap;gap:8px}
+.fl li{margin:6px 0}
+.sub{color:var(--mute);font-size:14px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.bkg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.bk{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.bk h3{margin:0 0 6px;font-size:17px;color:var(--gold2)}.bk ul{margin:0 0 10px;padding-inline-start:18px}.bk li{margin:6px 0}.bk li b{display:block;font-weight:600}.bk li span{color:var(--soft);font-size:14px}
+.note{color:var(--mute);font-size:14px;border-top:1px solid var(--line);padding-top:14px;margin-top:26px}.note a{color:var(--gold)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF1C9"/><stop offset=".35" stop-color="#E9C278"/><stop offset=".6" stop-color="#B98A3E"/><stop offset=".85" stop-color="#F3D9A0"/><stop offset="1" stop-color="#8E6328"/></linearGradient>
+<linearGradient id="mgv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF1C9"/><stop offset=".45" stop-color="#D9AE62"/><stop offset="1" stop-color="#7E5622"/></linearGradient>
+<linearGradient id="dome" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7E5622"/><stop offset=".3" stop-color="#E9C278"/><stop offset=".55" stop-color="#FFF1C9"/><stop offset=".8" stop-color="#C79B52"/><stop offset="1" stop-color="#6E4A1C"/></linearGradient>
+<radialGradient id="gal" cx="45%" cy="40%" r="70%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".15" stop-color="#C9B8FF"/><stop offset=".45" stop-color="#4C4FC4"/><stop offset=".8" stop-color="#151A4A"/><stop offset="1" stop-color="#0A0E2C"/></radialGradient>
+<radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFE7A3" stop-opacity=".9"/><stop offset="1" stop-color="#FFE7A3" stop-opacity="0"/></radialGradient>
+<clipPath id="slit"><path d="M118 36 L140 40 L146 92 L114 92 Z"/></clipPath>
+</defs><symbol id="logo" viewBox="0 24 240 226">
+
+
+<g fill="none" stroke="url(#mg)" stroke-width="5">
+<ellipse cx="120" cy="150" rx="92" ry="34"/>
+<ellipse cx="120" cy="150" rx="92" ry="34" transform="rotate(60 120 150)"/>
+<ellipse cx="120" cy="150" rx="92" ry="34" transform="rotate(-60 120 150)"/>
+</g>
+
+
+<path d="M52 98 A68 66 0 0 1 188 98 Z" fill="url(#dome)"/>
+<g fill="none" stroke="#7E5622" stroke-width="1.6" opacity=".7"><path d="M78 98 A44 64 0 0 1 120 33"/><path d="M162 98 A44 64 0 0 0 120 33"/><path d="M57 80 H183"/><path d="M66 62 H174"/></g>
+<path d="M118 36 L140 40 L146 92 L114 92 Z" fill="#0A0E2C"/>
+<g clip-path="url(#slit)"><rect x="100" y="30" width="60" height="70" fill="url(#gal)"/><g fill="#fff"><circle cx="122" cy="52" r="1"/><circle cx="136" cy="70" r=".8"/><circle cx="128" cy="82" r="1.1"/></g></g>
+<path d="M114 92 L118 36" stroke="url(#mgv)" stroke-width="3"/><path d="M146 92 L140 40" stroke="url(#mgv)" stroke-width="3"/>
+<rect x="44" y="96" width="152" height="12" rx="3" fill="url(#mg)"/>
+<rect x="56" y="108" width="128" height="6" rx="2" fill="#7E5622"/>
+<g fill="url(#mgv)"><circle cx="212" cy="150" r="7"/><circle cx="166" cy="229.7" r="7"/><circle cx="74" cy="229.7" r="7"/></g>
+
+<circle cx="120" cy="158" r="26" fill="url(#glow)"/>
+<path d="M120 138 L124.5 153.5 L140 158 L124.5 162.5 L120 178 L115.5 162.5 L100 158 L115.5 153.5 Z" fill="url(#mg)"/>
+<path d="M120 146 L122 156 L132 158 L122 160 L120 170 L118 160 L108 158 L118 156 Z" transform="rotate(45 120 158)" fill="#FFF1C9"/>
+</symbol></svg>
+<header>
+<div class="wrap hd">
+<a class="brand" href="index.html" aria-label="مرصد الفيزياء، الصفحة الرئيسية">
+<svg viewBox="0 0 240 226" aria-hidden="true"><use href="#logo"/></svg>
+<span><b>مرصد الفيزياء</b><span>من السؤال إلى القياس · أ.د. نجم الحصيني</span></span>
+</a>
+<nav aria-label="أقسام المرصد" class="mnav" id="mnav">
+<a href="index.html">الرئيسية</a>
+<div class="dd cur"><button type="button" aria-expanded="false" aria-controls="dd-learn">تعلّم</button><div class="ddm" id="dd-learn"><a href="sec3.html">الثالث الثانوي<small>دروس فيزياء 3 بمعاملها</small></a><a href="index.html#courses">المعامل الجامعية<small><span data-stat="courses">32</span> مقررًا نظريًا</small></a><a href="index.html#practical">المعامل العملية<small><span data-stat="practical">48</span> تجربة</small></a><a href="trips.html">الرحلات العلمية<small><span data-stat="trips">15</span> رحلة بين المقررات</small></a><a href="sky.html">سماء المفاهيم<small>خريطة المفاهيم وروابطها</small></a><a href="learn.html">تعلّم بالتجربة<small>قبل المعمل، وتوقّع ثم جرّب، وبعده</small></a><a href="inquiry.html" aria-current="page">المختبر الاستقصائي<small>توقّع، جرّب، تحقّق، فسّر، انقل</small></a></div></div>
+<div class="dd"><button type="button" aria-expanded="false" aria-controls="dd-explore">استكشف</button><div class="ddm" id="dd-explore"><a href="public.html">الفيزياء للجميع<small>أسئلة «ليش؟» بمحاكيات</small></a><a href="phone.html">معمل الجوال<small>جوالك جهاز قياس</small></a><a href="challenge.html">تحدي الأسبوع<small>لغز جديد كل أحد</small></a><a href="heritage.html">ابن الهيثم ورفاقه<small>محطات من تراثنا العلمي</small></a><a href="ksa.html">فيزياء من المملكة<small>ظواهر من بيئتنا</small></a></div></div>
+<div class="dd"><button type="button" aria-expanded="false" aria-controls="dd-afaq">آفاق</button><div class="ddm" id="dd-afaq"><a href="nobel.html">منصة نوبل<small>فائزو نوبل في الفيزياء</small></a><a href="huna.html">هنا وقف العلم<small>ألغاز تنتظر الإثبات</small></a><a href="news.html">أخبار الفيزياء<small>أحدث الاكتشافات كل شهر</small></a></div></div><a href="teacher.html">ركن المعلم</a>
+<a href="research.html" title="من المعمل إلى البحث">البحث</a>
+</nav>
+<button type="button" class="burger" aria-expanded="false" aria-controls="mnav" aria-label="القائمة"><span></span><span></span><span></span></button>
+</div>
+</header>
+<!--NAVJS--><script>(()=>{const h=document.querySelector("header");if(!h)return;const b=h.querySelector(".burger"),D=[...h.querySelectorAll(".dd")];const shut=()=>D.forEach(x=>{x.classList.remove("open");x.firstElementChild.setAttribute("aria-expanded","false")});b.onclick=e=>{const o=h.classList.toggle("open");b.setAttribute("aria-expanded",o);e.stopPropagation()};D.forEach(d=>{const t=d.firstElementChild;t.onclick=e=>{if(h.classList.contains("open"))return;const o=!d.classList.contains("open");shut();if(o){d.classList.add("open");t.setAttribute("aria-expanded","true")}e.stopPropagation()}});document.addEventListener("click",e=>{if(!h.contains(e.target)){shut();h.classList.remove("open");b.setAttribute("aria-expanded","false")}});document.addEventListener("keydown",e=>{if(e.key==="Escape"){shut();h.classList.remove("open");b.setAttribute("aria-expanded","false")}});h.querySelectorAll("nav.mnav a").forEach(a=>a.addEventListener("click",()=>{shut();h.classList.remove("open")}))})()</script>
+<main class="wrap pw">
+<p class="crumb"><a href="index.html">الرئيسية</a> › تعلّم › المختبر الاستقصائي</p>
+<h1>المختبر الاستقصائي</h1>
+<p class="intro">كل نشاط يبدأ بسؤال من الحياة، ويمر بخمس مراحل: تتوقّع، ثم تجرّب، ثم تتحقق بقياسك وحسابك، ثم تفسّر بكلماتك، ثم تنقل ما تعلمته إلى موقف جديد. ويمكنك أن تستكشف بحرية، أو تواجه «تحدي الخبير»، أو تنقل المعمل إلى «المعمل الحقيقي» بأخطائه وضوضائه.</p>
+<nav class="acts" id="acts" aria-label="الأنشطة"></nav>
+
+<section class="ws" id="ws">
+<div class="wsh">
+<div><h2 id="wsT"></h2><p class="life" id="wsQ"></p></div>
+<div class="wsc">
+<div class="modes" id="modes" role="tablist" aria-label="طريقة العمل"><button type="button" role="tab" data-m="guided">تعلّم موجّه</button><button type="button" role="tab" data-m="free">استكشاف حر</button><button type="button" role="tab" data-m="challenge">تحدي الخبير</button></div>
+<label class="swt"><input type="checkbox" id="realT"><span class="knob" aria-hidden="true"></span>المعمل الحقيقي</label>
+</div>
+</div>
+<div class="wsg">
+<div class="simc">
+<canvas id="cv" class="cv"></canvas>
+<div class="tools" id="tools"></div>
+<div class="ctl" id="ctl"></div>
+<dl class="reads" id="reads"></dl>
+<div class="realn" id="realN" hidden></div>
+<div class="rec" id="rec"></div>
+</div>
+<div class="panel" id="panel" aria-live="polite"></div>
+</div>
+</section>
+
+<section class="ex" id="bank">
+<h2>بنك الأخطاء المفاهيمية</h2>
+<p>أشهر أفكار الطلاب الخاطئة في موضوعات هذه الأنشطة، وما يُظهره المعمل لتصحيحها. حين تختار توقعًا خاطئًا في أي نشاط، تظهر لك البطاقة المناسبة من هذا البنك.</p>
+<div class="bkg" id="bankL"></div>
+</section>
+
+<p class="note">إجاباتك وتقدمك تُحفظ على جهازك فقط، ولا تُرسل إلى أي مكان. وللمعلم: يمكنك قياس أثر هذه الأنشطة في مقررك بحزم <a href="teacher.html#impact">دراسة الأثر</a> في ركن المعلم.</p>
+</main>
+
+
+<footer><div class="wrap">مرصد الفيزياء · بُني بالذكاء الاصطناعي تحت إشراف أ.د. نجم الحصيني · استخدام تعليمي مجاني مع نسبة العمل إلى صاحبه</div></footer>
+<script>{/* ================= أدوات مشتركة ================= */
+const $=id=>document.getElementById(id);
+const nf=(v,d=2)=>Number(v).toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d});
+const B=s=>'<bdi dir="ltr">'+s+'</bdi>';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rnd=(a,b)=>a+(b-a)*Math.random();
+const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+const roundTo=(x,s)=>Math.round(x/s)*s;
+function prep(cv){const d=Math.min(2,devicePixelRatio||1),W=cv.clientWidth,H=cv.clientHeight;if(cv.width!==Math.round(W*d)||cv.height!==Math.round(H*d)){cv.width=Math.round(W*d);cv.height=Math.round(H*d)}const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);c.fillStyle='#0B1736';c.fillRect(0,0,W,H);c.lineCap='round';c.lineJoin='round';return{c,W,H}}
+function txt(c,s,x,y,o={}){c.save();c.font=`${o.w||''} ${o.s||12}px "IBM Plex Sans Arabic",sans-serif`;c.fillStyle=o.col||'#B5C2E2';c.textAlign=o.a||'center';c.direction=o.dir||'ltr';c.textBaseline=o.b||'alphabetic';c.fillText(s,x,y);c.restore()}
+function line(c,x1,y1,x2,y2,col,w=1,dash){c.save();c.strokeStyle=col;c.lineWidth=w;if(dash)c.setLineDash(dash);c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();c.restore()}
+function arrow(c,x1,y1,x2,y2,col,w=2){line(c,x1,y1,x2,y2,col,w);const a=Math.atan2(y2-y1,x2-x1),h=7;c.save();c.fillStyle=col;c.beginPath();c.moveTo(x2,y2);c.lineTo(x2-h*Math.cos(a-0.4),y2-h*Math.sin(a-0.4));c.lineTo(x2-h*Math.cos(a+0.4),y2-h*Math.sin(a+0.4));c.closePath();c.fill();c.restore()}
+function wl2rgb(nm){let r=0,g=0,b=0;if(nm<440){r=-(nm-440)/60;b=1}else if(nm<490){g=(nm-440)/50;b=1}else if(nm<510){g=1;b=-(nm-510)/20}else if(nm<580){r=(nm-510)/70;g=1}else if(nm<645){r=1;g=-(nm-645)/65}else r=1;let f=nm<420?0.3+0.7*(nm-380)/40:nm>700?0.3+0.7*(780-nm)/80:1;return[r*f,g*f,b*f].map(v=>Math.round(255*Math.pow(Math.max(0,v),0.8)))}
+/* معايرة ثابتة للأجهزة في «المعمل الحقيقي» تُختار مرة لكل جلسة */
+const CAL={v:1+0.006*gauss(),a1:1+0.008*gauss(),a2:1+0.008*gauss(),voff:0.02*gauss(),pm:1+0.02*gauss(),poff:0.03+0.02*Math.random()};
+
+/* ================= 1) العدسة المحدبة ================= */
+const LENS={id:'lens',
+ controls:[{k:'f',l:'البعد البؤري f',min:5,max:25,step:0.5,u:'cm',d:1},{k:'u',l:'بعد الجسم u',min:2,max:60,step:0.5,u:'cm',d:1},{k:'s',l:'بعد الحاجز (الشاشة) s',min:5,max:100,step:0.5,u:'cm',d:1}],
+ init:()=>({f:10,u:30,s:20}),
+ v(st,real){const f=st.f*(real?1.02:1);if(Math.abs(st.u-f)<1e-6)return Infinity;return 1/(1/f-1/st.u)},
+ draw(cv,st,real){const{c,W,H}=prep(cv),k=W/170,xl=W*0.36,ya=H*0.55,X=cm=>xl+cm*k,hO=4,sy=10;
+  for(let cm=-60;cm<=100;cm+=5){const x=X(cm);line(c,x,H-14,x,H-(cm%10?18:22),'#4A5A8C',1);if(cm%20===0)txt(c,String(Math.abs(cm)),x,H-2,{s:10,col:'#8FA0C8'})}
+  line(c,0,ya,W,ya,'#4A5A8C',1,[4,4]);
+  const v=this.v(st,real),f=st.f;
+  [[-f,'F'],[f,'F'],[-2*f,'2F'],[2*f,'2F']].forEach(([cm,s])=>{const x=X(cm);c.fillStyle='#8FA0C8';c.beginPath();c.arc(x,ya,2.5,0,7);c.fill();txt(c,s,x,ya+14,{s:10,col:'#8FA0C8'})});
+  c.save();c.strokeStyle='#9FD3FF';c.lineWidth=2;c.fillStyle='rgba(159,211,255,.12)';c.beginPath();c.ellipse(xl,ya,7,H*0.34,0,0,7);c.fill();c.stroke();c.restore();
+  const xo=X(-st.u),yt=ya-hO*sy;arrow(c,xo,ya,xo,yt,'#F0C35A',3);txt(c,'الجسم',xo,ya+28,{s:11,dir:'rtl',col:'#F0C35A'});
+  const xs=X(st.s);c.fillStyle='#DDE6FF';c.fillRect(xs-2,ya-H*0.38,4,H*0.6);txt(c,'الحاجز',xs,ya-H*0.38-6,{s:11,dir:'rtl'});
+  const real_=isFinite(v)&&v>0;
+  if(real_){const m=-v/st.u,xi=X(v),yi=ya-hO*m*sy;
+   c.save();c.strokeStyle='rgba(240,195,90,.55)';c.lineWidth=1.3;
+   c.beginPath();c.moveTo(xo,yt);c.lineTo(xl,yt);c.lineTo(xi,yi);c.stroke();
+   c.beginPath();c.moveTo(xo,yt);c.lineTo(xi,yi);c.stroke();
+   const yl=yt+(ya-yt)/(X(-f)-xo)*(xl-xo);c.beginPath();c.moveTo(xo,yt);c.lineTo(xl,yl);c.lineTo(xi,yi);c.stroke();c.restore();
+   const blur=Math.abs(st.s-v)*4/Math.max(1,v),hs=hO*m*(st.s/v);
+   const cx=xs,top=ya-hs*sy;c.save();c.globalAlpha=Math.max(0.12,1-blur*0.9);c.strokeStyle='#7BE495';c.lineWidth=3+blur*sy*1.2;c.beginPath();c.moveTo(cx+6,ya);c.lineTo(cx+6,top);c.stroke();c.restore();
+   if(blur<0.04)txt(c,'صورة واضحة',xs+8,top-6,{s:11,dir:'rtl',col:'#7BE495',a:'left'});
+  }else{c.save();c.globalAlpha=0.25;c.fillStyle='#7BE495';c.beginPath();c.ellipse(xs+6,ya-10,8,30,0,0,7);c.fill();c.restore();
+   if(isFinite(v)){const xi=X(v),m=-v/st.u;arrow(c,xi,ya,xi,ya-hO*m*sy,'rgba(123,228,149,.6)',2);txt(c,'صورة تقديرية (لا تظهر على الحاجز)',xi,ya-hO*m*sy-8,{s:11,dir:'rtl',col:'#7BE495'})}}
+ },
+ read(st,real){const r=x=>real?nf(roundTo(x,0.5),1):nf(x,1);return[['بعد الجسم u',B(r(st.u)+' cm')],['بعد الحاجز s',B(r(st.s)+' cm')]]},
+ realNotes:['تُقرأ المسطرة لأقرب نصف سنتيمتر فقط.','العدسة الحقيقية سميكة ولها زيغ كروي، فيختلف موضع الصورة قليلًا عن العلاقة المثالية.','الحكم على «أوضح صورة» بالعين تقديري، فكرّر وخذ المتوسط.'],
+ hidden:{k:'f',label:'عدسة مجهولة',make:()=>roundTo(rnd(7,20),0.5),unit:'cm',name:'البعد البؤري f',dp:1},
+};
+
+/* ================= 2) قانون أوم ================= */
+const OHM={id:'ohm',
+ controls:[{k:'V',l:'جهد المصدر',min:0,max:12,step:0.1,u:'V',d:1},{k:'R',l:'المقاومة R',min:10,max:470,step:1,u:'Ω',d:0},{k:'lamp',l:'العنصر',type:'seg',o:[[0,'مقاومة'],[1,'مصباح متوهج']]}],
+ init:()=>({V:6,R:100,lamp:0}),
+ I(st,real){const Vs=st.V;if(st.lamp){const f=V=>0.25*Math.pow(Math.max(0,V)/12,0.6);let I=f(Vs);if(real){for(let k=0;k<5;k++)I=f(Vs-I*0.5)}return I}const r=real?0.5:0;return Vs/(st.R+r)},
+ meters(st,real){const I=this.I(st,real),Vt=st.lamp?st.V-(real?I*0.5:0):I*st.R;
+  if(!real)return{V:Vt,a1:I*1000,a2:I*1000};
+  return{V:roundTo(Vt*CAL.v+CAL.voff*0.3+0.004*gauss(),0.01),a1:roundTo(I*1000*CAL.a1+0.05*gauss(),0.1),a2:roundTo(I*1000*CAL.a2+0.05*gauss(),0.1)}},
+ t:0,
+ draw(cv,st,real){const{c,W,H}=prep(cv),m=this.meters(st,real);this.t=(this.t||0)+1;
+  const L=W*0.12,R=W*0.88,T=H*0.22,Bt=H*0.78;c.strokeStyle='#8FA0C8';c.lineWidth=2;c.strokeRect(L,T,R-L,Bt-T);
+  c.fillStyle='#0B1736';c.fillRect(L-12,H*0.42,24,H*0.16);line(c,L-12,H*0.46,L+12,H*0.46,'#F0C35A',3);line(c,L-7,H*0.54,L+7,H*0.54,'#F0C35A',3);txt(c,'+',L+18,H*0.46,{s:12,col:'#F0C35A'});
+  const meter=(x,y,lab,val,col)=>{c.fillStyle='#13224A';c.strokeStyle=col;c.lineWidth=2;c.beginPath();c.arc(x,y,20,0,7);c.fill();c.stroke();txt(c,lab,x,y+5,{s:14,w:'700',col});txt(c,val,x,y-28,{s:12,col:'#E6ECFF'})};
+  const cx=(L+R)/2;c.fillStyle='#0B1736';c.fillRect(cx-40,T-14,80,28);
+  if(st.lamp){c.strokeStyle='#F0C35A';c.lineWidth=2;c.beginPath();c.arc(cx,T,13,0,7);c.stroke();const glow=Math.min(1,m.a1/250);c.fillStyle=`rgba(255,210,110,${glow})`;c.beginPath();c.arc(cx,T,10,0,7);c.fill();line(c,cx-9,T-9,cx+9,T+9,'#F0C35A',1.5);line(c,cx-9,T+9,cx+9,T-9,'#F0C35A',1.5)}
+  else{c.strokeStyle='#F0C35A';c.lineWidth=2;c.strokeRect(cx-30,T-9,60,18);txt(c,'R',cx,T+5,{s:12,col:'#F0C35A'})}
+  meter(L+(cx-L)*0.45,T,'A₁',nf(m.a1,1)+' mA','#6FD6FF');meter(cx+(R-cx)*0.55,T,'A₂',nf(m.a2,1)+' mA','#6FD6FF');
+  c.strokeStyle='#7BE495';c.lineWidth=1.5;c.setLineDash([5,4]);c.beginPath();c.moveTo(cx-34,T);c.lineTo(cx-34,T+H*0.2);c.lineTo(cx+34,T+H*0.2);c.lineTo(cx+34,T);c.stroke();c.setLineDash([]);
+  meter(cx,T+H*0.2,'V',nf(m.V,2)+' V','#7BE495');
+  const I=m.a1,sp=Math.min(4,I/40),per=2*((R-L)+(Bt-T)),n=26;c.fillStyle='rgba(240,195,90,.85)';
+  for(let i=0;i<n;i++){let p=((i/n)*per+this.t*sp)%per;let x,y;if(p<R-L){x=L+p;y=T}else if((p-=R-L)<Bt-T){x=R;y=T+p}else if((p-=Bt-T)<R-L){x=R-p;y=Bt}else{p-=R-L;x=L;y=Bt-p}if(I>0.5){c.beginPath();c.arc(x,y,2.4,0,7);c.fill()}}
+  txt(c,'اتجاه حركة النقاط: التيار الاصطلاحي',W/2,Bt+22,{s:11,dir:'rtl',col:'#8FA0C8'})},
+ anim:true,
+ read(st,real){const m=this.meters(st,real);return[['الفولتميتر V',B(nf(m.V,2)+' V')],['الأميتر A₁',B(nf(m.a1,1)+' mA')],['الأميتر A₂',B(nf(m.a2,1)+' mA')]]},
+ rec:{cols:['V (V)','I (mA)'],row(st,real){const m=OHM.meters(st,real);return[m.V,m.a1]},plot:{xl:'V (V)',yl:'I (mA)'}},
+ realNotes:['للبطارية مقاومة داخلية (نحو 0.5 Ω)، فيقل جهد طرفيها قليلًا حين يمر التيار.','لكل أميتر خطأ معايرة صغير خاص به، فقد يختلف A₁ وA₂ في الرقم الأخير: هذا خطأ في الجهازين، لا تيار «مُستهلك».','دقة العرض: 0.01 V للفولتميتر و0.1 mA للأميتر، مع تذبذب بسيط في القراءة.'],
+ hidden:{k:'R',label:'مقاومة مجهولة',make:()=>Math.round(rnd(33,470)),unit:'Ω',name:'المقاومة R',dp:0,fix:{lamp:0}},
+};
+
+/* ================= 3) البندول ================= */
+const PEND={id:'pend',
+ controls:[{k:'L',l:'طول الخيط L',min:0.2,max:2,step:0.01,u:'m',d:2},{k:'m',l:'كتلة الثقل',min:50,max:500,step:10,u:'g',d:0},{k:'a',l:'سعة التأرجح',min:2,max:60,step:1,u:'°',d:0},{k:'g',l:'المكان',type:'seg',o:[[9.81,'الأرض'],[1.62,'القمر'],[3.71,'المريخ'],[24.79,'المشتري']]}],
+ init:()=>({L:1,m:100,a:8,g:9.81}),
+ anim:true,th:null,om:0,lastCross:null,Tm:null,sw:{on:false,t0:0,acc:0},clock:0,
+ reset(st){this.th=st.a*Math.PI/180;this.om=0;this.lastCross=null;this.Tm=null;this.clock=0},
+ step(st,real,dt){if(this.th===null)this.reset(st);const g=st.g,L=st.L,b=real?0.03:0;let n=Math.max(1,Math.ceil(dt/0.004)),h=dt/n;
+  for(let i=0;i<n;i++){const f=(x,v)=>-(g/L)*Math.sin(x)-b*v;const k1=f(this.th,this.om),k2=f(this.th+h/2*this.om,this.om+h/2*k1),k3=f(this.th+h/2*(this.om+h/2*k1),this.om+h/2*k2),k4=f(this.th+h*(this.om+h/2*k2),this.om+h*k3);
+   const pth=this.th;this.th+=h*(this.om+h/6*(k1+k2+k3));this.om+=h/6*(k1+2*k2+2*k3+k4);this.clock+=h;
+   if(pth<0&&this.th>=0){const tc=this.clock-h*this.th/(this.th-pth);if(this.lastCross!==null)this.Tm=tc-this.lastCross;this.lastCross=tc}}},
+ draw(cv,st,real){const{c,W,H}=prep(cv),px=W/2,py=24,len=(H-70)*st.L/2.05,x=px+len*Math.sin(this.th||0),y=py+len*Math.cos(this.th||0),r=6+Math.cbrt(st.m)*1.6;
+  line(c,px-60,py,px+60,py,'#8FA0C8',3);line(c,px,py,x,y,'#B5C2E2',1.5);
+  const gr=c.createRadialGradient(x-r/3,y-r/3,1,x,y,r);gr.addColorStop(0,'#FFE7A6');gr.addColorStop(1,'#C9972E');c.fillStyle=gr;c.beginPath();c.arc(x,y,r,0,7);c.fill();
+  if(!real){const gy=py+len+r+6;c.fillStyle='#2B3E70';c.fillRect(px-3,gy,6,14);txt(c,'بوابة ضوئية',px,gy+28,{s:11,dir:'rtl',col:'#8FA0C8'})}
+  const nm={9.81:'الأرض',1.62:'القمر',3.71:'المريخ',24.79:'المشتري'}[st.g]||'كوكب س';txt(c,nm,14,H-12,{s:12,dir:'rtl',a:'left',col:'#8FA0C8'})},
+ read(st,real){const r=[['طول الخيط L',B(real?nf(roundTo(st.L*100,0.5),1)+' cm':nf(st.L*100,1)+' cm')]];if(!real)r.push(['البوابة الضوئية: آخر دورة T',this.Tm?B(nf(this.Tm,3)+' s'):'…']);
+  const t=this.sw.on?this.sw.acc+(performance.now()-this.sw.t0)/1000:this.sw.acc;r.push(['ساعة الإيقاف',B(nf(t,2)+' s')]);return r},
+ tools:[{id:'sw',l:'ابدأ/أوقف الساعة',f(){const s=PEND.sw;if(s.on){s.acc+=(performance.now()-s.t0)/1000;s.on=false}else{s.t0=performance.now();s.on=true}}},{id:'swr',l:'صفّر الساعة',f(){PEND.sw={on:false,t0:0,acc:0}}},{id:'rel',l:'أطلق البندول من جديد',f(st){PEND.reset(st)}}],
+ realNotes:['لا توجد بوابة ضوئية: تقيس بساعة الإيقاف بيدك، وزمن رد فعلك نحو 0.1–0.2 s عند البدء والإيقاف. قِس زمن 10 ذبذبات لتقلل أثره.','مقاومة الهواء تُضعف التأرجح تدريجيًا.','يُقرأ طول الخيط لأقرب نصف سنتيمتر.'],
+ hidden:{k:'g',label:'كوكب مجهول',make:()=>roundTo(rnd(2,26),0.01),unit:'m/s²',name:'تسارع الجاذبية g',dp:2},
+};
+
+/* ================= 4) تداخل الشق المزدوج ================= */
+const YOUNG={id:'young',
+ controls:[{k:'lam',l:'الطول الموجي λ',min:400,max:700,step:1,u:'nm',d:0},{k:'d',l:'المسافة بين الشقين d',min:0.1,max:1,step:0.01,u:'mm',d:2},{k:'D',l:'بعد الشاشة D',min:0.5,max:3,step:0.05,u:'m',d:2}],
+ init:()=>({lam:633,d:0.3,D:1.5}),
+ pts:[],noise:null,
+ Iy(st,y_mm,real){const y=y_mm/1000,lam=st.lam*1e-9,d=st.d/1000,a=d/6,D=st.D;const b=Math.PI*a*y/(lam*D),env=b===0?1:Math.pow(Math.sin(b)/b,2);let I=Math.pow(Math.cos(Math.PI*d*y/(lam*D)),2)*env;if(real)I=0.85*I+0.1;return I},
+ draw(cv,st,real){const{c,W,H}=prep(cv),span=25,X=y=>W/2+y*(W-30)/(2*span),sh=H*0.42;
+  if(real&&!this.noise)this.noise=Array.from({length:600},()=>Math.random());
+  const col=this.mono?[220,220,220]:wl2rgb(st.lam);
+  for(let i=0;i<W;i++){const y=(i-W/2)*(2*span)/(W-30);let I=this.Iy(st,y,real);if(real)I=Math.min(1,I*(0.92+0.16*this.noise[(i*7)%600]));c.fillStyle=`rgb(${col.map(v=>Math.round(v*I)).join(',')})`;c.fillRect(i,10,1,sh)}
+  for(let y=-span;y<=span;y++){const x=X(y);line(c,x,sh+10,x,sh+(y%5?15:21),'#8FA0C8',1);if(y%10===0)txt(c,String(y),x,sh+33,{s:10,col:'#8FA0C8'})}
+  txt(c,'mm',W-14,sh+33,{s:10,col:'#8FA0C8'});
+  const gy=sh+48,gh=H-gy-8;c.strokeStyle='#6FD6FF';c.lineWidth=1.5;c.beginPath();for(let i=0;i<W;i++){const y=(i-W/2)*(2*span)/(W-30),I=this.Iy(st,y,real);const yy=gy+gh*(1-I);i?c.lineTo(i,yy):c.moveTo(i,yy)}c.stroke();
+  this.pts.forEach((p,j)=>{const x=X(p);line(c,x,6,x,sh+14,'#F0C35A',2);txt(c,j?'ب':'أ',x,sh+46,{s:12,col:'#F0C35A',w:'700'})});
+  this.X=X;this.span=span;this.W=W},
+ click(st,ev,cv,real){const r=cv.getBoundingClientRect(),i=ev.clientX-r.left,y=(i-this.W/2)*(2*this.span)/(this.W-30);const v=real?roundTo(y,0.5):roundTo(y,0.01);if(this.pts.length>=2)this.pts=[];this.pts.push(v)},
+ read(st,real){const r=[];if(this.pts.length===2)r.push(['المسافة بين أ وب',B(nf(Math.abs(this.pts[1]-this.pts[0]),real?1:2)+' mm')]);else r.push(['المسطرة','انقر على الشاشة عند هدبة (أ) ثم عند أخرى (ب)']);return r},
+ realNotes:['ضوء الغرفة يضيف خلفية تقلل وضوح الهدب، والبقع العشوائية (speckle) تجعل الحواف غير منتظمة.','تُقرأ المسطرة لأقرب نصف ملّيمتر، فقِس عبر عدة هدب واقسم على عددها.','للشقين عرض حقيقي، فتخفت الهدب البعيدة عن المركز.'],
+ hidden:{k:'lam',label:'ليزر مجهول',make:()=>Math.round(rnd(420,690)),unit:'nm',name:'الطول الموجي λ',dp:0,mono:true},
+};
+
+/* ================= 5) ليزر شبه موصل: منحنى القدرة والتيار ================= */
+const LASER={id:'laser',
+ controls:[{k:'I',l:'تيار الحقن I',min:0,max:80,step:0.5,u:'mA',d:1},{k:'T',l:'درجة الحرارة T',min:10,max:50,step:1,u:'°C',d:0}],
+ init:()=>({I:10,T:25,Ith0:18,eta:0.45}),
+ Ith(st){return st.Ith0*Math.exp((st.T-25)/50)},
+ P(st,real){const Ith=this.Ith(st),eta=st.eta*(1-0.004*(st.T-25)),I=st.I+(real?0.3*gauss():0);let P=I<Ith?0.004*I:0.004*Ith+eta*(I-Ith);if(real)P=P*CAL.pm+CAL.poff+0.01*gauss()*(1+P*0.02);return Math.max(0,P)},
+ draw(cv,st,real){const{c,W,H}=prep(cv),P=this.P(st,false),Ith=this.Ith(st),above=st.I>Ith;
+  const cy=H*0.22;c.fillStyle='#2B3E70';c.fillRect(20,cy-14,46,28);txt(c,'LD',43,cy+5,{s:12,col:'#E6ECFF'});
+  const col=wl2rgb(650+0.25*(st.T-25));if(above){const a=Math.min(1,0.25+P/20);const gr=c.createLinearGradient(66,0,W-90,0);gr.addColorStop(0,`rgba(${col},${a})`);gr.addColorStop(1,`rgba(${col},${a*0.85})`);c.fillStyle=gr;c.fillRect(66,cy-2-Math.min(2,P/15),W-160,4+Math.min(4,P/8))}
+  else{const a=Math.min(0.5,P*0.8);const gr=c.createRadialGradient(66,cy,2,66,cy,90);gr.addColorStop(0,`rgba(${col},${a})`);gr.addColorStop(1,`rgba(${col},0)`);c.fillStyle=gr;c.beginPath();c.arc(66,cy,90,-1,1);c.lineTo(66,cy);c.fill()}
+  c.fillStyle='#13224A';c.strokeStyle='#6FD6FF';c.lineWidth=2;c.fillRect(W-92,cy-20,72,40);c.strokeRect(W-92,cy-20,72,40);txt(c,'مقياس القدرة',W-56,cy+36,{s:11,dir:'rtl',col:'#8FA0C8'});
+  txt(c,nf(this.P(st,real),2)+' mW',W-56,cy+5,{s:13,col:'#E6ECFF',w:'700'});
+  const x0=40,y0=H*0.48,w=W-60,h=H*0.42;line(c,x0,y0+h,x0+w,y0+h,'#8FA0C8',1);txt(c,'الطيف',x0+w,y0-4,{s:11,dir:'rtl',a:'right',col:'#8FA0C8'});
+  const c0=650+0.25*(st.T-25),Xn=nm=>x0+w*(nm-600)/100;for(let nm=600;nm<=700;nm+=20){line(c,Xn(nm),y0+h,Xn(nm),y0+h+4,'#8FA0C8',1);txt(c,nm+' nm',Xn(nm),y0+h+16,{s:10,col:'#8FA0C8'})}
+  const spont=Math.min(st.I,Ith)/Ith,las=above?(st.I-Ith)/40:0;c.strokeStyle=`rgb(${col})`;c.lineWidth=2;c.beginPath();
+  for(let i=0;i<=w;i++){const nm=600+100*i/w;let s=0.35*spont*Math.exp(-(((nm-c0)/14)**2))+Math.min(1,las*1.6)*Math.exp(-(((nm-c0-1.5)/0.7)**2));s=Math.min(1,s);const yy=y0+h*(1-s*0.95);i?c.lineTo(x0+i,yy):c.moveTo(x0+i,yy)}c.stroke();
+  txt(c,above?'خط طيفي ضيق: انبعاث مستحث (ليزر)':'طيف عريض خافت: انبعاث تلقائي',x0+w/2,y0+12,{s:11,dir:'rtl',col:above?'#F0C35A':'#8FA0C8'})},
+ read(st,real){return[['التيار I',B(nf(st.I,1)+' mA')],['درجة الحرارة',B(nf(st.T,0)+' °C')],['القدرة الضوئية P',B(nf(this.P(st,real),2)+' mW')]]},
+ rec:{cols:['I (mA)','P (mW)'],row(st,real){return[st.I,+LASER.P(st,real).toFixed(2)]},plot:{xl:'I (mA)',yl:'P (mW)'}},
+ realNotes:['مقياس القدرة يلتقط شيئًا من ضوء الغرفة، فلا يقرأ صفرًا تمامًا حين يُطفأ الليزر.','لمصدر التيار تذبذب صغير (نحو ±0.3 mA)، ولمقياس القدرة خطأ معايرة بنحو 2%.','لذلك استخدم عدة نقاط فوق العتبة ومدّ الخط المستقيم بينها، بدل الاعتماد على نقطة واحدة.'],
+ hidden:{k:'Ith0',label:'رقاقة ليزر مجهولة',make:()=>roundTo(rnd(10,35),0.5),unit:'mA',name:'تيار العتبة عند 25 °C',dp:1,fix:{T:25},truth:st=>st.Ith0,hideK:['Ith0'],also:st=>{st.eta=roundTo(rnd(0.3,0.7),0.01)}},
+};
+const SIMS={lens:LENS,ohm:OHM,pend:PEND,young:YOUNG,laser:LASER};
+
+/* ================= بنك الأخطاء المفاهيمية ================= */
+const MIS=[
+{id:'closer-bigger',act:'lens',n:'كلما اقترب الجسم من العدسة كبرت صورته على الحاجز دائمًا',why:'العدسة المكبّرة تكبّر أكثر حين نقرّبها من الجسم.',fix:'داخل البعد البؤري لا تتكون صورة حقيقية على الحاجز أصلًا؛ الصورة المكبرة هناك تقديرية تُرى بالنظر عبر العدسة.'},
+{id:'twof-double',act:'lens',n:'عند ضعف البعد البؤري تتضاعف الصورة',why:'كلمة «ضعف» توحي بالتكبير مرتين.',fix:'عند <bdi dir="ltr">u = 2f</bdi> تكون <bdi dir="ltr">v = 2f</bdi> والتكبير 1: الصورة بحجم الجسم تمامًا.'},
+{id:'farther-bigger',act:'lens',n:'إبعاد الجسم عن العدسة يكبّر صورته',why:'الخلط بين بُعد الصورة وحجمها.',fix:'إبعاد الجسم يقرّب الصورة من البؤرة ويصغّرها.'},
+{id:'current-used',act:'ohm',n:'المقاومة أو المصباح «يستهلك» جزءًا من التيار',why:'نرى المصباح يضيء ويسخن، فنظن أن شيئًا من التيار نفد.',fix:'الأميتران قبل المقاومة وبعدها يقرآن القيمة نفسها: الشحنة محفوظة، وما يتحول إلى حرارة وضوء هو طاقتها.'},
+{id:'all-ohmic',act:'ohm',n:'كل الموصلات تتبع قانون أوم',why:'نتعلم <bdi dir="ltr">V = IR</bdi> أولًا فنعمّمه على كل شيء.',fix:'منحنى المصباح المتوهج ليس خطًا مستقيمًا، لأن مقاومة الفتيلة تزداد بارتفاع حرارتها.'},
+{id:'led-no-drop',act:'ohm',n:'جهد البطارية كله يقع على المقاومة في دائرة التوالي',why:'ننسى أن العناصر الأخرى في الدائرة تأخذ نصيبها من الجهد.',fix:'في دائرة التوالي تتوزع جهود العناصر، ومجموعها يساوي جهد المصدر.'},
+{id:'heavy-slower',act:'pend',n:'البندول الأثقل يتأرجح أبطأ',why:'الأجسام الثقيلة تبدو «أبطأ» في حركتها.',fix:'البوابة الضوئية تقرأ الدورة نفسها مع <bdi dir="ltr">100 g</bdi> و<bdi dir="ltr">400 g</bdi>: الكتلة لا تظهر في <bdi dir="ltr">T = 2π√(L/g)</bdi>.'},
+{id:'heavy-faster',act:'pend',n:'البندول الأثقل يتأرجح أسرع',why:'الجاذبية تشد الأثقل بقوة أكبر.',fix:'القوة الأكبر يقابلها قصور ذاتي أكبر بالنسبة نفسها، فلا يتغير التسارع ولا الدورة.'},
+{id:'linear-L',act:'pend',n:'الدورة تتناسب طرديًا مع طول الخيط',why:'الخيط الأطول «يقطع مسافة أكبر»، فنتوقع زمنًا أكبر بالنسبة نفسها.',fix:'الطول تحت الجذر: مضاعفة الطول أربع مرات تضاعف الدورة فقط.'},
+{id:'wider-spread',act:'young',n:'إبعاد الشقين عن بعضهما يباعد الهدب',why:'نتوقع أن ينتشر النمط كلما اتسعت المسافة بين المصدرين.',fix:'<bdi dir="ltr">Δy = λD/d</bdi>: زيادة d تقارب الهدب، كما تُظهر الشاشة.'},
+{id:'fringes-fixed',act:'young',n:'نمط التداخل لا يتأثر بهندسة الشقين',why:'نظن أن الهدب صفة للضوء وحده.',fix:'المسافة بين الهدب تعتمد على الطول الموجي وعلى d وD معًا.'},
+{id:'laser-linear',act:'laser',n:'الليزر كالمصباح: يزداد ضوؤه تدريجيًا من أول تيار',why:'المصابيح المعتادة تتوهج تدريجيًا مع زيادة التيار.',fix:'تحت العتبة القدرة شبه معدومة والطيف عريض؛ وبعدها تقفز الكفاءة ويضيق الطيف إلى خط واحد.'},
+{id:'laser-saturate',act:'laser',n:'ضوء الليزر يتشبع سريعًا مع زيادة التيار',why:'كثير من الأجهزة التي نعرفها تتشبع.',fix:'فوق العتبة تزداد القدرة خطيًا في مدى التشغيل؛ أما التشبع والتسخين فيحدثان عند تيارات أعلى بكثير.'}
+];
+const MISM=Object.fromEntries(MIS.map(m=>[m.id,m]));
+
+/* ================= الأنشطة الاستقصائية ================= */
+const ACTS=[
+{id:'lens',sim:'lens',t:'العدسة المحدبة',q:'كيف تصنع عدسة الكاميرا صورة مكبرة لجسم صغير؟',
+ predict:{q:'عدسة محدبة بعدها البؤري <bdi dir="ltr">10 cm</bdi>. أين تضع جسمًا لتتكون له صورة حقيقية مكبرة مرتين على حاجز؟',o:['على بعد <bdi dir="ltr">5 cm</bdi>','على بعد <bdi dir="ltr">15 cm</bdi>','على بعد <bdi dir="ltr">20 cm</bdi>','على بعد <bdi dir="ltr">30 cm</bdi>'],a:1,mis:{0:'closer-bigger',2:'twof-double',3:'farther-bigger'}},
+ setup:{f:10,u:15,s:20},
+ task:'ضع الجسم على بعد <bdi dir="ltr">u = 15 cm</bdi>، ثم حرّك الحاجز ببطء حتى تظهر عليه عبارة «صورة واضحة». لاحظ أين تكوّنت الصورة، وهل هي معتدلة أم مقلوبة، وكم حجمها مقارنة بالجسم. ثم جرّب <bdi dir="ltr">u = 5 cm</bdi>: هل تجد صورة على الحاجز؟',
+ verify:{p:'أعد الجسم إلى <bdi dir="ltr">u = 15 cm</bdi> وابحث عن أوضح صورة. ثم احسب التكبير من قياسك: بُعد الحاجز s مقسومًا على بُعد الجسم u.',unit:'×',dp:2,tol:[0.05,0.08],
+  truth:(st,S,real)=>{const v=S.v(st,real);return isFinite(v)&&v>0?v/st.u:null},nul:'لا تتكون صورة حقيقية في هذا الوضع. أعد الجسم إلى <bdi dir="ltr">15 cm</bdi>.',
+  diag:(v,t)=>Math.abs(v*t-1)<0.08?'يبدو أنك قسمت u على s. التكبير = بُعد الصورة ÷ بُعد الجسم.':null,
+  hints:['التكبير = <bdi dir="ltr">s/u</bdi>، حيث s بُعد الحاجز عند أوضح صورة.','حرّك الحاجز ببطء حتى تظهر «صورة واضحة»، ثم اقرأ s. يجب أن يكون قريبًا من <bdi dir="ltr">30 cm</bdi>.'],
+  method:'عند <bdi dir="ltr">u = 15 cm</bdi> تتكون الصورة الواضحة عند <bdi dir="ltr">s ≈ 30 cm</bdi>، فالتكبير <bdi dir="ltr">30 ÷ 15 = 2</bdi>. ومن قانون العدسة: <bdi dir="ltr">1/10 = 1/15 + 1/v ⇒ v = 30 cm</bdi>.'},
+ explain:'للحصول على صورة حقيقية مكبرة يجب أن يقع الجسم بين البؤرة F وضعف البعد البؤري 2F. من قانون العدسة <bdi dir="ltr">1/f = 1/u + 1/v</bdi> والتكبير <bdi dir="ltr">m = v/u</bdi>: عند <bdi dir="ltr">u = 15 cm</bdi> يكون <bdi dir="ltr">v = 30 cm</bdi> و<bdi dir="ltr">m = 2</bdi>. أما إذا كان الجسم داخل البعد البؤري فلا تتكون صورة حقيقية على الحاجز، بل صورة تقديرية معتدلة تراها بالنظر عبر العدسة، كما في العدسة المكبّرة. وعند 2F بالضبط تكون الصورة بحجم الجسم.',
+ transfer:{q:'لتصوير جسم قريب جدًا من الكاميرا بوضوح، يجب أن تكون المسافة بين العدسة والحساس:',o:['أكبر مما تكون عند تصوير جسم بعيد','أصغر مما تكون عند تصوير جسم بعيد','كما هي، لأن البعد البؤري ثابت','لا يمكن تصوير الأجسام القريبة'],a:0,e:'كلما اقترب الجسم (صغُر u) زاد بُعد الصورة v. لذلك تبتعد عدسة الكاميرا عن الحساس عند التركيز على الأجسام القريبة، ولهذا تُستخدم حلقات الإطالة في التصوير القريب.'},
+ free:['حرّك الجسم من <bdi dir="ltr">60 cm</bdi> نحو العدسة: متى تصبح الصورة بحجم الجسم؟ ومتى تختفي عن الحاجز؟','غيّر البعد البؤري: هل تتكون الصورة أقرب أم أبعد مع عدسة أقوى (f أصغر)؟','فعّل «المعمل الحقيقي»: لماذا لا يتطابق قياسك تمامًا مع قانون العدسة؟'],
+ challenge:{p:'أمامك عدسة محدبة مجهولة البعد البؤري. استخدم الجسم والحاجز لتحديد f.',hint:'ضع الجسم على بعد u وابحث عن أوضح صورة عند s، ثم احسب <bdi dir="ltr">f = us/(u + s)</bdi>. كرر بأبعاد مختلفة وخذ المتوسط.'}},
+{id:'ohm',sim:'ohm',t:'قانون أوم والدوائر',q:'هل «يستهلك» المصباح التيار الكهربائي؟',
+ predict:{q:'في دائرة توالٍ، أميتر A₁ قبل المقاومة وأميتر A₂ بعدها. كيف تقارن قراءتيهما؟',o:['A₁ أكبر، لأن المقاومة تستهلك جزءًا من التيار','A₁ تساوي A₂','A₂ أكبر','يعتمد على قيمة المقاومة'],a:1,mis:{0:'current-used',2:'current-used',3:'current-used'}},
+ setup:{V:6,R:100,lamp:0},
+ task:'قارن قراءتي A₁ وA₂، ثم غيّر الجهد والمقاومة: هل تختلفان مرة؟ بعدها سجّل خمس قراءات على الأقل بجهود مختلفة (زر «سجّل القراءة») وانظر إلى شكل الرسم.',
+ verify:{p:'من قراءاتك المسجلة، احسب المقاومة R من ميل خط V مقابل I. انتبه: التيار معروض بالملّي أمبير.',unit:'Ω',dp:0,tol:[0.03,0.06],need:3,
+  truth:st=>st.lamp?null:st.R,nul:'اختر «مقاومة» لهذه الخطوة؛ المصباح المتوهج ليست له مقاومة ثابتة.',
+  diag:(v,t)=>Math.abs(v/t-0.001)<0.0002?'يبدو أنك قسمت الجهد على التيار بالملّي أمبير. حوّل التيار إلى أمبير أولًا (<bdi dir="ltr">1 mA = 0.001 A</bdi>).':Math.abs(v/t-1000)<200?'تحقق من التحويل بين mA وA.':null,
+  hints:['<bdi dir="ltr">R = V ÷ I</bdi> لأي نقطة، لكن الأدق استخدام الميل: خذ نقطتين متباعدتين واحسب <bdi dir="ltr">ΔV ÷ ΔI</bdi>.','حوّل التيار من mA إلى A بالقسمة على 1000 قبل القسمة.'],
+  method:'مثال: عند <bdi dir="ltr">V = 6.00 V</bdi> كان <bdi dir="ltr">I = 60.0 mA = 0.0600 A</bdi>، فـ <bdi dir="ltr">R = 6.00 ÷ 0.0600 = 100 Ω</bdi>. والميل بين نقطتين أدق لأنه يُلغي أي إزاحة ثابتة في الأجهزة.'},
+ explain:'الشحنة محفوظة: كل شحنة تدخل المقاومة تخرج منها، فالتيار واحد في كل نقاط دائرة التوالي. ما «تستهلكه» المقاومة هو طاقة الشحنات لا الشحنات نفسها، ولهذا ينخفض الجهد عبرها (<bdi dir="ltr">V = IR</bdi>) وتسخن. وفي المقاومة الأومية يتناسب التيار طرديًا مع الجهد، فيكون الرسم خطًا مستقيمًا يمر بالأصل، بخلاف المصباح المتوهج الذي تزداد مقاومته بارتفاع حرارة فتيلته.',
+ transfer:{q:'ثنائي ضوئي (LED) يحتاج <bdi dir="ltr">2 V</bdi> وتيارًا قدره <bdi dir="ltr">20 mA</bdi>، وتريد تشغيله ببطارية <bdi dir="ltr">9 V</bdi>. ما المقاومة التي توصلها معه على التوالي؟',o:['<bdi dir="ltr">100 Ω</bdi>','<bdi dir="ltr">350 Ω</bdi>','<bdi dir="ltr">450 Ω</bdi>','<bdi dir="ltr">7 Ω</bdi>'],a:1,mis:{2:'led-no-drop'},e:'جهد المقاومة <bdi dir="ltr">9 − 2 = 7 V</bdi>، فـ <bdi dir="ltr">R = 7 ÷ 0.020 = 350 Ω</bdi>. والخطأ الشائع <bdi dir="ltr">9 ÷ 0.020 = 450 Ω</bdi>: نسيان أن الثنائي يأخذ جزءًا من الجهد.'},
+ free:['اختر «مصباح متوهج» وسجّل قراءات: هل الرسم خط مستقيم؟ لماذا؟','ضاعف المقاومة مع ثبات الجهد: ماذا يحدث للتيار؟','فعّل «المعمل الحقيقي»: لماذا قد يختلف A₁ وA₂ في الرقم الأخير؟'],
+ challenge:{p:'في الدائرة مقاومة مجهولة. حدد قيمتها بأدق ما تستطيع.',hint:'سجّل خمس قراءات بجهود مختلفة، واحسب الميل بين أبعد نقطتين بدل الاعتماد على قراءة واحدة.'}},
+{id:'pend',sim:'pend',t:'البندول البسيط',q:'لماذا تتأخر ساعة البندول في الصيف؟',
+ predict:{q:'ضاعفنا كتلة ثقل البندول مع بقاء الطول والسعة. زمنه الدوري:',o:['يتضاعف','يقل إلى النصف','لا يتغير','يزداد قليلًا'],a:2,mis:{0:'heavy-slower',1:'heavy-faster',3:'heavy-slower'}},
+ setup:{L:1,m:100,a:8,g:9.81},
+ task:'راقب البوابة الضوئية وهي تقيس الدورة T. ضاعف الكتلة من <bdi dir="ltr">100 g</bdi> إلى <bdi dir="ltr">200 g</bdi> ثم إلى <bdi dir="ltr">400 g</bdi> وراقب T. بعدها غيّر الطول: ماذا يحدث للدورة حين يصبح الطول أربعة أمثاله؟',
+ verify:{p:'اختر طولًا واجعل السعة صغيرة. قِس زمن 10 ذبذبات بساعة الإيقاف (أو اقرأ T من البوابة الضوئية)، ثم احسب تسارع الجاذبية g.',unit:'m/s²',dp:2,tol:[0.03,0.06],
+  truth:st=>st.g,
+  diag:(v,t)=>Math.abs(v/t-0.01)<0.002?'يبدو أنك استخدمت زمن الذبذبات العشر كاملًا بدل الدورة الواحدة. اقسم على 10 أولًا.':Math.abs(v/t-100)<15?'يبدو أنك استخدمت الطول بالسنتيمتر. حوّله إلى متر.':Math.abs(v*4*Math.PI**2/t-1)<0.06?'تذكّر العامل <bdi dir="ltr">4π²</bdi>: <bdi dir="ltr">g = 4π²L/T²</bdi>.':null,
+  hints:['من <bdi dir="ltr">T = 2π√(L/g)</bdi> نحصل على <bdi dir="ltr">g = 4π²L/T²</bdi>، والطول بالمتر.','إذا قست زمن 10 ذبذبات فاقسمه على 10 لتحصل على T، واجعل السعة أقل من <bdi dir="ltr">10°</bdi>.'],
+  method:'مثال: <bdi dir="ltr">L = 1.00 m</bdi> و<bdi dir="ltr">T ≈ 2.006 s</bdi>، إذن <bdi dir="ltr">g = 4π² × 1.00 ÷ 2.006² ≈ 9.81 m/s²</bdi>.'},
+ explain:'الزمن الدوري للبندول البسيط <bdi dir="ltr">T = 2π√(L/g)</bdi> لا يحتوي الكتلة: الثقل الأكبر يتأثر بقوة جاذبية أكبر، لكن قصوره الذاتي أكبر بالنسبة نفسها، فيتساويان. أما الطول فيظهر تحت الجذر، فمضاعفته أربع مرات تضاعف الدورة فقط. والعلاقة تقريب للزوايا الصغيرة؛ عند السعات الكبيرة تطول الدورة قليلًا.',
+ transfer:{q:'ساعة بندول جدارية قضيبها فلزي، وفي الصيف يتمدد القضيب بالحرارة. ماذا يحدث للساعة، وكيف تصلحها؟',o:['تتقدم؛ فتخفض الثقل','تتأخر؛ فترفع الثقل لتقصير البندول','تتأخر؛ فتضيف كتلة إلى الثقل','لا تتأثر، لأن الكتلة لم تتغير'],a:1,mis:{2:'heavy-faster'},e:'تمدد القضيب يزيد الطول، فتطول الدورة وتتأخر الساعة. والإصلاح بتقصير الطول الفعّال: رفع الثقل بالصامولة أسفله. أما إضافة كتلة فلا تغيّر الدورة.'},
+ free:['اختر القمر ثم المشتري: كيف تتغير الدورة؟','زد السعة إلى <bdi dir="ltr">50°</bdi>: هل تبقى الدورة كما هي؟','فعّل «المعمل الحقيقي» وقِس بساعة الإيقاف: كم يختلف قياسك من محاولة لأخرى؟'],
+ challenge:{p:'نُقل البندول إلى كوكب مجهول. حدد تسارع الجاذبية g على سطحه.',hint:'قِس زمن 10 ذبذبات أو أكثر بسعة صغيرة، وكرر بطولين مختلفين.'}},
+{id:'young',sim:'young',t:'تداخل الشق المزدوج',q:'كيف نقيس طول موجة الضوء بمسطرة؟',
+ predict:{q:'في تجربة يونغ، إذا زدنا المسافة بين الشقين d، فإن الهدب على الشاشة:',o:['تتباعد','تتقارب','لا تتغير','تختفي'],a:1,mis:{0:'wider-spread',2:'fringes-fixed',3:'fringes-fixed'}},
+ setup:{lam:633,d:0.3,D:1.5},
+ task:'غيّر المسافة بين الشقين d من <bdi dir="ltr">0.2 mm</bdi> إلى <bdi dir="ltr">0.6 mm</bdi> وراقب الهدب. ثم غيّر الطول الموجي (لون الضوء) وبُعد الشاشة D. لاحظ: أي التغييرات يباعد الهدب، وأيها يقاربها؟',
+ verify:{p:'اضبط <bdi dir="ltr">d = 0.30 mm</bdi> و<bdi dir="ltr">D = 1.50 m</bdi>. انقر على مركز هدبة مضيئة ثم على مركز هدبة تبعد عنها خمس هدب، واقسم المسافة على 5 لتحصل على Δy، ثم احسب الطول الموجي λ بالنانومتر.',unit:'nm',dp:0,tol:[0.04,0.08],
+  truth:st=>st.lam,
+  diag:(v,t)=>{const r=v/t;return Math.abs(r-1e-9)<2e-10?'اكتب الناتج بالنانومتر: <bdi dir="ltr">1 nm = 10⁻⁹ m</bdi>.':(Math.abs(r-1000)<150||Math.abs(r-0.001)<0.00015)?'تحقق من تحويل الملّيمتر إلى متر في Δy وd.':Math.abs(r-5)<0.5?'يبدو أنك نسيت القسمة على عدد الهدب (5).':null},
+  hints:['<bdi dir="ltr">Δy = λD/d</bdi>، إذن <bdi dir="ltr">λ = Δy·d/D</bdi>، وكل الأطوال بالمتر.','مثال للتحويل: <bdi dir="ltr">Δy = 3.2 mm = 3.2 × 10⁻³ m</bdi>، و<bdi dir="ltr">d = 0.30 mm = 3.0 × 10⁻⁴ m</bdi>.'],
+  method:'مع <bdi dir="ltr">λ = 633 nm</bdi>: <bdi dir="ltr">Δy = 633×10⁻⁹ × 1.5 ÷ (0.30×10⁻³) ≈ 3.17 mm</bdi>. وبالعكس: <bdi dir="ltr">λ = 3.17×10⁻³ × 0.30×10⁻³ ÷ 1.5 ≈ 633 nm</bdi>.'},
+ explain:'تتكون الهدبة المضيئة حيث يكون فرق المسار بين الموجتين عددًا صحيحًا من الأطوال الموجية: <bdi dir="ltr">d sinθ = mλ</bdi>. وللزوايا الصغيرة تصبح المسافة بين الهدب <bdi dir="ltr">Δy = λD/d</bdi>: تتناسب طرديًا مع الطول الموجي وبُعد الشاشة، وعكسيًا مع المسافة بين الشقين. ولأن d صغيرة جدًا وD كبيرة، يكبّر النمط طولًا موجيًا أقل من جزء من ألف من الملّيمتر إلى هدب تُقاس بالمسطرة.',
+ transfer:{q:'سقط ضوء أبيض على شقين متقاربين. أي الألوان تتباعد هدبه أكثر؟',o:['البنفسجي','الأخضر','الأحمر','كلها متساوية'],a:2,e:'<bdi dir="ltr">Δy ∝ λ</bdi>، والأحمر أطول الألوان المرئية موجةً، فتتباعد هدبه أكثر، ولهذا تظهر حواف الهدب ملونة في الضوء الأبيض.'},
+ free:['قارن الأحمر (<bdi dir="ltr">650 nm</bdi>) بالأزرق (<bdi dir="ltr">450 nm</bdi>): بأي نسبة تتغير المسافة بين الهدب؟','أبعد الشاشة إلى <bdi dir="ltr">3 m</bdi>: هل يتغير عدد الهدب داخل غلاف الحيود؟','فعّل «المعمل الحقيقي»: كيف تقلل أثر صعوبة تحديد مركز الهدبة؟'],
+ challenge:{p:'أمامك ليزر مجهول اللون (الشاشة تعرض الشدة فقط). حدد طوله الموجي.',hint:'قِس المسافة عبر خمس هدب أو أكثر، واستخدم <bdi dir="ltr">λ = Δy·d/D</bdi>. يمكنك تغيير d وD.'}},
+{id:'laser',sim:'laser',t:'ليزر شبه موصل',q:'لماذا لا يُطلق الليزر شعاعه حتى يتجاوز التيار عتبة معينة؟',
+ predict:{q:'نزيد تيار الحقن في ليزر شبه موصل تدريجيًا من الصفر. القدرة الضوئية الخارجة:',o:['تزداد خطيًا من الصفر','تبقى صغيرة جدًا، ثم تبدأ بزيادة خطية سريعة بعد تيار معين','تزداد بسرعة ثم تتشبع','لا تتغير حتى يحترق الليزر'],a:1,mis:{0:'laser-linear',2:'laser-saturate',3:'laser-linear'}},
+ setup:{I:0,T:25},
+ task:'زد التيار تدريجيًا من 0 إلى <bdi dir="ltr">60 mA</bdi>. راقب القدرة والطيف: متى يتحول الطيف العريض الخافت إلى خط ضيق؟ سجّل قراءة كل <bdi dir="ltr">5 mA</bdi> تقريبًا (زر «سجّل القراءة») لترى شكل المنحنى.',
+ verify:{p:'من قراءاتك فوق العتبة، مدّ الخط المستقيم حتى تصبح القدرة صفرًا: عند أي تيار يقطع محور التيار؟ هذا هو تيار العتبة <bdi dir="ltr">I_th</bdi>.',unit:'mA',dp:1,tol:[0.05,0.08],need:3,
+  truth:st=>LASER.Ith(st),
+  diag:(v,t)=>Math.abs(v/t-0.001)<0.0002?'اكتب التيار بالملّي أمبير.':null,
+  hints:['اختر نقطتين فوق العتبة (مثل <bdi dir="ltr">40</bdi> و<bdi dir="ltr">60 mA</bdi>)، واحسب الميل <bdi dir="ltr">ΔP ÷ ΔI</bdi>.','<bdi dir="ltr">I_th = I₁ − P₁ ÷ slope</bdi>. لا تكتفِ بالتيار الذي «بدا» عنده الشعاع، فالانتقال ليس حادًا تمامًا.'],
+  method:'مثال عند <bdi dir="ltr">25 °C</bdi>: <bdi dir="ltr">P(40 mA) ≈ 9.97 mW</bdi> و<bdi dir="ltr">P(60 mA) ≈ 18.97 mW</bdi>، فالميل <bdi dir="ltr">≈ 0.45 mW/mA</bdi>، و<bdi dir="ltr">I_th ≈ 40 − 9.97 ÷ 0.45 ≈ 17.8 mA</bdi>. القيمة الدقيقة <bdi dir="ltr">18 mA</bdi>، والفرق الصغير من الانبعاث التلقائي تحت العتبة.'},
+ explain:'داخل الليزر يتنافس الكسب (من الانبعاث المستحث) مع الفقد (ما يخرج من المرآتين وما يمتصه الوسط). تحت العتبة يكون الكسب أقل من الفقد، فلا يخرج إلا انبعاث تلقائي ضعيف بطيف عريض، كالثنائي الضوئي العادي. وعند العتبة يتساوى الكسب والفقد، وبعدها تتحول كل زيادة في التيار تقريبًا إلى فوتونات مستحثة متماسكة: قدرة تزداد خطيًا بميل كبير (كفاءة الميل)، وطيف يضيق إلى خط واحد.',
+ transfer:{q:'مؤشر ليزر يعمل بالتيار نفسه، لكن ضوءه أضعف بوضوح في يوم حار. لماذا؟',o:['لأن الحرارة تغيّر لون الضوء فقط','لأن تيار العتبة يرتفع مع الحرارة، فيقل جزء التيار الذي فوق العتبة','لأن البطارية تُشحن أسرع في الحر','لأن الهواء الحار يمتص الضوء الأحمر'],a:1,e:'تيار العتبة يزداد أُسيًا تقريبًا مع درجة الحرارة، وكفاءة الميل تقل قليلًا. فبالتيار نفسه يصبح الفرق <bdi dir="ltr">I − I_th</bdi> أصغر، فتقل القدرة. جرّب ذلك بتحريك درجة الحرارة.'},
+ free:['ثبّت التيار عند <bdi dir="ltr">40 mA</bdi> وارفع الحرارة من <bdi dir="ltr">15</bdi> إلى <bdi dir="ltr">45 °C</bdi>: ماذا يحدث للقدرة وللون؟','سجّل منحنى القدرة والتيار عند <bdi dir="ltr">15 °C</bdi> ثم عند <bdi dir="ltr">45 °C</bdi>: كيف تختلف العتبة؟','فعّل «المعمل الحقيقي»: لماذا لا يقرأ مقياس القدرة صفرًا عند إطفاء الليزر؟'],
+ challenge:{p:'أمامك رقاقة ليزر مجهولة عند <bdi dir="ltr">25 °C</bdi>. حدد تيار العتبة <bdi dir="ltr">I_th</bdi>.',hint:'سجّل أربع قراءات فوق العتبة ومدّ الخط إلى <bdi dir="ltr">P = 0</bdi>، وتجاهل القراءات تحت العتبة.'}}
+];
+
+/* ================= محرك النشاط الاستقصائي ================= */
+const STEPS=['توقّع','جرّب','تحقّق','فسّر','انقل'];
+const KEY='marsad-inq-v1';
+const store={get(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}},set(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}};
+const E={A:null,S:null,st:null,real:false,mode:'guided',step:0,max:0,pred:null,tries:0,rows:[],hid:null,chDone:false,lastRead:0};
+const num=s=>{s=String(s||'').trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫,]/g,'.').replace(/[^\d.eE+-]/g,'');const v=parseFloat(s);return isFinite(v)?v:NaN};
+function resetSim(){const S=E.S;if(S.reset)S.reset(E.st);if(S===YOUNG){YOUNG.pts=[];YOUNG.noise=null;YOUNG.mono=E.mode==='challenge'&&!!S.hidden.mono}if(S===PEND)PEND.sw={on:false,t0:0,acc:0}}
+function cards(){const done=store.get().done||{};$('acts').innerHTML=ACTS.map(a=>`<a class="act${E.A&&E.A.id===a.id?' on':''}" href="#${a.id}"><small>${esc(a.t)}${done[a.id]?' · <b>أنهيته ✓</b>':''}</small><span>${esc(a.q)}</span></a>`).join('')}
+function open(id){const A=ACTS.find(a=>a.id===id)||ACTS[0];E.A=A;E.S=SIMS[A.sim];E.mode='guided';E.step=0;E.max=0;E.pred=null;E.tries=0;E.rows=[];E.hid=null;E.st=E.S.init();resetSim();
+ $('wsT').textContent=A.t;$('wsQ').textContent=A.q;cards();modeBtns();controls();rec();realNotes();panel()}
+function modeBtns(){$('modes').querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.m===E.mode?'true':'false'))}
+function setMode(m){E.mode=m;E.st=E.S.init();E.rows=[];E.hid=null;E.chDone=false;if(m==='challenge')newChallenge();resetSim();modeBtns();controls();rec();panel()}
+function newChallenge(){const h=E.S.hidden;E.st=E.S.init();if(h.fix)Object.assign(E.st,h.fix);E.st[h.k]=h.make();if(h.also)h.also(E.st);E.hid=h;E.rows=[];E.chDone=false;resetSim();controls();rec()}
+function controls(){const S=E.S,h=E.mode==='challenge'?S.hidden:null;
+ $('ctl').innerHTML=S.controls.map(c=>{const hidden=h&&h.k===c.k,fixed=h&&h.fix&&c.k in h.fix;
+  if(c.type==='seg')return `<div class="seg" data-k="${c.k}"><span class="lb">${esc(c.l)}</span>${hidden?'<span class="hid">مخفي: كوكب مجهول</span>':c.o.map(([v,t])=>`<button type="button" data-v="${v}" aria-pressed="${E.st[c.k]==v}"${fixed?' disabled':''}>${esc(t)}</button>`).join('')}</div>`;
+  if(hidden)return `<div class="sl"><span class="lb">${esc(c.l)}: <b>؟ مخفية</b></span></div>`;
+  return `<div class="sl"><label class="lb" for="c_${c.k}">${esc(c.l)}: <b id="v_${c.k}">${B(nf(E.st[c.k],c.d)+' '+c.u)}</b></label><input type="range" id="c_${c.k}" min="${c.min}" max="${c.max}" step="${c.step}" value="${E.st[c.k]}"${fixed?' disabled':''}></div>`}).join('');
+ S.controls.forEach(c=>{if(c.type==='seg'){$('ctl').querySelectorAll(`.seg[data-k="${c.k}"] button`).forEach(b=>b.onclick=()=>{E.st[c.k]=+b.dataset.v;if(S.reset)S.reset(E.st);controls()});return}
+  const i=$('c_'+c.k);if(i)i.oninput=()=>{E.st[c.k]=+i.value;$('v_'+c.k).innerHTML=B(nf(E.st[c.k],c.d)+' '+c.u);if(S.reset&&S===PEND)S.reset(E.st)}});
+ $('tools').innerHTML=(S.tools||[]).map(t=>`<button type="button" class="tb" data-t="${t.id}">${esc(t.l)}</button>`).join('');
+ $('tools').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.tools.find(t=>t.id===b.dataset.t).f(E.st)})}
+function reads(){$('reads').innerHTML=E.S.read(E.st,E.real).map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join('')}
+function rec(){const R=E.S.rec;if(!R){$('rec').innerHTML='';return}
+ $('rec').innerHTML=`<div class="rech"><button type="button" class="btn" id="recAdd">سجّل القراءة</button><button type="button" class="tb" id="recClr">امسح الجدول</button><span class="sub">${E.rows.length} قراءة</span></div>${E.rows.length?`<div class="scroll"><table class="rt"><thead><tr><th>#</th>${R.cols.map(c=>`<th><bdi dir="ltr">${esc(c)}</bdi></th>`).join('')}</tr></thead><tbody>${E.rows.map((r,i)=>`<tr><td>${i+1}</td>${r.map(v=>`<td>${B(nf(v,2))}</td>`).join('')}</tr>`).join('')}</tbody></table></div><canvas id="rp" class="rp"></canvas>`:''}`;
+ $('recAdd').onclick=()=>{E.rows.push(R.row(E.st,E.real));rec()};$('recClr').onclick=()=>{E.rows=[];rec()};
+ if(E.rows.length){const{c,W,H}=prep($('rp')),xs=E.rows.map(r=>r[0]),ys=E.rows.map(r=>r[1]),xm=Math.max(...xs,1)*1.1,ym=Math.max(...ys,1)*1.15,x0=44,y0=H-28,X=x=>x0+(W-x0-12)*x/xm,Y=y=>y0-(y0-10)*y/ym;
+  line(c,x0,y0,W-8,y0,'#8FA0C8',1);line(c,x0,y0,x0,8,'#8FA0C8',1);for(let k=0;k<=4;k++){txt(c,nf(xm*k/4,1),X(xm*k/4),y0+14,{s:10,col:'#8FA0C8'});txt(c,nf(ym*k/4,1),x0-4,Y(ym*k/4)+3,{s:10,a:'right',col:'#8FA0C8'})}
+  txt(c,R.plot.xl,W-10,y0-6,{s:11,a:'right',col:'#B5C2E2'});txt(c,R.plot.yl,x0+6,16,{s:11,a:'left',col:'#B5C2E2'});
+  c.fillStyle='#F0C35A';E.rows.forEach(r=>{c.beginPath();c.arc(X(r[0]),Y(r[1]),4,0,7);c.fill()})}}
+function realNotes(){$('realN').hidden=!E.real;$('realN').innerHTML=`<b>مصادر الخطأ المضافة في «المعمل الحقيقي»:</b><ul>${E.S.realNotes.map(n=>`<li>${n}</li>`).join('')}</ul>`}
+/* ---------- اللوحة ---------- */
+function panel(){const A=E.A,P=$('panel');
+ if(E.mode==='free'){P.innerHTML=`<h3>استكشاف حر</h3><p>كل المتغيرات بين يديك، دون أسئلة. جرّب هذه الأسئلة إن أردت:</p><ul class="fl">${A.free.map(f=>`<li>${f}</li>`).join('')}</ul>`;return}
+ if(E.mode==='challenge'){const h=E.S.hidden;P.innerHTML=`<h3>تحدي الخبير: ${esc(h.label)}</h3><p>${A.challenge.p}</p><p class="sub">القيمة المخفية: ${esc(h.name)}. ${E.real?'أنت في «المعمل الحقيقي»: التحدي أصعب.':'جرّب التحدي في «المعمل الحقيقي» أيضًا.'}</p>
+  <div class="ans"><label for="chIn">تقديرك لـ ${esc(h.name)}</label><span class="inu"><input id="chIn" inputmode="decimal" autocomplete="off"><bdi dir="ltr">${esc(h.unit)}</bdi></span><button type="button" class="btn" id="chGo">تحقّق</button></div>
+  <p class="fb" id="chFb" aria-live="polite"></p><p class="row2"><button type="button" class="tb" id="chHint">تلميح</button><button type="button" class="tb" id="chShow">اكشف القيمة</button><button type="button" class="tb" id="chNew">تحدٍّ جديد</button></p>`;
+  $('chGo').onclick=()=>{const v=num($('chIn').value),t=h.truth?h.truth(E.st):E.st[h.k];if(!isFinite(v)){$('chFb').textContent='اكتب رقمًا.';return}const e=Math.abs(v-t)/t*100;
+   const g=e<=2?['ممتاز','ok']:e<=5?['جيد جدًا','ok']:e<=10?['مقبول','mid']:['بعيد عن القيمة؛ راجع قياسك','no'];$('chFb').className='fb '+g[1];$('chFb').innerHTML=`${g[0]}: الفرق عن القيمة الحقيقية ${B(nf(e,1)+'%')}.${e<=10?' اكشف القيمة لتقارن، أو ابدأ تحديًا جديدًا.':''}`;
+   if(e<=5){const s=store.get();s.best=s.best||{};const k=E.A.id+(E.real?'R':'');if(!(s.best[k]<=e)){s.best[k]=+e.toFixed(1);store.set(s)}}};
+  $('chHint').onclick=()=>{$('chFb').className='fb';$('chFb').innerHTML=A.challenge.hint};
+  $('chShow').onclick=()=>{const t=h.truth?h.truth(E.st):E.st[h.k];$('chFb').className='fb';$('chFb').innerHTML=`القيمة الحقيقية: <b>${B(nf(t,h.dp)+' '+h.unit)}</b>.`};
+  $('chNew').onclick=()=>{newChallenge();panel()};return}
+ const st=STEPS.map((s,i)=>`<button type="button" class="stp${i===E.step?' cur':''}${i<E.max?' done':''}" data-i="${i}"${i>E.max?' disabled':''}><span>${i+1}</span>${s}</button>`).join('');
+ let h='';const p=A.predict;
+ if(E.step===0){h=`<p class="qq">${p.q}</p><div class="opts">${p.o.map((o,i)=>`<button type="button" data-i="${i}" aria-pressed="${E.pred===i}">${o}</button>`).join('')}</div><label class="lb" for="why">لماذا تتوقع ذلك؟ (اختياري)</label><textarea id="why" rows="2"></textarea><p><button type="button" class="btn" id="go1" ${E.pred===null?'disabled':''}>ثبّت توقعي وانتقل إلى التجربة</button></p>`}
+ else if(E.step===1){h=`<p>${A.task}</p><p class="row2"><button type="button" class="tb" id="setup">اضبط المعمل على بداية المهمة</button><button type="button" class="btn" id="go2">لاحظت ما حدث، انتقل إلى التحقق</button></p>`}
+ else if(E.step===2){const v=A.verify;h=`<p>${v.p}</p><div class="ans"><label for="vIn" class="sr">إجابتك</label><span class="inu"><input id="vIn" inputmode="decimal" autocomplete="off"><bdi dir="ltr">${esc(v.unit)}</bdi></span><button type="button" class="btn" id="vGo">تحقّق</button></div><p class="fb" id="vFb" aria-live="polite"></p><p id="vNext" hidden><button type="button" class="btn" id="go3">انتقل إلى التفسير</button></p>`}
+ else if(E.step===3){h=`<label class="lb" for="myEx">فسّر ما رأيت بكلماتك قبل أن تقرأ التفسير العلمي:</label><textarea id="myEx" rows="3"></textarea><p><button type="button" class="btn" id="showEx">قارن بالتفسير العلمي</button></p><div id="exBox" hidden></div>`}
+ else{const T=A.transfer;h=`<p class="qq">${T.q}</p><div class="opts" id="trO">${T.o.map((o,i)=>`<button type="button" data-i="${i}">${o}</button>`).join('')}</div><div id="trFb" aria-live="polite"></div>`}
+ P.innerHTML=`<div class="stps" role="tablist" aria-label="مراحل النشاط">${st}</div><h3>${STEPS[E.step]}</h3>${h}`;
+ P.querySelectorAll('.stp').forEach(b=>b.onclick=()=>{E.step=+b.dataset.i;panel()});
+ const go=i=>{E.step=i;E.max=Math.max(E.max,i);panel()};
+ if(E.step===0){P.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{E.pred=+b.dataset.i;panel()});$('go1').onclick=()=>go(1)}
+ if(E.step===1){$('setup').onclick=()=>{Object.assign(E.st,A.setup);resetSim();controls()};$('go2').onclick=()=>{E.tries=0;go(2)}}
+ if(E.step===2){const v=A.verify;$('vGo').onclick=()=>{const fb=$('vFb'),x=num($('vIn').value);if(!isFinite(x)){fb.className='fb';fb.textContent='اكتب رقمًا.';return}
+   if(v.need&&E.rows.length<v.need){fb.className='fb mid';fb.textContent=`سجّل ${v.need} قراءات على الأقل في الجدول أولًا.`;return}
+   const t=v.truth(E.st,E.S,E.real);if(t===null||!isFinite(t)){fb.className='fb mid';fb.innerHTML=v.nul||'اضبط المعمل على المهمة أولًا.';return}
+   const e=Math.abs(x-t)/Math.abs(t),tol=E.real?v.tol[1]:v.tol[0];
+   if(e<=tol){fb.className='fb ok';fb.innerHTML=`قياسك وحسابك صحيحان: الفرق عن قيمة المعمل ${B(nf(e*100,1)+'%')}${E.real?' (مقبول في المعمل الحقيقي)':''}.`;$('vNext').hidden=false;return}
+   E.tries++;const d=v.diag?v.diag(x,t,E.st):null;let m=d?d+' ':'';
+   if(E.tries<=v.hints.length)m+=`<b>تلميح ${E.tries}:</b> ${v.hints[E.tries-1]}`;else{m+=`<b>طريقة الحل:</b> ${v.method}`;$('vNext').hidden=false}
+   fb.className='fb no';fb.innerHTML=`ليس بعد (الفرق ${B(nf(e*100,0)+'%')}). ${m}`};$('go3').onclick=()=>go(3)}
+ if(E.step===3){$('showEx').onclick=()=>{const ok=E.pred===p.a,mm=!ok&&p.mis&&MISM[p.mis[E.pred]];
+   $('exBox').hidden=false;$('exBox').innerHTML=`<p class="ex2"><b>التفسير العلمي:</b> ${A.explain}</p>${ok?`<p class="fb ok">كان توقعك صحيحًا: «${p.o[p.a]}».</p>`:`<p class="fb mid">توقعت «${p.o[E.pred]}»، والتجربة أظهرت «${p.o[p.a]}».</p>${mm?`<div class="mis"><b>خطأ مفاهيمي شائع: ${mm.n}</b><p><span>لماذا يبدو مقنعًا؟</span> ${mm.why}</p><p><span>ماذا أظهر المعمل؟</span> ${mm.fix}</p></div>`:''}`}<p><button type="button" class="btn" id="go4">انتقل إلى نقل المعرفة</button></p>`;$('go4').onclick=()=>go(4)}}
+ if(E.step===4){const T=A.transfer;$('trO').querySelectorAll('button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;$('trO').querySelectorAll('button').forEach(x=>{x.disabled=true;if(+x.dataset.i===T.a)x.classList.add('ok');else if(x===b)x.classList.add('no')});
+   const mm=i!==T.a&&T.mis&&MISM[T.mis[i]];const s=store.get();s.done=s.done||{};s.done[A.id]=true;store.set(s);cards();
+   $('trFb').innerHTML=`<p class="fb ${i===T.a?'ok':'mid'}">${i===T.a?'إجابة صحيحة.':'ليست هذه.'} ${T.e}</p>${mm?`<div class="mis"><b>خطأ مفاهيمي شائع: ${mm.n}</b><p>${mm.fix}</p></div>`:''}<div class="fin"><b>أنهيت النشاط بمراحله الخمس.</b><p class="row2"><button type="button" class="btn" id="toCh">جرّب «تحدي الخبير»</button>${nextAct()?`<a class="tb" href="#${nextAct().id}">النشاط التالي: ${esc(nextAct().t)}</a>`:''}</p></div>`;
+   $('toCh').onclick=()=>setMode('challenge')})}}
+const nextAct=()=>{const i=ACTS.indexOf(E.A);return ACTS[i+1]||null};
+function bank(){$('bankL').innerHTML=ACTS.map(a=>`<div class="bk"><h3>${esc(a.t)}</h3><ul>${MIS.filter(m=>m.act===a.id).map(m=>`<li><b>${m.n}</b><span>${m.fix}</span></li>`).join('')}</ul><a href="#${a.id}" class="tb">صحّحه في المعمل</a></div>`).join('')}
+/* ---------- الحلقة ---------- */
+let lastT=performance.now();
+function loop(now){const dt=Math.min(0.05,(now-lastT)/1000);lastT=now;if(E.S){if(E.S.step)E.S.step(E.st,E.real,dt);E.S.draw($('cv'),E.st,E.real);if(now-E.lastRead>150){reads();E.lastRead=now}}requestAnimationFrame(loop)}
+$('modes').querySelectorAll('button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+$('realT').onchange=()=>{E.real=$('realT').checked;YOUNG.noise=null;E.rows=[];rec();realNotes();if(E.mode!=='guided')panel()};
+$('cv').addEventListener('click',ev=>{if(E.S&&E.S.click)E.S.click(E.st,ev,$('cv'),E.real)});
+const route=()=>{const h=location.hash.slice(1);if(ACTS.some(a=>a.id===h)){open(h);if(window._booted)$('ws').scrollIntoView({behavior:'smooth',block:'start'})}else if(!E.A)open(ACTS[0].id)};
+window.MarsadInq=E;addEventListener('hashchange',route);route();window._booted=true;bank();requestAnimationFrame(loop);
+}</script>
+</body>
+</html>

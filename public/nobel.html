@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منصة نوبل · مرصد الفيزياء</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: هادئ وفخم، مرصد ليلي
+   IDEA: لوحة مرصد فلكي: قبة ذهبية تطل على سماء المفاهيم
+   PICTURE: الشعار الذهبي (قبة فوق مدارات ذرة) في قلب الواجهة
+   COLOUR and TYPE: كحلي ليلي، ذهبي معدني، أزرق سماوي خافت؛ Reem Kufi للعناوين وIBM Plex Sans Arabic للنص
+   LAYOUT: رأس ثابت، واجهة بشعار وبحث، أبواب، مقررات بتبويبات، رحلات، تذييل */
+:root{color-scheme:dark;--bg:#0A1430;--bg2:#0F1B3C;--card:#111E42;--line:#22356A;--ink:#E8ECF6;--soft:#B5C2E2;--mute:#8FA0C8;--gold:#F0C35A;--gold2:#FFE7A3}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 'IBM Plex Sans Arabic',system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1560px;margin:0 auto;padding:0 max(3vw,16px)}
+h1,h2,h3{font-family:'Reem Kufi',sans-serif;line-height:1.2;margin:0;text-wrap:balance}
+header{position:sticky;top:0;z-index:10;background:rgba(10,20,48,.92);backdrop-filter:blur(8px);border-bottom:1px solid #16264f}
+.hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding-block:10px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand svg{width:54px;height:51px;flex:none}
+.brand b{display:block;font-family:'Reem Kufi',sans-serif;font-size:24px;line-height:1.2}
+.brand span{display:block;font-size:13px;color:var(--gold)}
+nav{display:flex;flex-wrap:wrap;gap:2px}
+nav a{text-decoration:none;padding:10px 12px;border-radius:10px;font-size:15px;min-height:44px;display:flex;align-items:center}
+nav a:hover,nav a:focus-visible{background:#16264f}
+.hero{position:relative;overflow:hidden;padding-block:clamp(36px,6vw,84px)}
+.stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.8}
+.hgrid{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,56px);align-items:center}
+.eyebrow{color:var(--gold);font-weight:600;margin:0 0 12px}
+.hero h1{font-size:clamp(40px,6vw,66px);font-weight:700}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--soft);max-width:34em;margin:18px 0 24px}
+.logoBig{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.logoBig svg{width:min(100%,380px);height:auto;filter:drop-shadow(0 18px 40px rgba(240,195,90,.18))}
+.logoBig b{font-family:'Reem Kufi',sans-serif;font-size:clamp(30px,3.4vw,42px)}
+.author{margin-top:6px;font-size:17px;font-weight:600;color:var(--ink);line-height:1.6}.author span{font-size:14px;font-weight:400;color:var(--soft)}
+.logoBig small{color:var(--mute);letter-spacing:.06em;font-size:13px}
+.search{position:relative;max-width:600px}
+.sbox{display:flex;gap:8px;background:#13224A;border:1px solid #2B3E70;border-radius:14px;padding:6px}
+.sbox:focus-within{border-color:var(--gold)}
+.sbox input{flex:1;background:transparent;border:0;color:var(--ink);font:inherit;font-size:16px;padding:10px 12px;outline:0}
+.sbox button,.btn{background:var(--gold);color:#0A1430;border:0;border-radius:10px;font:inherit;font-weight:600;padding:0 20px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.res{margin-top:10px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;max-height:380px;overflow:auto;display:none}
+.res.on{display:block}
+.res a{display:block;padding:10px 14px;text-decoration:none;border-bottom:1px solid #18295a}
+.res a:hover,.res a:focus-visible{background:#16264f}
+.res small{display:block;color:var(--mute);font-size:13px}
+.res mark{background:none;color:var(--gold2);font-weight:600}
+.res p{margin:0;padding:12px 14px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips button{background:transparent;border:1px solid var(--line);color:var(--soft);border-radius:999px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer;min-height:36px}
+.chips button:hover{border-color:var(--gold);color:var(--gold)}
+.band{padding-block:clamp(32px,5vw,64px)}
+.band h2{font-size:clamp(28px,3vw,38px);margin-bottom:8px}
+.sub{color:var(--soft);margin:0 0 24px}
+.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px}
+.door{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;text-decoration:none;display:flex;flex-direction:column;gap:8px;transition:border-color .2s,transform .2s}
+a.door:hover{border-color:var(--gold);transform:translateY(-2px)}
+.door h3{font-size:22px}
+.door p{margin:0;color:var(--soft);font-size:15px}
+.soon{align-self:flex-start;font-size:12px;color:#0A1430;background:#9FB3E0;border-radius:999px;padding:2px 10px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.tabs button{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:8px 18px;font:inherit;font-weight:600;cursor:pointer;min-height:44px}
+.tabs button[aria-selected=true]{background:var(--gold);color:#0A1430;border-color:var(--gold)}
+.lvl{font-family:'Reem Kufi',sans-serif;color:var(--gold);font-size:18px;margin:18px 0 10px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
+.course{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.course b{font-size:17px}
+.course small{color:var(--mute);font-size:13px}
+.course .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.course .row a{font-size:14px;text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:6px 12px;min-height:36px;display:inline-flex;align-items:center}
+.course .row a:hover{border-color:var(--gold);color:var(--gold)}
+.course .row a.th{background:#16264f}
+.trips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.trip{background:var(--bg2);border-top:3px solid var(--gold);border-radius:6px 6px 18px 18px;padding:22px}
+.trip h3{font-size:22px;margin-bottom:12px}
+.trip ol{margin:0;padding:0;list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:6px}
+.trip li{counter-increment:s;display:flex;gap:10px;align-items:baseline}
+.trip li::before{content:counter(s);flex:none;width:24px;height:24px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);font-size:13px;display:grid;place-items:center}
+.trip li a{text-decoration:none;color:var(--soft)}
+.trip li a:hover{color:var(--gold2)}
+.trip .q{margin:14px 0 0;color:var(--gold2);font-size:15px;border-top:1px solid var(--line);padding-top:12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px;border:1px solid var(--line);border-radius:18px;padding:24px;text-align:center}
+.stats b{display:block;font-family:'Reem Kufi',sans-serif;font-size:clamp(30px,4vw,42px);color:var(--gold)}
+.stats span{color:var(--soft)}
+footer{border-top:1px solid #1E2E5C;padding:28px 0;color:var(--mute);font-size:14px;text-align:center}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media(max-width:760px){.hgrid{grid-template-columns:1fr}.logoBig{order:-1}.logoBig svg{width:min(70%,260px)}nav{width:100%;overflow-x:auto;flex-wrap:nowrap}nav a{flex:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}a.door{transition:none}}
+/*NAV2*/
+html{scroll-padding-top:84px}
+.hd{flex-wrap:nowrap}
+nav.mnav{display:flex;align-items:center;gap:2px;width:auto;overflow:visible;flex-wrap:nowrap}
+nav.mnav>a,.dd>button{text-decoration:none;padding:10px 12px;border-radius:10px;font:inherit;font-size:15px;min-height:44px;display:flex;align-items:center;gap:6px;background:none;border:0;color:var(--ink);cursor:pointer;white-space:nowrap}
+nav.mnav>a:hover,nav.mnav>a:focus-visible,.dd>button:hover,.dd>button:focus-visible,.dd.open>button{background:#16264f}
+nav.mnav a[aria-current=page],.dd.cur>button{color:var(--gold)}
+.dd{position:relative}
+.dd>button::after{content:'';width:6px;height:6px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.dd.open>button::after{transform:translateY(2px) rotate(225deg)}
+.ddm{position:absolute;top:calc(100% + 6px);inset-inline-start:0;min-width:270px;background:#0F1B3C;border:1px solid #22356A;border-radius:14px;padding:8px;box-shadow:0 18px 40px rgba(0,0,0,.5);display:none;gap:2px;z-index:40}
+.dd.open .ddm{display:grid}
+.ddm a{display:block;padding:9px 12px;border-radius:10px;text-decoration:none;color:var(--ink);font-size:15px}
+.ddm a small{display:block;color:var(--mute);font-size:12.5px;margin-top:1px}
+.ddm a:hover,.ddm a:focus-visible{background:#16264f}
+.ddm a[aria-current=page]{color:var(--gold);background:#13224A}
+.burger{display:none;flex-direction:column;justify-content:center;gap:5px;width:46px;height:46px;border-radius:12px;background:#13224A;border:1px solid #2B3E70;cursor:pointer;padding:0 12px;flex:none}
+.burger span{display:block;height:2px;background:var(--ink);border-radius:2px;transition:transform .2s,opacity .2s}
+header.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}header.open .burger span:nth-child(2){opacity:0}header.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media (max-width:900px){
+ html{scroll-padding-top:76px}
+ .hd{padding-block:8px}
+ .brand svg{width:40px;height:38px}.brand b{font-size:20px}.brand span span{font-size:11.5px}
+ .burger{display:flex}
+ nav.mnav{display:none}
+ header.open nav.mnav{display:flex;flex-direction:column;align-items:stretch;position:absolute;top:100%;inset-inline:0;background:#0A1430;border-bottom:1px solid #16264f;max-height:calc(100vh - 70px);overflow-y:auto;padding:10px 16px 22px;gap:2px;box-shadow:0 20px 40px rgba(0,0,0,.5)}
+ header.open .dd>button{pointer-events:none;color:var(--gold2);font-size:13px;min-height:30px;padding:12px 12px 2px}
+ header.open .dd>button::after{display:none}
+ header.open .ddm{display:grid;position:static;min-width:0;box-shadow:none;border:0;background:none;padding:0}
+ header.open nav.mnav>a{font-size:16px}
+}
+@media (max-width:420px){.brand span span{display:none}}
+.pw{max-width:980px;padding-bottom:40px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.toc a{background:#13224A;border:1px solid #2B3E70;border-radius:999px;padding:6px 14px;text-decoration:none;font-size:14px}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,26px);margin:18px 0}
+.ex h2{margin-top:4px}
+.who{margin:0;color:var(--gold);font-size:14px}
+.lab{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:12px}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 18px;margin-bottom:12px}
+.lb{display:block;color:var(--soft);font-size:14px;margin-bottom:4px}.lb b{color:var(--gold2)}
+.sl input{width:100%;accent-color:#F0C35A;min-height:32px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg .lb{width:100%}
+.seg button{flex:1 1 auto;background:#13224A;border:1px solid #2B3E70;color:var(--ink);border-radius:10px;font:inherit;font-size:14px;padding:6px 10px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{border-color:var(--gold);color:var(--gold);font-weight:600}
+canvas.big{width:100%;height:300px;display:block;border-radius:12px}
+canvas.small{width:100%;height:220px;display:block;border-radius:12px;margin-top:10px}
+.out{color:var(--soft);line-height:1.9;margin:12px 0 0}.out b{color:var(--gold2)}
+.ex .crumb a{color:var(--gold)}
+@media(max-width:560px){canvas.big{height:260px}}
+/*AFAQ*/
+.pw h1{font-size:clamp(32px,4.4vw,48px);margin:6px 0 4px}
+.intro{color:var(--soft);font-size:17px;max-width:46em}
+.crumb{color:var(--mute);font-size:14px;margin:18px 0 6px}.crumb a{color:var(--gold);text-decoration:none}
+.ex h3{font-size:19px;color:var(--gold2);margin:16px 0 4px}
+.ex p{margin:8px 0}
+.ex ul{margin:6px 0;padding-inline-start:22px}.ex li{margin:6px 0;color:var(--ink)}
+.yr{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:6px}
+.yr b{font-family:'Reem Kufi',sans-serif;font-size:34px;color:var(--gold);line-height:1}
+.yr span{color:var(--mute);font-size:14px}
+.ppl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin:14px 0 6px}
+.pp{background:var(--bg2);border:1px solid var(--line);border-inline-start:3px solid var(--gold);border-radius:12px;padding:10px 14px}
+.pp b{display:block;font-size:17px}.pp small{color:var(--mute);font-size:13px}
+.why{background:#13224A;border-radius:12px;padding:10px 14px;color:var(--soft)}
+.why b{color:var(--gold2)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px;margin-top:14px}
+.box{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.box h3{margin-top:0}
+.box p{color:var(--soft);margin:6px 0 0}
+.lk{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.lk a{font-size:14px;text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:6px 12px;min-height:40px;display:inline-flex;align-items:center;color:var(--ink);background:#13224A}
+.lk a:hover,.lk a:focus-visible{border-color:var(--gold);color:var(--gold)}
+.lab .lb:first-child{color:var(--gold2);font-weight:600;font-size:15px;margin:0 0 10px}
+.note{color:var(--mute);font-size:14px;border-top:1px solid var(--line);padding-top:14px;margin-top:26px}.note a{color:var(--gold)}
+.q{color:var(--gold2);border-top:1px solid var(--line);padding-top:10px;margin-top:14px!important}
+.bookhd{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:clamp(16px,3vw,30px);align-items:start;margin:8px 0 10px}
+.bookhd img{width:100%;height:auto;border-radius:6px 12px 12px 6px;box-shadow:0 14px 34px rgba(0,0,0,.5);border:1px solid #2B3E70}
+.bookhd h1{margin-top:0}
+.meta{color:var(--mute);font-size:14px}
+@media(max-width:620px){.bookhd{grid-template-columns:1fr}.bookhd img{width:150px}}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;color:var(--soft);font-size:13.5px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:12px 0}
+.legend .lg-t{color:var(--gold2);font-weight:600}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px}
+.d1,.meter .bar i.d1{background:#4A5A8C}.d2,.meter .bar i.d2{background:#6F7FB8}.d3,.meter .bar i.d3{background:#A99BD8}.d4,.meter .bar i.d4{background:#E3B65A}.d5,.meter .bar i.d5{background:#F7DE8E}
+.meter{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:6px 0;font-size:14px}
+.meter>span{color:var(--soft);min-width:0}
+.meter b{color:var(--gold2);font-weight:600}
+.meter .bar{display:flex;gap:4px}
+.meter .bar i{width:30px;height:10px;border-radius:5px;background:#1A2A57;display:block}
+.issues{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.issues button{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:8px 18px;font:inherit;font-weight:600;cursor:pointer;min-height:44px}
+.issues button[aria-selected=true]{background:var(--gold);color:#0A1430;border-color:var(--gold)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+.tags button{background:transparent;border:1px solid var(--line);color:var(--soft);border-radius:999px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer;min-height:38px}
+.tags button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+.nw .top{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;color:var(--mute);font-size:13.5px}
+.nw .tag{background:#13224A;border:1px solid #2B3E70;border-radius:999px;padding:2px 10px;color:var(--gold2)}
+.nw h2{font-size:clamp(21px,2.4vw,26px);margin:8px 0 4px}
+.nw .w{background:#13224A;border-radius:12px;padding:10px 14px;color:var(--soft)}
+.nw .w b{color:var(--gold2)}
+.nw .src{font-size:14px;color:var(--mute)}.nw .src a{color:var(--gold)}
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF1C9"/><stop offset=".35" stop-color="#E9C278"/><stop offset=".6" stop-color="#B98A3E"/><stop offset=".85" stop-color="#F3D9A0"/><stop offset="1" stop-color="#8E6328"/></linearGradient>
+<linearGradient id="mgv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF1C9"/><stop offset=".45" stop-color="#D9AE62"/><stop offset="1" stop-color="#7E5622"/></linearGradient>
+<linearGradient id="dome" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7E5622"/><stop offset=".3" stop-color="#E9C278"/><stop offset=".55" stop-color="#FFF1C9"/><stop offset=".8" stop-color="#C79B52"/><stop offset="1" stop-color="#6E4A1C"/></linearGradient>
+<radialGradient id="gal" cx="45%" cy="40%" r="70%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".15" stop-color="#C9B8FF"/><stop offset=".45" stop-color="#4C4FC4"/><stop offset=".8" stop-color="#151A4A"/><stop offset="1" stop-color="#0A0E2C"/></radialGradient>
+<radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFE7A3" stop-opacity=".9"/><stop offset="1" stop-color="#FFE7A3" stop-opacity="0"/></radialGradient>
+<clipPath id="slit"><path d="M118 36 L140 40 L146 92 L114 92 Z"/></clipPath>
+</defs><symbol id="logo" viewBox="0 24 240 226">
+
+
+<g fill="none" stroke="url(#mg)" stroke-width="5">
+<ellipse cx="120" cy="150" rx="92" ry="34"/>
+<ellipse cx="120" cy="150" rx="92" ry="34" transform="rotate(60 120 150)"/>
+<ellipse cx="120" cy="150" rx="92" ry="34" transform="rotate(-60 120 150)"/>
+</g>
+
+
+<path d="M52 98 A68 66 0 0 1 188 98 Z" fill="url(#dome)"/>
+<g fill="none" stroke="#7E5622" stroke-width="1.6" opacity=".7"><path d="M78 98 A44 64 0 0 1 120 33"/><path d="M162 98 A44 64 0 0 0 120 33"/><path d="M57 80 H183"/><path d="M66 62 H174"/></g>
+<path d="M118 36 L140 40 L146 92 L114 92 Z" fill="#0A0E2C"/>
+<g clip-path="url(#slit)"><rect x="100" y="30" width="60" height="70" fill="url(#gal)"/><g fill="#fff"><circle cx="122" cy="52" r="1"/><circle cx="136" cy="70" r=".8"/><circle cx="128" cy="82" r="1.1"/></g></g>
+<path d="M114 92 L118 36" stroke="url(#mgv)" stroke-width="3"/><path d="M146 92 L140 40" stroke="url(#mgv)" stroke-width="3"/>
+<rect x="44" y="96" width="152" height="12" rx="3" fill="url(#mg)"/>
+<rect x="56" y="108" width="128" height="6" rx="2" fill="#7E5622"/>
+<g fill="url(#mgv)"><circle cx="212" cy="150" r="7"/><circle cx="166" cy="229.7" r="7"/><circle cx="74" cy="229.7" r="7"/></g>
+
+<circle cx="120" cy="158" r="26" fill="url(#glow)"/>
+<path d="M120 138 L124.5 153.5 L140 158 L124.5 162.5 L120 178 L115.5 162.5 L100 158 L115.5 153.5 Z" fill="url(#mg)"/>
+<path d="M120 146 L122 156 L132 158 L122 160 L120 170 L118 160 L108 158 L118 156 Z" transform="rotate(45 120 158)" fill="#FFF1C9"/>
+</symbol></svg>
+<header>
+<div class="wrap hd">
+<a class="brand" href="index.html" aria-label="مرصد الفيزياء، الصفحة الرئيسية">
+<svg viewBox="0 0 240 226" aria-hidden="true"><use href="#logo"/></svg>
+<span><b>مرصد الفيزياء</b><span>من السؤال إلى القياس · أ.د. نجم الحصيني</span></span>
+</a>
+<nav aria-label="أقسام المرصد" class="mnav" id="mnav">
+<a href="index.html">الرئيسية</a>
+<div class="dd"><button type="button" aria-expanded="false" aria-controls="dd-learn">تعلّم</button><div class="ddm" id="dd-learn"><a href="sec3.html">الثالث الثانوي<small>دروس فيزياء 3 بمعاملها</small></a><a href="index.html#courses">المعامل الجامعية<small>32 مقررًا نظريًا</small></a><a href="index.html#practical">المعامل العملية<small>48 تجربة</small></a><a href="trips.html">الرحلات العلمية<small>15 رحلة بين المقررات</small></a><a href="sky.html">سماء المفاهيم<small>خريطة المفاهيم وروابطها</small></a></div></div>
+<div class="dd"><button type="button" aria-expanded="false" aria-controls="dd-explore">استكشف</button><div class="ddm" id="dd-explore"><a href="public.html">الفيزياء للجميع<small>أسئلة «ليش؟» بمحاكيات</small></a><a href="phone.html">معمل الجوال<small>جوالك جهاز قياس</small></a><a href="challenge.html">تحدي الأسبوع<small>لغز جديد كل أحد</small></a><a href="heritage.html">ابن الهيثم ورفاقه<small>محطات من تراثنا العلمي</small></a><a href="ksa.html">فيزياء من المملكة<small>ظواهر من بيئتنا</small></a></div></div>
+<div class="dd cur"><button type="button" aria-expanded="false" aria-controls="dd-afaq">آفاق</button><div class="ddm" id="dd-afaq"><a href="nobel.html" aria-current="page">منصة نوبل<small>فائزو نوبل في الفيزياء</small></a><a href="huna.html">هنا وقف العلم<small>ألغاز تنتظر الإثبات</small></a><a href="news.html">أخبار الفيزياء<small>أحدث الاكتشافات كل شهر</small></a></div></div><a href="teacher.html">ركن المعلم</a>
+<a href="research.html" title="من المعمل إلى البحث">البحث</a>
+</nav>
+<button type="button" class="burger" aria-expanded="false" aria-controls="mnav" aria-label="القائمة"><span></span><span></span><span></span></button>
+</div>
+</header>
+<!--NAVJS--><script>(()=>{const h=document.querySelector("header");if(!h)return;const b=h.querySelector(".burger"),D=[...h.querySelectorAll(".dd")];const shut=()=>D.forEach(x=>{x.classList.remove("open");x.firstElementChild.setAttribute("aria-expanded","false")});b.onclick=e=>{const o=h.classList.toggle("open");b.setAttribute("aria-expanded",o);e.stopPropagation()};D.forEach(d=>{const t=d.firstElementChild;t.onclick=e=>{if(h.classList.contains("open"))return;const o=!d.classList.contains("open");shut();if(o){d.classList.add("open");t.setAttribute("aria-expanded","true")}e.stopPropagation()}});document.addEventListener("click",e=>{if(!h.contains(e.target)){shut();h.classList.remove("open");b.setAttribute("aria-expanded","false")}});document.addEventListener("keydown",e=>{if(e.key==="Escape"){shut();h.classList.remove("open");b.setAttribute("aria-expanded","false")}});h.querySelectorAll("nav.mnav a").forEach(a=>a.addEventListener("click",()=>{shut();h.classList.remove("open")}))})()</script>
+<main class="wrap pw">
+<p class="crumb"><a href="index.html">الرئيسية</a> › آفاق › منصة نوبل</p>
+<h1>منصة نوبل</h1>
+<p class="intro">من هم الذين فازوا بجائزة نوبل في الفيزياء خلال السنوات الخمس الأخيرة؟ وماذا اكتشفوا؟ ولماذا يهمك ذلك؟ في كل بطاقة تعريف بالفائزين، وشرح مبسط للإنجاز، وصلة بمعامل المرصد التي تقربك منه، ومحاكٍ تجربه بيدك في ثلاث منها.</p>
+<nav class="toc" aria-label="السنوات"><a href="#n2026">2026 · نيوترينوات الفضاء</a><a href="#n2025">2025 · النفق الكمي في دائرة</a><a href="#n2024">2024 · الشبكات العصبية</a><a href="#n2023">2023 · نبضات الأتوثانية</a><a href="#n2022">2022 · التشابك الكمي</a></nav>
+
+<section class="ex nb" id="n2026">
+<div class="yr"><b>2026</b><span>أُعلنت في 6 أكتوبر 2026</span></div>
+<h2>مرصد في قلب الجليد يلتقط «جسيمات الشبح» القادمة من أعماق الكون</h2>
+<div class="ppl"><div class="pp"><b>فرانسيس هالزن</b><small>بلجيكي أمريكي · جامعة ويسكونسن ماديسون · نال الجائزة كاملة</small></div></div>
+<p class="why"><b>نص الجائزة باختصار:</b> لقيادته تطوير مرصد «آيس كيوب» للنيوترينوات ولاكتشاف نيوترينوات عالية الطاقة قادمة من مصادر فلكية.</p>
+<h3>ما الإنجاز؟</h3>
+<p>النيوترينو جسيم متعادل الشحنة وكتلته ضئيلة جدًا، ويعبر الأرض كلها دون أن يصطدم بشيء تقريبًا، ولهذا يسمى «جسيم الشبح». هذه الصفة نفسها تجعله رسولًا مثاليًا من الكون: الضوء قد يُحجب بالغبار أو ينحرف، أما النيوترينو فيأتينا مباشرة من المكان الذي وُلد فيه.</p>
+<p>قاد هالزن بناء مرصد «آيس كيوب» في القطب الجنوبي: آلاف المجسات الضوئية مدفونة على أعمدة في كيلومتر مكعب من الجليد الصافي العميق. حين يصطدم نيوترينو نادر بنواة في الجليد ينطلق جسيم مشحون أسرع من الضوء في الجليد، فيترك وميضًا أزرق خافتًا (إشعاع تشيرينكوف) تلتقطه المجسات، ومن شكل الوميض وتوقيته يُحسب اتجاه النيوترينو وطاقته. اكتمل المرصد عام 2011، ثم رصد نيوترينوات بطاقات هائلة قادمة من خارج مجرتنا، وتتبع بعضها إلى مجرات نشطة تتغذى ثقوبها السوداء العملاقة على المادة.</p>
+<div class="cols">
+<div class="box"><h3>لماذا يهمك؟</h3><p>فتح هذا الإنجاز نافذة جديدة لرؤية الكون: علم فلك لا يعتمد على الضوء وحده، بل على جسيمات تحمل أخبار أعنف الأحداث الكونية، كالثقوب السوداء التي تبتلع المادة وانفجارات النجوم.</p></div>
+<div class="box"><h3>جرّبه في المعامل</h3><p class="lk"><a href="https://vl.najmalhosiny.com/nuc/4.html">اضمحلال بيتا وولادة النيوترينو</a><a href="https://vl.najmalhosiny.com/mod/1.html">النسبية الخاصة وحد سرعة الضوء</a><a href="huna.html#dm">النيوترينو في لغز المادة المظلمة</a></p></div>
+</div>
+</section>
+
+<section class="ex nb" id="n2025">
+<div class="yr"><b>2025</b><span>نص الجائزة: لاكتشاف النفق الكمي على المستوى العياني وتكميم الطاقة في دائرة كهربائية</span></div>
+<h2>دائرة كهربائية بحجم قطعة صغيرة تتصرف كذرة واحدة</h2>
+<div class="ppl"><div class="pp"><b>جون كلارك</b><small>بريطاني المولد · جامعة كاليفورنيا، بيركلي</small></div><div class="pp"><b>ميشيل ديفوريه</b><small>فرنسي المولد · جامعة ييل وجامعة كاليفورنيا، سانتا باربرا</small></div><div class="pp"><b>جون مارتينيس</b><small>أمريكي · جامعة كاليفورنيا، سانتا باربرا</small></div></div>
+<h3>ما الإنجاز؟</h3>
+<p>نعرف أن قوانين الكم تحكم الذرات والإلكترونات، أما الأشياء الكبيرة التي نمسكها بأيدينا فتتبع فيزياء نيوتن. في منتصف الثمانينيات بنى الثلاثة في بيركلي دائرة فائقة التوصيل فيها «وصلة جوزفسون»: طبقتان من موصل فائق بينهما عازل رقيق جدًا. ولاحظوا أن التيار المار في هذه الدائرة كلها، وفيه مليارات الإلكترونات تتحرك معًا كأنها جسيم واحد، يستطيع أن «يعبر» حاجزًا للطاقة لا يملك طاقة كافية لتجاوزه، وهذا هو النفق الكمي. وأثبتوا كذلك أن الدائرة لا تمتص الطاقة إلا بمقادير محددة، تمامًا كما تفعل الذرة.</p>
+<div class="lab"><p class="lb">محاكٍ: احتمال النفق عبر حاجز</p><div class="ctl" id="c1"></div><canvas id="v1" class="big"></canvas><p class="out" id="r1" aria-live="polite"></p></div>
+<div class="cols">
+<div class="box"><h3>لماذا يهمك؟</h3><p>هذه الدوائر هي حجر الأساس في معظم الحواسيب الكمية اليوم: كل «كيوبت» فائق التوصيل هو في الحقيقة ذرة صناعية مصنوعة من هذه الوصلات.</p></div>
+<div class="box"><h3>جرّبه في المعامل</h3><p class="lk"><a href="https://vl.najmalhosiny.com/qm1/3.html">العتبة والحاجز والبئر المحدود</a><a href="https://vl.najmalhosiny.com/nuc/4.html">اضمحلال ألفا والنفق</a><a href="https://vl.najmalhosiny.com/qm1/5.html">مستويات الطاقة في الذرة</a></p></div>
+</div>
+</section>
+
+<section class="ex nb" id="n2024">
+<div class="yr"><b>2024</b><span>نص الجائزة: لاكتشافات واختراعات أساسية مكّنت تعلم الآلة بالشبكات العصبية الاصطناعية</span></div>
+<h2>من الفيزياء الإحصائية إلى الذكاء الاصطناعي</h2>
+<div class="ppl"><div class="pp"><b>جون هوبفيلد</b><small>أمريكي · جامعة برينستون</small></div><div class="pp"><b>جيفري هينتون</b><small>بريطاني كندي · جامعة تورونتو</small></div></div>
+<h3>ما الإنجاز؟</h3>
+<p>في عام 1982 صمم هوبفيلد شبكة تحفظ الأنماط (كالصور) وتسترجعها حتى لو أعطيتها نسخة ناقصة أو مشوهة منها. استعار الفكرة من فيزياء المواد المغناطيسية: لكل حالة من حالات الشبكة «طاقة»، والشبكة تنزلق تلقائيًا نحو أدنى طاقة قريبة، كما تتدحرج الكرة إلى قاع الوادي، فتصل إلى الصورة المحفوظة.</p>
+<p>ثم بنى هينتون على هذه الشبكة «آلة بولتزمان» التي تستخدم أدوات الفيزياء الإحصائية، وبالتحديد توزيع بولتزمان الذي يدرسه طلاب الفيزياء، لتتعلم الآلة من الأمثلة وتكتشف الأنماط في البيانات بنفسها. مهد هذا العمل للتعلم العميق الذي تقوم عليه تطبيقات الذكاء الاصطناعي اليوم.</p>
+<div class="cols">
+<div class="box"><h3>لماذا يهمك؟</h3><p>هذه الجائزة دليل على أن أدوات الفيزياء تتجاوز حدودها: معادلات وُضعت لفهم الغازات والمغناطيس صارت أساس تقنيات تستخدمها كل يوم في جوالك.</p></div>
+<div class="box"><h3>جرّبه في المعامل</h3><p class="lk"><a href="https://vl.najmalhosiny.com/stat/3.html">توزيع ماكسويل-بولتزمان</a><a href="https://vl.najmalhosiny.com/stat/2.html">الحالات المجهرية والاحتمال</a><a href="https://vl.najmalhosiny.com/ss2/3.html">الفيرومغناطيسية وترتيب العزوم</a></p></div>
+</div>
+</section>
+
+<section class="ex nb" id="n2023">
+<div class="yr"><b>2023</b><span>نص الجائزة: لطرق تجريبية تولد نبضات ضوئية بزمن الأتوثانية لدراسة حركة الإلكترونات في المادة</span></div>
+<h2>كاميرا تلتقط حركة الإلكترون</h2>
+<div class="ppl"><div class="pp"><b>بيير أغوستيني</b><small>فرنسي · جامعة ولاية أوهايو</small></div><div class="pp"><b>فيرينتس كراوس</b><small>مجري نمساوي · معهد ماكس بلانك للبصريات الكمية</small></div><div class="pp"><b>آن لويلييه</b><small>فرنسية سويدية · جامعة لوند</small></div></div>
+<h3>ما الإنجاز؟</h3>
+<p>الأتوثانية جزء من مليار مليار جزء من الثانية. وحركة الإلكترون داخل الذرة سريعة جدًا، ولا يمكن تصويرها إلا بومضات ضوء أقصر منها، كما تحتاج إلى سرعة غالق عالية لتصوير طائر سريع دون أن يظهر مشوشًا.</p>
+<p>اكتشفت لويلييه عام 1987 أن ليزر الأشعة تحت الحمراء حين يمر في غاز يولد «توافقيات عليا»، أي ضوءًا تردداته مضاعفات صحيحة لتردد الليزر الأصلي. وحين تتراكب هذه التوافقيات بأطوار مناسبة تتجمع طاقتها في نبضات قصيرة جدًا. وفي عام 2001 قاس أغوستيني سلسلة نبضات مدة كل منها 250 أتوثانية، وعزل كراوس نبضة منفردة مدتها 650 أتوثانية.</p>
+<div class="lab"><p class="lb">محاكٍ: كلما زادت التوافقيات قصرت النبضة</p><div class="ctl" id="c2"></div><canvas id="v2" class="big"></canvas><p class="out" id="r2" aria-live="polite"></p></div>
+<div class="cols">
+<div class="box"><h3>لماذا يهمك؟</h3><p>نبضات الأتوثانية تفتح الباب لفهم التفاعلات الكيميائية لحظة بلحظة، وتطوير الإلكترونيات فائقة السرعة، وربما تشخيص الأمراض من جزيئات الدم. وهي من صميم فيزياء الليزر: كل هذا يبدأ بليزر نبضي قوي.</p></div>
+<div class="box"><h3>جرّبه في المعامل</h3><p class="lk"><a href="https://vl.najmalhosiny.com/laser/6.html">سلوكيات الليزر اللحظية والنبضات</a><a href="https://vl.najmalhosiny.com/mp2/1.html">متسلسلة فورييه وتراكب الموجات</a><a href="https://vl.najmalhosiny.com/optics/3.html">تراكب الموجات</a></p></div>
+</div>
+</section>
+
+<section class="ex nb" id="n2022">
+<div class="yr"><b>2022</b><span>نص الجائزة: لتجارب على الفوتونات المتشابكة أثبتت انتهاك متباينات بيل وأسست لعلم المعلومات الكمية</span></div>
+<h2>«التأثير الشبحي عن بعد» حقيقة تجريبية</h2>
+<div class="ppl"><div class="pp"><b>آلان أسبكت</b><small>فرنسي · جامعة باريس ساكليه</small></div><div class="pp"><b>جون كلاوزر</b><small>أمريكي · J.F. Clauser &amp; Associates</small></div><div class="pp"><b>أنطون زايلنغر</b><small>نمساوي · جامعة فيينا</small></div></div>
+<h3>ما الإنجاز؟</h3>
+<p>حين يتشابك فوتونان يصبحان نظامًا واحدًا: قياس أحدهما يحدد نتيجة قياس الآخر مهما بعدت المسافة بينهما. رفض آينشتاين ذلك وظن أن وراءه «متغيرات خفية» تحدد النتائج سلفًا. وفي عام 1964 اقترح جون بيل اختبارًا رياضيًا يفصل بين الرأيين: إن كانت المتغيرات الخفية صحيحة فلن يتجاوز مقدار الترابط حدًا معينًا.</p>
+<p>أجرى كلاوزر أول تجربة عملية عام 1972، وسد أسبكت في الثمانينيات ثغرة مهمة بتغيير اتجاه القياس أثناء طيران الفوتونين، ثم استخدم زايلنغر التشابك لنقل الحالة الكمية من جسيم إلى آخر (النقل الكمي). وجاءت النتائج كلها في صف ميكانيكا الكم: الترابط تجاوز حد بيل.</p>
+<div class="lab"><p class="lb">محاكٍ: اختبار بيل (CHSH)</p><div class="ctl" id="c3"></div><canvas id="v3" class="big"></canvas><p class="out" id="r3" aria-live="polite"></p></div>
+<div class="cols">
+<div class="box"><h3>لماذا يهمك؟</h3><p>التشابك هو الوقود الذي تعمل به التقنيات الكمية الجديدة: التشفير الكمي الذي لا يمكن التنصت عليه، والحواسيب الكمية، وشبكات الاتصال الكمي.</p></div>
+<div class="box"><h3>جرّبه في المعامل</h3><p class="lk"><a href="https://vl.najmalhosiny.com/qm2/2.html">مصفوفات باولي ومجال بلوخ</a><a href="https://vl.najmalhosiny.com/qm1/2.html">التراكب والقياس</a><a href="https://vl.najmalhosiny.com/optics/6.html">استقطاب الضوء</a></p></div>
+</div>
+</section>
+
+<p class="note">يُحدَّث هذا الركن كل أكتوبر بعد إعلان جائزة العام. المصدر الرسمي: <a href="https://www.nobelprize.org/prizes/physics/">موقع جائزة نوبل</a>.</p>
+</main>
+
+<footer><div class="wrap">مرصد الفيزياء · بُني بالذكاء الاصطناعي تحت إشراف أ.د. نجم الحصيني · استخدام تعليمي مجاني مع نسبة العمل إلى صاحبه</div></footer>
+<script>{const $=id=>document.getElementById(id);
+const nf=(v,d=2)=>Number(v).toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d});
+const B=s=>'<bdi dir="ltr">'+s+'</bdi>';
+function prep(cv){const d=Math.min(2,devicePixelRatio||1),W=Math.round(cv.clientWidth*d),H=Math.round(cv.clientHeight*d);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}const c=cv.getContext('2d');c.fillStyle='#0B1736';c.fillRect(0,0,W,H);c.lineCap='round';c.lineJoin='round';return{c,W,H,d}}
+function txt(c,s,x,y,o={}){c.save();c.font=`${o.w||''} ${o.s||12}px "IBM Plex Sans Arabic",sans-serif`;c.fillStyle=o.col||'#B5C2E2';c.textAlign=o.a||'center';c.direction=o.dir||'rtl';c.textBaseline=o.b||'alphabetic';c.fillText(s,x,y);c.restore()}
+function line(c,x1,y1,x2,y2,col,w,dash){c.save();c.strokeStyle=col;c.lineWidth=w||1;if(dash)c.setLineDash(dash);c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();c.restore()}
+function slider(box,id,label,min,max,step,val,unit,fmt,on){const w=document.createElement('div');w.className='sl';w.innerHTML=`<label class="lb" for="${id}">${label}: <b id="${id}v"></b></label><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}">`;box.appendChild(w);const i=w.querySelector('input'),o=w.querySelector('b');const upd=()=>{o.innerHTML=B(fmt(+i.value)+(unit?' '+unit:''))};i.addEventListener('input',()=>{upd();on()});upd();return()=>+i.value}
+function seg(box,label,opts,on){const w=document.createElement('div');w.className='seg';w.innerHTML=`<span class="lb">${label}</span>`;let v=opts[0][0];opts.forEach(([k,t],j)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-pressed',j?'false':'true');b.onclick=()=>{v=k;w.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));on()};w.appendChild(b)});box.appendChild(w);return()=>v}
+const ro=[];addEventListener('resize',()=>ro.forEach(f=>f()));
+
+/* 1) النفق الكمي: إلكترون أمام حاجز مستطيل */
+{const box=$('c1');let E,V,L,who;
+const draw=()=>{const cv=$('v1');const{c,W,H,d}=prep(cv);const e=E(),v=V(),l=L(),k=who();
+ const A=0.0381; // ħ²/2m للإلكترون بوحدة eV·nm²
+ let T;
+ if(k==='ball'){T=0}
+ else if(Math.abs(e-v)<1e-6){T=1/(1+v*l*l/(4*A))}
+ else if(e<v){const ka=Math.sqrt((v-e)/A),s=Math.sinh(ka*l);T=1/(1+v*v*s*s/(4*e*(v-e)))}
+ else{const k2=Math.sqrt((e-v)/A),s=Math.sin(k2*l);T=1/(1+v*v*s*s/(4*e*(e-v)))}
+ if(!isFinite(T))T=0;
+ const pad=30*d,x0=pad,x1=W-pad,yb=H-34*d,yt=26*d,Vmax=10.5,sy=(yb-yt)/Vmax;
+ const bx0=x0+(x1-x0)*0.45,bw=(x1-x0)*0.1*(l/1)+2*d,bx1=bx0+bw;
+ // الحاجز
+ c.fillStyle='rgba(240,195,90,.16)';c.fillRect(bx0,yb-v*sy,bw,v*sy);line(c,x0,yb,bx0,yb,'#8FA0C8',1.5*d);line(c,bx0,yb,bx0,yb-v*sy,'#F0C35A',2*d);line(c,bx0,yb-v*sy,bx1,yb-v*sy,'#F0C35A',2*d);line(c,bx1,yb-v*sy,bx1,yb,'#F0C35A',2*d);line(c,bx1,yb,x1,yb,'#8FA0C8',1.5*d);
+ txt(c,'الحاجز \u2066'+nf(v,1)+' eV\u2069',(bx0+bx1)/2,yb-v*sy-6*d,{s:11*d,col:'#F0C35A'});
+ // مستوى الطاقة
+ const ye=yb-e*sy;line(c,x0,ye,x1,ye,'rgba(159,179,224,.45)',1*d,[5*d,5*d]);txt(c,'طاقة الجسيم \u2066'+nf(e,1)+' eV\u2069',x1,ye-Math.min(30*d,ye-yt-4*d)-14*d>yt?ye-Math.min(30*d,ye-yt-4*d)-6*d:ye+16*d,{s:11*d,a:'right'});
+ // الموجة
+ const amp=Math.min(30*d,ye-yt-4*d),kv=k==='ball'?0:1;c.save();c.strokeStyle='#9FD3FF';c.lineWidth=2*d;c.beginPath();
+ const ka=e<v?Math.sqrt((v-e)/A):0;
+ for(let x=x0;x<=x1;x+=1.5*d){let y;
+  if(x<bx0)y=Math.cos((x-x0)/(14*d))*amp;
+  else if(x<=bx1){const f=(x-bx0)/bw;const dec=e<v?Math.exp(-ka*l*f):1;y=Math.cos((bx0-x0)/(14*d))*amp*(dec*(1-f)+Math.sqrt(T)*f)}
+  else y=Math.cos((x-x0)/(14*d))*amp*Math.sqrt(T);
+  if(x===x0)c.moveTo(x,ye-y*kv);else c.lineTo(x,ye-y*kv)}
+ c.stroke();c.restore();
+ txt(c,'قبل الحاجز',(x0+bx0)/2,yb+18*d,{s:11*d});txt(c,'بعد الحاجز',(bx1+x1)/2,yb+18*d,{s:11*d});
+ let msg;
+ if(k==='ball')msg=`كرة تنس كتلتها ${B('57 g')} أمام جدار: الأس في قانون النفق يصبح من رتبة ${B('10³³')}، فالاحتمال يساوي صفرًا عمليًا. لهذا كانت المفاجأة أن دائرة كاملة فيها مليارات الإلكترونات تعبر الحاجز معًا كجسيم واحد.`;
+ else msg=`احتمال أن يعبر الإلكترون الحاجز: <b>${B(T>=0.001?nf(T*100,2)+' %':T.toExponential(2))}</b>. ${e<v?'طاقته أقل من الحاجز، ومع ذلك يعبر أحيانًا: هذا هو النفق الكمي. زد عرض الحاجز قليلًا وراقب كيف يهبط الاحتمال بسرعة كبيرة.':'طاقته أكبر من الحاجز، ومع ذلك قد ينعكس جزء منه، وهذا أيضًا سلوك موجي لا تعرفه الكرات.'}`;
+ $('r1').innerHTML=msg};
+who=seg(box,'الجسيم',[['e','إلكترون'],['ball','كرة تنس']],draw);
+V=slider(box,'n1v','ارتفاع الحاجز',1,10,0.1,5,'eV',v=>nf(v,1),draw);
+E=slider(box,'n1e','طاقة الجسيم',0.1,9.9,0.1,2,'eV',v=>nf(v,1),draw);
+L=slider(box,'n1l','عرض الحاجز',0.05,1.5,0.05,0.4,'nm',v=>nf(v,2),draw);
+draw();ro.push(draw)}
+
+/* 2) التوافقيات العليا تصنع نبضة أتوثانية */
+{const box=$('c2');let N,P;
+const draw=()=>{const cv=$('v2');const{c,W,H,d}=prep(cv);const n=N(),ph=P();
+ const T0=2.67; // دورة ليزر 800 نانومتر بالفمتوثانية
+ const ks=[];for(let j=0;j<n;j++)ks.push(2*j+1); // توافقيات فردية متتالية
+ let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+ const phs=ks.map(()=>ph==='lock'?0:rnd()*2*Math.PI);
+ const M=900,ts=[],I=[];let mx=0;
+ for(let i=0;i<=M;i++){const t=i/M*2;let s=0;ks.forEach((k,j)=>{s+=Math.cos(2*Math.PI*k*t+phs[j])});const v=s*s;ts.push(t);I.push(v);if(v>mx)mx=v}
+ const pad=30*d,x0=pad,x1=W-pad,yb=H-34*d,yt=18*d;
+ line(c,x0,yb,x1,yb,'#8FA0C8',1.2*d);
+ for(let q=0;q<=4;q++){const x=x0+(x1-x0)*q/4;line(c,x,yb,x,yb+4*d,'#8FA0C8',1*d);txt(c,nf(q*T0/2,2)+' fs',x,yb+17*d,{s:10.5*d,dir:'ltr'})}
+ c.save();c.strokeStyle='#F0C35A';c.lineWidth=1.8*d;c.beginPath();I.forEach((v,i)=>{const x=x0+(x1-x0)*ts[i]/2,y=yb-(yb-yt)*v/mx;i?c.lineTo(x,y):c.moveTo(x,y)});c.stroke();c.restore();
+ // عرض النبضة عند نصف القمة
+ let fw=null;if(ph==='lock'){let i0=0;for(let i=0;i<=M;i++)if(I[i]>I[i0])i0=i;let a=i0,b=i0;while(a>0&&I[a]>mx/2)a--;while(b<M&&I[b]>mx/2)b++;fw=(ts[b]-ts[a])*T0*1000; if(i0===0||i0===M){let bb=0;while(bb<M&&I[bb]>mx/2)bb++;fw=2*ts[bb]*T0*1000}}
+ txt(c,'شدة الضوء',x1,yt+4*d,{s:11*d,a:'right'});
+ $('r2').innerHTML=(n===1?`توافقية واحدة: موجة متصلة لا نبضة فيها.`:`جمعنا ${B(n)} توافقيات فردية متتالية. `)+(ph==='lock'?(n>1?`الأطوار متوافقة، فتتجمع الطاقة في نبضات حادة، تتكرر كل نصف دورة، عرض كل منها قرابة <b>${B(nf(fw,0)+' as')}</b> (أتوثانية). زد عدد التوافقيات لتقصر النبضة أكثر.`:''):`الأطوار عشوائية، فلا تتجمع الطاقة في نبضة نظيفة. توافق الأطوار هو ما قاسه أغوستيني وكراوس وأثبتاه.`)};
+N=slider(box,'n2n','عدد التوافقيات',1,15,1,5,'',v=>v,draw);
+P=seg(box,'أطوار التوافقيات',[['lock','متوافقة'],['rand','عشوائية']],draw);
+draw();ro.push(draw)}
+
+/* 3) اختبار بيل CHSH */
+{const box=$('c3');let Bb,res='';
+const Eq=t=>Math.cos(2*t), Ec=t=>{let a=Math.abs(((t%Math.PI)+Math.PI)%Math.PI);if(a>Math.PI/2)a=Math.PI-a;return 1-4*a/Math.PI};
+const draw=()=>{const cv=$('v3');const{c,W,H,d}=prep(cv);const b=Bb()*Math.PI/180;
+ const a1=0,a2=Math.PI/4,b1=b,b2=b+Math.PI/4;
+ const S=Eq(a1-b1)-Eq(a1-b2)+Eq(a2-b1)+Eq(a2-b2);
+ const pad=34*d,x0=pad,x1=W-pad,yt=18*d,yb=H-34*d,ym=(yt+yb)/2,sy=(yb-yt)/2;
+ const X=t=>x0+(x1-x0)*t/90;
+ line(c,x0,ym,x1,ym,'#8FA0C8',1*d);line(c,x0,yt,x0,yb,'#8FA0C8',1*d);
+ for(let q=0;q<=6;q++){const x=X(q*15);line(c,x,ym-3*d,x,ym+3*d,'#8FA0C8',1);txt(c,q*15+'°',x,yb+16*d,{s:10.5*d,dir:'ltr'})}
+ txt(c,'+1',x0-6*d,yt+8*d,{s:10*d,a:'right',dir:'ltr'});txt(c,'−1',x0-6*d,yb,{s:10*d,a:'right',dir:'ltr'});
+ const plot=(f,col,dash)=>{c.save();c.strokeStyle=col;c.lineWidth=2*d;if(dash)c.setLineDash(dash);c.beginPath();for(let i=0;i<=180;i++){const t=i/2,x=X(t),y=ym-sy*f(t*Math.PI/180);i?c.lineTo(x,y):c.moveTo(x,y)}c.stroke();c.restore()};
+ plot(Ec,'#8FA0C8',[6*d,5*d]);plot(Eq,'#F0C35A');
+ [[a1-b1],[a1-b2],[a2-b1],[a2-b2]].forEach(([t])=>{const tt=Math.abs(t)*180/Math.PI;if(tt<=90){c.fillStyle='#9FD3FF';c.beginPath();c.arc(X(tt),ym-sy*Eq(t),4*d,0,7);c.fill()}});
+ txt(c,'الترابط حسب الزاوية بين جهازي القياس',x1,yt+4*d,{s:11*d,a:'right'});
+ txt(c,'ميكانيكا الكم',x1,yt+20*d,{s:11*d,a:'right',col:'#F0C35A'});txt(c,'متغيرات خفية (أقصى ما تسمح به)',x1,yt+36*d,{s:11*d,a:'right',col:'#8FA0C8'});
+ $('r3').innerHTML=`أليس تقيس بزاويتي ${B('0°')} و${B('45°')}، وبوب بزاويتي ${B(nf(Bb(),1)+'°')} و${B(nf(Bb()+45,1)+'°')}. مقياس بيل حسب ميكانيكا الكم: <b>${B('S = '+nf(S,3))}</b>. أي نظرية متغيرات خفية محلية لا يمكن أن تتجاوز ${B('2')}. ${Math.abs(S)>2?'<b>القيمة تتجاوز حد بيل!</b> وهذا ما رأته التجارب.':'في هذه الزوايا لا يظهر الانتهاك؛ جرب زاوية '+B('22.5°')+'.'}${res}`};
+Bb=slider(box,'n3b','زاوية بوب الأولى',0,45,0.5,22.5,'°',v=>nf(v,1),()=>{res='';draw()});
+const w=document.createElement('div');w.className='seg';w.innerHTML='<span class="lb">جرّب التجربة على أزواج فوتونات</span>';const btn=document.createElement('button');btn.type='button';btn.textContent='أطلق 2000 زوج';w.appendChild(btn);box.appendChild(w);
+btn.onclick=()=>{const b=Bb()*Math.PI/180,pairs=[[0,b],[0,b+Math.PI/4],[Math.PI/4,b],[Math.PI/4,b+Math.PI/4]];const Es=pairs.map(([x,y])=>{let s=0;for(let i=0;i<500;i++){const same=Math.random()<Math.cos(x-y)**2;s+=same?1:-1}return s/500});const S=Es[0]-Es[1]+Es[2]+Es[3];res=` <br>نتيجة المحاكاة على 2000 زوج (500 لكل تركيبة): <b>${B('S ≈ '+nf(S,2))}</b>، والفرق عن القيمة النظرية سببه العشوائية الإحصائية كما في أي معمل حقيقي.`;draw()};
+draw();ro.push(draw)}
+}
+</script>
+</body>
+</html>

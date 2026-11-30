@@ -193,6 +193,12 @@ canvas.small{width:100%;height:220px;display:block;border-radius:12px;margin-top
 .nw .w b{color:var(--gold2)}
 .nw .src{font-size:14px;color:var(--mute)}.nw .src a{color:var(--gold)}
 
+.lvl{border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.lvl.prelim{background:#3A2A12;color:#F7C873;border:1px solid #8A6424}
+.lvl.peer{background:#10304A;color:#9FD3FF;border:1px solid #2F6A93}
+.lvl.confirmed{background:#123A2A;color:#8FE3B5;border:1px solid #2E7A55}
+.lvl.kind{background:transparent;color:var(--soft);border:1px dashed #4A5A8C}
+.lvlkey{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;color:var(--mute);font-size:13.5px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 0}
 </style>
 </head>
 <body>
@@ -249,14 +255,16 @@ canvas.small{width:100%;height:220px;display:block;border-radius:12px;margin-top
 <p class="intro">أحدث الاكتشافات والإنجازات في الفيزياء، نختارها من مصادر موثوقة ونكتبها بلغة عربية مبسطة. يصدر عدد جديد أول كل شهر، ولكل خبر رابط مصدره الأصلي، وصلة بمعمل أو صفحة في المرصد تقربك منه.</p>
 <div class="issues" role="tablist" aria-label="أعداد الأخبار" id="iss"></div>
 <p class="sub" id="isi"></p>
+<div class="lvlkey" aria-label="درجات اليقين"><span class="lvl prelim">نتيجة أولية</span> لم تُحكَّم بعد، أو دليل دون عتبة الاكتشاف <span class="lvl peer">نتيجة محكّمة</span> منشورة في مجلة علمية محكّمة وتنتظر تأكيدًا مستقلًا <span class="lvl confirmed">نتيجة مؤكدة</span> أكدتها تجارب مستقلة أو حدث رسمي</div>
 <div class="tags" id="tg" aria-label="تصفية حسب المجال"></div>
 <div id="nl" aria-live="polite"></div>
-<p class="note">تنبيه: نحرص على ذكر درجة اليقين في كل خبر. «دليل» أو «مؤشر» لا يعني «اكتشافًا» ثابتًا، وكثير من النتائج الجديدة تنتظر التأكيد.</p>
+
 </main>
 
 <footer><div class="wrap">مرصد الفيزياء · بُني بالذكاء الاصطناعي تحت إشراف أ.د. نجم الحصيني · استخدام تعليمي مجاني مع نسبة العمل إلى صاحبه</div></footer>
 <script src="news-data.js"></script><script>{const $=id=>document.getElementById(id);const D=window.NEWS||[];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LV={prelim:'نتيجة أولية',peer:'نتيجة محكّمة',confirmed:'نتيجة مؤكدة'};
 let cur=0,tag='';
 const pick=()=>{const h=location.hash.slice(1);const i=D.findIndex(x=>x.id===h);return i<0?0:i};
 function render(){const is=D[cur];if(!is){$('nl').innerHTML='<p>لا توجد أعداد بعد.</p>';return}
@@ -265,7 +273,7 @@ function render(){const is=D[cur];if(!is){$('nl').innerHTML='<p>لا توجد أ
  const tags=[...new Set(is.items.map(x=>x.tag))];if(tag&&!tags.includes(tag))tag='';
  $('tg').innerHTML=['',...tags].map(t=>`<button type="button" data-t="${esc(t)}" aria-pressed="${t===tag}">${t?esc(t):'كل المجالات'}</button>`).join('');
  $('tg').querySelectorAll('button').forEach(b=>b.onclick=()=>{tag=b.dataset.t;render()});
- $('nl').innerHTML=is.items.filter(x=>!tag||x.tag===tag).map(x=>`<article class="ex nw"><div class="top"><span class="tag">${esc(x.tag)}</span><span>${esc(x.date)}</span></div><h2>${esc(x.t)}</h2><p>${x.b}</p><p class="w"><b>لماذا يهم؟</b> ${x.w}</p><p class="src">المصدر: <a href="${esc(x.url)}" rel="noopener">${esc(x.src)}</a></p>${x.lab?`<p class="lk"><a href="${esc(x.lab)}">${esc(x.labt||'معمل ذو صلة')}</a></p>`:''}</article>`).join('')}
+ $('nl').innerHTML=is.items.filter(x=>!tag||x.tag===tag).map(x=>`<article class="ex nw"><div class="top"><span class="tag">${esc(x.tag)}</span>${LV[x.lvl]?`<span class="lvl ${esc(x.lvl)}">${LV[x.lvl]}</span>`:''}${x.kind?`<span class="lvl kind">${esc(x.kind)}</span>`:''}<span>${esc(x.date)}</span></div><h2>${esc(x.t)}</h2><p>${x.b}</p><p class="w"><b>لماذا يهم؟</b> ${x.w}</p><p class="src">المصدر: <a href="${esc(x.url)}" rel="noopener">${esc(x.src)}</a></p>${x.lab?`<p class="lk"><a href="${esc(x.lab)}">${esc(x.labt||'معمل ذو صلة')}</a></p>`:''}</article>`).join('')}
 $('iss').innerHTML=D.map((x,i)=>`<button type="button" role="tab" data-i="${i}">${esc(x.title)}${i===0?' · العدد الحالي':''}</button>`).join('');
 $('iss').querySelectorAll('button').forEach(b=>b.onclick=()=>{cur=+b.dataset.i;tag='';history.replaceState(null,'','#'+D[cur].id);render()});
 cur=pick();render();addEventListener('hashchange',()=>{cur=pick();render()})}

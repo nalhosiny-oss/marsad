@@ -142,6 +142,15 @@ header.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}he
 .demo-tag{display:inline-block;background:#13224A;border:1px dashed #4A5B8C;border-radius:999px;padding:0 10px;font-size:12px;color:var(--mute)}
 .ex .crumb a{color:var(--gold)}
 .note2{background:#13224A;border:1px solid #2B3E70;border-radius:12px;padding:10px 14px;color:var(--soft);font-size:15px}
+.hbars{display:grid;gap:6px;margin:10px 0}
+.hb{display:grid;grid-template-columns:minmax(0,8em) minmax(0,1fr) minmax(0,10.5em);gap:10px;align-items:center;font-size:14px}
+.hl{color:var(--ink);overflow-wrap:anywhere}
+.ht{height:10px;background:#1A2A57;border-radius:5px;overflow:hidden}
+.ht i{display:block;height:100%;background:#F0C35A;border-radius:5px}
+.hv{color:var(--soft);line-height:1.3}
+.hv small{color:var(--mute)}
+@media(max-width:600px){.hb{grid-template-columns:minmax(0,6.5em) minmax(0,1fr) minmax(0,7.5em);gap:8px;font-size:13px}}
+.inp input[type=text]{width:12em}
 </style>
 </head>
 <body>
@@ -197,7 +206,7 @@ header.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}he
 <h1>معمل الجوال</h1>
 <p class="intro">في جوالك مقياس تسارع، ومقياس دوران (جيروسكوب)، وميكروفون. هنا تستعملها أجهزة قياس حقيقية: تقيس ظاهرة بيدك، ثم تقارن قياسك بالقانون وبالمحاكي. افتح الصفحة على الجوال، واختر التجربة.</p>
 <div class="perm" id="perm"><p id="permt">تحتاج تجارب الحركة إلى إذن باستعمال حساسات الحركة، وتجربة الصوت إلى إذن الميكروفون. يُطلب الإذن عند الضغط على «ابدأ».</p></div>
-<nav class="toc" aria-label="التجارب"><a href="#pend">البندول</a><a href="#spring">النابض</a><a href="#fall">السقوط الحر</a><a href="#elev">المصعد</a><a href="#incl">زاوية الميل</a><a href="#circ">الحركة الدائرية</a><a href="#snd">الرنين في أنبوب</a><a href="#echo">صدى التصفيق</a><a href="#inv">الصوت والبعد</a><a href="#beat">الضربات</a></nav>
+<nav class="toc" aria-label="التجارب"><a href="#pend">البندول</a><a href="#spring">النابض</a><a href="#fall">السقوط الحر</a><a href="#elev">المصعد</a><a href="#incl">زاوية الميل</a><a href="#circ">الحركة الدائرية</a><a href="#snd">الرنين في أنبوب</a><a href="#echo">صدى التصفيق</a><a href="#inv">الصوت والبعد</a><a href="#beat">الضربات</a><a href="#angm">الزخم الزاوي</a><a href="#stat">الاحتكاك السكوني</a><a href="#kin">الاحتكاك الحركي</a><a href="#damp">التخميد</a><a href="#bigp">البندول بزوايا كبيرة</a><a href="#walk">فيزياء المشي</a><a href="#str">الوتر المهتز</a><a href="#harm">التوافقيات</a><a href="#dopp">أثر دوبلر</a><a href="#noise">مقياس الضجيج</a></nav>
 
 <section class="ex" id="pend">
 <h2>1. البندول: قِس تسارع الجاذبية g</h2>
@@ -297,6 +306,116 @@ header.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}he
 <p class="out" id="beatR" aria-live="polite"></p>
 <p class="crumb">قارن في المحاكي: <a href="sec3.html#l2-3">الدرس 2-3 · مبدأ التراكب</a></p>
 </section>
+
+<section class="ex" id="angm">
+<h2>11. حفظ الزخم الزاوي: لماذا يدور المتزلج أسرع؟</h2>
+<p>اجلس على كرسي دوّار ثابت القاعدة، وأمسك الجوال مسطحًا على صدرك. اضغط «ابدأ»، ومُدّ ذراعيك جانبًا، واطلب من زميل أن يديرك برفق ثم يتركك. دُر وذراعاك ممدودتان نحو 3 ثوانٍ، ثم ضمّهما بسرعة إلى صدرك، وأوقف التسجيل بعد ثانيتين.</p>
+<p class="note2">لا يؤثر في الكرسي عزم خارجي يُذكر، فيبقى الزخم الزاوي <bdi dir="ltr">L = Iω</bdi> ثابتًا. ضم الذراعين يقلل عزم القصور الذاتي I، فتزيد سرعة الدوران ω بالنسبة نفسها: <bdi dir="ltr">ω_in/ω_out = I_out/I_in</bdi>. الاحتكاك في محور الكرسي يبطئك قليلًا، فالنسبة الحقيقية أكبر قليلًا مما نقيس.</p>
+<p class="warn">دوران هادئ فقط (لفة كل ثانيتين تقريبًا)، وفي مكان خالٍ من الأثاث القريب. توقف إن شعرت بدوار.</p>
+<div class="row"><button class="btn" data-x="angm" data-a="go">ابدأ</button><button class="btn2" data-x="angm" data-a="stop" disabled>أوقف وحلّل</button><button class="btn2 demo" data-x="angm" data-a="demo">بيانات نموذجية</button></div>
+<figure><figcaption>سرعة الدوران الزاوية ω مع الزمن (<bdi dir="ltr">rad/s</bdi>)</figcaption><canvas id="angmC"></canvas></figure>
+<p class="out" id="angmR" aria-live="polite"></p>
+<p class="crumb">قارن في المعامل الجامعية: <a href="https://vl.najmalhosiny.com/gp2/1.html">الفيزياء العامة (2) · الفصل الأول: الحركة الدائرية ↗</a></p>
+</section>
+
+<section class="ex" id="stat">
+<h2>12. الاحتكاك السكوني: متى يبدأ الانزلاق؟</h2>
+<p>ضع الجوال في غلافه مسطحًا على كتاب كبير أو لوح، والشاشة إلى أعلى. اضغط «ابدأ»، ثم ارفع طرف اللوح ببطء شديد (نحو 10 ثوانٍ) حتى يبدأ الجوال بالانزلاق، والتقطه بيدك الأخرى، ثم أوقف التسجيل.</p>
+<p class="note2">قبل الانزلاق مباشرة تتساوى مركّبة الوزن على المستوى <bdi dir="ltr">mg sin θ</bdi> مع أقصى احتكاك سكوني <bdi dir="ltr">μₛ mg cos θ</bdi>، فيكون <bdi dir="ltr">μₛ = tan θₛ</bdi>، ولا تدخل الكتلة في الحساب. يكشف الجوال لحظة الانزلاق بنفسه: حين يبدأ بالتسارع تنقص الزاوية الظاهرة التي يقرؤها فجأة.</p>
+<p class="warn">اجعل اللوح فوق سرير أو أرض مفروشة، وارفعه من ارتفاع منخفض، وكن مستعدًا لالتقاط الجوال.</p>
+<div class="row"><button class="btn" data-x="stat" data-a="go">ابدأ</button><button class="btn2" data-x="stat" data-a="stop" disabled>أوقف وحلّل</button><button class="btn2 demo" data-x="stat" data-a="demo">بيانات نموذجية</button></div>
+<figure><figcaption>زاوية الميل التي يقرؤها الجوال مع الزمن (°)</figcaption><canvas id="statC"></canvas></figure>
+<p class="out" id="statR" aria-live="polite"></p>
+<p class="crumb">قارن في المعامل الجامعية: <a href="https://vl.najmalhosiny.com/gp1/3.html">فيزياء عامة 1 · الفصل الثالث: قوانين الحركة ↗</a></p>
+</section>
+
+<section class="ex" id="kin">
+<h2>13. الاحتكاك الحركي: كم يتباطأ الجوال المنزلق؟</h2>
+<p>ضع الجوال في غلافه مسطحًا على طاولة ملساء، بعيدًا عن حافتها، وضع كتابًا في آخر مسار الانزلاق ليوقفه إن لزم. اضغط «ابدأ»، وانتظر ثانية، ثم ادفعه دفعة خفيفة مستقيمة لينزلق نحو <bdi dir="ltr">30–50 cm</bdi> ويتوقف وحده. قِس مسافة الانزلاق بالمسطرة.</p>
+<p class="note2">أثناء الانزلاق القوة الأفقية الوحيدة هي الاحتكاك الحركي <bdi dir="ltr">μₖ mg</bdi>، فيتباطأ الجوال بتسارع ثابت <bdi dir="ltr">a = μₖ g</bdi>. ومن التباطؤ وزمن الانزلاق نحسب السرعة الابتدائية والمسافة، ونقارنها بقياس المسطرة. إذا دار الجوال أثناء انزلاقه فستكون النتيجة أقل دقة.</p>
+<div class="inp"><label>مسافة الانزلاق المقيسة <input type="number" id="kD" value="40" min="0" max="200" step="1"> cm</label></div>
+<div class="row"><button class="btn" data-x="kin" data-a="go">ابدأ</button><button class="btn2" data-x="kin" data-a="stop" disabled>أوقف وحلّل</button><button class="btn2 demo" data-x="kin" data-a="demo">بيانات نموذجية</button></div>
+<figure><figcaption>التسارع الأفقي في اتجاه الحركة (<bdi dir="ltr">m/s²</bdi>)</figcaption><canvas id="kinC"></canvas></figure>
+<p class="out" id="kinR" aria-live="polite"></p>
+<p class="crumb">قارن في المعامل الجامعية: <a href="https://vl.najmalhosiny.com/gp1/3.html">فيزياء عامة 1 · الفصل الثالث: قوانين الحركة ↗</a></p>
+</section>
+
+<section class="ex" id="damp">
+<h2>14. التخميد: كيف يخبو الاهتزاز؟</h2>
+<p>علّق الجوال بالنابض كما في التجربة 2. اضغط «ابدأ»، واسحبه إلى أسفل <bdi dir="ltr">2–3 cm</bdi> واتركه يهتز دون أن تلمسه، وسجّل 30 ثانية على الأقل.</p>
+<p class="note2">مقاومة الهواء والاحتكاك الداخلي في النابض يسحبان الطاقة تدريجيًا، فتتناقص السعة أُسيًا: <bdi dir="ltr">A(t) = A₀ e^(−t/τ)</bdi>. ومن ثابت الزمن τ والتردد f نحسب عامل الجودة <bdi dir="ltr">Q = πfτ</bdi>: كلما كبر Q استمر الاهتزاز أطول. الشوكة الرنانة عامل جودتها بالآلاف، والسيارة بمخمداتها قريب من 1.</p>
+<div class="row"><button class="btn" data-x="damp" data-a="go">ابدأ</button><button class="btn2" data-x="damp" data-a="stop" disabled>أوقف وحلّل</button><button class="btn2 demo" data-x="damp" data-a="demo">بيانات نموذجية</button></div>
+<figure><figcaption>الاهتزاز وغلافه الأُسي</figcaption><canvas id="dampC"></canvas></figure>
+<p class="out" id="dampR" aria-live="polite"></p>
+<p class="crumb">قارن في المعامل الجامعية: <a href="https://vl.najmalhosiny.com/vib/3.html">الاهتزازات والموجات · المذبذب المخمد ↗</a></p>
+</section>
+
+<section class="ex" id="bigp">
+<h2>15. البندول بزوايا كبيرة: متى يفشل التقريب؟</h2>
+<p>علّق الجوال بخيطين كما في التجربة 1، وثبّت الخيطين جيدًا فوق سرير. اضغط «ابدأ»، ثم أزحه إلى زاوية كبيرة (نحو <bdi dir="ltr">60–70°</bdi>) واتركه يتأرجح حتى تصغر الحركة، نحو دقيقة أو أكثر.</p>
+<p class="note2">علاقة <bdi dir="ltr">T₀ = 2π√(L/g)</bdi> تقريب للزوايا الصغيرة. الدورة الحقيقية تطول مع السعة θ₀: <bdi dir="ltr">T ≈ T₀(1 + θ₀²/16 + 11θ₀⁴/3072)</bdi>، أي أطول بنحو 7% عند <bdi dir="ltr">60°</bdi>. يقيس الجوال سرعته الزاوية، ونحسب السعة من مساحة المنحنى في كل نصف دورة، فنرسم الدورة مقابل السعة ونقارنها بالنظرية الدقيقة.</p>
+<div class="inp"><label>البعد إلى منتصف الجوال L <input type="number" id="bpL" value="50" min="10" max="300" step="1"> cm</label><label>طول الجوال في اتجاه الخيط h <input type="number" id="bpH" value="16" min="0" max="30" step="0.5"> cm</label></div>
+<div class="row"><button class="btn" data-x="bigp" data-a="go">ابدأ</button><button class="btn2" data-x="bigp" data-a="stop" disabled>أوقف وحلّل</button><button class="btn2 demo" data-x="bigp" data-a="demo">بيانات نموذجية</button></div>
+<figure><figcaption>الدورة T مقابل السعة θ₀ (°): النقاط قياس، والخط النظرية الدقيقة</figcaption><canvas id="bigpC"></canvas></figure>
+<p class="out" id="bigpR" aria-live="polite"></p>
+<p class="crumb">قارن في المعامل الجامعية: <a href="https://vl.najmalhosiny.com/cm1/4.html">الميكانيكا الكلاسيكية 1 · الحركة في بعدين والبندول ↗</a></p>
+</section>
+
+<section class="ex" id="walk">
+<h2>16. فيزياء المشي: الساق بندول</h2>
+<p>ضع الجوال في جيب بنطالك الأمامي، أو أمسكه ثابتًا على صدرك. علّم مسافة معروفة (مثل 20 مترًا في ممر). اضغط «ابدأ»، وقف ساكنًا ثانيتين، ثم امشِ مشيتك الطبيعية المسافة كلها، وقف ثانيتين، ثم أوقف التسجيل. أعد التجربة وأنت تمشي بسرعة.</p>
+<p class="note2">تتأرجح الساق في المشي كبندول فيزيائي: قضيب طوله L معلق من الورك، دورته <bdi dir="ltr">T = 2π√(2L/3g)</bdi>. لكن العضلات تدفع الساق، فالإيقاع الحقيقي أسرع من هذا التقدير. وفي لحظة ارتكاز القدم يدور الجسم فوق الساق كبندول مقلوب، فلا يمكن المشي أسرع من <bdi dir="ltr">√(gL)</bdi> تقريبًا. ولهذا يتحول الناس إلى الجري حين يصل «عدد فرود» <bdi dir="ltr">Fr = v²/gL</bdi> إلى نحو 0.5.</p>
+<div class="inp"><label>طول الساق (من الورك إلى الأرض) L <input type="number" id="wL" value="90" min="40" max="130" step="1"> cm</label><label>المسافة المقطوعة <input type="number" id="wD" value="20" min="0" max="200" step="1"> m</label></div>
+<div class="row"><button class="btn" data-x="walk" data-a="go">ابدأ</button><button class="btn2" data-x="walk" data-a="stop" disabled>أوقف وحلّل</button><button class="btn2 demo" data-x="walk" data-a="demo">بيانات نموذجية</button></div>
+<figure><figcaption>مقدار التسارع مع الزمن، والنقاط خطواتك</figcaption><canvas id="walkC"></canvas></figure>
+<p class="out" id="walkR" aria-live="polite"></p>
+<p class="crumb">قارن في المعامل الجامعية: <a href="https://vl.najmalhosiny.com/gp2/9.html">الفيزياء العامة (2) · الفصل 9: البندول والاهتزازات ↗</a></p>
+</section>
+
+<section class="ex" id="str">
+<h2>17. الوتر المهتز: قانون ميرسين</h2>
+<p>استخدم غيتارًا أو عودًا أو وترًا مشدودًا بين نقطتين. اضغط «ابدأ الاستماع»، واضرب الوتر بطوله الكامل، واكتب الطول المهتز L (من الفرس إلى الأنف)، ثم اضغط «سجّل نقطة». قصّر الوتر بالضغط عليه عند مواضع مختلفة، وقِس الطول المهتز في كل مرة، وسجّل 4 نقاط على الأقل.</p>
+<p class="note2">تردد الوتر الأساسي <bdi dir="ltr">f = (1/2L)√(T/μ)</bdi>، حيث T الشد و μ كتلة وحدة الطول. فإذا ثبت الشد كان التردد متناسبًا عكسيًا مع الطول: رسم f مقابل <bdi dir="ltr">1/L</bdi> خط مستقيم يمر بالأصل، وميله يساوي <bdi dir="ltr">v/2</bdi>، حيث v سرعة الموجة على الوتر.</p>
+<div class="inp"><label>الطول المهتز L <input type="number" id="stL" value="65" min="5" max="150" step="0.5"> cm</label></div>
+<div class="row"><button class="btn" data-x="str" data-a="go">ابدأ الاستماع</button><button class="btn2" data-x="str" data-a="stop" disabled>سجّل نقطة</button><button class="btn2" data-x="str" data-a="end" disabled>أنهِ</button><button class="btn2 demo" data-x="str" data-a="demo">بيانات نموذجية</button></div>
+<figure><figcaption>التردد الأساسي f (<bdi dir="ltr">Hz</bdi>) مقابل <bdi dir="ltr">1/L</bdi> (<bdi dir="ltr">1/m</bdi>)</figcaption><canvas id="strC"></canvas></figure>
+<p class="out" id="strR" aria-live="polite"></p>
+<p class="crumb">قارن في المعامل الجامعية: <a href="https://vl.najmalhosiny.com/gp2/9.html">الفيزياء العامة (2) · الموجة على وتر والموجات الموقوفة ↗</a></p>
+</section>
+
+<section class="ex" id="harm">
+<h2>18. التوافقيات: لماذا تختلف أصوات الآلات؟</h2>
+<p>اضغط «ابدأ»، ثم أصدر نغمة ثابتة: صفّر، ثم قل «آآآ» بصوت ثابت، ثم جرّب آلة موسيقية. يعرض الجوال طيف الصوت، ويحدد التردد الأساسي f₀ وتوافقياته <bdi dir="ltr">2f₀, 3f₀, …</bdi> وشدة كل منها. اضغط «ثبّت القراءة» لتقارن.</p>
+<p class="note2">النغمة نفسها (التردد الأساسي نفسه) تبدو مختلفة من آلة لأخرى، لأن كل آلة تضيف إليها توافقيات بشدات مختلفة: هذه «بصمة الصوت» أو الطابع. الصفير قريب من موجة جيبية نقية، وصوت الإنسان غني بالتوافقيات، وتجويف الفم يقوّي بعضها (المكوِّنات الصوتية)، ولهذا نميز «آ» من «ي» على النغمة نفسها. ومن هنا جاءت فكرة فورييه: أي صوت دوري مجموع موجات جيبية.</p>
+<div class="row"><button class="btn" data-x="harm" data-a="go">ابدأ</button><button class="btn2" data-x="harm" data-a="stop" disabled>ثبّت القراءة</button><button class="btn2 demo" data-x="harm" data-a="demo">بيانات نموذجية</button></div>
+<figure><figcaption>طيف الصوت (<bdi dir="ltr">0–3000 Hz</bdi>)، والخطوط عند التوافقيات</figcaption><canvas id="harmC"></canvas></figure>
+<div class="hbars" id="harmB"></div>
+<p class="out" id="harmR" aria-live="polite"></p>
+<p class="crumb">قارن في المعامل الجامعية: <a href="https://vl.najmalhosiny.com/mp2/1.html">الطرق الرياضية 2 · متسلسلة فورييه ↗</a></p>
+</section>
+
+<section class="ex" id="dopp">
+<h2>19. أثر دوبلر: سمعتَ صفارة الإسعاف تتغير؟</h2>
+<p>تحتاج جوالين. في الجوال الأول افتح هذه الصفحة واضغط «شغّل النغمة» (صوت متوسط، لا تقرّبه من أذنك). وفي الثاني، وهو المستمع، اضغط «ابدأ الاستماع» وضعه على طاولة. قف بالجوال الأول على بعد نحو 5 أمتار ساكنًا ثانيتين، ثم امشِ نحو المستمع بسرعة ثابتة، وتجاوزه، وابتعد عنه، ثم أوقف.</p>
+<p class="note2">حين يقترب المصدر تنضغط الموجات أمامه فيرتفع التردد المسموع: <bdi dir="ltr">f′ = f·c/(c − v)</bdi>، وحين يبتعد تتباعد فينخفض: <bdi dir="ltr">f′ = f·c/(c + v)</bdi>. ومن التردد المقيس نحسب سرعتك v. سرعة الصوت c تعتمد على درجة الحرارة: <bdi dir="ltr">c ≈ 331 + 0.6T</bdi> م/ث.</p>
+<div class="inp"><label>تردد النغمة f <input type="number" id="dpF" value="3000" min="500" max="8000" step="10"> Hz</label><label>درجة حرارة الهواء T <input type="number" id="dpT" value="25" min="-10" max="50" step="1"> °C</label></div>
+<div class="row"><button class="btn2" data-x="dopp" data-a="tone">شغّل النغمة</button><button class="btn" data-x="dopp" data-a="go">ابدأ الاستماع</button><button class="btn2" data-x="dopp" data-a="stop" disabled>أوقف وحلّل</button><button class="btn2 demo" data-x="dopp" data-a="demo">بيانات نموذجية</button></div>
+<figure><figcaption>التردد المسموع مع الزمن (<bdi dir="ltr">Hz</bdi>)</figcaption><canvas id="doppC"></canvas></figure>
+<p class="out" id="doppR" aria-live="polite"></p>
+<p class="crumb">قارن في المعامل الجامعية: <a href="https://vl.najmalhosiny.com/gp2/10.html">الفيزياء العامة (2) · الفصل 10: موجات الصوت وتأثير دوبلر ↗</a></p>
+</section>
+
+<section class="ex" id="noise">
+<h2>20. مقياس الضجيج: كم يرتفع صوت مكانك؟</h2>
+<p>اضغط «ابدأ»، واكتب اسم المكان، وانتظر 3 ثوانٍ ثم اضغط «سجّل المكان». انتقل إلى مكان آخر (غرفتك، الفصل، الشارع، المسجد، المطبخ) وكرر. يرتب الجوال الأماكن ويقارن بينها.</p>
+<p class="note2">ميكروفون الجوال غير معاير، فالأرقام <b>نسبية</b>: الفروق بين الأماكن ذات معنى تقريبي، أما الرقم نفسه فلا يُقارن بأجهزة قياس الضجيج الرسمية. كل زيادة <bdi dir="ltr">10 dB</bdi> تعني شدة صوتية أكبر 10 مرات، وتبدو للأذن أعلى بنحو الضعف. ومن المستويات المعروفة تقريبًا: مكتبة هادئة <bdi dir="ltr">30–40 dB</bdi>، ومحادثة عادية نحو <bdi dir="ltr">60 dB</bdi>، وشارع مزدحم <bdi dir="ltr">70–85 dB</bdi>. التعرض الطويل لمستويات فوق <bdi dir="ltr">85 dB</bdi> قد يضر السمع.</p>
+<div class="inp"><label>اسم المكان <input type="text" id="nzL" value="غرفتي" maxlength="24"></label></div>
+<div class="row"><button class="btn" data-x="noise" data-a="go">ابدأ</button><button class="btn2" data-x="noise" data-a="stop" disabled>سجّل المكان</button><button class="btn2" data-x="noise" data-a="end" disabled>أنهِ</button><button class="btn2 demo" data-x="noise" data-a="demo">بيانات نموذجية</button></div>
+<figure><figcaption>مستوى الصوت النسبي مع الزمن (<bdi dir="ltr">dB</bdi>)</figcaption><canvas id="noiseC"></canvas></figure>
+<div class="hbars" id="noiseB"></div>
+<p class="out" id="noiseR" aria-live="polite"></p>
+<p class="crumb">قارن في المحاكي: <a href="sec3.html#l3-1">الدرس 3-1 · مستوى الصوت</a></p>
+</section>
 </main>
 <footer><div class="wrap">مرصد الفيزياء · بُني بالذكاء الاصطناعي تحت إشراف أ.د. نجم الحصيني · استخدام تعليمي مجاني مع نسبة العمل إلى صاحبه</div></footer>
 <script>{
@@ -324,13 +443,13 @@ let cur=null,buf=null,t0=0,last=0,live=null,noData=null;
 function onMotion(e){if(!cur||AUD.includes(cur))return;const t=(performance.now()-t0)/1000,g=e.accelerationIncludingGravity||{},r=e.rotationRate||{};buf.push({t,ax:+g.x||0,ay:+g.y||0,az:+g.z||0,ra:+r.alpha||0,rb:+r.beta||0,rg:+r.gamma||0});last=performance.now()}
 async function motionOK(){if(typeof DeviceMotionEvent==='undefined')return false;if(typeof DeviceMotionEvent.requestPermission==='function'){try{return(await DeviceMotionEvent.requestPermission())==='granted'}catch(e){return false}}return true}
 let ac=null,an=null,stream=null,fbuf=null,tbuf=null,sp=null,osc=[];
-async function micOK(x){try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});ac=new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')await ac.resume();const src=ac.createMediaStreamSource(stream);an=ac.createAnalyser();an.fftSize=x==='snd'?16384:2048;an.smoothingTimeConstant=x==='snd'?0.6:0;src.connect(an);fbuf=new Float32Array(an.frequencyBinCount);tbuf=new Float32Array(an.fftSize);
+async function micOK(x){try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});ac=new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')await ac.resume();const src=ac.createMediaStreamSource(stream);an=ac.createAnalyser();an.fftSize=({snd:16384,str:16384,harm:16384,dopp:32768})[x]||2048;an.smoothingTimeConstant=({snd:0.6,str:0.5,harm:0.5,dopp:0.2})[x]||0;src.connect(an);fbuf=new Float32Array(an.frequencyBinCount);tbuf=new Float32Array(an.fftSize);
  if(x==='echo'){sp=ac.createScriptProcessor(1024,1,1);src.connect(sp);sp.connect(ac.destination);}
  return true}catch(e){return false}}
 function micOff(){osc.forEach(o=>{try{o.stop()}catch(e){}});osc=[];if(sp){sp.onaudioprocess=null;try{sp.disconnect()}catch(e){}}sp=null;if(stream)stream.getTracks().forEach(t=>t.stop());if(ac)ac.close().catch(()=>{});stream=ac=an=null}
-const AUD=['snd','echo','inv','beat'];
+const AUD=['snd','echo','inv','beat','str','harm','dopp','noise'];
 const rmsDb=()=>{an.getFloatTimeDomainData(tbuf);let s=0;for(let i=0;i<tbuf.length;i++)s+=tbuf[i]*tbuf[i];return Math.sqrt(s/tbuf.length)};
-function btns(x,running){document.querySelectorAll(`button[data-x="${x}"]`).forEach(b=>{const a=b.dataset.a;b.disabled=running?a!=='stop':a==='stop'})}
+function btns(x,running){document.querySelectorAll(`button[data-x="${x}"]`).forEach(b=>{const a=b.dataset.a,live2=a==='stop'||a==='end';b.disabled=a==='tone'?false:running?!live2:live2})}
 function msg(x,h){$(x+'R').innerHTML=h}
 async function go(x){stopAll(false);msg(x,'');
  if(AUD.includes(x)){if(!navigator.mediaDevices||!await micOK(x)){msg(x,'تعذّر الوصول إلى الميكروفون. اسمح للصفحة باستعماله من إعدادات المتصفح، أو جرّب «بيانات نموذجية».');return}cur=x;btns(x,true);AS[x]();return}
@@ -343,7 +462,7 @@ function stopAll(analyse=true){const x=cur;if(live)cancelAnimationFrame(live);li
  if(x){btns(x,false);if(analyse)A[x](buf)}}
 addEventListener('devicemotion',onMotion);
 /* ---------- live views ---------- */
-function liveDraw(x){if(!buf.length)return;const tn=buf[buf.length-1].t,w=buf.filter(p=>p.t>tn-10);
+function liveDraw(x){if(!buf.length)return;if(LIVE[x])return liveNew(x);const tn=buf[buf.length-1].t,w=buf.filter(p=>p.t>tn-10);
  if(x==='pend'){const ax=bestAxis(w);plot($('pendC'),{xr:[Math.max(0,tn-10),Math.max(10,tn)],yr:ext(w.map(p=>p[ax])),xl:'s',S:[{x:w.map(p=>p.t),y:w.map(p=>p[ax]),col:'#6FD6FF'}]});msg(x,`يجري التسجيل… ${B(nf(tn,0)+' s')}`)}
  if(x==='fall'){const m=w.map(p=>Math.hypot(p.ax,p.ay,p.az));plot($('fallC'),{xr:[Math.max(0,tn-10),Math.max(10,tn)],yr:[0,Math.max(25,...m)],xl:'s',hl:[{y:G0,col:'#F0C35A'}],S:[{x:w.map(p=>p.t),y:m,col:'#7BE495'}]})}
  if(x==='circ'){const P=circPts(buf);drawCirc(P,null)}
@@ -443,6 +562,147 @@ function anBeat(d){const f1=+$('bf1').value,f2=+$('bf2').value,fe=Math.abs(f1-f2
  if(fe>10){msg('beat',`الفرق ${B(nf(fe,1)+' Hz')} كبير: الضربات أسرع من أن تُعدّ بالأذن أو تُقاس هنا. اجعل الفرق بين ${B('1')} و${B('6 Hz')}.`);return}
  if(!r.T||r.P.length<3){msg('beat','لم تظهر ضربات منتظمة. ارفع صوت الجوال أو اجعل الفرق أصغر.');return}
  msg('beat',`تردد الضربات المقيس <b>${B(nf(1/r.T,2)+' Hz')}</b> (دورة ${B(nf(r.T,3)+' s')})، والمتوقع ${B('|f₁ − f₂| = '+nf(fe,2)+' Hz')}. عندما تتطابق الموجتان في الطور تقويان، وعندما تتعاكسان تضعفان؛ هكذا يضبط العازف آلته حتى تختفي الضربات.`)}
+/* ================= تجارب 11–20 ================= */
+const smooth=(a,W)=>a.map((_,i)=>{let s=0,c=0;for(let j=Math.max(0,i-W);j<=Math.min(a.length-1,i+W);j++){s+=a[j];c++}return s/c});
+const dtAvg=d=>(d[d.length-1].t-d[0].t)/Math.max(1,d.length-1);
+const median=a=>{const b=[...a].sort((x,y)=>x-y);return b.length?b[Math.floor(b.length/2)]:NaN};
+const pct=(a,q)=>{const b=[...a].sort((x,y)=>x-y);return b[Math.min(b.length-1,Math.max(0,Math.round(q*(b.length-1))))]};
+const meanOf=a=>a.reduce((s,v)=>s+v,0)/a.length;
+const hAx=w=>['ax','ay'].map(k=>[k,std(w.map(p=>p[k]))]).sort((a,b)=>b[1]-a[1])[0][0];
+function hbars(id,rows){$(id).innerHTML=rows.map(r=>`<div class="hb"><span class="hl">${r.l}</span><span class="ht"><i style="width:${Math.max(2,Math.min(100,r.w)).toFixed(1)}%"></i></span><span class="hv">${r.v}</span></div>`).join('')}
+
+/* --- live views of the new motion experiments --- */
+const LIVE={
+ angm:w=>{const ax=bestAxis(w);return{y:w.map(p=>Math.abs(p[ax])*Math.PI/180),yr:[0,Math.max(3,...w.map(p=>Math.abs(p[ax])*Math.PI/180))*1.1]}},
+ stat:w=>{const y=w.map(tilt);return{y,yr:[0,Math.max(40,...y)+5]}},
+ kin:w=>{const ax=hAx(w);return{y:w.map(p=>p[ax]),yr:ext(w.map(p=>p[ax]).concat([-3,3]))}},
+ damp:w=>{const ax=bestAcc(w);return{y:w.map(p=>p[ax]),yr:ext(w.map(p=>p[ax]))}},
+ bigp:w=>{const ax=bestAxis(w);return{y:w.map(p=>p[ax]),yr:ext(w.map(p=>p[ax]).concat([-50,50]))}},
+ walk:w=>{const y=w.map(mag);return{y,yr:[0,Math.max(20,...y)]}}};
+function liveNew(x){if(!LIVE[x]||!buf.length)return;const tn=buf[buf.length-1].t,w=buf.filter(p=>p.t>tn-10),r=LIVE[x](w);plot($(x+'C'),{xr:[Math.max(0,tn-10),Math.max(10,tn)],yr:r.yr,xl:'s',S:[{x:w.map(p=>p.t),y:r.y,col:'#6FD6FF'}]});msg(x,`يجري التسجيل… ${B(nf(tn,0)+' s')}`)}
+
+/* 11) angular momentum */
+A.angm=d=>{if(d.length<120){msg('angm','التسجيل قصير جدًا. سجّل 6 ثوانٍ على الأقل.');return}
+ const ax=bestAxis(d),W=Math.max(2,Math.round(0.1/dtAvg(d))),w=smooth(d.map(p=>Math.abs(p[ax])*Math.PI/180),W);
+ let im=0;w.forEach((v,i)=>{if(v>w[im])im=i});const tIn=d[im].t;
+ plot($('angmC'),{xr:[d[0].t,d[d.length-1].t],yr:[0,Math.max(1,w[im])*1.15],xl:'s',sh:[[tIn-2.2,tIn-1.0],[tIn-0.25,tIn+0.25]],S:[{x:d.map(p=>p.t),y:w,col:'#6FD6FF'}]});
+ if(w[im]<1){msg('angm','الدوران ضعيف جدًا. اطلب من زميلك أن يديرك أسرع قليلًا، ثم أعد المحاولة.');return}
+ const sel=(a,b)=>w.filter((_,i)=>d[i].t>=a&&d[i].t<=b),win=sel(tIn-0.25,tIn+0.25),wout=sel(tIn-2.2,tIn-1.0);
+ if(wout.length<10||d[0].t>tIn-2.2){msg('angm','لم أجد ثانيتين من الدوران والذراعان ممدودتان قبل ضمهما. دُر نحو 3 ثوانٍ قبل الضم.');return}
+ const oi=meanOf(win),oo=meanOf(wout),R=oi/oo;
+ if(R<1.1){msg('angm',`السرعة لم تتغير كثيرًا (النسبة ${B(nf(R,2))}). ضمّ ذراعيك بسرعة وبقوة إلى صدرك، وأمسك بيديك شيئًا ثقيلًا قليلًا (كقارورتي ماء) ليظهر الأثر بوضوح.`);return}
+ const rpm=o=>o*60/(2*Math.PI);
+ msg('angm',`والذراعان ممدودتان (المنطقة المظللة الأولى): <b>${B('ω = '+nf(oo,2)+' rad/s')}</b> (${B(nf(rpm(oo),0)+' rpm')}). وبعد ضمهما: <b>${B('ω = '+nf(oi,2)+' rad/s')}</b> (${B(nf(rpm(oi),0)+' rpm')}). زادت سرعتك <b>${B(nf(R,2)+'×')}</b>، فعزم قصورك الذاتي نقص إلى ${B(nf(100/R,0)+'%')} من قيمته. والطاقة الحركية الدورانية <bdi dir="ltr">L²/2I</bdi> زادت ${B(nf(R,2)+'×')} أيضًا: مصدر هذه الزيادة الشغل الذي بذلته ذراعاك وهما تسحبان الكتلة نحو المحور.`)};
+
+/* 12) static friction */
+A.stat=d=>{if(d.length<60){msg('stat','التسجيل قصير جدًا.');return}
+ const W=Math.max(1,Math.round(0.05/dtAvg(d))),th=smooth(d.map(tilt),W);let mx=0,imx=0,slip=-1;
+ for(let i=0;i<th.length;i++){if(th[i]>mx){mx=th[i];imx=i}if(mx>5&&mx-th[i]>3&&d[i].t-d[imx].t<0.6){slip=i;break}}
+ const ts=slip>0?d[imx].t:null;
+ plot($('statC'),{xr:[d[0].t,d[d.length-1].t],yr:[0,Math.max(40,mx+8)],xl:'s',hl:ts!==null?[{y:mx,col:'#F0C35A'},{x:ts,col:'rgba(240,195,90,.5)'}]:[],S:[{x:d.map(p=>p.t),y:th,col:'#7BE495'}]});
+ if(slip<0){msg('stat','لم أكتشف لحظة الانزلاق. ارفع اللوح ببطء حتى ينزلق الجوال فعلًا، ثم أوقف التسجيل بعد التقاطه.');return}
+ const mu=Math.tan(mx*Math.PI/180);
+ msg('stat',`بدأ الانزلاق عند <b>${B('θₛ = '+nf(mx,1)+'°')}</b> (الخط الذهبي)، فمعامل الاحتكاك السكوني <b>${B('μₛ = tan θₛ = '+nf(mu,2))}</b>. قيم تقريبية للمقارنة: بلاستيك على خشب ${B('0.2–0.4')}، ومطاط أو سيليكون على خشب ${B('0.6–1')}. كرر التجربة ثلاث مرات وخذ المتوسط؛ الغبار ونعومة السطح يغيّران النتيجة.`)};
+
+/* 13) kinetic friction */
+A.kin=d=>{if(d.length<60){msg('kin','التسجيل قصير جدًا.');return}
+ const ax=hAx(d),n0=Math.max(5,d.findIndex(p=>p.t>d[0].t+0.5)),b=meanOf(d.slice(0,n0).map(p=>p[ax])),W=Math.max(1,Math.round(0.012/dtAvg(d))),s=smooth(d.map(p=>p[ax]-b),W);
+ let ip=0;s.forEach((v,i)=>{if(Math.abs(v)>Math.abs(s[ip]))ip=i});const sg=Math.sign(s[ip])||1;
+ let i0=-1,i1=-1;for(let i=ip;i<s.length;i++){if(i0<0){if(sg*s[i]<-0.5)i0=i}else if(sg*s[i]>-0.2){i1=i;break}}
+ plot($('kinC'),{xr:[d[0].t,d[d.length-1].t],yr:ext(s.concat([-3,3])),xl:'s',hl:[{y:0,col:'#2B3E70'}],sh:i0>0&&i1>0?[[d[i0].t,d[i1].t]]:[],S:[{x:d.map(p=>p.t),y:s,col:'#6FD6FF'}]});
+ if(Math.abs(s[ip])<1.5){msg('kin','لم أجد دفعة واضحة. ادفع الجوال دفعة قصيرة أقوى قليلًا.');return}
+ if(i0<0||i1<0||d[i1].t-d[i0].t<0.1){msg('kin','لم أجد مرحلة انزلاق واضحة بعد الدفع. ادفع الجوال على سطح أملس لينزلق مسافة أطول.');return}
+ const k0=i0+Math.round((i1-i0)*0.2),k1=i1-Math.round((i1-i0)*0.2),a=-sg*meanOf(s.slice(k0,Math.max(k0+1,k1)));let j0=k0,j1=k1;while(j0>ip&&-sg*s[j0-1]>a/2)j0--;while(j1<s.length-1&&-sg*s[j1+1]>a/2)j1++;i0=j0;i1=j1;
+ const tau=d[i1].t-d[i0].t,mu=a/G0,v0=a*tau,dist=v0*v0/(2*a),dm=+$('kD').value/100;
+ plot($('kinC'),{xr:[d[0].t,d[d.length-1].t],yr:ext(s.concat([-3,3])),xl:'s',hl:[{y:0,col:'#2B3E70'},{y:-sg*a,col:'#F0C35A'}],sh:[[d[i0].t,d[i1].t]],S:[{x:d.map(p=>p.t),y:s,col:'#6FD6FF'}]});
+ msg('kin',`زمن الانزلاق (المظلل) <b>${B(nf(tau,2)+' s')}</b>، والتباطؤ <b>${B('a = '+nf(a,2)+' m/s²')}</b>، فمعامل الاحتكاك الحركي <b>${B('μₖ = a/g = '+nf(mu,2))}</b>. ومن ذلك: السرعة لحظة الإفلات نحو ${B(nf(v0,2)+' m/s')}، والمسافة المحسوبة ${B('v₀²/2a = '+nf(dist*100,0)+' cm')}${dm>0?`، والمقيسة بالمسطرة ${B(nf(dm*100,0)+' cm')} (الفرق ${B(nf(Math.abs(dist-dm)/dm*100,0)+'%')})`:''}. قارن μₖ بالمعامل السكوني في التجربة 12: الحركي أصغر عادة، ولهذا يسهل دفع الجسم بعد أن يتحرك.`)};
+
+/* 14) damping */
+A.damp=d=>{if(d.length<120||d[d.length-1].t-d[0].t<8){msg('damp','التسجيل قصير. سجّل 30 ثانية على الأقل.');return}
+ const ax=bestAcc(d),m0=meanOf(d.map(p=>p[ax])),s=d.map(p=>p[ax]-m0),r=period(d,s);
+ if(!r.T||r.cr.length<6){msg('damp','لم تظهر اهتزازات منتظمة كافية. اسحب الجوال قليلًا واتركه يهتز دون لمس.');return}
+ const P=[];for(let k=0;k<r.cr.length-1;k++){const seg=s.filter((_,i)=>d[i].t>=r.cr[k]&&d[i].t<r.cr[k+1]);if(seg.length>3)P.push([(r.cr[k]+r.cr[k+1])/2,(Math.max(...seg)-Math.min(...seg))/2])}
+ const Q0=P.filter(p=>p[1]>0.03);if(Q0.length<5){msg('damp','الاهتزاز يخبو بسرعة كبيرة أو ضعيف جدًا. اسحب الجوال مسافة أكبر قليلًا.');return}
+ const X=Q0.map(p=>p[0]),Y=Q0.map(p=>Math.log(p[1])),mx=meanOf(X),my=meanOf(Y);let sxy=0,sxx=0;X.forEach((x,i)=>{sxy+=(x-mx)*(Y[i]-my);sxx+=(x-mx)**2});const sl=sxy/sxx,lnA0=my-sl*mx;
+ const tt=d.map(p=>p.t),env=tt.map(t=>Math.exp(lnA0+sl*t));
+ plot($('dampC'),{xr:[d[0].t,d[d.length-1].t],yr:ext(s),xl:'s',S:[{x:tt,y:s,col:'#6FD6FF',lw:1},{x:tt,y:env,col:'#F0C35A'},{x:tt,y:env.map(v=>-v),col:'#F0C35A'}]});
+ if(sl>=0){msg('damp','لم يظهر تناقص في السعة. تأكد أن الجوال يهتز بحرية ولا يلمس شيئًا.');return}
+ const tau=-1/sl,f=1/r.T,Q=Math.PI*f*tau,half=Q*Math.LN2/Math.PI;
+ msg('damp',`التردد ${B('f = '+nf(f,2)+' Hz')}، وثابت زمن التخميد <b>${B('τ = '+nf(tau,1)+' s')}</b> (الخط الذهبي غلاف أُسي ملائم للقمم). عامل الجودة <b>${B('Q = πfτ = '+nf(Q,0))}</b>: يفقد المهتز نحو ${B(nf(2*Math.PI/Q*100,1)+'%')} من طاقته في كل دورة، وتنخفض السعة إلى النصف بعد نحو ${B(nf(half,0))} دورة. جرّب الرباط المطاطي بدل النابض: احتكاكه الداخلي أكبر، فيصغر Q كثيرًا.`)};
+
+/* 15) large-angle pendulum */
+const agm=(a,b)=>{for(let i=0;i<30&&Math.abs(a-b)>1e-12;i++){const c=(a+b)/2;b=Math.sqrt(a*b);a=c}return a};
+A.bigp=d=>{if(d.length<200){msg('bigp','التسجيل قصير جدًا. سجّل دقيقة على الأقل.');return}
+ const ax=bestAxis(d),W=Math.max(1,Math.round(0.02/dtAvg(d))),w=smooth(d.map(p=>p[ax]*Math.PI/180),W);
+ const z=[];let armed=false,sg=Math.sign(w[0])||1;const th=0.35;
+ for(let i=1;i<w.length;i++){if(Math.abs(w[i])>th)armed=true;if(armed&&Math.sign(w[i])!==sg&&w[i]!==0){const f=w[i-1]/(w[i-1]-w[i]);z.push({t:d[i-1].t+f*(d[i].t-d[i-1].t),i});sg=Math.sign(w[i]);armed=false}}
+ const half=[];for(let k=0;k<z.length-1;k++){let s=0;for(let i=z[k].i;i<z[k+1].i;i++)s+=(w[i]+w[i-1])/2*(d[i].t-d[i-1].t);half.push({t:z[k+1].t-z[k].t,th0:Math.abs(s)/2})}
+ const pts=[];for(let k=0;k+1<half.length;k+=2){const T=half[k].t+half[k+1].t,a=(half[k].th0+half[k+1].th0)/2;if(a>0.05&&a<2.6)pts.push([a,T])}
+ const L=+$('bpL').value/100,hp=+$('bpH').value/100,Le=L+hp*hp/(12*L),T0=2*Math.PI*Math.sqrt(Le/G0);
+ const Tex=a=>T0/agm(1,Math.cos(a/2)),xs=[];for(let a=0;a<=80;a+=1)xs.push(a);
+ const yAll=pts.map(p=>p[1]).concat(xs.map(a=>Tex(a*Math.PI/180)));
+ plot($('bigpC'),{xr:[0,80],yr:ext(yAll,0.15),xl:'θ₀ (°)',S:[{x:xs,y:xs.map(a=>Tex(a*Math.PI/180)),col:'#6FD6FF'},{x:pts.map(p=>p[0]*180/Math.PI),y:pts.map(p=>p[1]),col:'#F0C35A',pts:1}]});
+ if(pts.length<6){msg('bigp','لم أجد دورات كافية. ابدأ بزاوية كبيرة واترك البندول يتأرجح دقيقة على الأقل دون أن يلتف.');return}
+ const X=pts.map(p=>p[0]**2),Y=pts.map(p=>p[1]),mx=meanOf(X),my=meanOf(Y);let sxy=0,sxx=0;X.forEach((x,i)=>{sxy+=(x-mx)*(Y[i]-my);sxx+=(x-mx)**2});const c1=sxx>0?sxy/sxx:0,T0m=my-c1*mx,gm=4*Math.PI**2*Le/T0m**2;
+ const big=pts.reduce((p,q)=>q[0]>p[0]?q:p),sm=pts.reduce((p,q)=>q[0]<p[0]?q:p);
+ msg('bigp',`قِسنا ${B(String(pts.length))} دورة، بسعات من ${B(nf(sm[0]*180/Math.PI,0)+'°')} إلى ${B(nf(big[0]*180/Math.PI,0)+'°')}. عند أكبر سعة كانت الدورة ${B(nf(big[1],3)+' s')}، أي أطول من دورة الزوايا الصغيرة بنسبة ${B(nf((big[1]/T0m-1)*100,1)+'%')}، والنظرية الدقيقة تتوقع ${B(nf((Tex(big[0])/T0-1)*100,1)+'%')}. وبمد النقاط إلى سعة صفر نحصل على ${B('T₀ = '+nf(T0m,3)+' s')}، ومنها <b>${B('g = '+nf(gm,2)+' m/s²')}</b>. معامل الحد التربيعي المقيس ${B(nf(c1/T0m,3))}، والنظري ${B('1/16 = 0.063')}.`)};
+
+/* 16) walking */
+A.walk=d=>{if(d.length<200){msg('walk','التسجيل قصير جدًا.');return}
+ const dt=dtAvg(d),m=smooth(d.map(mag),Math.max(1,Math.round(0.05/dt))),Wn=Math.max(3,Math.round(0.5/dt)),sd=m.map((_,i)=>std(m.slice(Math.max(0,i-Wn),i+Wn)));
+ const mov=m.filter((_,i)=>sd[i]>0.6);if(mov.length<20){msg('walk','لم أكتشف مشيًا واضحًا. ضع الجوال في جيب قريب من الورك أو أمسكه ثابتًا على صدرك.');return}
+ const thr=meanOf(mov)+0.4*std(mov),st=[];let last=-1;
+ for(let i=1;i<m.length-1;i++)if(sd[i]>0.6&&m[i]>thr&&m[i]>=m[i-1]&&m[i]>=m[i+1]&&(last<0||d[i].t-d[last].t>0.28)){st.push(i);last=i}
+ plot($('walkC'),{xr:[d[0].t,d[d.length-1].t],yr:[0,Math.max(20,...m)],xl:'s',hl:[{y:G0,col:'#2B3E70'}],S:[{x:d.map(p=>p.t),y:m,col:'#6FD6FF',lw:1.2},{x:st.map(i=>d[i].t),y:st.map(i=>m[i]),col:'#F0C35A',pts:1}]});
+ if(st.length<6){msg('walk','عدد الخطوات المكتشفة قليل. امشِ مسافة أطول، وثبّت الجوال جيدًا.');return}
+ const n=st.length,T=d[st[n-1]].t-d[st[0]].t,f=(n-1)/T,dur=T+1/f,L=+$('wL').value/100,D=+$('wD').value,Tl=2*Math.PI*Math.sqrt(2*L/(3*G0)),fp=2/Tl,vmax=Math.sqrt(G0*L),vrun=Math.sqrt(0.5*G0*L);
+ let extra='';if(D>0){const v=D/dur,Fr=v*v/(G0*L);extra=` قطعت ${B(nf(D,0)+' m')} في ${B(nf(dur,1)+' s')}، فسرعتك <b>${B(nf(v,2)+' m/s')}</b> (${B(nf(v*3.6,1)+' km/h')})، وطول خطوتك نحو <b>${B(nf(D/n*100,0)+' cm')}</b>. عدد فرود ${B('Fr = '+nf(Fr,2))}${Fr>0.5?': قريب من نقطة التحول إلى الجري.':'.'}`}
+ msg('walk',`اكتشفتُ ${B(String(n))} خطوة، بإيقاع <b>${B(nf(f*60,0)+' خطوة/دقيقة')}</b> (${B(nf(f,2)+' Hz')}).${extra} نموذج الساق كبندول حر يتوقع نحو ${B(nf(fp*60,0)+' خطوة/دقيقة')}، والإيقاع الحقيقي أسرع لأن العضلات تدفع الساق. وأقصى سرعة مشي ممكنة نظريًا ${B('√(gL) ≈ '+nf(vmax,1)+' m/s')}، ويبدأ الناس عادة بالجري قرب ${B(nf(vrun,1)+' m/s')}.`)};
+
+/* ---------- new sound experiments ---------- */
+function fund(arr,df,lo,hi,floor){const pk=peak(arr,df,lo,hi);if(!pk||pk.db<floor)return null;for(let k=4;k>=2;k--){const fc=pk.f/k;if(fc<lo)continue;const p2=peak(arr,df,fc*0.96,fc*1.04);if(p2&&p2.db>pk.db-25&&p2.db>floor)return p2}return pk}
+/* 17) string */
+let stP=[];
+function strFit(){const n=stP.length;if(n<2)return null;let sxy=0,sxx=0;stP.forEach(([x,y])=>{sxy+=x*y;sxx+=x*x});const s=sxy/sxx,my=meanOf(stP.map(p=>p[1]));let ssr=0,sst=0;stP.forEach(([x,y])=>{ssr+=(y-s*x)**2;sst+=(y-my)**2});return{s,r2:sst>0?1-ssr/sst:1}}
+function drawStr(){const F=strFit(),xs=stP.map(p=>p[0]),ys=stP.map(p=>p[1]),xm=Math.max(5,...xs)*1.15,ym=Math.max(200,...ys)*1.15;plot($('strC'),{xr:[0,xm],yr:[0,ym],xl:'1/L (1/m)',S:[...(F?[{x:[0,xm],y:[0,F.s*xm],col:'#6FD6FF'}]:[]),{x:xs,y:ys,col:'#F0C35A',pts:1}]});return F}
+function strMsg(now){const F=drawStr();let h=now?`التردد الأساسي الآن <b>${B('f = '+nf(now,1)+' Hz')}</b>. `:'';h+=`النقاط المسجلة: ${stP.length}.`;if(F&&stP.length>=3)h+=` الميل ${B(nf(F.s,1)+' Hz·m')}، فسرعة الموجة على الوتر <b>${B('v = 2 × الميل = '+nf(2*F.s,0)+' m/s')}</b>. جودة الملاءمة مع خط يمر بالأصل ${B('R² = '+nf(F.r2,3))}${F.r2>0.98?': التردد يتناسب عكسيًا مع الطول كما يقول قانون ميرسين.':'؛ تأكد من قياس الطول المهتز بدقة، ومن أن الشد لم يتغير.'}`;msg('str',h)}
+AS.str=()=>{stP=[];drawStr();msg('str','يستمع… اضرب الوتر، واكتب طوله المهتز، ثم اضغط «سجّل نقطة».');const lp=()=>{if(cur!=='str'||!an)return;an.getFloatFrequencyData(fbuf);const df=ac.sampleRate/an.fftSize,p=fund(fbuf,df,50,1500,-80);if(p){$('strR').dataset.f=p.f;strMsg(p.f)}live=requestAnimationFrame(lp)};lp()};
+AE.str=()=>{const f=+$('strR').dataset.f,L=+$('stL').value/100;if(!isFinite(f)||!(f>0)||L<=0){msg('str','لم يُلتقط تردد واضح بعد. اضرب الوتر قرب الجوال ثم سجّل.');return}stP.push([1/L,f]);$('strR').dataset.f='';strMsg(null)};
+/* 18) harmonics */
+function harmShow(arr,df,frozen){const n=Math.min(arr.length,Math.round(3000/df)),x=[],y=[];for(let i=0;i<n;i++){x.push(i*df);y.push(Math.max(-120,arr[i]))}
+ const f0=fund(arr,df,80,1000,-80),H=[];if(f0){for(let k=1;k<=10;k++){const fk=k*f0.f;if(fk>3000)break;const p=peak(arr,df,fk*0.97,fk*1.03);if(p)H.push({k,f:p.f,db:p.db-f0.db})}}
+ plot($('harmC'),{xr:[0,3000],yr:[-110,Math.max(-20,...y)+5],xl:'Hz',hl:H.map(h=>({x:h.f,col:'rgba(240,195,90,.55)'})),S:[{x,y,col:'#6FD6FF',lw:1.1}]});
+ if(!f0){hbars('harmB',[]);if(!frozen)msg('harm','يستمع… أصدر نغمة ثابتة.');return}
+ hbars('harmB',H.map(h=>({l:h.k===1?'الأساسي':'التوافقية '+h.k,w:100+h.db*2,v:B(nf(Math.round(h.db)||0,0)+' dB')})));
+ const rich=H.filter(h=>h.k>1&&h.db>-30).length;
+ msg('harm',`التردد الأساسي <b>${B('f₀ = '+nf(f0.f,1)+' Hz')}</b>. عدد التوافقيات التي شدتها أقل من الأساسي بأقل من ${B('30 dB')}: <b>${rich}</b>. ${rich===0?'صوت قريب من نغمة نقية (موجة جيبية)، كالصفير أو الشوكة الرنانة.':rich<4?'صوت فيه توافقيات قليلة: طابع ناعم.':'صوت غني بالتوافقيات: طابع ممتلئ، كصوت الإنسان والآلات الوترية.'} الأشرطة تقارن شدة كل توافقية بالأساسي.${frozen?' (القراءة مثبتة)':''}`)}
+AS.harm=()=>{const lp=()=>{if(cur!=='harm'||!an)return;an.getFloatFrequencyData(fbuf);harmShow(fbuf,ac.sampleRate/an.fftSize,false);live=requestAnimationFrame(lp)};lp()};
+/* 19) Doppler */
+let dS=[],toneAC=null;
+function toneToggle(b){if(toneAC){try{toneAC.close()}catch(e){}toneAC=null;b.textContent='شغّل النغمة';b.setAttribute('aria-pressed','false');return}
+ try{toneAC=new (window.AudioContext||window.webkitAudioContext)();const o=toneAC.createOscillator(),g=toneAC.createGain();o.frequency.value=+$('dpF').value;g.gain.value=0.35;o.connect(g);g.connect(toneAC.destination);o.start();if(toneAC.state==='suspended')toneAC.resume();b.textContent='أوقف النغمة';b.setAttribute('aria-pressed','true')}catch(e){msg('dopp','تعذّر تشغيل الصوت في هذا المتصفح.')}}
+AS.dopp=()=>{dS=[];const f0=+$('dpF').value,t0=performance.now();msg('dopp','يستمع… قف ساكنًا بالجوال المصدر ثانيتين، ثم امشِ نحو المستمع وتجاوزه.');
+ const lp=()=>{if(cur!=='dopp'||!an)return;an.getFloatFrequencyData(fbuf);const df=ac.sampleRate/an.fftSize,p=peak(fbuf,df,f0-90,f0+90),t=(performance.now()-t0)/1000;if(p&&p.db>-90)dS.push({t,f:p.f});const w=dS.filter(q=>q.t>t-12);plot($('doppC'),{xr:[Math.max(0,t-12),Math.max(12,t)],yr:[f0-40,f0+40],xl:'s',hl:[{y:f0,col:'#2B3E70'}],S:[{x:w.map(q=>q.t),y:w.map(q=>q.f),col:'#6FD6FF',pts:1}]});live=requestAnimationFrame(lp)};lp()};
+AE.dopp=()=>{cur=null;if(live)cancelAnimationFrame(live);live=null;micOff();btns('dopp',false);anDopp(dS)};
+function anDopp(S){const f0=+$('dpF').value,T=+$('dpT').value,c=331.3+0.606*T;
+ if(S.length<40){msg('dopp','لم تُلتقط النغمة بوضوح. قرّب الجوالين، وارفع صوت الجوال المصدر قليلًا، وتأكد أن الترددين متساويان في الجوالين.');return}
+ const n0=Math.max(10,Math.round(S.length*0.15)),fr=median(S.slice(0,n0).map(q=>q.f)),fmax=pct(S.map(q=>q.f),0.95),fmin=pct(S.map(q=>q.f),0.05);
+ plot($('doppC'),{xr:[S[0].t,S[S.length-1].t],yr:[Math.min(fmin,fr)-8,Math.max(fmax,fr)+8],xl:'s',hl:[{y:fr,col:'#2B3E70'},{y:fmax,col:'#F0C35A'},{y:fmin,col:'#FF9F5A'}],S:[{x:S.map(q=>q.t),y:S.map(q=>q.f),col:'#6FD6FF',pts:1}]});
+ const va=c*(1-fr/fmax),vr=c*(fr/fmin-1);
+ if(fmax-fr<1&&fr-fmin<1){msg('dopp',`التردد لم يتغير تقريبًا (${B(nf(fr,1)+' Hz')}). امشِ أسرع قليلًا نحو المستمع ثم بعيدًا عنه.`);return}
+ msg('dopp',`التردد والمصدر ساكن ${B(nf(fr,1)+' Hz')}. أثناء الاقتراب ارتفع إلى <b>${B(nf(fmax,1)+' Hz')}</b>، فسرعة الاقتراب <b>${B('v = c(1 − f/f′) = '+nf(va,2)+' m/s')}</b>. وأثناء الابتعاد انخفض إلى <b>${B(nf(fmin,1)+' Hz')}</b>، فسرعة الابتعاد <b>${B(nf(vr,2)+' m/s')}</b> (استخدمنا ${B('c = '+nf(c,0)+' m/s')}). سرعة المشي المعتادة ${B('1.2–1.5 m/s')}. قد يختلف التردد الساكن قليلًا عن ${B(nf(f0,0)+' Hz')} لاختلاف ساعتي الجوالين، ولهذا قسناه أولًا.`)}
+/* 20) noise meter */
+let nzH=[],nzP=[],nzT=[];
+const lvl=rms=>20*Math.log10(rms+1e-9)+100;
+function nzList(){const s=[...nzP].sort((a,b)=>a.L-b.L);if(!s.length){hbars('noiseB',[]);return}const lo=s[0].L;hbars('noiseB',s.map(p=>({l:esc(p.n),w:(p.L-20)/80*100,v:B(nf(p.L,0)+' dB')+(p.L-lo>=1?`<br><small>الشدة ${B(sig2(10**((p.L-lo)/10)))} ضعفًا</small>`:'<br><small>الأهدأ</small>')})))}
+const sig2=x=>{const e=Math.pow(10,Math.max(0,Math.floor(Math.log10(x))-1));return nf(Math.round(x/e)*e,0)};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+AS.noise=()=>{nzH=[];nzT=[];const t0=performance.now();msg('noise','يستمع… انتظر 3 ثوانٍ ثم اضغط «سجّل المكان».');
+ const lp=()=>{if(cur!=='noise'||!an)return;const t=(performance.now()-t0)/1000,L=lvl(rmsDb());nzT.push({t,L});nzH.push({t,e:10**(L/10)});nzH=nzH.filter(q=>q.t>t-3);const leq=10*Math.log10(meanOf(nzH.map(q=>q.e))),w=nzT.filter(q=>q.t>t-20),mx=Math.max(...w.map(q=>q.L));
+  plot($('noiseC'),{xr:[Math.max(0,t-20),Math.max(20,t)],yr:[20,Math.max(100,mx+5)],xl:'s',hl:[{y:85,col:'rgba(255,120,90,.6)'}],S:[{x:w.map(q=>q.t),y:w.map(q=>q.L),col:'#6FD6FF',lw:1.2}]});
+  $('noiseR').dataset.leq=leq;msg('noise',`المستوى الآن ${B(nf(L,0)+' dB')}، ومتوسط آخر 3 ثوانٍ <b>${B(nf(leq,0)+' dB')}</b>، والأعلى في آخر 20 ثانية ${B(nf(mx,0)+' dB')} (أرقام نسبية). الخط الأحمر يشير تقريبيًا إلى مستوى ${B('85 dB')}.`);live=requestAnimationFrame(lp)};lp()};
+AE.noise=()=>{const L=+$('noiseR').dataset.leq,n=($('nzL').value||'مكان').trim().slice(0,24);if(!isFinite(L)){return}nzP=nzP.filter(p=>p.n!==n);nzP.push({n,L});nzList()};
+
 /* ---------- demo data ---------- */
 const rn=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
 const D={};
@@ -454,14 +714,33 @@ D.spring=()=>{const m=+$('spM').value/1000,ms=+$('spS').value/1000,x=+$('spX').v
 D.elev=()=>{const d=[];for(let t=0;t<13;t+=1/60){let a=0;if(t>2&&t<3.5)a=1;else if(t>7.5&&t<9)a=-1;d.push({t,ax:0.05*rn(),ay:0.05*rn(),az:G0+a+(t>1.5?0.0015*(t-1.5):0)+0.08*rn(),ra:0,rb:0,rg:0})}return d};
 D.incl=()=>{const h=+$('inH').value,L=+$('inL').value,th=Math.asin(Math.min(1,h/L))+0.01*rn(),d=[];for(let t=0;t<4;t+=1/60){const a=t<1?0:th;d.push({t,ax:G0*Math.sin(a)+0.04*rn(),ay:0.04*rn(),az:G0*Math.cos(a)+0.04*rn(),ra:0,rb:0,rg:0})}return d};
 D.snd=()=>{const L=+$('sL').value/100,dd=+$('sD').value/100,f=343/(4*(L+0.3*dd)),df=48000/16384,n=8192,a=new Float32Array(n);for(let i=0;i<n;i++){const x=i*df;a[i]=-100+4*rn()+62*Math.exp(-(((x-f)/6)**2))+40*Math.exp(-(((x-3*f)/8)**2))+15*Math.exp(-x/150)}return{a,df}};
+/* demo data for experiments 11–20 */
+D.angm=()=>{const d=[];let om=0;for(let t=0;t<9;t+=1/60){if(t<1)om=0;else if(t<1.6)om=2.1*(t-1)/0.6;else if(t<5)om=2.1-0.05*(t-1.6);else if(t<5.35)om=(2.1-0.05*3.4)*(1+0.85*(t-5)/0.35);else om=Math.max(0,(2.1-0.17)*1.85-0.09*(t-5.35));d.push({t,ax:0.3*rn(),ay:0.3*rn(),az:G0+0.2*rn(),ra:om*180/Math.PI+2*rn(),rb:1.5*rn(),rg:1.5*rn()})}return d};
+D.stat=()=>{const d=[],ts=9,ths=24+1.5*rn();for(let t=0;t<11;t+=1/60){let a;if(t<1)a=0;else if(t<ts)a=ths*(t-1)/(ts-1);else if(t<ts+0.45)a=ths-11;else if(t<ts+0.6)a=ths+15*rn();else a=5+3*Math.abs(rn());a+=0.25*rn();const r=a*Math.PI/180;d.push({t,ax:G0*Math.sin(r),ay:0.05*rn(),az:G0*Math.cos(r),ra:0,rb:0,rg:0})}return d};
+D.kin=()=>{const dm=Math.max(0.1,+$('kD').value/100),mu=0.3+0.02*rn(),a=mu*G0,v0=Math.sqrt(2*a*dm),tau=v0/a,tp=0.12,ap=v0/tp,d=[];for(let t=0;t<4;t+=1/100){let x=0;if(t>=1&&t<1+tp)x=ap;else if(t>=1+tp&&t<1+tp+tau)x=-a;else if(t>=1+tp+tau&&t<1.2+tp+tau)x=1.5*Math.sin(40*t)*Math.exp(-(t-1-tp-tau)*20);d.push({t,ax:x+0.12*rn(),ay:0.1*rn(),az:G0+0.1*rn(),ra:0,rb:0,rg:0})}return d};
+D.damp=()=>{const f=1.75,tau=11,d=[];for(let t=0;t<40;t+=1/60){const x=t<1?0:2.2*Math.exp(-(t-1)/tau)*Math.cos(2*Math.PI*f*(t-1));d.push({t,ax:0.05*rn(),ay:G0+x+0.05*rn(),az:0.3+0.05*rn(),ra:0,rb:0,rg:0})}return d};
+D.bigp=()=>{const L=+$('bpL').value/100,hp=+$('bpH').value/100,Le=L+hp*hp/(12*L),k=G0/Le,b=0.045;let th=72*Math.PI/180,om=0;const d=[],h=1/240;let t=0,n=0;
+ const f=(x,v)=>-k*Math.sin(x)-b*v;
+ while(t<80){const k1x=om,k1v=f(th,om),k2x=om+h/2*k1v,k2v=f(th+h/2*k1x,om+h/2*k1v),k3x=om+h/2*k2v,k3v=f(th+h/2*k2x,om+h/2*k2v),k4x=om+h*k3v,k4v=f(th+h*k3x,om+h*k3v);th+=h/6*(k1x+2*k2x+2*k3x+k4x);om+=h/6*(k1v+2*k2v+2*k3v+k4v);t+=h;if(++n%4===0)d.push({t,ax:0,ay:0,az:0,ra:2*rn(),rb:om*180/Math.PI+1.5*rn(),rg:2*rn()})}return d};
+D.walk=()=>{const D0=+$('wD').value||20,dur=Math.max(6,D0/1.4),f=1.85,d=[];for(let t=0;t<dur+4;t+=1/60){let m=G0+0.08*rn();if(t>2&&t<2+dur){const ph=(t-2)*f;m+=4.5*Math.exp(-(((ph%1)-0.2)**2)/0.008)+1.6*Math.sin(2*Math.PI*ph)+0.4*rn()}d.push({t,ax:0,ay:0,az:m,ra:0,rb:0,rg:0})}return d};
+D.harm=()=>{const df=48000/16384,n=8192,a=new Float32Array(n),f0=150+3*rn(),form=[[730,90],[1100,110],[2450,160]];
+ for(let i=0;i<n;i++){const x=i*df;let v=-105+3*rn();for(let k=1;k*f0<4000;k++){const fk=k*f0;let env=-6*Math.log2(k);form.forEach(([F,B])=>{env+=14*Math.exp(-(((fk-F)/B)**2))});v=Math.max(v,-30+env+0*k-1.5*((x-fk)/2.5)**2)}a[i]=v}return{a,df}};
+D.dopp=()=>{const f0=+$('dpF').value,T=+$('dpT').value,c=331.3+0.606*T,v=1.4,S=[];for(let t=0;t<10;t+=0.05){let f=f0+0.3;if(t>2&&t<5.3)f=f0*c/(c-v)+0.3;else if(t>=5.3&&t<5.7)f=f0+0.3+(f0*c/(c-v)-f0)*(1-2*(t-5.3)/0.4);else if(t>=5.7&&t<8.5)f=f0*c/(c+v)+0.3;S.push({t,f:f+0.35*rn()})}return S};
 /* ---------- wiring ---------- */
 document.querySelectorAll('button[data-x]').forEach(b=>b.onclick=()=>{const x=b.dataset.x,a=b.dataset.a;
- if(a==='go')go(x);else if(a==='stop'){if(x==='inv'||x==='echo'||x==='beat'){AE[x]()}else if(x==='incl'){stopAll(true)}else if(x==='snd'){const keep=cur==='snd';cur=null;if(live)cancelAnimationFrame(live);live=null;micOff();btns('snd',false);if(keep)msg('snd',$('sndR').innerHTML.replace(/اضغط.*$/,'')+' (القراءة مثبتة)')}else stopAll(true)}
+ if(a==='tone'){toneToggle(b);return}
+ if(a==='end'){stopAll(false);return}
+ if(a==='go')go(x);else if(a==='stop'){if(['inv','echo','beat','str','dopp','noise'].includes(x)){AE[x]()}else if(x==='harm'){const keep=cur==='harm';cur=null;if(live)cancelAnimationFrame(live);live=null;micOff();btns('harm',false);if(keep)msg('harm',$('harmR').innerHTML+' (القراءة مثبتة)')}else if(x==='incl'){stopAll(true)}else if(x==='snd'){const keep=cur==='snd';cur=null;if(live)cancelAnimationFrame(live);live=null;micOff();btns('snd',false);if(keep)msg('snd',$('sndR').innerHTML.replace(/اضغط.*$/,'')+' (القراءة مثبتة)')}else stopAll(true)}
  else{stopAll(false);if(x==='echo'){const d=+$('ecD').value,dt=Math.round(2*d/343*1000),E=[];for(let i=0;i<1300;i++){let v=0.006*Math.abs(rn());if(i>=100)v+=0.8*Math.exp(-(i-100)/12);if(i>=100+dt)v+=0.22*Math.exp(-(i-100-dt)/14);E.push(v)}anEcho(E,100);$('echoR').insertAdjacentHTML('beforeend',' <span class="demo-tag">بيانات نموذجية</span>');return}
  if(x==='inv'){ivP=[0.5,1,2,4].map(r=>[r,72-20*Math.log10(r)+1.2*rn()]);drawInv();msg('inv',invFit()+' <span class="demo-tag">بيانات نموذجية</span>');return}
  if(x==='beat'){const fe=Math.abs(+$('bf1').value-+$('bf2').value),d=[];for(let t=0;t<7;t+=1/60)d.push({t,v:0.25*Math.abs(Math.cos(Math.PI*fe*t))+0.01*Math.abs(rn())});anBeat(d);$('beatR').insertAdjacentHTML('beforeend',' <span class="demo-tag">بيانات نموذجية</span>');return}
+ const tag=id=>$(id).insertAdjacentHTML('beforeend',' <span class="demo-tag">بيانات نموذجية</span>');
+ if(x==='str'){const v=2*0.65*110;stP=[0.65,0.55,0.46,0.38,0.30].map(L=>[1/L,v/(2*L)*(1+0.006*rn())]);strMsg(null);tag('strR');return}
+ if(x==='harm'){const{a,df}=D.harm();harmShow(a,df,true);tag('harmR');return}
+ if(x==='dopp'){anDopp(D.dopp());tag('doppR');return}
+ if(x==='noise'){nzP=[['غرفة النوم ليلًا',33],['المكتبة',41],['الفصل أثناء الدرس',57],['المطبخ وقت الطبخ',66],['الفصل في الاستراحة',74],['شارع مزدحم',79]].map(([n,L])=>({n,L:L+rn()}));nzList();const T=[];for(let s=0;s<20;s+=0.1)T.push([s,57+4*Math.sin(s*1.3)+3*rn()+(s>12&&s<13?14:0)]);plot($('noiseC'),{xr:[0,20],yr:[20,100],xl:'s',hl:[{y:85,col:'rgba(255,120,90,.6)'}],S:[{x:T.map(q=>q[0]),y:T.map(q=>q[1]),col:'#6FD6FF',lw:1.2}]});msg('noise','رتّبنا ستة أماكن من الأهدأ إلى الأعلى. لاحظ أن الفرق بين غرفة النوم والشارع نحو '+B('46 dB')+'، أي أن شدة الصوت في الشارع أكبر بعشرات آلاف المرات، مع أن الأذن تشعر به أعلى بنحو 25 مرة فقط: الأذن تسمع لوغاريتميًا.');tag('noiseR');return}
  if(x==='snd'){const{a,df}=D.snd();sndShow(a,df,peak(a,df,60,2000));msg('snd',$('sndR').innerHTML+' <span class="demo-tag">بيانات نموذجية</span>')}else{buf=D[x]();A[x](buf);$(x+'R').insertAdjacentHTML('beforeend',' <span class="demo-tag">بيانات نموذجية</span>')}}});
-['pend','fall','spring','elev','incl','beat'].forEach(x=>plot($(x+'C'),{xr:[0,10],yr:x==='fall'?[0,25]:x==='incl'?[0,45]:[-1,1],xl:'s'}));plot($('echoC'),{xr:[0,1300],yr:[0,1],xl:'ms'});drawInv(null);drawCirc([],null);plot($('sndC'),{xr:[0,2000],yr:[-110,-20],xl:'Hz'});
+['pend','fall','spring','elev','incl','beat','angm','stat','kin','damp','walk','dopp','noise'].forEach(x=>plot($(x+'C'),{xr:[0,10],yr:x==='fall'?[0,25]:x==='incl'||x==='stat'?[0,45]:[-1,1],xl:'s'}));plot($('bigpC'),{xr:[0,80],yr:[1,2],xl:'θ₀ (°)'});drawStr();plot($('harmC'),{xr:[0,3000],yr:[-110,-20],xl:'Hz'});plot($('echoC'),{xr:[0,1300],yr:[0,1],xl:'ms'});drawInv(null);drawCirc([],null);plot($('sndC'),{xr:[0,2000],yr:[-110,-20],xl:'Hz'});
 }
 </script>
 </body>

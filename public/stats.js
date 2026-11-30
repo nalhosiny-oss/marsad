@@ -1,2 +1,2 @@
 /* يُولَّد تلقائيًا بالأمر: node tools/update-stats.js — لا تعدّله يدويًا */
-window.MARSAD_STATS={"labs":281,"courses":32,"practical":48,"sec3":41,"why":34,"trips":15,"phone":10,"stations":20,"puzzles":52,"nobel":5,"mysteries":7,"news":10,"issues":2,"updated":"2026-11-30"};
+window.MARSAD_STATS={"labs":281,"courses":32,"practical":48,"sec3":41,"why":34,"trips":15,"phone":20,"stations":20,"puzzles":52,"nobel":5,"mysteries":7,"news":10,"issues":2,"updated":"2026-11-30"};

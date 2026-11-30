@@ -14,6 +14,8 @@ const i = idx.indexOf('const DATA=') + 11, j = idx.indexOf('</script>', i);
 const D = JSON.parse(idx.slice(i, j).trim().replace(/;\s*$/, ''));
 global.window = {}; require(P('news-data.js'));
 const news = window.NEWS || [];
+require(P('learn-data.js'));
+const LT = (window.LEARN || {}).tot || {};
 
 const S = {
   labs: D.L.length + D.P.length,
@@ -29,6 +31,11 @@ const S = {
   mysteries: count('huna.html', /<section class="ex mys"/g),
   news: news.reduce((a, x) => a + x.items.length, 0),
   issues: news.length,
+  learnCourses: LT.courses,
+  learnCh: LT.chapters,
+  learnPre: LT.pre,
+  learnPoe: LT.poe,
+  learnPost: LT.post,
   updated: new Date().toISOString().slice(0, 10)
 };
 for (const [k, v] of Object.entries(S)) if (k !== 'updated' && !(Number.isInteger(v) && v > 0)) throw new Error('عدّ غير صحيح: ' + k + ' = ' + v);

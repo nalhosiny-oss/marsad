@@ -1,0 +1,45 @@
+// تحديث أرقام الواجهة في مرصد الفيزياء
+// التشغيل من جذر المستودع:  node tools/update-stats.js
+// يعدّ محتوى الصفحات ويكتب النتيجة في public/stats.js، ويحدّث الأرقام المكتوبة في نص الواجهة.
+const fs = require('fs'), path = require('path');
+const { arr } = require('./count.js');
+const P = f => path.join(__dirname, '..', 'public', f);
+const read = f => fs.readFileSync(P(f), 'utf8');
+const count = (f, re) => (read(f).match(re) || []).length;
+const uniq = (f, re) => new Set(read(f).match(re) || []).size;
+
+// بيانات المعامل الجامعية والعملية (مضمّنة في index.html من موقع vl)
+const idx = read('index.html');
+const i = idx.indexOf('const DATA=') + 11, j = idx.indexOf('</script>', i);
+const D = JSON.parse(idx.slice(i, j).trim().replace(/;\s*$/, ''));
+global.window = {}; require(P('news-data.js'));
+const news = window.NEWS || [];
+
+const S = {
+  labs: D.L.length + D.P.length,
+  courses: D.C.length,
+  practical: D.P.length,
+  sec3: uniq('sec3.html', /'b?\d-\d{1,2}'/g),
+  why: arr(P('public.html'), 'Q').length,
+  trips: arr(P('index.html'), 'TL').length,
+  phone: count('phone.html', /<section class="ex"/g),
+  stations: count('heritage.html', /<section class="ex"/g) + count('ksa.html', /<section class="ex"/g),
+  puzzles: arr(P('challenge.html'), 'CH').length,
+  nobel: count('nobel.html', /<section class="ex nb"/g),
+  mysteries: count('huna.html', /<section class="ex mys"/g),
+  news: news.reduce((a, x) => a + x.items.length, 0),
+  issues: news.length,
+  updated: new Date().toISOString().slice(0, 10)
+};
+for (const [k, v] of Object.entries(S)) if (k !== 'updated' && !(Number.isInteger(v) && v > 0)) throw new Error('عدّ غير صحيح: ' + k + ' = ' + v);
+
+fs.writeFileSync(P('stats.js'), '/* يُولَّد تلقائيًا بالأمر: node tools/update-stats.js — لا تعدّله يدويًا */\nwindow.MARSAD_STATS=' + JSON.stringify(S) + ';\n');
+
+// تحديث الأرقام المكتوبة داخل النص: <span data-stat="labs">281</span>
+let n = 0;
+for (const f of fs.readdirSync(path.join(__dirname, '..', 'public')).filter(x => x.endsWith('.html'))) {
+  const t = read(f);
+  const u = t.replace(/(<span data-stat="(\w+)">)[^<]*(<\/span>)/g, (m, a, k, b) => (k in S ? (n++, a + S[k] + b) : m));
+  if (u !== t) fs.writeFileSync(P(f), u);
+}
+console.log('تم تحديث الأرقام:', S, '— مواضع نصية:', n);

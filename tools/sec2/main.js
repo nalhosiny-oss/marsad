@@ -2,7 +2,7 @@
 {
 const BASE='https://vl.najmalhosiny.com/';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fx=s=>esc(s).replace(/[+A-Za-z0-9π√½(lλθΔαβωτεγμρφ−|][A-Za-z0-9 .=×÷+\-−²³⁻¹⁰⁴⁵⁶⁷⁸⁹√()πθλΔαβωτεγμρφ/½≈°_'′₀₁₂ₛₚ·,%|]*[A-Za-z0-9)²³⁻¹⁰⁴⁵⁶⁷⁸⁹°₀₁₂ₛₚ'′%θωατγλρμβπφΔ|]|[A-Za-z0-9]/g,m=>'<bdi dir="ltr">'+m+'</bdi>');
+const fx=s=>esc(s).replace(/[+°A-Za-z0-9π√½(lλθΔαβωτεγμρφ−|][A-Za-z0-9Ω .=×÷+\-−²³⁻¹⁰⁴⁵⁶⁷⁸⁹√()πθλΔαβωτεγμρφ/½≈°_'′₀₁₂ₛₚ·,%|]*[A-Za-z0-9Ω)²³⁻¹⁰⁴⁵⁶⁷⁸⁹°₀₁₂ₛₚ'′%θωατγλρμβπφΔ|]|[A-Za-z0-9]/g,m=>'<bdi dir="ltr">'+m+'</bdi>');
 let st={};try{st=JSON.parse(localStorage.getItem('marsad-sec2')||'{}')}catch(e){}
 const save=()=>{try{localStorage.setItem('marsad-sec2',JSON.stringify(st))}catch(e){}};
 const P=id=>st[id]||(st[id]={});

@@ -1,5 +1,5 @@
 <script>// ===== generic lab engine =====
-function bidiH(h){const C="A-Za-z0-9 .=×÷+\\-−²³⁻¹⁰⁴⁵⁶⁷⁸⁹√()πθλΔαβωτγρμε/½≈°_'′₀₁₂ₛₚ·,%|",S="A-Za-z0-9π√½(λθΔαβωτγρμε−+\\-|",E="A-Za-z0-9)²³⁻¹⁰⁴⁵⁶⁷⁸⁹°₀₁₂ₛₚ'′%θωατγρμβπλΔε";
+function bidiH(h){const C="A-Za-z0-9Ω .=×÷+\\-−²³⁻¹⁰⁴⁵⁶⁷⁸⁹√()πθλΔαβωτγρμε/½≈°_'′₀₁₂ₛₚ·,%|",S="A-Za-z0-9π√½(λθΔαβωτγρμε−+\\-|",E="A-Za-z0-9Ω)²³⁻¹⁰⁴⁵⁶⁷⁸⁹°₀₁₂ₛₚ'′%θωατγρμβπλΔε";
  const re=new RegExp(`(?:[${S}]|<b>)(?:[${C}]|</?b>)*(?:[${E}]|</b>)`,'g');
  return h.split(/(<br>|<span[^>]*>[^<]*<\/span>)/).map((p,k)=>k%2?p:p.replace(re,m=>{const plain=m.replace(/<\/?b>/g,'');if(!/[A-Za-z=]/.test(plain)&&!/^[−\-]\s?\d/.test(plain))return m;let o=(m.match(/<b>/g)||[]).length,c=(m.match(/<\/b>/g)||[]).length;let x=m;while(c>o&&x.startsWith('</b>')){x=x.slice(4);c--}return (m.length>x.length?'</b>':'')+'<bdi dir="ltr">'+x+(o>c?'</b>':'')+'</bdi>'+(o>c?'<b>':'')})).join('')}
 function bidi(el){el.innerHTML=bidiH(el.innerHTML)}

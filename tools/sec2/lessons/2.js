@@ -46,7 +46,7 @@ ans:'العزم τ = Fr sinθ يعتمد على مقدار القوة، وبعد
 tabs:{
 door:{n:'العزم',task:['اجعل F = 40 N و r = 0.80 m و θ = 90°، واقرأ العزم وذراع القوة.','قلّل الزاوية θ مع تثبيت F و r، وسجّل العزم عند خمس زوايا.','ارسم τ مقابل sinθ: الميل هو Fr.','حرّك نقطة التأثير نحو المفصلات: كيف يتغير ذراع القوة L = r sinθ والعزم؟','اضغط «ادفع الباب» لترى كيف يدور الباب أسرع كلما كبر العزم.']},
 seesaw:{n:'محصلة العزم والأرجوحة',task:['ابدأ بمثال كتابك: طفلان كتلتاهما 43 kg و 56 kg عند طرفي أرجوحة طولها 1.75 m، أي r₁ + r₂ = 1.75 m.','حرّك نقطة الارتكاز حتى تصبح محصلة العزم صفرًا ويتزن اللوح: يجب أن تجد r₁ ≈ 0.99 m و r₂ ≈ 0.76 m.','عند الاتزان: F_g1 r₁ − F_g2 r₂ = 0. سجّل القراءة.','غيّر الكتلتين وابحث عن موضع الاتزان من جديد، وسجّل ثلاث حالات على الأقل.']},
-inertia:{n:'عزم القصور الذاتي',task:['اختر «قرص مصمت» كتلته 2.0 kg ونصف قطره 0.20 m، وأثّر بقوة 4.0 N مماسية على حافته، ثم اضغط «أدِر الجسم» واقرأ التسارع الزاوي α.','سجّل القراءة، ثم غيّر القوة وحدها وسجّل أربع قراءات أخرى.','ارسم α مقابل محصلة العزم τ: خط يمر بنقطة الأصل ميله 1/I. احسب منه عزم القصور الذاتي I.','قارن I الذي حسبته بالعلاقة I = ½MR² للقرص المصمت.','كرّر مع «حلقة رقيقة» لها الكتلة ونصف القطر نفساهما: لماذا تسارعها الزاوي أصغر عند العزم نفسه؟ وأين تكون الكرة المصمتة بينهما؟']},
+inertia:{n:'عزم القصور الذاتي',task:['اختر «قرص مصمت» كتلته 2.0 kg ونصف قطره 0.20 m، وأثّر بقوة 4.0 N مماسية على حافته، ثم اضغط «أدِر الجسم» واقرأ التسارع الزاوي α.','سجّل القراءة، ثم غيّر القوة وحدها وسجّل أربع قراءات أخرى.','ارسم α مقابل محصلة العزم τ: خط يمر بنقطة الأصل ميله 1/I. احسب منه عزم القصور الذاتي I.','قارن I الذي حسبته بالعلاقة I = ½MR² للقرص المصمت.','كرّر مع «حلقة رقيقة» لها الكتلة ونصف القطر نفساهما: لماذا تسارعها الزاوي أصغر عند العزم نفسه؟ ثم قارن الكرة المصمتة بهما: أيها أكبر تسارعًا زاويًا، ولماذا؟']},
 beam:{n:'تحدي الخبير: كتلة مجهولة',task:['علّقنا جسمًا مجهول الكتلة على بعد 0.30 m يسار نقطة الارتكاز.','حرّك الكتلة المعلومة (0.50 kg) على الجانب الأيمن حتى تصبح محصلة العزم صفرًا. للضبط الدقيق انقر على المنزلق واستعمل مفاتيح الأسهم.','اقرأ البعد r عند الاتزان، واحسب كتلة الجسم المجهول من اتزان العزوم.','اكتب الناتج في مربع «تحدي الخبير».']}
 },
 chal:{key:'beam',p:'ثلاثة أجسام مجهولة الكتلة. وازن كلًا منها على المسطرة في التبويب الأخير، ثم احسب كتلته من اتزان العزوم. تُقبل الإجابة إذا كانت ضمن 3%.',hint:'عند الاتزان محصلة العزم صفر: m_مجهول × g × 0.30 m = 0.50 kg × g × r. لاحظ أن g تُختصر.'},
@@ -154,7 +154,7 @@ LABS.rot1={
   cols:[['α (rad/s²)',r=>f2(r.a,1)],['t (s)',r=>f2(r.t,2)],['ω (rad/s)',r=>f2(r.w,2)]],xy:r=>[r.t,r.w,'α = '+f2(r.a,1)],xl:'t (s)',yl:'ω (rad/s)',fit:'o',fitTxt:(m,b,g)=>`${g}: الميل = <b>${f2(m,2)} rad/s²</b> = α`,
   nb:{cols:[{n:'t',u:'s'},{n:'ω',u:'rad/s'}],row:r=>[+r.t.toFixed(3),+r.w.toFixed(3)],an:{x:0,y:1,m:'prop',res:[{n:'α',e:'b',u:'rad/s²'}],th:''},note:'ω = αt عند البدء من السكون: الميل هو التسارع الزاوي.'}},
  wheel:{anim:true,ctl:[{id:'k',l:'العجلة',opt:[[0,'العجلة 1'],[1,'العجلة 2'],[2,'العجلة 3']],v:0},{id:'w',l:'السرعة الزاوية ω',min:1,max:10,step:0.5,v:4,u:'rad/s',dec:1}],onchange(st){st.m={}},btn:'قِس السرعة الخطية',act(st){const r=CHAL.radius.vals[st.v.k];st.m={v:Math.round(r*st.v.w*(1+(Math.random()-.5)*0.006)*1000)/1000}},
-  draw(c,v,W,H,d,t,col){const r=CHAL.radius.vals[v.k],cx=W/2,cy=H/2,R=r/0.6*Math.min(W,H)*.42,th=v.w*t*.3;DH.circ(c,cx,cy,R,'#16264f',col,d);for(let k=0;k<8;k++){const a=th+k*Math.PI/4;DH.line(c,cx,cy,cx+R*Math.cos(a),cy-R*Math.sin(a),d,'#5B6FA0',1.2)}
+  draw(c,v,W,H,d,t,col){const r=CHAL.radius.vals[v.k],cx=W/2,cy=H/2,R=Math.min(W,H)*.36,th=v.w*t*.3;DH.circ(c,cx,cy,R,'#16264f',col,d);for(let k=0;k<8;k++){const a=th+k*Math.PI/4;DH.line(c,cx,cy,cx+R*Math.cos(a),cy-R*Math.sin(a),d,'#5B6FA0',1.2)}
    DH.circ(c,cx+R*Math.cos(th),cy-R*Math.sin(th),6*d,'#7BE495');DH.rect(c,cx+R+8*d,cy-8*d,26*d,16*d,'#FF7FA8');DH.txt(c,'مستشعر',cx+R+21*d,cy-14*d,d,{s:10,c:'#FF7FA8'});DH.txt(c,'r = ?',cx,cy+R+18*d,d,{s:12})},
   read:(v,st)=>st.m.v!=null?`ω = ${f2(v.w,1)} rad/s<br>سرعة نقطة على الحافة <b>v = ${f2(st.m.v,3)} m/s</b>`:'اضغط «قِس السرعة الخطية».',
   rec:(v,st)=>st.m.v!=null?{k:v.k,w:v.w,v:st.m.v}:null,recNo:'قِس السرعة الخطية أولًا.',
@@ -184,12 +184,12 @@ LABS.torque={
   cols:[['m₁ (kg)',r=>r.m1],['r₁ (m)',r=>f2(r.r1)],['m₂ (kg)',r=>r.m2],['r₂ (m)',r=>f2(r.r2)],['F_g1 r₁ (N·m)',r=>f2(r.t1,0)],['F_g2 r₂ (N·m)',r=>f2(r.t2,0)]],
   xy:r=>[r.m1/r.m2,r.r2/r.r1],xl:'m₁/m₂',yl:'r₂/r₁',fit:'o',fitTxt:m=>`الميل ≈ <b>${f2(m,3)}</b>: عند الاتزان تتناسب الأبعاد عكسيًا مع الأوزان.`},
  beam:{anim:true,ctl:[{id:'k',l:'الجسم المجهول',opt:[[0,'الجسم 1'],[1,'الجسم 2'],[2,'الجسم 3']],v:0},{id:'r',l:'بعد الكتلة المعلومة 0.50 kg عن نقطة الارتكاز r',min:0.05,max:1,step:0.001,v:0.3,u:'m',dec:3}],
-  draw(c,v,W,H,d,t,col){const m=CHAL.beam.vals[v.k],net=G*(m*0.3-0.5*v.r),ang=Math.abs(m*0.3-0.5*v.r)<=0.0003?0:Math.max(-.25,Math.min(.25,net*.25+Math.sign(net)*.02)),cx=W/2,cy=H*.5,L=W*.44,s=L/1.0;
+  draw(c,v,W,H,d,t,col){const m=CHAL.beam.vals[v.k],net=G*(m*0.3-0.5*v.r),ang=Math.abs(m*0.3-0.5*v.r)<=0.005*m*0.3?0:Math.max(-.25,Math.min(.25,net*.25+Math.sign(net)*.02)),cx=W/2,cy=H*.5,L=W*.44,s=L/1.0;
    c.fillStyle='#5B6FA0';c.beginPath();c.moveTo(cx,cy);c.lineTo(cx-14*d,cy+34*d);c.lineTo(cx+14*d,cy+34*d);c.fill();c.save();c.translate(cx,cy);c.rotate(-ang);DH.rect(c,-L,-4*d,2*L,6*d,'#C9D5F2');
    for(let k=0;k<=20;k++)DH.line(c,-L+k*L/10,-4*d,-L+k*L/10,2*d,d,'#5B6FA0',1);
    const hang=(x,lab,cc,h)=>{DH.line(c,x,0,x,24*d,d,'#9FB3E0',1);DH.rect(c,x-12*d,24*d,24*d,h,cc);DH.txt(c,lab,x,24*d+h/2+4*d,d,{s:11,b:1,c:'#0A1430'})};hang(-0.3*s,'?','#B39DDB',30*d);hang(v.r*s,'0.50','#F0C35A',22*d);c.restore();
    DH.txt(c,ang===0?'متزن':'غير متزن',W/2,H-10*d,d,{s:12,c:ang===0?'#7BE495':'#FF7FA8'})},
-  read:v=>{const m=CHAL.beam.vals[v.k],net=G*(m*0.3-0.5*v.r);return Math.abs(m*0.3-0.5*v.r)<=0.0003?`<b>المسطرة متزنة</b> عند r = ${f2(v.r,3)} m`:`المسطرة تميل إلى ${net>0?'اليسار':'اليمين'}: حرّك الكتلة المعلومة ${net>0?'بعيدًا عن':'نحو'} نقطة الارتكاز.`}}
+  read:v=>{const m=CHAL.beam.vals[v.k],net=G*(m*0.3-0.5*v.r);return Math.abs(m*0.3-0.5*v.r)<=0.005*m*0.3?`<b>المسطرة متزنة</b> عند r = ${f2(v.r,3)} m`:`المسطرة تميل إلى ${net>0?'اليسار':'اليمين'}: حرّك الكتلة المعلومة ${net>0?'بعيدًا عن':'نحو'} نقطة الارتكاز.`}}
 };
 
 LABS.equil={
@@ -217,7 +217,7 @@ LABS.equil={
    DH.txt(c,v.view==='in'?'الراصد يدور مع القرص: يبدو المسار منحنيًا (قوة كوريوليس الظاهرية)':'الراصد خارج القرص: الكرة تتحرك في خط مستقيم',W/2,H-8*d,d,{s:11,c:'#9FB3E0'})}},
  rod:{anim:true,ctl:[{id:'k',l:'القضيب',opt:[[0,'القضيب 1'],[1,'القضيب 2'],[2,'القضيب 3']],v:0}],
   draw(c,v,W,H,d,t,col){const x=CHAL.com.vals[v.k],m=2.0,FB=m*G*x,FA=m*G-FB,x0=W*.12,L=W*.76,y=H*.5;
-   const g=c.createLinearGradient(x0,0,x0+L,0);g.addColorStop(0,'#6FD6FF');g.addColorStop(0.5,'#F0C35A');g.addColorStop(1,'#6FD6FF');DH.rect(c,x0,y-10*d,L,20*d,g);
+   const g=c.createLinearGradient(x0,0,x0+L,0);g.addColorStop(0,'#6FD6FF');g.addColorStop(1,'#8E7CC3');DH.rect(c,x0,y-10*d,L,20*d,g);
    [[x0,'A',FA],[x0+L,'B',FB]].forEach(([X,n,F])=>{DH.rect(c,X-24*d,y+10*d,48*d,22*d,'#5B6FA0');DH.txt(c,f2(F,2)+' N',X,y+25*d,d,{s:11,b:1,c:'#0A1430'});DH.txt(c,n,X,y+48*d,d,{s:12,b:1})});
    DH.txt(c,'مركز الكتلة مجهول',W/2,y-22*d,d,{s:11,c:'#9FB3E0'});DH.txt(c,'L = 1.00 m',W/2,y+48*d,d,{s:11,c:'#9FB3E0'})},
   read:v=>{const x=CHAL.com.vals[v.k],FB=2.0*G*x;return `قراءة الميزان A: <b>F_A = ${f2(2.0*G-FB,2)} N</b><br>قراءة الميزان B: <b>F_B = ${f2(FB,2)} N</b>`}}
@@ -233,7 +233,7 @@ LABS.impulse={
     c.strokeStyle=col;c.lineWidth=2*d;c.beginPath();for(let k=0;k<=60*p;k++){const s=v.dt*k/60;k?c.lineTo(X(0.001+s),Y(Fmax*Math.sin(Math.PI*s/v.dt))):c.moveTo(X(0.001),b)}c.stroke();
     if(p>=1){st.m.done=1;DH.line(c,X(0.001),Y(Fav),X(0.001+v.dt),Y(Fav),d,'#7BE495',1.5,[5,4]);DH.txt(c,'متوسط القوة',X(0.001+v.dt)+40*d,Y(Fav),d,{s:10,c:'#7BE495'})}}
    else DH.txt(c,'اضغط «اضرب الكرة» لترسم منحنى القوة – الزمن',W/2,H/2,d,{s:12,c:'#9FB3E0'})},
-  read:(v,st)=>{const dp=13.1;return `p_i = 0.145 × (−38) = −5.5 kg·m/s<br>الدفع = المساحة تحت المنحنى = <b>13.1 N·s</b>، p_f = p_i + 13.1 = +7.6 kg·m/s، v_f = +52 m/s<br>متوسط القوة F = Δp/Δt = <b>${SCI(dp/v.dt,3)} N</b>`},
+  read:(v,st)=>{const dp=13.1;return `p_i = 0.145 × (−38) = −5.51 kg·m/s، و p_f = 0.145 × 52 = +7.54 kg·m/s<br>الدفع = المساحة تحت المنحنى = p_f − p_i = <b>13.1 N·s</b><br>متوسط القوة F = Δp/Δt = <b>${SCI(dp/v.dt,3)} N</b>`},
   rec:(v,st)=>st.m.done?{dt:v.dt,F:13.1/v.dt}:null,recNo:'اضرب الكرة أولًا وانتظر اكتمال المنحنى.',
   cols:[['Δt (s)',r=>f2(r.dt,3)],['1/Δt (s⁻¹)',r=>f2(1/r.dt,0)],['F (N)',r=>SCI(r.F,3)]],xy:r=>[1/r.dt,r.F],xl:'1/Δt (s⁻¹)',yl:'F (N)',fit:'o',fitTxt:m=>`الميل = <b>${f2(m,1)} kg·m/s</b> = التغير في الزخم Δp`,
   nb:{cols:[{n:'Δt',u:'s'},{n:'F',u:'N'}],row:r=>[r.dt,+r.F.toFixed(1)],an:{x:0,tx:'inv',y:1,m:'prop',res:[{n:'Δp',e:'b',u:'kg·m/s'}],th:'13.1'},note:'F = Δp/Δt: ميل F مقابل 1/Δt يساوي التغير في الزخم.'}},
@@ -267,7 +267,7 @@ const SPIN=(c,cx,cy,rp,shape,ang,d,col)=>{
 LABS.torque=INS(LABS.torque,'beam','inertia',{anim:true,
  ctl:[{id:'sh',l:'الجسم',opt:[['disk','قرص مصمت'],['hoop','حلقة رقيقة'],['sph','كرة مصمتة']],v:'disk'},{id:'M',l:'الكتلة M',min:0.5,max:4,step:0.5,v:2,u:'kg',dec:1},{id:'R',l:'نصف القطر R',min:0.1,max:0.4,step:0.05,v:0.2,u:'m',dec:2},{id:'F',l:'القوة المماسية F عند الحافة',min:1,max:10,step:0.5,v:4,u:'N',dec:1}],
  onchange(st){st.m={}},btn:'أدِر الجسم',act(st){st.m={go:1}},
- draw(c,v,W,H,d,t,col,st){const I=SHP[v.sh][0]*v.M*v.R*v.R,tau=v.F*v.R,al=tau/I;let s=0;if(st.m.go){if(st.m.t0==null)st.m.t0=t;s=Math.min(t-st.m.t0,8);if(s>0.3)st.m.done=1}
+ draw(c,v,W,H,d,t,col,st){const I=SHP[v.sh][0]*v.M*v.R*v.R,tau=v.F*v.R,al=tau/I;let s=0;if(st.m.go){if(st.m.t0==null)st.m.t0=t;s=Math.min(t-st.m.t0,8,Math.max(0.6,30/al));if(s>0.3)st.m.done=1}
   const cx=W*.42,cy=H*.52,rp=Math.min(W,H)*(.18+.5*v.R),ang=-.5*al*s*s;
   SPIN(c,cx,cy,rp,v.sh,ang,d,col);
   const FL=(18+v.F*5)*d;DH.arrow(c,cx+FL,cy-rp,cx,cy-rp,d,'#7BE495',2.5);DH.txt(c,'F',cx+FL+10*d,cy-rp+4*d,d,{s:13,c:'#7BE495',b:1});
@@ -283,30 +283,30 @@ LABS.torque=INS(LABS.torque,'beam','inertia',{anim:true,
 
 LABS.impulse=INS(LABS.impulse,'kick','ang',{anim:true,
  ctl:[{id:'I',l:'القرص',opt:[[0.05,'قرص خفيف I = 0.050 kg·m²'],[0.2,'قرص ثقيل I = 0.20 kg·m²']],v:0.05},{id:'tau',l:'العزم τ',min:0.1,max:1,step:0.05,v:0.4,u:'N·m',dec:2},{id:'dt',l:'زمن تأثير العزم Δt',min:0.1,max:1,step:0.1,v:0.5,u:'s',dec:1}],
- onchange(st){st.m={}},btn:'أدِر القرص',act(st){st.m={go:1}},
+ onchange(st){st.m={}},btn:'أدِر القرص',act(st){st.m={go:1,n:1+(Math.random()+Math.random()-1)*0.004}},
  draw(c,v,W,H,d,t,col,st){const w=v.tau*v.dt/v.I,a=v.tau/v.I;let s=0;if(st.m.go){if(st.m.t0==null)st.m.t0=t;s=t-st.m.t0;if(s>v.dt)st.m.done=1}
   const ang=-(s<=v.dt?.5*a*s*s:.5*a*v.dt*v.dt+w*(s-v.dt)),cx=W*.42,cy=H*.52,rp=Math.min(W,H)*(v.I>0.1?.36:.28);
   SPIN(c,cx,cy,rp,'disk',ang,d,col);
   if(st.m.go&&s<=v.dt){DH.arrow(c,cx+rp+30*d,cy-rp*.6,cx+rp+30*d,cy-rp*.6-34*d,d,'#7BE495',2.5);DH.txt(c,'العزم يؤثر',cx+rp+30*d,cy-rp*.6+16*d,d,{s:11,c:'#7BE495'})}
   DH.txt(c,st.m.done?'ω = '+f2(w,2)+' rad/s ثابتة بعد زوال العزم':'القرص ساكن. اضغط «أدِر القرص».',W/2,H-10*d,d,{s:11,c:st.m.done?'#FFE7A3':'#9FB3E0'})},
- read(v,st){const J=v.tau*v.dt,w=J/v.I;return `الدفع الزاوي τΔt = <b>${f2(J,3)} N·m·s</b>`+(st.m.done?`<br>السرعة الزاوية النهائية <b>ω = ${f2(w,2)} rad/s</b><br>الزخم الزاوي L = Iω = <b>${f2(v.I*w,3)} kg·m²/s</b>`:'')},
- rec(v,st){if(!st.m.done)return null;const J=v.tau*v.dt;return{I:v.I,tau:v.tau,dt:v.dt,J,w:J/v.I,L:J}},recNo:'اضغط «أدِر القرص» وانتظر حتى يزول العزم، ثم سجّل.',
+ read(v,st){const J=v.tau*v.dt,w=+(J/v.I*(st.m.n||1)).toFixed(2);return `الدفع الزاوي τΔt = <b>${f2(J,3)} N·m·s</b>`+(st.m.done?`<br>السرعة الزاوية النهائية <b>ω = ${f2(w,2)} rad/s</b><br>الزخم الزاوي L = Iω = <b>${f2(v.I*w,3)} kg·m²/s</b>`:'')},
+ rec(v,st){if(!st.m.done)return null;const J=v.tau*v.dt,w=+(J/v.I*(st.m.n||1)).toFixed(2);return{I:v.I,tau:v.tau,dt:v.dt,J,w,L:v.I*w}},recNo:'اضغط «أدِر القرص» وانتظر حتى يزول العزم، ثم سجّل.',
  cols:[['I (kg·m²)',r=>f2(r.I,3)],['τ (N·m)',r=>f2(r.tau)],['Δt (s)',r=>f2(r.dt,1)],['τΔt (N·m·s)',r=>f2(r.J,3)],['ω (rad/s)',r=>f2(r.w,2)],['L = Iω (kg·m²/s)',r=>f2(r.L,3)]],
  xy:r=>[r.J,r.L,'I = '+f2(r.I,3)+' kg·m²'],xl:'τΔt (N·m·s)',yl:'L (kg·m²/s)',fit:'o',fitTxt:(m,b,g)=>`${g}: الميل ≈ <b>${f2(m,3)}</b>: الدفع الزاوي يساوي التغير في الزخم الزاوي.`,
  nb:{cols:[{n:'τΔt',u:'N·m·s'},{n:'L',u:'kg·m²/s'}],row:r=>[+r.J.toFixed(4),+r.L.toFixed(4)],an:{x:0,y:1,m:'prop',res:[{n:'الميل',e:'b',u:''}],th:'1'},note:'τΔt = L_f − L_i، والقرص يبدأ من السكون، فميل L مقابل τΔt يساوي 1.'}});
 
 // المتزلج: جسم عزم قصوره 1.2 kg·m² وذراعان كتلة كل منهما 4.0 kg على بعد r من المحور
-const SK={I0:1.2,m:4,r0:0.8,I:r=>SK.I0+2*SK.m*r*r,ang:0,tl:null};
+const SK={I0:1.2,m:4,r0:0.45,I:r=>SK.I0+2*SK.m*r*r,ang:0,tl:null};
 LABS.momentum=INS(LABS.momentum,'chal','skate',{anim:true,
- ctl:[{id:'w0',l:'السرعة الزاوية والذراعان ممدودتان (r = 0.80 m)',min:1,max:4,step:0.5,v:2,u:'rad/s',dec:1},{id:'r',l:'بعد الذراعين عن المحور r',min:0.15,max:0.8,step:0.01,v:0.8,u:'m',dec:2}],
+ ctl:[{id:'w0',l:'السرعة الزاوية والذراعان ممدودتان (r = 0.45 m)',min:1,max:4,step:0.5,v:2,u:'rad/s',dec:1},{id:'r',l:'بعد مركز كتلة كل ذراع عن المحور r',min:0.15,max:0.45,step:0.01,v:0.45,u:'m',dec:2}],
  draw(c,v,W,H,d,t,col){const L=SK.I(SK.r0)*v.w0,w=L/SK.I(v.r);if(SK.tl==null)SK.tl=t;SK.ang+=w*Math.min(.1,t-SK.tl);SK.tl=t;
-  const cx=W/2,cy=H*.5,sc=Math.min(W,H)*.42/0.9,ca=Math.cos(SK.ang);
+  const cx=W/2,cy=H*.5,sc=Math.min(W,H)*.42/0.5,ca=Math.cos(SK.ang);
   c.fillStyle='rgba(111,214,255,.08)';c.beginPath();c.ellipse(cx,cy+H*.33,W*.38,H*.07,0,0,7);c.fill();
   DH.line(c,cx,cy-H*.36,cx,cy+H*.36,d,'#5B6FA0',1,[4,4]);
   const ax=v.r*sc*ca;DH.line(c,cx-ax,cy-H*.08,cx+ax,cy-H*.08,d,col,6);DH.circ(c,cx-ax,cy-H*.08,7*d,col);DH.circ(c,cx+ax,cy-H*.08,7*d,col);
   DH.rect(c,cx-14*d,cy-H*.15,28*d,H*.3,'#E8ECF6');DH.circ(c,cx,cy-H*.2,12*d,'#E8ECF6');DH.line(c,cx-6*d,cy+H*.15,cx-6*d,cy+H*.3,d,'#C9D5F2',5);DH.line(c,cx+6*d,cy+H*.15,cx+6*d,cy+H*.3,d,'#C9D5F2',5);
   DH.txt(c,'ω = '+f2(w,2)+' rad/s',W*.15,24*d,d,{s:13,c:'#FFE7A3',b:1});DH.txt(c,'L = '+f2(L,2)+' kg·m²/s',W*.85,24*d,d,{s:12,c:'#7BE495'})},
- read(v){const L=SK.I(SK.r0)*v.w0,I=SK.I(v.r);return `عزم القصور الذاتي <bdi dir="ltr">I = I₀ + 2mr² = 1.2 + 2 × 4.0 × ${f2(v.r)}²</bdi> = <b>${f2(I,3)} kg·m²</b><br>السرعة الزاوية <b>ω = ${f2(L/I,2)} rad/s</b>، والزخم الزاوي L = Iω = <b>${f2(L,2)} kg·m²/s</b>`},
+ read(v){const L=SK.I(SK.r0)*v.w0,I=SK.I(v.r);return `عزم القصور الذاتي I = I₀ + 2mr² = 1.2 + 2 × 4.0 × ${f2(v.r)}² = <b>${f2(I,3)} kg·m²</b><br>السرعة الزاوية <b>ω = ${f2(L/I,2)} rad/s</b>، والزخم الزاوي L = Iω = <b>${f2(L,2)} kg·m²/s</b>`},
  rec(v){const L=SK.I(SK.r0)*v.w0,I=SK.I(v.r);return{w0:v.w0,r:v.r,I,w:L/I,L}},
  cols:[['ω₀ (rad/s)',r=>f2(r.w0,1)],['r (m)',r=>f2(r.r)],['I (kg·m²)',r=>f2(r.I,3)],['1/I (kg⁻¹·m⁻²)',r=>f2(1/r.I,3)],['ω (rad/s)',r=>f2(r.w,2)],['L (kg·m²/s)',r=>f2(r.L,2)]],
  xy:r=>[1/r.I,r.w,'ω₀ = '+f2(r.w0,1)+' rad/s'],xl:'1/I (kg⁻¹·m⁻²)',yl:'ω (rad/s)',fit:'o',fitTxt:(m,b,g)=>`${g}: الميل = L ≈ <b>${f2(m,2)} kg·m²/s</b>: الزخم الزاوي ثابت مهما غيّر المتزلج ذراعيه.`,

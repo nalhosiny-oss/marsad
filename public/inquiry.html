@@ -213,7 +213,10 @@ canvas.small{width:100%;height:220px;display:block;border-radius:12px;margin-top
 .row2{display:flex;flex-wrap:wrap;gap:8px}
 .fl li{margin:6px 0}
 .sub{color:var(--mute);font-size:14px}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.ans label.sr{width:1px}
+.inu{direction:ltr}
+.slr{display:flex;align-items:center;gap:6px}.slr input{flex:1;min-height:36px}.slr button{font:inherit;font-size:18px;line-height:1;min-width:36px;min-height:36px;border-radius:10px;border:1px solid var(--line);background:#13224A;color:var(--ink);cursor:pointer}
+.study{margin-top:8px}.study a{display:inline-block;margin:4px 0 0 8px}
 .bkg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
 .bk{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
 .bk h3{margin:0 0 6px;font-size:17px;color:var(--gold2)}.bk ul{margin:0 0 10px;padding-inline-start:18px}.bk li{margin:6px 0}.bk li b{display:block;font-weight:600}.bk li span{color:var(--soft);font-size:14px}
@@ -329,29 +332,29 @@ const CAL={v:1+0.006*gauss(),a1:1+0.008*gauss(),a2:1+0.008*gauss(),voff:0.02*gau
 const LENS={id:'lens',
  controls:[{k:'f',l:'البعد البؤري f',min:5,max:25,step:0.5,u:'cm',d:1},{k:'u',l:'بعد الجسم u',min:2,max:60,step:0.5,u:'cm',d:1},{k:'s',l:'بعد الحاجز (الشاشة) s',min:5,max:100,step:0.5,u:'cm',d:1}],
  init:()=>({f:10,u:30,s:20}),
- v(st,real){const f=st.f*(real?1.02:1);if(Math.abs(st.u-f)<1e-6)return Infinity;return 1/(1/f-1/st.u)},
+ v(st,real){const f=st.f*(real?1.005:1);if(Math.abs(st.u-f)<1e-6)return Infinity;return 1/(1/f-1/st.u)},
  draw(cv,st,real){const{c,W,H}=prep(cv),k=W/170,xl=W*0.36,ya=H*0.55,X=cm=>xl+cm*k,hO=4,sy=10;
-  for(let cm=-60;cm<=100;cm+=5){const x=X(cm);line(c,x,H-14,x,H-(cm%10?18:22),'#4A5A8C',1);if(cm%20===0)txt(c,String(Math.abs(cm)),x,H-2,{s:10,col:'#8FA0C8'})}
+  for(let cm=-60;cm<=100;cm+=5){const x=X(cm);line(c,x,H-14,x,H-(cm%10?18:22),'#4A5A8C',1);if(cm%20===0&&x>10&&x<W-10)txt(c,String(Math.abs(cm)),x,H-2,{s:10,col:'#8FA0C8'})}
   line(c,0,ya,W,ya,'#4A5A8C',1,[4,4]);
-  const v=this.v(st,real),f=st.f;
-  [[-f,'F'],[f,'F'],[-2*f,'2F'],[2*f,'2F']].forEach(([cm,s])=>{const x=X(cm);c.fillStyle='#8FA0C8';c.beginPath();c.arc(x,ya,2.5,0,7);c.fill();txt(c,s,x,ya+14,{s:10,col:'#8FA0C8'})});
+  const v=this.v(st,real),f=st.f,ch=E.mode==='challenge';
+  if(!ch)[[-f,'F'],[f,'F'],[-2*f,'2F'],[2*f,'2F']].forEach(([cm,s])=>{const x=X(cm);c.fillStyle='#8FA0C8';c.beginPath();c.arc(x,ya,2.5,0,7);c.fill();txt(c,s,x,ya+14,{s:10,col:'#8FA0C8'})});
   c.save();c.strokeStyle='#9FD3FF';c.lineWidth=2;c.fillStyle='rgba(159,211,255,.12)';c.beginPath();c.ellipse(xl,ya,7,H*0.34,0,0,7);c.fill();c.stroke();c.restore();
   const xo=X(-st.u),yt=ya-hO*sy;arrow(c,xo,ya,xo,yt,'#F0C35A',3);txt(c,'الجسم',xo,ya+28,{s:11,dir:'rtl',col:'#F0C35A'});
   const xs=X(st.s);c.fillStyle='#DDE6FF';c.fillRect(xs-2,ya-H*0.38,4,H*0.6);txt(c,'الحاجز',xs,ya-H*0.38-6,{s:11,dir:'rtl'});
   const real_=isFinite(v)&&v>0;
   if(real_){const m=-v/st.u,xi=X(v),yi=ya-hO*m*sy;
-   c.save();c.strokeStyle='rgba(240,195,90,.55)';c.lineWidth=1.3;
+   if(!ch){c.save();c.strokeStyle='rgba(240,195,90,.55)';c.lineWidth=1.3;
    c.beginPath();c.moveTo(xo,yt);c.lineTo(xl,yt);c.lineTo(xi,yi);c.stroke();
    c.beginPath();c.moveTo(xo,yt);c.lineTo(xi,yi);c.stroke();
-   const yl=yt+(ya-yt)/(X(-f)-xo)*(xl-xo);c.beginPath();c.moveTo(xo,yt);c.lineTo(xl,yl);c.lineTo(xi,yi);c.stroke();c.restore();
+   const yl=yt+(ya-yt)/(X(-f)-xo)*(xl-xo);c.beginPath();c.moveTo(xo,yt);c.lineTo(xl,yl);c.lineTo(xi,yi);c.stroke();c.restore()}
    const blur=Math.abs(st.s-v)*4/Math.max(1,v),hs=hO*m*(st.s/v);
    const cx=xs,top=ya-hs*sy;c.save();c.globalAlpha=Math.max(0.12,1-blur*0.9);c.strokeStyle='#7BE495';c.lineWidth=3+blur*sy*1.2;c.beginPath();c.moveTo(cx+6,ya);c.lineTo(cx+6,top);c.stroke();c.restore();
-   if(blur<0.04)txt(c,'صورة واضحة',xs+8,top-6,{s:11,dir:'rtl',col:'#7BE495',a:'left'});
+   if(!real&&Math.abs(st.s-v)<=0.3)txt(c,'صورة واضحة',xs+8,top-6,{s:11,dir:'rtl',col:'#7BE495',a:'left'});
   }else{c.save();c.globalAlpha=0.25;c.fillStyle='#7BE495';c.beginPath();c.ellipse(xs+6,ya-10,8,30,0,0,7);c.fill();c.restore();
-   if(isFinite(v)){const xi=X(v),m=-v/st.u;arrow(c,xi,ya,xi,ya-hO*m*sy,'rgba(123,228,149,.6)',2);txt(c,'صورة تقديرية (لا تظهر على الحاجز)',xi,ya-hO*m*sy-8,{s:11,dir:'rtl',col:'#7BE495'})}}
+   if(isFinite(v)&&!ch){const xi=X(v),m=-v/st.u;arrow(c,xi,ya,xi,ya-hO*m*sy,'rgba(123,228,149,.6)',2);txt(c,'صورة تقديرية (لا تظهر على الحاجز)',xi,ya-hO*m*sy-8,{s:11,dir:'rtl',col:'#7BE495'})}}
  },
  read(st,real){const r=x=>real?nf(roundTo(x,0.5),1):nf(x,1);return[['بعد الجسم u',B(r(st.u)+' cm')],['بعد الحاجز s',B(r(st.s)+' cm')]]},
- rec:{cols:['u (cm)','s (cm)'],dp:[1,1],row(st,real){const r=x=>real?roundTo(x,0.5):+x.toFixed(1);return st.u<=st.f?'الجسم داخل البعد البؤري: لا تتكوّن صورة على الحاجز. أبعد الجسم أكثر من f.':[r(st.u),r(st.s)]},plot:{xl:'u (cm)',yl:'s (cm)'},
+ rec:{cols:['u (cm)','s (cm)'],dp:[1,1],row(st,real){const r=x=>real?roundTo(x,0.5):+x.toFixed(1);return st.u<=st.f?(E.mode==='challenge'?'لا تتكوّن صورة على الحاجز في هذا الوضع. أبعد الجسم عن العدسة.':'الجسم داخل البعد البؤري: لا تتكوّن صورة على الحاجز. أبعد الجسم أكثر من f.'):[r(st.u),r(st.s)]},plot:{xl:'u (cm)',yl:'s (cm)'},
   hint:()=>'لكل بعد جسم u، حرّك الحاجز حتى تصبح الصورة أوضح ما يمكن، ثم سجّل. خذ خمس قراءات أو أكثر.'},
  realNotes:['تُقرأ المسطرة لأقرب نصف سنتيمتر فقط.','العدسة الحقيقية سميكة ولها زيغ كروي، فيختلف موضع الصورة قليلًا عن العلاقة المثالية.','الحكم على «أوضح صورة» بالعين تقديري، فكرّر وخذ المتوسط.'],
  hidden:{k:'f',label:'عدسة مجهولة',make:()=>roundTo(rnd(7,20),0.5),unit:'cm',name:'البعد البؤري f',dp:1},
@@ -359,10 +362,11 @@ const LENS={id:'lens',
 
 /* ================= 2) قانون أوم ================= */
 const OHM={id:'ohm',
- controls:[{k:'V',l:'جهد المصدر',min:0,max:12,step:0.1,u:'V',d:1},{k:'R',l:'المقاومة R',min:10,max:470,step:1,u:'Ω',d:0},{k:'lamp',l:'العنصر',type:'seg',o:[[0,'مقاومة'],[1,'مصباح متوهج']]}],
+ controls:[{k:'V',l:'جهد المصدر',min:0,max:12,step:0.1,u:'V',d:1},{k:'R',l:'المقاومة R',min:10,max:470,step:1,u:'Ω',d:0,show:st=>!st.lamp},{k:'lamp',l:'العنصر',type:'seg',o:[[0,'مقاومة'],[1,'مصباح متوهج']]}],
  init:()=>({V:6,R:100,lamp:0}),
- I(st,real){const Vs=st.V;if(st.lamp){const f=V=>0.25*Math.pow(Math.max(0,V)/12,0.6);let I=f(Vs);if(real){for(let k=0;k<5;k++)I=f(Vs-I*0.5)}return I}const r=real?0.5:0;return Vs/(st.R+r)},
- meters(st,real){const I=this.I(st,real),Vt=st.lamp?st.V-(real?I*0.5:0):I*st.R;
+ I(st,real){const Vs=st.V;if(st.lamp){const f=V=>{V=Math.max(0,V);return V/(4.5+43.5*Math.pow(V/12,0.45))};let I=f(Vs);if(real){for(let k=0;k<5;k++)I=f(Vs-I*0.5)}return I}const r=real?0.5:0;return Vs/(st.R+r)},
+ meters(st,real){if(real){const k=st.V+'|'+st.R+'|'+st.lamp,n=performance.now();if(this._m&&this._mk===k&&n-this._mt<600)return this._m;this._mk=k;this._mt=n;return this._m=this.meters0(st,real)}return this.meters0(st,real)},
+ meters0(st,real){const I=this.I(st,real),Vt=st.lamp?st.V-(real?I*0.5:0):I*st.R;
   if(!real)return{V:Vt,a1:I*1000,a2:I*1000};
   return{V:roundTo(Vt*CAL.v+CAL.voff*0.3+0.004*gauss(),0.01),a1:roundTo(I*1000*CAL.a1+0.05*gauss(),0.1),a2:roundTo(I*1000*CAL.a2+0.05*gauss(),0.1)}},
  t:0,
@@ -370,7 +374,7 @@ const OHM={id:'ohm',
   const L=W*0.12,R=W*0.88,T=H*0.22,Bt=H*0.78;c.strokeStyle='#8FA0C8';c.lineWidth=2;c.strokeRect(L,T,R-L,Bt-T);
   c.fillStyle='#0B1736';c.fillRect(L-12,H*0.42,24,H*0.16);line(c,L-12,H*0.46,L+12,H*0.46,'#F0C35A',3);line(c,L-7,H*0.54,L+7,H*0.54,'#F0C35A',3);txt(c,'+',L+18,H*0.46,{s:12,col:'#F0C35A'});
   const meter=(x,y,lab,val,col)=>{c.fillStyle='#13224A';c.strokeStyle=col;c.lineWidth=2;c.beginPath();c.arc(x,y,20,0,7);c.fill();c.stroke();txt(c,lab,x,y+5,{s:14,w:'700',col});txt(c,val,x,y-28,{s:12,col:'#E6ECFF'})};
-  const cx=(L+R)/2;c.fillStyle='#0B1736';c.fillRect(cx-40,T-14,80,28);
+  const cx=(L+R)/2;c.fillStyle='#0B1736';c.fillRect(cx-40,T-14,80,28);{const g=st.lamp?13:30;line(c,cx-40,T,cx-g,T,'#8FA0C8',2);line(c,cx+g,T,cx+40,T,'#8FA0C8',2)}
   if(st.lamp){c.strokeStyle='#F0C35A';c.lineWidth=2;c.beginPath();c.arc(cx,T,13,0,7);c.stroke();const glow=Math.min(1,m.a1/250);c.fillStyle=`rgba(255,210,110,${glow})`;c.beginPath();c.arc(cx,T,10,0,7);c.fill();line(c,cx-9,T-9,cx+9,T+9,'#F0C35A',1.5);line(c,cx-9,T+9,cx+9,T-9,'#F0C35A',1.5)}
   else{c.strokeStyle='#F0C35A';c.lineWidth=2;c.strokeRect(cx-30,T-9,60,18);txt(c,'R',cx,T+5,{s:12,col:'#F0C35A'})}
   meter(L+(cx-L)*0.45,T,'A₁',nf(m.a1,1)+' mA','#6FD6FF');meter(cx+(R-cx)*0.55,T,'A₂',nf(m.a2,1)+' mA','#6FD6FF');
@@ -381,7 +385,7 @@ const OHM={id:'ohm',
   txt(c,'اتجاه حركة النقاط: التيار الاصطلاحي',W/2,Bt+22,{s:11,dir:'rtl',col:'#8FA0C8'})},
  anim:true,
  read(st,real){const m=this.meters(st,real);return[['الفولتميتر V',B(nf(m.V,2)+' V')],['الأميتر A₁',B(nf(m.a1,1)+' mA')],['الأميتر A₂',B(nf(m.a2,1)+' mA')]]},
- rec:{cols:['V (V)','I (mA)'],row(st,real){const m=OHM.meters(st,real);return[m.V,m.a1]},plot:{xl:'V (V)',yl:'I (mA)'}},
+ rec:{cols:['V (V)','I (mA)'],row(st,real){if(E.rows.length&&(E.rowsR!==st.R+'|'+st.lamp))return `غيّرت العنصر أو المقاومة R بعد أن بدأت التسجيل. أعدها كما كانت، أو امسح الجدول لتبدأ مجموعة جديدة.`;if(!E.rows.length)E.rowsR=st.R+'|'+st.lamp;const m=OHM.meters(st,real);return[m.V,m.a1]},plot:{xl:'V (V)',yl:'I (mA)'}},
  realNotes:['للبطارية مقاومة داخلية (نحو 0.5 Ω)، فيقل جهد طرفيها قليلًا حين يمر التيار.','لكل أميتر خطأ معايرة صغير خاص به، فقد يختلف A₁ وA₂ في الرقم الأخير: هذا خطأ في الجهازين، لا تيار «مُستهلك».','دقة العرض: 0.01 V للفولتميتر و0.1 mA للأميتر، مع تذبذب بسيط في القراءة.'],
  hidden:{k:'R',label:'مقاومة مجهولة',make:()=>Math.round(rnd(33,470)),unit:'Ω',name:'المقاومة R',dp:0,fix:{lamp:0}},
 };
@@ -423,7 +427,7 @@ const YOUNG={id:'young',
   for(let i=0;i<W;i++){const y=(i-W/2)*(2*span)/(W-30);let I=this.Iy(st,y,real);if(real)I=Math.min(1,I*(0.92+0.16*this.noise[(i*7)%600]));c.fillStyle=`rgb(${col.map(v=>Math.round(v*I)).join(',')})`;c.fillRect(i,10,1,sh)}
   for(let y=-span;y<=span;y++){const x=X(y);line(c,x,sh+10,x,sh+(y%5?15:21),'#8FA0C8',1);if(y%10===0)txt(c,String(y),x,sh+33,{s:10,col:'#8FA0C8'})}
   txt(c,'mm',W-14,sh+33,{s:10,col:'#8FA0C8'});
-  const gy=sh+48,gh=H-gy-8;c.strokeStyle='#6FD6FF';c.lineWidth=1.5;c.beginPath();for(let i=0;i<W;i++){const y=(i-W/2)*(2*span)/(W-30),I=this.Iy(st,y,real);const yy=gy+gh*(1-I);i?c.lineTo(i,yy):c.moveTo(i,yy)}c.stroke();
+  const gy=sh+48,gh=H-gy-8;c.strokeStyle='#6FD6FF';c.lineWidth=1.5;c.beginPath();for(let i=0;i<W;i++){const y=(i-W/2)*(2*span)/(W-30);let I=this.Iy(st,y,real);if(real)I=Math.min(1,I*(0.92+0.16*this.noise[(i*7)%600]));const yy=gy+gh*(1-I);i?c.lineTo(i,yy):c.moveTo(i,yy)}c.stroke();
   this.pts.forEach((p,j)=>{const x=X(p);line(c,x,6,x,sh+14,'#F0C35A',2);txt(c,j?'ب':'أ',x,sh+46,{s:12,col:'#F0C35A',w:'700'})});
   this.X=X;this.span=span;this.W=W},
  click(st,ev,cv,real){const r=cv.getBoundingClientRect(),i=ev.clientX-r.left,y=(i-this.W/2)*(2*this.span)/(this.W-30);const v=real?roundTo(y,0.5):roundTo(y,0.01);if(this.pts.length>=2)this.pts=[];this.pts.push(v)},
@@ -440,18 +444,19 @@ const LASER={id:'laser',
  controls:[{k:'I',l:'تيار الحقن I',min:0,max:80,step:0.5,u:'mA',d:1},{k:'T',l:'درجة الحرارة T',min:10,max:50,step:1,u:'°C',d:0}],
  init:()=>({I:10,T:25,Ith0:18,eta:0.45}),
  Ith(st){return st.Ith0*Math.exp((st.T-25)/50)},
- P(st,real){const Ith=this.Ith(st),eta=st.eta*(1-0.004*(st.T-25)),I=st.I+(real?0.3*gauss():0);let P=I<Ith?0.004*I:0.004*Ith+eta*(I-Ith);if(real)P=P*CAL.pm+CAL.poff+0.01*gauss()*(1+P*0.02);return Math.max(0,P)},
- draw(cv,st,real){const{c,W,H}=prep(cv),P=this.P(st,false),Ith=this.Ith(st),above=st.I>Ith;
+ P(st,real){if(real){const k=st.I+'|'+st.T+'|'+st.Ith0+'|'+st.eta,n=performance.now();if(this._pk===k&&n-this._pt<600)return this._p;this._pk=k;this._pt=n;return this._p=this.P0(st,real)}return this.P0(st,real)},
+ P0(st,real){const Ith=this.Ith(st),eta=st.eta*(1-0.004*(st.T-25)),I=st.I+(real?0.3*gauss():0);const w=1.2,x=(I-Ith)/w;let P=0.004*Math.min(Math.max(I,0),Ith)+eta*w*(x>30?x:Math.log1p(Math.exp(x)));if(real)P=P*CAL.pm+CAL.poff+0.01*gauss()*(1+P*0.02);return Math.max(0,P)},
+ draw(cv,st,real){const{c,W,H}=prep(cv),P=this.P(st,false),Ith=this.Ith(st),lz=Math.max(0,P-0.004*Math.min(st.I,Ith))/st.eta,above=lz>0.6,ch=E.mode==='challenge';
   const cy=H*0.22;c.fillStyle='#2B3E70';c.fillRect(20,cy-14,46,28);txt(c,'LD',43,cy+5,{s:12,col:'#E6ECFF'});
-  const col=wl2rgb(650+0.25*(st.T-25));if(above){const a=Math.min(1,0.25+P/20);const gr=c.createLinearGradient(66,0,W-90,0);gr.addColorStop(0,`rgba(${col},${a})`);gr.addColorStop(1,`rgba(${col},${a*0.85})`);c.fillStyle=gr;c.fillRect(66,cy-2-Math.min(2,P/15),W-160,4+Math.min(4,P/8))}
+  const col=wl2rgb(650+0.25*(st.T-25));if(above){const a=Math.min(1,0.1+P/20);const gr=c.createLinearGradient(66,0,W-90,0);gr.addColorStop(0,`rgba(${col},${a})`);gr.addColorStop(1,`rgba(${col},${a*0.85})`);c.fillStyle=gr;c.fillRect(66,cy-2-Math.min(2,P/15),W-160,4+Math.min(4,P/8))}
   else{const a=Math.min(0.5,P*0.8);const gr=c.createRadialGradient(66,cy,2,66,cy,90);gr.addColorStop(0,`rgba(${col},${a})`);gr.addColorStop(1,`rgba(${col},0)`);c.fillStyle=gr;c.beginPath();c.arc(66,cy,90,-1,1);c.lineTo(66,cy);c.fill()}
   c.fillStyle='#13224A';c.strokeStyle='#6FD6FF';c.lineWidth=2;c.fillRect(W-92,cy-20,72,40);c.strokeRect(W-92,cy-20,72,40);txt(c,'مقياس القدرة',W-56,cy+36,{s:11,dir:'rtl',col:'#8FA0C8'});
   txt(c,nf(this.P(st,real),2)+' mW',W-56,cy+5,{s:13,col:'#E6ECFF',w:'700'});
   const x0=40,y0=H*0.48,w=W-60,h=H*0.42;line(c,x0,y0+h,x0+w,y0+h,'#8FA0C8',1);txt(c,'الطيف',x0+w,y0-4,{s:11,dir:'rtl',a:'right',col:'#8FA0C8'});
   const c0=650+0.25*(st.T-25),Xn=nm=>x0+w*(nm-600)/100;for(let nm=600;nm<=700;nm+=20){line(c,Xn(nm),y0+h,Xn(nm),y0+h+4,'#8FA0C8',1);txt(c,nm+' nm',Xn(nm),y0+h+16,{s:10,col:'#8FA0C8'})}
-  const spont=Math.min(st.I,Ith)/Ith,las=above?(st.I-Ith)/40:0;c.strokeStyle=`rgb(${col})`;c.lineWidth=2;c.beginPath();
+  const spont=Math.min(st.I,Ith)/Ith,las=lz/40;c.strokeStyle=`rgb(${col})`;c.lineWidth=2;c.beginPath();
   for(let i=0;i<=w;i++){const nm=600+100*i/w;let s=0.35*spont*Math.exp(-(((nm-c0)/14)**2))+Math.min(1,las*1.6)*Math.exp(-(((nm-c0-1.5)/0.7)**2));s=Math.min(1,s);const yy=y0+h*(1-s*0.95);i?c.lineTo(x0+i,yy):c.moveTo(x0+i,yy)}c.stroke();
-  txt(c,above?'خط طيفي ضيق: انبعاث مستحث (ليزر)':'طيف عريض خافت: انبعاث تلقائي',x0+w/2,y0+12,{s:11,dir:'rtl',col:above?'#F0C35A':'#8FA0C8'})},
+  if(!ch)txt(c,lz>3?'خط طيفي ضيق: انبعاث مستحث (ليزر)':lz>0.3?'انتقال: يبدأ خط ضيق بالظهور':'طيف عريض خافت: انبعاث تلقائي',x0,y0-4,{s:11,dir:'rtl',a:'left',col:lz>3?'#F0C35A':'#8FA0C8'})},
  read(st,real){return[['التيار I',B(nf(st.I,1)+' mA')],['درجة الحرارة',B(nf(st.T,0)+' °C')],['القدرة الضوئية P',B(nf(this.P(st,real),2)+' mW')]]},
  rec:{cols:['I (mA)','P (mW)'],row(st,real){return[st.I,+LASER.P(st,real).toFixed(2)]},plot:{xl:'I (mA)',yl:'P (mW)'}},
  realNotes:['مقياس القدرة يلتقط شيئًا من ضوء الغرفة، فلا يقرأ صفرًا تمامًا حين يُطفأ الليزر.','لمصدر التيار تذبذب صغير (نحو ±0.3 mA)، ولمقياس القدرة خطأ معايرة بنحو 2%.','لذلك استخدم عدة نقاط فوق العتبة ومدّ الخط المستقيم بينها، بدل الاعتماد على نقطة واحدة.'],
@@ -479,7 +484,7 @@ const MISM=Object.fromEntries(MIS.map(m=>[m.id,m]));
 
 /* ================= الأنشطة الاستقصائية ================= */
 const ACTS=[
-{id:'lens',sim:'lens',t:'العدسة المحدبة',q:'كيف تصنع عدسة الكاميرا صورة مكبرة لجسم صغير؟',
+{id:'lens',sim:'lens',t:'العدسة المحدبة',q:'كيف يصنع جهاز العرض صورة مكبرة لشريحة صغيرة؟',
  predict:{q:'عدسة محدبة بعدها البؤري <bdi dir="ltr">10 cm</bdi>. أين تضع جسمًا لتتكون له صورة حقيقية مكبرة مرتين على حاجز؟',o:['على بعد <bdi dir="ltr">5 cm</bdi>','على بعد <bdi dir="ltr">15 cm</bdi>','على بعد <bdi dir="ltr">20 cm</bdi>','على بعد <bdi dir="ltr">30 cm</bdi>'],a:1,mis:{0:'closer-bigger',2:'twof-double',3:'farther-bigger'}},
  setup:{f:10,u:15,s:20},
  task:'ضع الجسم على بعد <bdi dir="ltr">u = 15 cm</bdi>، ثم حرّك الحاجز ببطء حتى تظهر عليه عبارة «صورة واضحة». لاحظ أين تكوّنت الصورة، وهل هي معتدلة أم مقلوبة، وكم حجمها مقارنة بالجسم. ثم جرّب <bdi dir="ltr">u = 5 cm</bdi>: هل تجد صورة على الحاجز؟',
@@ -495,14 +500,14 @@ const ACTS=[
 {id:'ohm',sim:'ohm',t:'قانون أوم والدوائر',q:'هل «يستهلك» المصباح التيار الكهربائي؟',
  predict:{q:'في دائرة توالٍ، أميتر A₁ قبل المقاومة وأميتر A₂ بعدها. كيف تقارن قراءتيهما؟',o:['A₁ أكبر، لأن المقاومة تستهلك جزءًا من التيار','A₁ تساوي A₂','A₂ أكبر','يعتمد على قيمة المقاومة'],a:1,mis:{0:'current-used',2:'current-used',3:'current-used'}},
  setup:{V:6,R:100,lamp:0},
- task:'قارن قراءتي A₁ وA₂، ثم غيّر الجهد والمقاومة: هل تختلفان مرة؟ بعدها سجّل خمس قراءات على الأقل بجهود مختلفة (زر «سجّل القراءة») وانظر إلى شكل الرسم.',
+ task:'قارن قراءتي A₁ وA₂، ثم غيّر الجهد والمقاومة: هل تختلفان مرة؟ بعدها ثبّت المقاومة (مثلًا <bdi dir="ltr">R = 100 Ω</bdi>) وسجّل خمس قراءات على الأقل بجهود مختلفة (زر «سجّل القراءة») وانظر إلى شكل الرسم.',
  verify:{p:'من قراءاتك المسجلة، احسب المقاومة R من ميل خط V مقابل I. انتبه: التيار معروض بالملّي أمبير.',unit:'Ω',dp:0,tol:[0.03,0.06],need:3,
   truth:st=>st.lamp?null:st.R,nul:'اختر «مقاومة» لهذه الخطوة؛ المصباح المتوهج ليست له مقاومة ثابتة.',
   diag:(v,t)=>Math.abs(v/t-0.001)<0.0002?'يبدو أنك قسمت الجهد على التيار بالملّي أمبير. حوّل التيار إلى أمبير أولًا (<bdi dir="ltr">1 mA = 0.001 A</bdi>).':Math.abs(v/t-1000)<200?'تحقق من التحويل بين mA وA.':null,
   hints:['<bdi dir="ltr">R = V ÷ I</bdi> لأي نقطة، لكن الأدق استخدام الميل: خذ نقطتين متباعدتين واحسب <bdi dir="ltr">ΔV ÷ ΔI</bdi>.','حوّل التيار من mA إلى A بالقسمة على 1000 قبل القسمة.'],
   method:'مثال: عند <bdi dir="ltr">V = 6.00 V</bdi> كان <bdi dir="ltr">I = 60.0 mA = 0.0600 A</bdi>، فـ <bdi dir="ltr">R = 6.00 ÷ 0.0600 = 100 Ω</bdi>. والميل بين نقطتين أدق لأنه يُلغي أي إزاحة ثابتة في الأجهزة.'},
  explain:'الشحنة محفوظة: كل شحنة تدخل المقاومة تخرج منها، فالتيار واحد في كل نقاط دائرة التوالي. ما «تستهلكه» المقاومة هو طاقة الشحنات لا الشحنات نفسها، ولهذا ينخفض الجهد عبرها (<bdi dir="ltr">V = IR</bdi>) وتسخن. وفي المقاومة الأومية يتناسب التيار طرديًا مع الجهد، فيكون الرسم خطًا مستقيمًا يمر بالأصل، بخلاف المصباح المتوهج الذي تزداد مقاومته بارتفاع حرارة فتيلته.',
- transfer:{q:'ثنائي ضوئي (LED) يحتاج <bdi dir="ltr">2 V</bdi> وتيارًا قدره <bdi dir="ltr">20 mA</bdi>، وتريد تشغيله ببطارية <bdi dir="ltr">9 V</bdi>. ما المقاومة التي توصلها معه على التوالي؟',o:['<bdi dir="ltr">100 Ω</bdi>','<bdi dir="ltr">350 Ω</bdi>','<bdi dir="ltr">450 Ω</bdi>','<bdi dir="ltr">7 Ω</bdi>'],a:1,mis:{2:'led-no-drop'},e:'جهد المقاومة <bdi dir="ltr">9 − 2 = 7 V</bdi>، فـ <bdi dir="ltr">R = 7 ÷ 0.020 = 350 Ω</bdi>. والخطأ الشائع <bdi dir="ltr">9 ÷ 0.020 = 450 Ω</bdi>: نسيان أن الثنائي يأخذ جزءًا من الجهد.'},
+ transfer:{q:'ثنائي باعث للضوء (LED) يحتاج <bdi dir="ltr">2 V</bdi> وتيارًا قدره <bdi dir="ltr">20 mA</bdi>، وتريد تشغيله ببطارية <bdi dir="ltr">9 V</bdi>. ما المقاومة التي توصلها معه على التوالي؟',o:['<bdi dir="ltr">100 Ω</bdi>','<bdi dir="ltr">350 Ω</bdi>','<bdi dir="ltr">450 Ω</bdi>','<bdi dir="ltr">7 Ω</bdi>'],a:1,mis:{2:'led-no-drop'},e:'جهد المقاومة <bdi dir="ltr">9 − 2 = 7 V</bdi>، فـ <bdi dir="ltr">R = 7 ÷ 0.020 = 350 Ω</bdi>. والخطأ الشائع <bdi dir="ltr">9 ÷ 0.020 = 450 Ω</bdi>: نسيان أن الثنائي يأخذ جزءًا من الجهد.'},
  free:['اختر «مصباح متوهج» وسجّل قراءات: هل الرسم خط مستقيم؟ لماذا؟','ضاعف المقاومة مع ثبات الجهد: ماذا يحدث للتيار؟','فعّل «المعمل الحقيقي»: لماذا قد يختلف A₁ وA₂ في الرقم الأخير؟'],
  challenge:{p:'في الدائرة مقاومة مجهولة. حدد قيمتها بأدق ما تستطيع.',hint:'سجّل خمس قراءات بجهود مختلفة، واحسب الميل بين أبعد نقطتين بدل الاعتماد على قراءة واحدة.'}},
 {id:'pend',sim:'pend',t:'البندول البسيط',q:'لماذا تتأخر ساعة البندول في الصيف؟',
@@ -519,7 +524,7 @@ const ACTS=[
  free:['اختر القمر ثم المشتري: كيف تتغير الدورة؟','زد السعة إلى <bdi dir="ltr">50°</bdi>: هل تبقى الدورة كما هي؟','فعّل «المعمل الحقيقي» وقِس بساعة الإيقاف: كم يختلف قياسك من محاولة لأخرى؟'],
  challenge:{p:'نُقل البندول إلى كوكب مجهول. حدد تسارع الجاذبية g على سطحه.',hint:'قِس زمن 10 ذبذبات أو أكثر بسعة صغيرة، وكرر بطولين مختلفين.'}},
 {id:'young',sim:'young',t:'تداخل الشق المزدوج',q:'كيف نقيس طول موجة الضوء بمسطرة؟',
- predict:{q:'في تجربة يونغ، إذا زدنا المسافة بين الشقين d، فإن الهدب على الشاشة:',o:['تتباعد','تتقارب','لا تتغير','تختفي'],a:1,mis:{0:'wider-spread',2:'fringes-fixed',3:'fringes-fixed'}},
+ predict:{q:'في تجربة يونغ، إذا زدنا المسافة بين الشقين d، فإن الهدب على الشاشة:',o:['تتباعد','تتقارب','لا تتغير','تختفي'],a:1,mis:{0:'wider-spread',2:'fringes-fixed'}},
  setup:{lam:633,d:0.3,D:1.5},
  task:'غيّر المسافة بين الشقين d من <bdi dir="ltr">0.2 mm</bdi> إلى <bdi dir="ltr">0.6 mm</bdi> وراقب الهدب. ثم غيّر الطول الموجي (لون الضوء) وبُعد الشاشة D. لاحظ: أي التغييرات يباعد الهدب، وأيها يقاربها؟',
  verify:{p:'اضبط <bdi dir="ltr">d = 0.30 mm</bdi> و<bdi dir="ltr">D = 1.50 m</bdi>. انقر على مركز هدبة مضيئة ثم على مركز هدبة تبعد عنها خمس هدب، واقسم المسافة على 5 لتحصل على Δy، ثم احسب الطول الموجي λ بالنانومتر.',unit:'nm',dp:0,tol:[0.04,0.08],
@@ -530,22 +535,30 @@ const ACTS=[
  explain:'تتكون الهدبة المضيئة حيث يكون فرق المسار بين الموجتين عددًا صحيحًا من الأطوال الموجية: <bdi dir="ltr">d sinθ = mλ</bdi>. وللزوايا الصغيرة تصبح المسافة بين الهدب <bdi dir="ltr">Δy = λD/d</bdi>: تتناسب طرديًا مع الطول الموجي وبُعد الشاشة، وعكسيًا مع المسافة بين الشقين. ولأن d صغيرة جدًا وD كبيرة، يكبّر النمط طولًا موجيًا أقل من جزء من ألف من الملّيمتر إلى هدب تُقاس بالمسطرة.',
  transfer:{q:'سقط ضوء أبيض على شقين متقاربين. أي الألوان تتباعد هدبه أكثر؟',o:['البنفسجي','الأخضر','الأحمر','كلها متساوية'],a:2,e:'<bdi dir="ltr">Δy ∝ λ</bdi>، والأحمر أطول الألوان المرئية موجةً، فتتباعد هدبه أكثر، ولهذا تظهر حواف الهدب ملونة في الضوء الأبيض.'},
  free:['قارن الأحمر (<bdi dir="ltr">650 nm</bdi>) بالأزرق (<bdi dir="ltr">450 nm</bdi>): بأي نسبة تتغير المسافة بين الهدب؟','أبعد الشاشة إلى <bdi dir="ltr">3 m</bdi>: هل يتغير عدد الهدب داخل غلاف الحيود؟','فعّل «المعمل الحقيقي»: كيف تقلل أثر صعوبة تحديد مركز الهدبة؟'],
- challenge:{p:'أمامك ليزر مجهول اللون (الشاشة تعرض الشدة فقط). حدد طوله الموجي.',hint:'قِس المسافة عبر خمس هدب أو أكثر، واستخدم <bdi dir="ltr">λ = Δy·d/D</bdi>. يمكنك تغيير d وD.'}},
+ challenge:{p:'أمامك ليزر مجهول اللون (الشاشة تعرض الشدة فقط). حدد طوله الموجي.',hint:'قِس المسافة عبر خمس هدب أو أكثر، واستخدم <bdi dir="ltr">λ = Δy·d/D</bdi>. يمكنك تغيير D، وثبّت d أثناء التسجيل.'}},
 {id:'laser',sim:'laser',t:'ليزر شبه موصل',q:'لماذا لا يُطلق الليزر شعاعه حتى يتجاوز التيار عتبة معينة؟',
- predict:{q:'نزيد تيار الحقن في ليزر شبه موصل تدريجيًا من الصفر. القدرة الضوئية الخارجة:',o:['تزداد خطيًا من الصفر','تبقى صغيرة جدًا، ثم تبدأ بزيادة خطية سريعة بعد تيار معين','تزداد بسرعة ثم تتشبع','لا تتغير حتى يحترق الليزر'],a:1,mis:{0:'laser-linear',2:'laser-saturate',3:'laser-linear'}},
+ predict:{q:'نزيد تيار الحقن في ليزر شبه موصل تدريجيًا من الصفر. القدرة الضوئية الخارجة:',o:['تزداد خطيًا من الصفر','تبقى صغيرة جدًا، ثم تبدأ بزيادة خطية سريعة بعد تيار معين','تزداد بسرعة ثم تتشبع','لا تتغير حتى يحترق الليزر'],a:1,mis:{0:'laser-linear',2:'laser-saturate'}},
  setup:{I:0,T:25},
  task:'زد التيار تدريجيًا من 0 إلى <bdi dir="ltr">60 mA</bdi>. راقب القدرة والطيف: متى يتحول الطيف العريض الخافت إلى خط ضيق؟ سجّل قراءة كل <bdi dir="ltr">5 mA</bdi> تقريبًا (زر «سجّل القراءة») لترى شكل المنحنى.',
- verify:{p:'من قراءاتك فوق العتبة، مدّ الخط المستقيم حتى تصبح القدرة صفرًا: عند أي تيار يقطع محور التيار؟ هذا هو تيار العتبة <bdi dir="ltr">I_th</bdi>.',unit:'mA',dp:1,tol:[0.05,0.08],need:3,
+ verify:{p:'من قراءاتك فوق العتبة، مدّ الخط المستقيم حتى تصبح القدرة صفرًا: عند أي تيار يقطع محور التيار؟ هذا هو تيار العتبة <bdi dir="ltr">I<sub>th</sub></bdi>.',unit:'mA',dp:1,tol:[0.05,0.08],need:3,
   truth:st=>LASER.Ith(st),
   diag:(v,t)=>Math.abs(v/t-0.001)<0.0002?'اكتب التيار بالملّي أمبير.':null,
-  hints:['اختر نقطتين فوق العتبة (مثل <bdi dir="ltr">40</bdi> و<bdi dir="ltr">60 mA</bdi>)، واحسب الميل <bdi dir="ltr">ΔP ÷ ΔI</bdi>.','<bdi dir="ltr">I_th = I₁ − P₁ ÷ slope</bdi>. لا تكتفِ بالتيار الذي «بدا» عنده الشعاع، فالانتقال ليس حادًا تمامًا.'],
-  method:'مثال عند <bdi dir="ltr">25 °C</bdi>: <bdi dir="ltr">P(40 mA) ≈ 9.97 mW</bdi> و<bdi dir="ltr">P(60 mA) ≈ 18.97 mW</bdi>، فالميل <bdi dir="ltr">≈ 0.45 mW/mA</bdi>، و<bdi dir="ltr">I_th ≈ 40 − 9.97 ÷ 0.45 ≈ 17.8 mA</bdi>. القيمة الدقيقة <bdi dir="ltr">18 mA</bdi>، والفرق الصغير من الانبعاث التلقائي تحت العتبة.'},
- explain:'داخل الليزر يتنافس الكسب (من الانبعاث المستحث) مع الفقد (ما يخرج من المرآتين وما يمتصه الوسط). تحت العتبة يكون الكسب أقل من الفقد، فلا يخرج إلا انبعاث تلقائي ضعيف بطيف عريض، كالثنائي الضوئي العادي. وعند العتبة يتساوى الكسب والفقد، وبعدها تتحول كل زيادة في التيار تقريبًا إلى فوتونات مستحثة متماسكة: قدرة تزداد خطيًا بميل كبير (كفاءة الميل)، وطيف يضيق إلى خط واحد.',
- transfer:{q:'مؤشر ليزر يعمل بالتيار نفسه، لكن ضوءه أضعف بوضوح في يوم حار. لماذا؟',o:['لأن الحرارة تغيّر لون الضوء فقط','لأن تيار العتبة يرتفع مع الحرارة، فيقل جزء التيار الذي فوق العتبة','لأن البطارية تُشحن أسرع في الحر','لأن الهواء الحار يمتص الضوء الأحمر'],a:1,e:'تيار العتبة يزداد أُسيًا تقريبًا مع درجة الحرارة، وكفاءة الميل تقل قليلًا. فبالتيار نفسه يصبح الفرق <bdi dir="ltr">I − I_th</bdi> أصغر، فتقل القدرة. جرّب ذلك بتحريك درجة الحرارة.'},
+  hints:['اختر نقطتين فوق العتبة (مثل <bdi dir="ltr">40</bdi> و<bdi dir="ltr">60 mA</bdi>)، واحسب الميل <bdi dir="ltr">ΔP ÷ ΔI</bdi>.','<bdi dir="ltr">I<sub>th</sub> = I₁ − P₁ ÷ slope</bdi>. لا تكتفِ بالتيار الذي «بدا» عنده الشعاع، فالانتقال ليس حادًا تمامًا.'],
+  method:'مثال عند <bdi dir="ltr">25 °C</bdi>: <bdi dir="ltr">P(40 mA) ≈ 9.97 mW</bdi> و<bdi dir="ltr">P(60 mA) ≈ 18.97 mW</bdi>، فالميل <bdi dir="ltr">≈ 0.45 mW/mA</bdi>، و<bdi dir="ltr">I<sub>th</sub> ≈ 40 − 9.97 ÷ 0.45 ≈ 17.8 mA</bdi>. القيمة الدقيقة <bdi dir="ltr">18 mA</bdi>، والفرق الصغير من الانبعاث التلقائي تحت العتبة.'},
+ explain:'داخل الليزر يتنافس الكسب (من الانبعاث المستحث) مع الفقد (ما يخرج من المرآتين وما يمتصه الوسط). تحت العتبة يكون الكسب أقل من الفقد، فلا يخرج إلا انبعاث تلقائي ضعيف بطيف عريض، كالثنائي الباعث للضوء العادي. وعند العتبة يتساوى الكسب والفقد، وبعدها تتحول كل زيادة في التيار تقريبًا إلى فوتونات مستحثة متماسكة: قدرة تزداد خطيًا بميل كبير (كفاءة الميل)، وطيف يضيق إلى خط واحد.',
+ transfer:{q:'مؤشر ليزر يعمل بالتيار نفسه، لكن ضوءه أضعف بوضوح في يوم حار. لماذا؟',o:['لأن الحرارة تغيّر لون الضوء فقط','لأن تيار العتبة يرتفع مع الحرارة، فيقل جزء التيار الذي فوق العتبة','لأن البطارية تُشحن أسرع في الحر','لأن الهواء الحار يمتص الضوء الأحمر'],a:1,e:'تيار العتبة يزداد أُسيًا تقريبًا مع درجة الحرارة، وكفاءة الميل تقل قليلًا. فبالتيار نفسه يصبح الفرق <bdi dir="ltr">I − I<sub>th</sub></bdi> أصغر، فتقل القدرة. جرّب ذلك بتحريك درجة الحرارة.'},
  free:['ثبّت التيار عند <bdi dir="ltr">40 mA</bdi> وارفع الحرارة من <bdi dir="ltr">15</bdi> إلى <bdi dir="ltr">45 °C</bdi>: ماذا يحدث للقدرة وللون؟','سجّل منحنى القدرة والتيار عند <bdi dir="ltr">15 °C</bdi> ثم عند <bdi dir="ltr">45 °C</bdi>: كيف تختلف العتبة؟','فعّل «المعمل الحقيقي»: لماذا لا يقرأ مقياس القدرة صفرًا عند إطفاء الليزر؟'],
- challenge:{p:'أمامك رقاقة ليزر مجهولة عند <bdi dir="ltr">25 °C</bdi>. حدد تيار العتبة <bdi dir="ltr">I_th</bdi>.',hint:'سجّل أربع قراءات فوق العتبة ومدّ الخط إلى <bdi dir="ltr">P = 0</bdi>، وتجاهل القراءات تحت العتبة.'}}
+ challenge:{p:'أمامك رقاقة ليزر مجهولة عند <bdi dir="ltr">25 °C</bdi>. حدد تيار العتبة <bdi dir="ltr">I<sub>th</sub></bdi>.',hint:'سجّل أربع قراءات فوق العتبة ومدّ الخط إلى <bdi dir="ltr">P = 0</bdi>، وتجاهل القراءات تحت العتبة.'}}
 ];
 
+/* ادرسه في: الدروس والمعامل المرتبطة بكل نشاط */
+const VLB='https://vl.najmalhosiny.com/';
+const STUDY={lens:[['الثالث الثانوي','العدسات المحدبة والمقعرة','sec3.html#l6-2'],['الثالث الثانوي','تطبيقات العدسات','sec3.html#l6-3']],
+ ohm:[['الثالث الثانوي','التيار الكهربائي والدوائر الكهربائية','sec3.html#lb1-1'],['الثالث الثانوي','الدوائر الكهربائية البسيطة','sec3.html#lb2-1']],
+ pend:[['الثالث الثانوي','الحركة الدورية','sec3.html#l2-1']],
+ young:[['الثالث الثانوي','التداخل','sec3.html#l7-1'],['معمل جامعي','البصريات الفيزيائية',VLB+'optics/index.html']],
+ laser:[['معمل جامعي','فيزياء الليزر وتطبيقاته',VLB+'laser/index.html']]};
+const studyHTML=id=>STUDY[id]?`<p class="study sub"><b>ادرسه في:</b> ${STUDY[id].map(([k,t,u])=>`<a class="tb" href="${u}">${esc(t)} <small>· ${esc(k)}</small></a>`).join('')}</p>`:'';
 /* ================= محرك النشاط الاستقصائي ================= */
 const STEPS=['توقّع','جرّب','تحقّق','فسّر','انقل'];
 const KEY='marsad-inq-v1';
@@ -569,12 +582,13 @@ function open(id){const A=ACTS.find(a=>a.id===id)||ACTS[0];E.A=A;E.S=SIMS[A.sim]
  $('wsT').textContent=A.t;$('wsQ').textContent=A.q;cards();modeBtns();controls();rec();realNotes();panel()}
 function modeBtns(){$('modes').querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.m===E.mode?'true':'false'))}
 function setMode(m){E.mode=m;E.st=E.S.init();E.rows=[];E.hid=null;E.chDone=false;if(m==='challenge')newChallenge();resetSim();modeBtns();controls();rec();panel()}
-function newChallenge(){const h=E.S.hidden;E.st=E.S.init();if(h.fix)Object.assign(E.st,h.fix);E.st[h.k]=h.make();if(h.also)h.also(E.st);E.hid=h;E.rows=[];E.chDone=false;trk('newch');resetSim();controls();rec()}
+function newChallenge(){const h=E.S.hidden;E.st=E.S.init();if(h.fix)Object.assign(E.st,h.fix);E.st[h.k]=h.make();if(h.also)h.also(E.st);E.hid=h;E.rows=[];E.chDone=false;E.chTries=0;trk('newch');resetSim();controls();rec()}
 function controls(){const S=E.S,h=E.mode==='challenge'?S.hidden:null;
- $('ctl').innerHTML=S.controls.map(c=>{const hidden=h&&h.k===c.k,fixed=h&&h.fix&&c.k in h.fix;
+ $('ctl').innerHTML=S.controls.map(c=>{if(c.show&&!c.show(E.st))return '';const hidden=h&&h.k===c.k,fixed=h&&h.fix&&c.k in h.fix;
   if(c.type==='seg')return `<div class="seg" data-k="${c.k}"><span class="lb">${esc(c.l)}</span>${hidden?'<span class="hid">مخفي: كوكب مجهول</span>':c.o.map(([v,t])=>`<button type="button" data-v="${v}" aria-pressed="${E.st[c.k]==v}"${fixed?' disabled':''}>${esc(t)}</button>`).join('')}</div>`;
   if(hidden)return `<div class="sl"><span class="lb">${esc(c.l)}: <b>؟ مخفية</b></span></div>`;
-  return `<div class="sl"><label class="lb" for="c_${c.k}">${esc(c.l)}: <b id="v_${c.k}">${B(nf(E.st[c.k],c.d)+' '+c.u)}</b></label><input type="range" id="c_${c.k}" min="${c.min}" max="${c.max}" step="${c.step}" value="${E.st[c.k]}"${fixed?' disabled':''}></div>`}).join('');
+  return `<div class="sl"><label class="lb" for="c_${c.k}">${esc(c.l)}: <b id="v_${c.k}">${B(nf(E.st[c.k],c.d)+' '+c.u)}</b></label><div class="slr"><button type="button" data-k="${c.k}" data-d="-1" aria-label="أنقص ${esc(c.l)}"${fixed?' disabled':''}>−</button><input type="range" id="c_${c.k}" min="${c.min}" max="${c.max}" step="${c.step}" value="${E.st[c.k]}"${fixed?' disabled':''}><button type="button" data-k="${c.k}" data-d="1" aria-label="زد ${esc(c.l)}"${fixed?' disabled':''}>+</button></div></div>`}).join('');
+ $('ctl').querySelectorAll('.slr button').forEach(b=>b.onclick=()=>{const i=$('c_'+b.dataset.k);if(!i)return;b.dataset.d>0?i.stepUp():i.stepDown();i.oninput()});
  S.controls.forEach(c=>{if(c.type==='seg'){$('ctl').querySelectorAll(`.seg[data-k="${c.k}"] button`).forEach(b=>b.onclick=()=>{E.st[c.k]=+b.dataset.v;if(S.reset)S.reset(E.st);controls()});return}
   const i=$('c_'+c.k);if(i)i.oninput=()=>{E.st[c.k]=+i.value;$('v_'+c.k).innerHTML=B(nf(E.st[c.k],c.d)+' '+c.u);if(S.reset&&S===PEND)S.reset(E.st)}});
  $('tools').innerHTML=(S.tools||[]).map(t=>`<button type="button" class="tb" data-t="${t.id}">${esc(t.l)}</button>`).join('');
@@ -605,12 +619,12 @@ function toNotebook(){const R=E.S.rec,X=NBX[E.S.id],A=E.A;if(!R||!X||!window.Mar
 function realNotes(){$('realN').hidden=!E.real;$('realN').innerHTML=`<b>مصادر الخطأ المضافة في «المعمل الحقيقي»:</b><ul>${E.S.realNotes.map(n=>`<li>${n}</li>`).join('')}</ul>`}
 /* ---------- اللوحة ---------- */
 function panel(){const A=E.A,P=$('panel');
- if(E.mode==='free'){P.innerHTML=`<h3>استكشاف حر</h3><p>كل المتغيرات بين يديك، دون أسئلة. جرّب هذه الأسئلة إن أردت:</p><ul class="fl">${A.free.map(f=>`<li>${f}</li>`).join('')}</ul>`;return}
+ if(E.mode==='free'){P.innerHTML=`<h3>استكشاف حر</h3><p>كل المتغيرات بين يديك، دون أسئلة. جرّب هذه الأسئلة إن أردت:</p><ul class="fl">${A.free.map(f=>`<li>${f}</li>`).join('')}</ul>${studyHTML(A.id)}`;return}
  if(E.mode==='challenge'){const h=E.S.hidden;P.innerHTML=`<h3>تحدي الخبير: ${esc(h.label)}</h3><p>${A.challenge.p}</p><p class="sub">القيمة المخفية: ${esc(h.name)}. ${E.real?'أنت في «المعمل الحقيقي»: التحدي أصعب.':'جرّب التحدي في «المعمل الحقيقي» أيضًا.'}</p>
   <div class="ans"><label for="chIn">تقديرك لـ ${esc(h.name)}</label><span class="inu"><input id="chIn" inputmode="decimal" autocomplete="off"><bdi dir="ltr">${esc(h.unit)}</bdi></span><button type="button" class="btn" id="chGo">تحقّق</button></div>
   <p class="fb" id="chFb" aria-live="polite"></p><p class="row2"><button type="button" class="tb" id="chHint">تلميح</button><button type="button" class="tb" id="chShow">اكشف القيمة</button><button type="button" class="tb" id="chNew">تحدٍّ جديد</button></p>`;
-  $('chGo').onclick=()=>{const v=num($('chIn').value),t=h.truth?h.truth(E.st):E.st[h.k];if(!isFinite(v)){$('chFb').textContent='اكتب رقمًا.';return}const e=Math.abs(v-t)/t*100;trk('ch',{e,x:v});
-   const g=e<=2?['ممتاز','ok']:e<=5?['جيد جدًا','ok']:e<=10?['مقبول','mid']:['بعيد عن القيمة؛ راجع قياسك','no'];$('chFb').className='fb '+g[1];$('chFb').innerHTML=`${g[0]}: الفرق عن القيمة الحقيقية ${B(nf(e,1)+'%')}.${e<=10?' اكشف القيمة لتقارن، أو ابدأ تحديًا جديدًا.':''}`;
+  $('chGo').onclick=()=>{const v=num($('chIn').value),t=h.truth?h.truth(E.st):E.st[h.k];if(!isFinite(v)){$('chFb').textContent='اكتب رقمًا.';return}const e=Math.abs(v-t)/t*100;E.chTries=(E.chTries||0)+1;if(E.chTries<=3)trk('ch',{e,x:v});
+   const g=e<=5?['ممتاز: تقديرك ضمن 5% من القيمة الحقيقية.','ok']:e<=15?['قريب: تقديرك بين 5% و15% من القيمة الحقيقية. راجع قياسك وحسابك.','mid']:['بعيد: تقديرك أبعد من 15% عن القيمة الحقيقية. راجع طريقتك، واستعن بالتلميح.','no'];$('chFb').className='fb '+g[1];$('chFb').innerHTML=g[0]+(e<=5?' اكشف القيمة لتقارن، أو ابدأ تحديًا جديدًا.':'')+(TA?` <span class="sub">(تُحتسب في درجة المهمة أول ثلاث محاولات فقط؛ هذه المحاولة ${E.chTries}.)</span>`:'');
    if(e<=5){const s=store.get();s.best=s.best||{};const k=E.A.id+(E.real?'R':'');if(!(s.best[k]<=e)){s.best[k]=+e.toFixed(1);store.set(s)}}};
   $('chHint').onclick=()=>{$('chFb').className='fb';$('chFb').innerHTML=A.challenge.hint};
   $('chShow').onclick=()=>{trk('rev');const t=h.truth?h.truth(E.st):E.st[h.k];$('chFb').className='fb';$('chFb').innerHTML=`القيمة الحقيقية: <b>${B(nf(t,h.dp)+' '+h.unit)}</b>.`};
@@ -639,7 +653,7 @@ function panel(){const A=E.A,P=$('panel');
    $('exBox').hidden=false;$('exBox').innerHTML=`<p class="ex2"><b>التفسير العلمي:</b> ${A.explain}</p>${ok?`<p class="fb ok">كان توقعك صحيحًا: «${p.o[p.a]}».</p>`:`<p class="fb mid">توقعت «${p.o[E.pred]}»، والتجربة أظهرت «${p.o[p.a]}».</p>${mm?`<div class="mis"><b>خطأ مفاهيمي شائع: ${mm.n}</b><p><span>لماذا يبدو مقنعًا؟</span> ${mm.why}</p><p><span>ماذا أظهر المعمل؟</span> ${mm.fix}</p></div>`:''}`}<p><button type="button" class="btn" id="go4">انتقل إلى نقل المعرفة</button></p>`;$('go4').onclick=()=>go(4)}}
  if(E.step===4){const T=A.transfer;$('trO').querySelectorAll('button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;$('trO').querySelectorAll('button').forEach(x=>{x.disabled=true;if(+x.dataset.i===T.a)x.classList.add('ok');else if(x===b)x.classList.add('no')});
    trk('tr',{ok:i===T.a});const mm=i!==T.a&&T.mis&&MISM[T.mis[i]];const s=store.get();s.done=s.done||{};s.done[A.id]=true;store.set(s);cards();
-   $('trFb').innerHTML=`<p class="fb ${i===T.a?'ok':'mid'}">${i===T.a?'إجابة صحيحة.':'ليست هذه.'} ${T.e}</p>${mm?`<div class="mis"><b>خطأ مفاهيمي شائع: ${mm.n}</b><p>${mm.fix}</p></div>`:''}<div class="fin"><b>أنهيت النشاط بمراحله الخمس.</b><p class="row2"><button type="button" class="btn" id="toCh">جرّب «تحدي الخبير»</button>${nextAct()?`<a class="tb" href="#${nextAct().id}">النشاط التالي: ${esc(nextAct().t)}</a>`:''}</p></div>`;
+   $('trFb').innerHTML=`<p class="fb ${i===T.a?'ok':'mid'}">${i===T.a?'إجابة صحيحة.':'ليست هذه.'} ${T.e}</p>${mm?`<div class="mis"><b>خطأ مفاهيمي شائع: ${mm.n}</b><p>${mm.fix}</p></div>`:''}<div class="fin"><b>أنهيت النشاط بمراحله الخمس.</b><p class="row2"><button type="button" class="btn" id="toCh">جرّب «تحدي الخبير»</button>${nextAct()?`<a class="tb" href="#${nextAct().id}">النشاط التالي: ${esc(nextAct().t)}</a>`:''}</p>${studyHTML(A.id)}</div>`;
    $('toCh').onclick=()=>setMode('challenge')})}}
 const nextAct=()=>{const i=ACTS.indexOf(E.A);return ACTS[i+1]||null};
 function bank(){$('bankL').innerHTML=ACTS.map(a=>`<div class="bk"><h3>${esc(a.t)}</h3><ul>${MIS.filter(m=>m.act===a.id).map(m=>`<li><b>${m.n}</b><span>${m.fix}</span></li>`).join('')}</ul><a href="#${a.id}" class="tb">صحّحه في المعمل</a></div>`).join('')}
@@ -652,7 +666,7 @@ $('cv').addEventListener('click',ev=>{if(E.S&&E.S.click)E.S.click(E.st,ev,$('cv'
 function applyTask(){const t=TA.task,A=ACTS.find(a=>a.id===t.a);$('acts').style.display='none';open(t.a);E.real=!!t.r;$('realT').checked=E.real;$('realT').disabled=true;
  if(t.m==='c')setMode('challenge');realNotes();rec();panel();$('modes').querySelectorAll('button').forEach(b=>{b.disabled=true;b.title='حدّدها المعلم في المهمة'});
  ASGUI=MarsadAsg.mount($('asgBox'),TA,asgRes,{title:'النشاط: '+A.t+' · '+(t.m==='c'?'تحدي الخبير':'تعلّم موجّه بمراحله الخمس')+(t.r?' · المعمل الحقيقي':''),
-  rule:t.m==='c'?'الدرجة حسب دقة تقديرك: ضمن 2% = 100، وضمن 5% = 85، وضمن 10% = 70، وضمن 20% = 50. تُحسب أفضل محاولة، ولا تُحسب المحاولات بعد كشف القيمة.':'الدرجة من 100: التوقع 10، والتحقق بقياسك 40 (تنقص مع كل تلميح)، والتفسير بكلماتك 20، ونقل المعرفة 30.'})}
+  rule:t.m==='c'?'الدرجة حسب دقة تقديرك: ضمن 2% = 100، وضمن 5% = 85، وضمن 10% = 70، وضمن 20% = 50. تُحسب أفضل محاولة من أول ثلاث محاولات، ولا تُحسب المحاولات بعد كشف القيمة.':'الدرجة من 100: التوقع 10، والتحقق بقياسك 40 (تنقص مع كل تلميح)، والتفسير بكلماتك 20، ونقل المعرفة 30.'})}
 const route=()=>{if(TA){if(!E.A)applyTask();return}const h=location.hash.slice(1);if(ACTS.some(a=>a.id===h)){open(h);if(window._booted)$('ws').scrollIntoView({behavior:'smooth',block:'start'})}else if(!E.A)open(ACTS[0].id)};
 window.MarsadInq=E;addEventListener('hashchange',route);route();window._booted=true;bank();requestAnimationFrame(loop);
 }</script>

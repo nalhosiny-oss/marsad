@@ -2964,6 +2964,7 @@ S3.L['b9-3'].chal={key:'mc2',p:'فوتونات جاما تتحول قرب نوا
 <script src="asg.js"></script>
 <script>
 {
+const INQ={'6-2':['lens','العدسة المحدبة'],'6-3':['lens','العدسة المحدبة'],'b1-1':['ohm','قانون أوم والدوائر'],'b2-1':['ohm','قانون أوم والدوائر'],'2-1':['pend','البندول البسيط'],'7-1':['young','تداخل الشق المزدوج']};
 const BASE='https://vl.najmalhosiny.com/';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fx=s=>esc(s).replace(/[+°A-Za-z0-9π√½(lλθΔαβωτεγμρφ−|][A-Za-z0-9Ω^∝ₑ½ .=×÷+\-−²³⁻¹⁰⁴⁵⁶⁷⁸⁹√()πθλΔαβωτεγμρφ/½≈°_'′₀₁₂ₛₚ·,%|]*[A-Za-z0-9Ωₑ½)²³⁻¹⁰⁴⁵⁶⁷⁸⁹°₀₁₂ₛₚ'′%θωατγλρμβπφΔ|]|[A-Za-z0-9]/g,m=>'<bdi dir="ltr">'+m+'</bdi>');
@@ -2997,7 +2998,7 @@ function lesson(id){
  <div class="gv"><details class="goals" open><summary>الأهداف</summary><ul>${L.goals.map(g=>`<li>${fx(g)}</li>`).join('')}</ul></details>${L.vocab?`<details class="goals"><summary>المفردات</summary><dl class="voc">${L.vocab.map(v=>`<dt>${fx(v[0])}</dt><dd>${fx(v[1])}</dd>`).join('')}</dl></details>`:''}</div>
  <ol class="steps">${steps.map(s=>`<li><a href="#${s[0]}">${s[1]}</a></li>`).join('')}</ol></section>
  <section class="wrap blk" id="s-pred"><h2><span>${no('s-pred')}</span> توقّع قبل أن تجرّب</h2><div class="card"><p class="pq">${fx(L.pred.q)}</p><div class="opts" id="pred">${L.pred.o.map((o,k)=>`<button type="button" data-k="${k}" aria-pressed="${p.pred===k}">${fx(o)}</button>`).join('')}</div><div id="predOut"></div></div></section>
- <section class="wrap blk" id="s-lab"><h2><span>${no('s-lab')}</span> المعمل</h2><div id="lab"></div></section>
+ <section class="wrap blk" id="s-lab"><h2><span>${no('s-lab')}</span> المعمل</h2><div id="lab"></div>${INQ[id]?`<p class="sub inqx">🔬 جرّبه بالاستقصاء: <a href="inquiry.html#${INQ[id][0]}">نشاط «${INQ[id][1]}» في المختبر الاستقصائي</a>، بمراحله الخمس من التوقّع إلى نقل المعرفة.</p>`:''}</section>
  <section class="wrap blk" id="s-life"><h2><span>${no('s-life')}</span> الفيزياء حولك</h2><div class="life">${L.life.map(x=>`<div class="lc"><h3>${esc(x.h)}</h3><p>${fx(x.p)}</p></div>`).join('')}</div></section>
  <section class="wrap blk" id="s-quiz"><h2><span>${no('s-quiz')}</span> تحقّق من فهمك</h2><p class="sub">أسئلة بنمط اختبار التحصيلي. اطلب التلميح إن احتجته قبل أن تجيب.</p><div id="quiz"></div></section>
  ${L.chal?(()=>{const C=CHAL[L.chal.key];return `<section class="wrap blk" id="s-chal"><h2><span>${no('s-chal')}</span> تحدي الخبير</h2><div class="card chal"><p>${fx(L.chal.p)}</p>${L.chal.lab?'<div id="chLab" class="chlab"></div>':''}

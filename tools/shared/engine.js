@@ -14,7 +14,9 @@ function nbOf(sp){if(sp.nb)return sp.nb;if(!sp.rec||!sp.cols||!sp.cols.length)re
  const base=sp.cols.map(c=>nbSplit(c[0])),plot=!!(sp.xy&&sp.xl&&sp.yl);
  return{make(R){let cols=base.slice(),rows=R.map(r=>sp.cols.map(c=>nbNum(c[1](r))));const tags=[];
   // الأعمدة النصية (اسم الوسط أو النظير...) لا يحللها الدفتر: تُحذف وتُذكر في الملاحظة
-  for(let ci=cols.length-1;ci>=0;ci--)if(rows.some(r=>typeof r[ci]!=='number')){const vs=[...new Set(rows.map(r=>String(r[ci])))];tags.unshift(cols[ci].n+': '+vs.join('، '));cols.splice(ci,1);rows.forEach(r=>r.splice(ci,1))}
+  for(let ci=cols.length-1;ci>=0;ci--)if(rows.some(r=>typeof r[ci]!=='number')){const vs=[...new Set(rows.map(r=>String(r[ci])))];
+   if(vs.length>1){const nm=cols[ci].n;rows.forEach(r=>r[ci]=vs.indexOf(String(r[ci]))+1);cols[ci]={n:'رقم '+nm,u:''};tags.unshift(nm+': '+vs.map((x,i)=>(i+1)+' = '+x).join('، ')+'. ألغِ تحديد صفوف المجموعات الأخرى لتلائم مجموعة واحدة')}
+   else{tags.unshift(cols[ci].n+': '+vs[0]);cols.splice(ci,1);rows.forEach(r=>r.splice(ci,1))}}
   const tg=tags.length?' ('+tags.join('؛ ')+')':'';if(!cols.length)return{cols:[{n:'—',u:''}],rows:rows.map(()=>[0]),an:{x:0,y:0,m:'none',res:[]},note:tg};if(!plot)return{cols,rows,an:{x:0,y:Math.min(1,cols.length-1),m:'none',res:[]},note:tg.trim()};
   const P=R.map(r=>sp.xy(r)),ax=[0,1].map(k=>{const v=P.map(q=>+q[k]);
    const j=cols.findIndex((_,ci)=>rows.every((row,ri)=>typeof row[ci]==='number'&&Math.abs(row[ci]-v[ri])<=0.006*Math.max(Math.abs(v[ri]),1e-12)));

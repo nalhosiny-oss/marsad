@@ -210,12 +210,13 @@ body.present .stage{height:66vh}
 .mis{margin-top:12px;border:1px dashed #FF7FA8;border-radius:14px;padding:12px 16px;background:rgba(255,127,168,.06)}
 .mis p{margin:4px 0}.mis .mt{font-size:13px;color:#FF7FA8;font-weight:600}.mis span{color:var(--gold)}
 .chal .chrow{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:10px 0}
-.chal select,.chal input{background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;min-height:44px}
-.chal input{width:8em;text-align:center}.okc{color:#7BE495;font-weight:600}
+.chal .chrow select,.chal .chrow input{background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;min-height:44px}
+.chal .chrow input{width:8em;text-align:center}.okc{color:#7BE495;font-weight:600}
 .nbm{font-size:14px;color:var(--soft);margin:6px 0 0}.nbm a{color:var(--gold)}
 .gv{align-items:start}
 a.btn2{text-decoration:none;display:inline-flex;align-items:center}
 .count span{display:block;font-size:13px;color:var(--soft);margin-top:2px}
+.chlab{margin:12px 0}
 </style>
 </head>
 <body>
@@ -334,7 +335,9 @@ function nbOf(sp){if(sp.nb)return sp.nb;if(!sp.rec||!sp.cols||!sp.cols.length)re
  const base=sp.cols.map(c=>nbSplit(c[0])),plot=!!(sp.xy&&sp.xl&&sp.yl);
  return{make(R){let cols=base.slice(),rows=R.map(r=>sp.cols.map(c=>nbNum(c[1](r))));const tags=[];
   // الأعمدة النصية (اسم الوسط أو النظير...) لا يحللها الدفتر: تُحذف وتُذكر في الملاحظة
-  for(let ci=cols.length-1;ci>=0;ci--)if(rows.some(r=>typeof r[ci]!=='number')){const vs=[...new Set(rows.map(r=>String(r[ci])))];tags.unshift(cols[ci].n+': '+vs.join('، '));cols.splice(ci,1);rows.forEach(r=>r.splice(ci,1))}
+  for(let ci=cols.length-1;ci>=0;ci--)if(rows.some(r=>typeof r[ci]!=='number')){const vs=[...new Set(rows.map(r=>String(r[ci])))];
+   if(vs.length>1){const nm=cols[ci].n;rows.forEach(r=>r[ci]=vs.indexOf(String(r[ci]))+1);cols[ci]={n:'رقم '+nm,u:''};tags.unshift(nm+': '+vs.map((x,i)=>(i+1)+' = '+x).join('، ')+'. ألغِ تحديد صفوف المجموعات الأخرى لتلائم مجموعة واحدة')}
+   else{tags.unshift(cols[ci].n+': '+vs[0]);cols.splice(ci,1);rows.forEach(r=>r.splice(ci,1))}}
   const tg=tags.length?' ('+tags.join('؛ ')+')':'';if(!cols.length)return{cols:[{n:'—',u:''}],rows:rows.map(()=>[0]),an:{x:0,y:0,m:'none',res:[]},note:tg};if(!plot)return{cols,rows,an:{x:0,y:Math.min(1,cols.length-1),m:'none',res:[]},note:tg.trim()};
   const P=R.map(r=>sp.xy(r)),ax=[0,1].map(k=>{const v=P.map(q=>+q[k]);
    const j=cols.findIndex((_,ci)=>rows.every((row,ri)=>typeof row[ci]==='number'&&Math.abs(row[ci]-v[ri])<=0.006*Math.max(Math.abs(v[ri]),1e-12)));
@@ -693,7 +696,7 @@ LABS.grav2={
   onchange(st){st.m={}},btn:'قِس زمن 10 اهتزازات',act(st){const o=st.v.o,m=typeof o==='string'?CHAL.inert.vals[+o[1]]:o;st.m={T10:10*2*Math.PI*Math.sqrt((m+0.1)/40)*(1+(Math.random()-.5)*0.004)}},
   draw(c,v,W,H,d,t,col){const o=v.o,m=typeof o==='string'?CHAL.inert.vals[+o[1]]:o,T=2*Math.PI*Math.sqrt((m+0.1)/40),x=W/2+Math.sin(2*Math.PI*t/T)*40*d,y=H*.62;
    if(v.pl!=='E')SKY(c,W,H,d);DH.rect(c,W*.12,y+18*d,W*.76,6*d,'#22356A');DH.line(c,W*.15,y,x-40*d,y,d,'#9FB3E0',2,[3,2]);DH.line(c,x+40*d,y,W*.85,y,d,'#9FB3E0',2,[3,2]);
-   DH.rect(c,x-40*d,y-8*d,80*d,24*d,'#5B6FA0');if(m>0)DH.rect(c,x-18*d,y-8*d-(12+m*30)*d,36*d,(12+m*30)*d,typeof o==='string'?'#B39DDB':col);
+   DH.rect(c,x-40*d,y-8*d,80*d,24*d,'#5B6FA0');if(m>0){const hh=typeof o==='string'?26:12+m*30;DH.rect(c,x-18*d,y-8*d-hh*d,36*d,hh*d,typeof o==='string'?'#B39DDB':col)}
    DH.txt(c,typeof o==='string'?'?':m?m*1000+' g':'',x,y-12*d,d,{s:11,b:1,c:'#0A1430'});DH.txt(c,{E:'على الأرض',M:'على القمر',S:'في الفضاء'}[v.pl],W/2,24*d,d,{s:12,c:'#9FB3E0'})},
   read:(v,st)=>st.m.T10?`زمن 10 اهتزازات = ${f2(st.m.T10,3)} s<br><b>T = ${f2(st.m.T10/10,4)} s</b>، T² = ${f2((st.m.T10/10)**2,4)} s²`:'اضغط «قِس زمن 10 اهتزازات».',
   rec:(v,st)=>st.m.T10&&typeof v.o!=='string'?{m:v.o,T:st.m.T10/10,pl:v.pl}:null,recNo:'قِس الزمن أولًا. ولا تُسجّل في الجدول إلا الكتل المعلومة؛ أما المجهول فاقرأ زمنه من لوحة القراءة.',

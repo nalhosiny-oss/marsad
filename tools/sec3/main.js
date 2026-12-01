@@ -36,7 +36,7 @@ function lesson(id){
  <section class="wrap blk" id="s-lab"><h2><span>${no('s-lab')}</span> المعمل</h2><div id="lab"></div></section>
  <section class="wrap blk" id="s-life"><h2><span>${no('s-life')}</span> الفيزياء حولك</h2><div class="life">${L.life.map(x=>`<div class="lc"><h3>${esc(x.h)}</h3><p>${fx(x.p)}</p></div>`).join('')}</div></section>
  <section class="wrap blk" id="s-quiz"><h2><span>${no('s-quiz')}</span> تحقّق من فهمك</h2><p class="sub">أسئلة بنمط اختبار التحصيلي. اطلب التلميح إن احتجته قبل أن تجيب.</p><div id="quiz"></div></section>
- ${L.chal?(()=>{const C=CHAL[L.chal.key];return `<section class="wrap blk" id="s-chal"><h2><span>${no('s-chal')}</span> تحدي الخبير</h2><div class="card chal"><p>${fx(L.chal.p)}</p>
+ ${L.chal?(()=>{const C=CHAL[L.chal.key];return `<section class="wrap blk" id="s-chal"><h2><span>${no('s-chal')}</span> تحدي الخبير</h2><div class="card chal"><p>${fx(L.chal.p)}</p>${L.chal.lab?'<div id="chLab" class="chlab"></div>':''}
   <div class="chrow"><label>${esc(C.what)} <select id="chC">${C.opts.map((o,k)=>`<option value="${k}">${esc(o)}${p.chal&&p.chal[k]?' ✓':''}</option>`).join('')}</select></label>
   <label>${fx(C.label)} <input id="chV" inputmode="decimal" dir="ltr" placeholder="?"> <bdi dir="ltr">${esc(C.unit)}</bdi></label><button class="btn" type="button" id="chB">تحقّق</button></div>
   <p id="chOut" aria-live="polite"></p><button class="hint" type="button" id="chH">تلميح</button><p class="hn" id="chHt" hidden>${fx(L.chal.hint)}</p></div></section>`})():''}
@@ -55,6 +55,7 @@ function lesson(id){
  quiz(L,p);
  if(L.lab==='periodic')stopLab=labPeriodic(document.getElementById('lab'),L.tabs,c.col);
  else if(LABS[L.lab])stopLab=makeLab(document.getElementById('lab'),LABS[L.lab],L.tabs,c.col,fx,{t:me.t,id,k:'sec3'});
+ if(L.chal&&L.chal.lab&&LABS[L.chal.lab]){const s1=stopLab,s2=makeLab(document.getElementById('chLab'),LABS[L.chal.lab],L.chal.tabs,c.col,fx,{t:me.t,id,k:'sec3'});stopLab=()=>{if(s1)s1();s2()}}
  if(L.chal)chal(L,p);
  ASGR=null;const T=window.MarsadAsg&&MarsadAsg.fromURL();if(T&&T.task.k==='t'&&T.task.a===id){const md=T.task.m||'a',n=L.quiz.length;
   ASGR=MarsadAsg.mount(document.getElementById('asgBar'),T,()=>{const ans=Object.keys(p.qa||{}).length,got=L.quiz.filter((x,i)=>(p.qa||{})[i]===x.k).length,sol=Object.keys(p.chal||{}).length;

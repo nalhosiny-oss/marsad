@@ -210,12 +210,13 @@ body.present .stage{height:66vh}
 .mis{margin-top:12px;border:1px dashed #FF7FA8;border-radius:14px;padding:12px 16px;background:rgba(255,127,168,.06)}
 .mis p{margin:4px 0}.mis .mt{font-size:13px;color:#FF7FA8;font-weight:600}.mis span{color:var(--gold)}
 .chal .chrow{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:10px 0}
-.chal select,.chal input{background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;min-height:44px}
-.chal input{width:8em;text-align:center}.okc{color:#7BE495;font-weight:600}
+.chal .chrow select,.chal .chrow input{background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;min-height:44px}
+.chal .chrow input{width:8em;text-align:center}.okc{color:#7BE495;font-weight:600}
 .nbm{font-size:14px;color:var(--soft);margin:6px 0 0}.nbm a{color:var(--gold)}
 .gv{align-items:start}
 a.btn2{text-decoration:none;display:inline-flex;align-items:center}
 .count span{display:block;font-size:13px;color:var(--soft);margin-top:2px}
+.chlab{margin:12px 0}
 </style>
 </head>
 <body>
@@ -1302,7 +1303,9 @@ function nbOf(sp){if(sp.nb)return sp.nb;if(!sp.rec||!sp.cols||!sp.cols.length)re
  const base=sp.cols.map(c=>nbSplit(c[0])),plot=!!(sp.xy&&sp.xl&&sp.yl);
  return{make(R){let cols=base.slice(),rows=R.map(r=>sp.cols.map(c=>nbNum(c[1](r))));const tags=[];
   // الأعمدة النصية (اسم الوسط أو النظير...) لا يحللها الدفتر: تُحذف وتُذكر في الملاحظة
-  for(let ci=cols.length-1;ci>=0;ci--)if(rows.some(r=>typeof r[ci]!=='number')){const vs=[...new Set(rows.map(r=>String(r[ci])))];tags.unshift(cols[ci].n+': '+vs.join('، '));cols.splice(ci,1);rows.forEach(r=>r.splice(ci,1))}
+  for(let ci=cols.length-1;ci>=0;ci--)if(rows.some(r=>typeof r[ci]!=='number')){const vs=[...new Set(rows.map(r=>String(r[ci])))];
+   if(vs.length>1){const nm=cols[ci].n;rows.forEach(r=>r[ci]=vs.indexOf(String(r[ci]))+1);cols[ci]={n:'رقم '+nm,u:''};tags.unshift(nm+': '+vs.map((x,i)=>(i+1)+' = '+x).join('، ')+'. ألغِ تحديد صفوف المجموعات الأخرى لتلائم مجموعة واحدة')}
+   else{tags.unshift(cols[ci].n+': '+vs[0]);cols.splice(ci,1);rows.forEach(r=>r.splice(ci,1))}}
   const tg=tags.length?' ('+tags.join('؛ ')+')':'';if(!cols.length)return{cols:[{n:'—',u:''}],rows:rows.map(()=>[0]),an:{x:0,y:0,m:'none',res:[]},note:tg};if(!plot)return{cols,rows,an:{x:0,y:Math.min(1,cols.length-1),m:'none',res:[]},note:tg.trim()};
   const P=R.map(r=>sp.xy(r)),ax=[0,1].map(k=>{const v=P.map(q=>+q[k]);
    const j=cols.findIndex((_,ci)=>rows.every((row,ri)=>typeof row[ci]==='number'&&Math.abs(row[ci]-v[ri])<=0.006*Math.max(Math.abs(v[ri]),1e-12)));
@@ -2352,6 +2355,59 @@ chAdd('1-4','solids','xlin',{n:'تحدي الخبير: قضيب مجهول',task
   xy:r=>[r.dT,r.dL,'القضيب '+(r.k+1)],xl:'ΔT (°C)',yl:'ΔL (mm)',fit:'o',fitTxt:m=>`الميل ≈ <b>${m.toFixed(5)} mm/°C</b>`},
  {key:'alpha',p:'ثلاثة قضبان مجهولة المادة، طول كل منها 1.50 m. سخّنها في تبويب «تحدي الخبير: قضيب مجهول» واقرأ مقياس الإزاحة، ثم احسب معامل التمدد الطولي α لكل قضيب. تُقبل الإجابة إذا كانت ضمن 4%.',
   hint:'ΔL = αL₁ΔT: رسم ΔL مقابل ΔT خط يمر بالأصل ميله αL₁. حوّل الميل إلى m/°C ثم اقسمه على 1.50 m، واكتب الناتج بوحدة 10⁻⁶ °C⁻¹.'});
+// ===== تحديات الخبير: فيزياء 3-1، الفصل الثاني (الاهتزازات والموجات) =====
+
+// ---- 2-1 الحركة الدورية: تسارع الجاذبية على كوكب مجهول (معمل التحدي داخل بطاقة التحدي، لأن معمل الدرس خاص)
+CHAL.grav={what:'الكوكب',opts:['الكوكب 1','الكوكب 2','الكوكب 3'],label:'تسارع الجاذبية g',unit:'m/s²',vals:hid(3,3.0,25.0,1,3),tol:0.03,fmt:v=>v.toFixed(1),
+ done:'قست تسارع الجاذبية على ثلاثة كواكب ببندول وساعة إيقاف فقط.',tip:'الميل بوحدة s²/m يساوي 4π²/g، فـ g = 4π² ÷ الميل ≈ 39.5 ÷ الميل.'};
+LABS.xplanet={xg:{anim:true,ctl:[{id:'pl',l:'الكوكب',opt:[['u0','الكوكب 1'],['u1','الكوكب 2'],['u2','الكوكب 3']],v:'u0'},{id:'L',l:'طول خيط البندول l',min:0.2,max:1.5,step:0.05,v:0.8,u:'m',dec:2}],
+ onchange(st){st.m={}},btn:'قِس زمن 10 اهتزازات',
+ act(st){const g=CHAL.grav.vals[+st.v.pl[1]];st.m={T10:10*2*Math.PI*Math.sqrt(st.v.L/g)*(1+(Math.random()-.5)*0.004)}},
+ draw(c,v,W,H,d,t){const g=CHAL.grav.vals[+v.pl[1]],w=Math.sqrt(g/v.L),th=0.18*Math.cos(w*t),sc=(H*.74)/1.5,px=W*.5,py=H*.08,bx=px+Math.sin(th)*v.L*sc,by=py+Math.cos(th)*v.L*sc;
+  c.fillStyle='#E8ECF6';for(let i=0;i<40;i++){c.globalAlpha=.15+.4*((i*13)%7)/7;c.fillRect((i*97.31%1)*W,(i*61.73%1)*H,1.4*d,1.4*d)}c.globalAlpha=1;
+  DH.rect(c,W*.25,py-6*d,W*.5,6*d,'#2B3E70');DH.line(c,px,py,px,py+v.L*sc+16*d,d,'#2B3E70',1,[4,4]);DH.line(c,px,py,bx,by,d,'#C9D5F2',1.6);DH.circ(c,bx,by,10*d,'#F0C35A');
+  DH.txt(c,'l = '+v.L.toFixed(2)+' m',px,H-8*d,d,{s:11,c:'#9FB3E0'});DH.txt(c,'الكوكب '+(+v.pl[1]+1),W*.12,H*.1,d,{s:12,c:'#9FB3E0'})},
+ read:(v,st)=>st.m&&st.m.T10?`زمن 10 اهتزازات = ${f2(st.m.T10,2)} s<br>الزمن الدوري T = <b>${f2(st.m.T10/10,3)} s</b>`:'اضغط «قِس زمن 10 اهتزازات».',
+ rec:(v,st)=>st.m&&st.m.T10?{k:+v.pl[1],L:v.L,T10:+st.m.T10.toFixed(2)}:null,recNo:'اضغط «قِس زمن 10 اهتزازات» أولًا، ثم سجّل.',
+ cols:[['الكوكب',r=>'الكوكب '+(r.k+1)],['l (m)',r=>f2(r.L)],['زمن 10 اهتزازات (s)',r=>f2(r.T10)],['T (s)',r=>f2(r.T10/10,3)],['T² (s²)',r=>f2((r.T10/10)**2,3)]],
+ xy:r=>[r.L,(r.T10/10)**2,'الكوكب '+(r.k+1)],xl:'l (m)',yl:'T² (s²)',fit:'o',fitTxt:m=>`الميل ≈ <b>${f2(m,3)} s²/m</b>`}};
+S3.L['2-1'].chal={key:'grav',lab:'xplanet',tabs:{xg:{n:'بندول على كوكب مجهول',task:['اختر كوكبًا، وغيّر طول خيط البندول.','اضغط «قِس زمن 10 اهتزازات»، ثم سجّل القراءة. كرّر عند أربعة أطوال على الأقل.','ارسم T² مقابل l، واقرأ الميل.','احسب تسارع الجاذبية g على الكوكب.']}},
+ p:'هبطت مركبة على ثلاثة كواكب مجهولة، ومعها بندول بسيط وساعة إيقاف. استخدم المعمل أدناه لتقيس تسارع الجاذبية g على كل كوكب. تُقبل الإجابة إذا كانت ضمن 3%.',
+ hint:'الزمن الدوري للبندول T = 2π√(l/g)، فإذا ربّعت الطرفين: T² = (4π²/g)·l، أي خط يمر بالأصل ميله 4π²/g. احسب الميل، ثم g = 4π² ÷ الميل.'};
+
+// ---- 2-2 خصائص الموجات: الكتلة لكل وحدة طول لحبل مجهول
+const XFT=20; // قوة الشد بالنيوتن
+CHAL.mu={what:'الحبل',opts:['الحبل 1','الحبل 2','الحبل 3'],label:'الكتلة لكل وحدة طول μ',unit:'kg/m',vals:hid(3,0.05,0.50,3,0.07),tol:0.04,fmt:v=>v.toFixed(3),
+ done:'عرفت الكتلة لكل وحدة طول لثلاثة حبال من سرعة الموجات فيها وحدها.',tip:'الميل هو سرعة الموجة v بوحدة m/s، ثم μ = 20 ÷ v².'};
+const xv=k=>Math.sqrt(XFT/CHAL.mu.vals[k]);
+LABS.waves.xrope={ctl:[{id:'r',l:'الحبل (قوة الشد فيه 20 N)',opt:[['u0','الحبل 1'],['u1','الحبل 2'],['u2','الحبل 3']],v:'u0'},{id:'f',l:'تردد المصدر f',min:2,max:10,step:0.5,v:4,u:'Hz',dec:1}],anim:true,
+ draw(c,v,W,H,d,t){const k=+v.r[1],lam=xv(k)/v.f,L=Math.max(6,Math.ceil(lam*2.2)),x0=W*.06,x1=W*.94,sc=(x1-x0)/L,cy=H*.46,st=L>12?Math.ceil(L/6):1;
+  for(let m=0;m<=L;m+=st){DH.line(c,x0+m*sc,H*.8,x0+m*sc,H*.84,d,'#9FB3E0',1);DH.txt(c,m+' m',x0+m*sc,H*.91,d,{s:10})}DH.line(c,x0,H*.82,x1,H*.82,d,'#9FB3E0',1);
+  c.strokeStyle='#C9D5F2';c.lineWidth=2.5*d;c.beginPath();for(let x=0;x<=L;x+=L/300){const y=cy-H*.16*Math.sin(2*Math.PI*(v.f*t*.25-x/lam));x?c.lineTo(x0+x*sc,y):c.moveTo(x0+x*sc,y)}c.stroke();
+  DH.txt(c,'الحبل '+(k+1)+' · قوة الشد 20 N · العرض مُبطّأ، فلا تقِس السرعة من الحركة',W/2,H*.1,d,{s:11,c:'#9FB3E0'})},
+ read:v=>{const k=+v.r[1];return `التردد f = ${f2(v.f,1)} Hz<br>المسافة بين قمتين متتاليتين λ = <b>${f2(xv(k)/v.f*(1+0.003*Math.sin(v.f*7+k)),2)} m</b>`},
+ rec:v=>{const k=+v.r[1];return{k,f:v.f,l:+(xv(k)/v.f*(1+0.003*Math.sin(v.f*7+k))).toFixed(2)}},cols:[['الحبل',r=>'الحبل '+(r.k+1)],['f (Hz)',r=>f2(r.f,1)],['1/f (s)',r=>f2(1/r.f,3)],['λ (m)',r=>f2(r.l)]],
+ xy:r=>[1/r.f,r.l,'الحبل '+(r.k+1)],xl:'1/f (s)',yl:'λ (m)',fit:'o',fitTxt:m=>`الميل ≈ <b>${f2(m,2)} m/s</b>`};
+S3.L['2-2'].tabs.xrope={n:'تحدي الخبير: حبل مجهول',task:['اختر حبلًا مجهولًا، قوة الشد فيه 20 N.','غيّر تردد المصدر، وسجّل الطول الموجي λ عند أربعة ترددات على الأقل.','ارسم λ مقابل 1/f، واقرأ الميل: إنه سرعة الموجة v.','احسب الكتلة لكل وحدة طول μ من v وقوة الشد.']};
+S3.L['2-2'].chal={key:'mu',p:'ثلاثة حبال مجهولة، قوة الشد في كل منها 20 N. سرعة الموجة في حبل مشدود v = √(F/μ)، حيث F قوة الشد و μ كتلة المتر الواحد من الحبل. استخدم تبويب «تحدي الخبير: حبل مجهول» لتقيس سرعة الموجة في كل حبل، ثم احسب μ. تُقبل الإجابة إذا كانت ضمن 4%.',
+ hint:'v = fλ، أي λ = v·(1/f): رسم λ مقابل 1/f خط يمر بالأصل ميله v. بعد أن تعرف v: μ = F ÷ v² = 20 ÷ v².'};
+
+// ---- 2-3 سلوك الموجات: طول وتر مجهول من ترددات الرنين
+const XVS=40; // سرعة الموجة في الوتر m/s
+CHAL.slen={what:'الوتر',opts:['الوتر 1','الوتر 2','الوتر 3'],label:'طول الوتر L',unit:'m',vals:hid(3,0.80,2.50,2,0.3),tol:0.03,fmt:v=>v.toFixed(2),
+ done:'قست أطوال ثلاثة أوتار دون مسطرة، من ترددات رنينها فقط.',tip:'الميل هو التردد الأساسي f₁ = v/2L، فـ L = 20 ÷ الميل. واستعمل ترددات الرنين العالية أيضًا، فخطؤها النسبي أصغر.'};
+const xf1=k=>XVS/(2*CHAL.slen.vals[k]);
+LABS.wavebeh.xstand={ctl:[{id:'s',l:'الوتر (سرعة الموجة فيه 40 m/s)',opt:[['u0','الوتر 1'],['u1','الوتر 2'],['u2','الوتر 3']],v:'u0'},{id:'f',l:'تردد المهتز (تقريبي)',min:1,max:100,step:1,v:10,u:'Hz'},{id:'e',l:'ضبط دقيق للتردد',min:-0.5,max:0.5,step:0.1,v:0,u:'Hz',dec:1}],anim:true,recL:'سجّل تردد الرنين',minPts:3,
+ draw(c,v,W,H,d,t){const F=v.f+v.e,f0=xf1(+v.s[1]),x0=W*.08,x1=W*.92,cy=H*.48;const n=Math.max(1,Math.round(F/f0)),off=Math.abs(F-n*f0);const amp=H*.3/(1+(off/0.35)**2);
+  DH.rect(c,x0-10*d,cy-30*d,10*d,60*d,'#4B5A85');DH.rect(c,x1,cy-30*d,10*d,60*d,'#4B5A85');c.strokeStyle='#C9D5F2';c.lineWidth=2.5*d;c.beginPath();for(let i=0;i<=300;i++){const x=i/300,y=cy-amp*Math.sin(n*Math.PI*x)*Math.cos(2*Math.PI*t*1.5);i?c.lineTo(x0+(x1-x0)*x,y):c.moveTo(x0,y)}c.stroke();
+  DH.txt(c,'الوتر '+(+v.s[1]+1)+' · طوله مجهول · سرعة الموجة فيه 40 m/s',W/2,H*.92,d,{s:11,c:'#9FB3E0'})},
+ read:v=>{const F=v.f+v.e,f0=xf1(+v.s[1]),n=Math.round(F/f0),on=n>=1&&Math.abs(F-n*f0)<0.3;return `التردد f = ${f2(F,1)} Hz<br>`+(on?`رنين: موجة موقوفة فيها <b>${n===1?'بطن واحد':n===2?'بطنان':n<=10?n+' بطون':n+' بطنًا'}</b>`:'لا تتكوّن موجة موقوفة واضحة عند هذا التردد. غيّر التردد ببطء وراقب السعة.')},
+ rec:v=>{const F=+(v.f+v.e).toFixed(1),f0=xf1(+v.s[1]),n=Math.round(F/f0);return n>=1&&Math.abs(F-n*f0)<0.3?{k:+v.s[1],n,f:F}:null},recNo:'ليس هذا ترددًا من ترددات الرنين. ابحث عن التردد الذي تكبر عنده السعة وتظهر موجة موقوفة.',
+ cols:[['الوتر',r=>'الوتر '+(r.k+1)],['عدد البطون n',r=>r.n],['f (Hz)',r=>f2(r.f,1)]],
+ xy:r=>[r.n,r.f,'الوتر '+(r.k+1)],xl:'عدد البطون n',yl:'f (Hz)',fit:'o',fitTxt:m=>`الميل ≈ <b>${f2(m,2)} Hz</b>`};
+S3.L['2-3'].tabs.xstand={n:'تحدي الخبير: وتر مجهول الطول',task:['اختر وترًا، سرعة الموجة فيه 40 m/s وطوله مجهول.','غيّر التردد التقريبي حتى تكبر السعة، ثم استعمل الضبط الدقيق حتى تظهر موجة موقوفة واضحة، وسجّل تردد الرنين.','اعثر على أربعة ترددات رنين على الأقل، وارسم f مقابل عدد البطون n.','من الميل احسب طول الوتر L.']};
+S3.L['2-3'].chal={key:'slen',p:'ثلاثة أوتار مثبتة الطرفين، سرعة الموجة في كل منها 40 m/s، وأطوالها مجهولة. ابحث في تبويب «تحدي الخبير: وتر مجهول الطول» عن ترددات الرنين التي تتكون عندها موجات موقوفة، ثم احسب طول كل وتر. تُقبل الإجابة إذا كانت ضمن 3%.',
+ hint:'في الموجة الموقوفة على وتر مثبت الطرفين: λ = 2L/n، و f = v/λ = n·(v/2L). فرسم f مقابل n خط يمر بالأصل ميله v/2L. ومنه 2L = v ÷ الميل، أي L = 20 ÷ الميل.'};
 </script>
 <script src="nb-store.js"></script>
 <script src="asg.js"></script>
@@ -2393,7 +2449,7 @@ function lesson(id){
  <section class="wrap blk" id="s-lab"><h2><span>${no('s-lab')}</span> المعمل</h2><div id="lab"></div></section>
  <section class="wrap blk" id="s-life"><h2><span>${no('s-life')}</span> الفيزياء حولك</h2><div class="life">${L.life.map(x=>`<div class="lc"><h3>${esc(x.h)}</h3><p>${fx(x.p)}</p></div>`).join('')}</div></section>
  <section class="wrap blk" id="s-quiz"><h2><span>${no('s-quiz')}</span> تحقّق من فهمك</h2><p class="sub">أسئلة بنمط اختبار التحصيلي. اطلب التلميح إن احتجته قبل أن تجيب.</p><div id="quiz"></div></section>
- ${L.chal?(()=>{const C=CHAL[L.chal.key];return `<section class="wrap blk" id="s-chal"><h2><span>${no('s-chal')}</span> تحدي الخبير</h2><div class="card chal"><p>${fx(L.chal.p)}</p>
+ ${L.chal?(()=>{const C=CHAL[L.chal.key];return `<section class="wrap blk" id="s-chal"><h2><span>${no('s-chal')}</span> تحدي الخبير</h2><div class="card chal"><p>${fx(L.chal.p)}</p>${L.chal.lab?'<div id="chLab" class="chlab"></div>':''}
   <div class="chrow"><label>${esc(C.what)} <select id="chC">${C.opts.map((o,k)=>`<option value="${k}">${esc(o)}${p.chal&&p.chal[k]?' ✓':''}</option>`).join('')}</select></label>
   <label>${fx(C.label)} <input id="chV" inputmode="decimal" dir="ltr" placeholder="?"> <bdi dir="ltr">${esc(C.unit)}</bdi></label><button class="btn" type="button" id="chB">تحقّق</button></div>
   <p id="chOut" aria-live="polite"></p><button class="hint" type="button" id="chH">تلميح</button><p class="hn" id="chHt" hidden>${fx(L.chal.hint)}</p></div></section>`})():''}
@@ -2412,6 +2468,7 @@ function lesson(id){
  quiz(L,p);
  if(L.lab==='periodic')stopLab=labPeriodic(document.getElementById('lab'),L.tabs,c.col);
  else if(LABS[L.lab])stopLab=makeLab(document.getElementById('lab'),LABS[L.lab],L.tabs,c.col,fx,{t:me.t,id,k:'sec3'});
+ if(L.chal&&L.chal.lab&&LABS[L.chal.lab]){const s1=stopLab,s2=makeLab(document.getElementById('chLab'),LABS[L.chal.lab],L.chal.tabs,c.col,fx,{t:me.t,id,k:'sec3'});stopLab=()=>{if(s1)s1();s2()}}
  if(L.chal)chal(L,p);
  ASGR=null;const T=window.MarsadAsg&&MarsadAsg.fromURL();if(T&&T.task.k==='t'&&T.task.a===id){const md=T.task.m||'a',n=L.quiz.length;
   ASGR=MarsadAsg.mount(document.getElementById('asgBar'),T,()=>{const ans=Object.keys(p.qa||{}).length,got=L.quiz.filter((x,i)=>(p.qa||{})[i]===x.k).length,sol=Object.keys(p.chal||{}).length;

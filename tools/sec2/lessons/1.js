@@ -140,7 +140,7 @@ LABS.grav2={
   onchange(st){st.m={}},btn:'قِس زمن 10 اهتزازات',act(st){const o=st.v.o,m=typeof o==='string'?CHAL.inert.vals[+o[1]]:o;st.m={T10:10*2*Math.PI*Math.sqrt((m+0.1)/40)*(1+(Math.random()-.5)*0.004)}},
   draw(c,v,W,H,d,t,col){const o=v.o,m=typeof o==='string'?CHAL.inert.vals[+o[1]]:o,T=2*Math.PI*Math.sqrt((m+0.1)/40),x=W/2+Math.sin(2*Math.PI*t/T)*40*d,y=H*.62;
    if(v.pl!=='E')SKY(c,W,H,d);DH.rect(c,W*.12,y+18*d,W*.76,6*d,'#22356A');DH.line(c,W*.15,y,x-40*d,y,d,'#9FB3E0',2,[3,2]);DH.line(c,x+40*d,y,W*.85,y,d,'#9FB3E0',2,[3,2]);
-   DH.rect(c,x-40*d,y-8*d,80*d,24*d,'#5B6FA0');if(m>0)DH.rect(c,x-18*d,y-8*d-(12+m*30)*d,36*d,(12+m*30)*d,typeof o==='string'?'#B39DDB':col);
+   DH.rect(c,x-40*d,y-8*d,80*d,24*d,'#5B6FA0');if(m>0){const hh=typeof o==='string'?26:12+m*30;DH.rect(c,x-18*d,y-8*d-hh*d,36*d,hh*d,typeof o==='string'?'#B39DDB':col)}
    DH.txt(c,typeof o==='string'?'?':m?m*1000+' g':'',x,y-12*d,d,{s:11,b:1,c:'#0A1430'});DH.txt(c,{E:'على الأرض',M:'على القمر',S:'في الفضاء'}[v.pl],W/2,24*d,d,{s:12,c:'#9FB3E0'})},
   read:(v,st)=>st.m.T10?`زمن 10 اهتزازات = ${f2(st.m.T10,3)} s<br><b>T = ${f2(st.m.T10/10,4)} s</b>، T² = ${f2((st.m.T10/10)**2,4)} s²`:'اضغط «قِس زمن 10 اهتزازات».',
   rec:(v,st)=>st.m.T10&&typeof v.o!=='string'?{m:v.o,T:st.m.T10/10,pl:v.pl}:null,recNo:'قِس الزمن أولًا. ولا تُسجّل في الجدول إلا الكتل المعلومة؛ أما المجهول فاقرأ زمنه من لوحة القراءة.',

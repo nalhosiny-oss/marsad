@@ -18,24 +18,38 @@ var norm=function(s){return String(s).replace(/[ً-ْـ]/g,'').replace(/[أإآ]
 /* ---------------- 1) سماء المرصد ---------------- */
 function sky(){
  var c=D.createElement('canvas');c.id='mfxSky';c.setAttribute('aria-hidden','true');D.body.insertBefore(c,D.body.firstChild);
- var x=c.getContext('2d'),dpr=Math.min(W.devicePixelRatio||1,1.5),w,h,stars=[],cons=[],met=null,last=0,run=true;
- var mobile=Math.min(innerWidth,innerHeight)<600,inner=!HOME,alpha=inner?.55:1;
- function build(){w=c.width=Math.round(innerWidth*dpr);h=c.height=Math.round(innerHeight*dpr);
-  var n=Math.round(innerWidth*innerHeight/(mobile?9000:5200));stars=[];
-  for(var i=0;i<n;i++)stars.push({x:Math.random()*w,y:Math.random()*h,z:Math.random(),p:Math.random()*6.3,s:.4+Math.random()*1.3});
-  cons=[];var k=mobile?2:4;for(var j=0;j<k;j++){var cx=Math.random()*w,cy=Math.random()*h,pts=[];for(var q=0;q<4+Math.floor(Math.random()*3);q++)pts.push([cx+(Math.random()-.5)*w*.18,cy+(Math.random()-.5)*h*.22]);cons.push(pts)}}
- function draw(t){x.clearRect(0,0,w,h);var sy=(W.scrollY||0)*dpr;
-  x.lineWidth=dpr;x.strokeStyle='rgba(240,195,90,'+(.10*alpha)+')';
-  cons.forEach(function(p){x.beginPath();p.forEach(function(q,i){var yy=((q[1]-sy*.04)%h+h)%h;i?x.lineTo(q[0],yy):x.moveTo(q[0],yy)});x.stroke();
-   p.forEach(function(q){var yy=((q[1]-sy*.04)%h+h)%h;x.fillStyle='rgba(240,195,90,'+(.55*alpha)+')';x.beginPath();x.arc(q[0],yy,1.6*dpr,0,7);x.fill()})});
-  for(var i=0;i<stars.length;i++){var s=stars[i],tw=RM?.8:.45+.55*Math.abs(Math.sin(t*.0009*(1+s.z)+s.p)),yy=((s.y-sy*(.03+s.z*.08))%h+h)%h;
-   x.fillStyle='rgba(232,236,246,'+(tw*(.35+.65*s.z)*alpha)+')';var r=s.s*dpr*(.6+s.z*.7);x.fillRect(s.x,yy,r,r)}
-  if(!RM){if(!met&&Math.random()<.0025)met={x:w*(.3+Math.random()*.7),y:h*Math.random()*.45,l:0,a:.35+Math.random()*.25};
-   if(met){met.l+=1;var L=met.l*9*dpr,x0=met.x-L,y0=met.y+L*met.a,g=x.createLinearGradient(x0+70*dpr,y0-70*dpr*met.a,x0,y0);g.addColorStop(0,'rgba(255,243,204,0)');g.addColorStop(1,'rgba(255,243,204,'+(.85*alpha)+')');
-    x.strokeStyle=g;x.lineWidth=1.4*dpr;x.beginPath();x.moveTo(x0+70*dpr,y0-70*dpr*met.a);x.lineTo(x0,y0);x.stroke();if(met.l>55)met=null}}}
- function loop(t){if(!run)return;if(t-last>(mobile?40:20)){last=t;draw(t)}requestAnimationFrame(loop)}
- build();if(RM){draw(0);addEventListener('scroll',function(){draw(0)},{passive:true})}else requestAnimationFrame(loop);
- addEventListener('resize',function(){build();if(RM)draw(0)});
+ var x=c.getContext('2d'),dpr=Math.min(W.devicePixelRatio||1,2),w,h,cw=0,stars=[],cons=[],neb=[],mets=[],nextMet=0,last=0,run=true;
+ var mobile=Math.min(innerWidth,innerHeight)<600,alpha=HOME?1:.7;
+ /* الإحداثيات نسبية (0..1) فلا تتبدّل النجوم حين يتغير ارتفاع الشاشة مع شريط عنوان الجوال */
+ function make(){var n=Math.round(innerWidth*innerHeight/(mobile?4200:3600));n=Math.min(n,mobile?260:520);stars=[];
+  for(var i=0;i<n;i++){var z=Math.pow(Math.random(),1.6);stars.push({x:Math.random(),y:Math.random(),z:z,p:Math.random()*6.3,s:.5+z*1.6,b:Math.random()<.035})}
+  cons=[];for(var j=0;j<(mobile?2:4);j++){var cx=Math.random(),cy=Math.random(),pts=[];for(var q=0;q<4+Math.floor(Math.random()*3);q++)pts.push([cx+(Math.random()-.5)*.22,cy+(Math.random()-.5)*.25]);cons.push(pts)}
+  neb=[{x:.18,y:.25,r:.55,c:'76,79,196'},{x:.82,y:.7,r:.5,c:'240,195,90'},{x:.6,y:.15,r:.4,c:'111,214,255'}]}
+ function size(){w=c.width=Math.round(innerWidth*dpr);h=c.height=Math.round(innerHeight*dpr);if(innerWidth!==cw){cw=innerWidth;make()}}
+ function wrap(v){return v-Math.floor(v)}
+ function draw(t){x.clearRect(0,0,w,h);var sy=(W.scrollY||0)/innerHeight,dt=t*.001;
+  /* سُدُم ملوّنة تتنفس ببطء */
+  neb.forEach(function(n,i){var px=(n.x+.04*Math.sin(dt*.05+i*2))*w,py=(n.y+.04*Math.cos(dt*.04+i)-sy*.05)*h,r=n.r*Math.max(w,h),a=(i===1?.06:.11)*alpha*(.8+.2*Math.sin(dt*.3+i));
+   var g=x.createRadialGradient(px,py,0,px,py,r);g.addColorStop(0,'rgba('+n.c+','+a+')');g.addColorStop(1,'rgba('+n.c+',0)');x.fillStyle=g;x.fillRect(0,0,w,h)});
+  /* الأبراج */
+  x.lineWidth=dpr;cons.forEach(function(p,k){var o=.10+.06*Math.sin(dt*.5+k);x.strokeStyle='rgba(240,195,90,'+(o*alpha)+')';x.beginPath();
+   p.forEach(function(q,i){var X=wrap(q[0]-dt*.002)*w,Y=wrap(q[1]-sy*.06)*h;i?x.lineTo(X,Y):x.moveTo(X,Y)});x.stroke();
+   p.forEach(function(q){var X=wrap(q[0]-dt*.002)*w,Y=wrap(q[1]-sy*.06)*h;x.fillStyle='rgba(255,225,150,'+(.7*alpha)+')';x.beginPath();x.arc(X,Y,1.8*dpr,0,7);x.fill()})});
+  /* النجوم: تنجرف ببطء، والأقرب أسرع، وتتلألأ */
+  for(var i=0;i<stars.length;i++){var s=stars[i],tw=RM?.85:.35+.65*Math.abs(Math.sin(dt*(.6+s.z*1.4)+s.p));
+   var X=wrap(s.x-dt*(.002+s.z*.008))*w,Y=wrap(s.y-sy*(.03+s.z*.12))*h,r=s.s*dpr,a=tw*(.3+.7*s.z)*alpha;
+   if(s.b){var gl=x.createRadialGradient(X,Y,0,X,Y,r*7);gl.addColorStop(0,'rgba(255,240,200,'+a+')');gl.addColorStop(1,'rgba(255,240,200,0)');x.fillStyle=gl;x.fillRect(X-r*7,Y-r*7,r*14,r*14);
+    x.strokeStyle='rgba(255,240,200,'+(a*.7)+')';x.lineWidth=.8*dpr;x.beginPath();x.moveTo(X-r*6,Y);x.lineTo(X+r*6,Y);x.moveTo(X,Y-r*6);x.lineTo(X,Y+r*6);x.stroke()}
+   x.fillStyle='rgba(232,236,246,'+a+')';x.beginPath();x.arc(X,Y,r*.6,0,7);x.fill()}
+  /* الشهب: واحد كل بضع ثوانٍ */
+  if(!RM){if(t>nextMet){nextMet=t+2500+Math.random()*4500;mets.push({x:w*(.25+Math.random()*.75),y:h*Math.random()*.5,l:0,a:.3+Math.random()*.35,v:(10+Math.random()*8)*dpr})}
+   mets=mets.filter(function(m){m.l+=1;var L=m.l*m.v,x0=m.x-L,y0=m.y+L*m.a,tl=120*dpr,fade=Math.min(1,(45-m.l)/15);
+    var g=x.createLinearGradient(x0+tl,y0-tl*m.a,x0,y0);g.addColorStop(0,'rgba(255,243,204,0)');g.addColorStop(1,'rgba(255,243,204,'+(.95*alpha*fade)+')');
+    x.strokeStyle=g;x.lineWidth=1.8*dpr;x.beginPath();x.moveTo(x0+tl,y0-tl*m.a);x.lineTo(x0,y0);x.stroke();
+    x.fillStyle='rgba(255,250,230,'+(alpha*fade)+')';x.beginPath();x.arc(x0,y0,1.6*dpr,0,7);x.fill();return m.l<45})}}
+ function loop(t){if(!run)return;if(t-last>(mobile?33:16)){last=t;draw(t)}requestAnimationFrame(loop)}
+ size();if(RM){draw(0);addEventListener('scroll',function(){draw(0)},{passive:true})}else requestAnimationFrame(loop);
+ addEventListener('resize',function(){size();if(RM)draw(0)});
  D.addEventListener('visibilitychange',function(){if(RM)return;run=!D.hidden;if(run)requestAnimationFrame(loop)});
 }
 

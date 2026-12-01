@@ -2,7 +2,7 @@
 {
 const BASE='https://vl.najmalhosiny.com/';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fx=s=>esc(s).replace(/[A-Za-z0-9π√½(lλθΔαβωτμρφ−|][A-Za-z0-9 .=×÷+\-−²³⁻¹⁰⁴⁵⁶⁷⁸⁹√()πθλΔαβωτμρφ/½≈°_'′₀₁₂ₛₚ·,%|]*[A-Za-z0-9)²³⁻¹⁰⁴⁵⁶⁷⁸⁹°₀₁₂ₛₚ'′%θωατλ|]|[A-Za-z0-9]/g,m=>'<bdi dir="ltr">'+m+'</bdi>');
+const fx=s=>esc(s).replace(/[A-Za-z0-9π√½(lλθΔαβωτγμρφ−|][A-Za-z0-9 .=×÷+\-−²³⁻¹⁰⁴⁵⁶⁷⁸⁹√()πθλΔαβωτγμρφ/½≈°_'′₀₁₂ₛₚ·,%|]*[A-Za-z0-9)²³⁻¹⁰⁴⁵⁶⁷⁸⁹°₀₁₂ₛₚ'′%θωατγλρμ|]|[A-Za-z0-9]/g,m=>'<bdi dir="ltr">'+m+'</bdi>');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let st={};try{st=JSON.parse(localStorage.getItem('marsad-sec3')||'{}')}catch(e){}
 const save=()=>{try{localStorage.setItem('marsad-sec3',JSON.stringify(st))}catch(e){}};
@@ -23,6 +23,7 @@ function home(k){k=k||1;const C=CRS[k],mine=allL.filter(x=>x.k===k&&S3.L[x.id]),
 
 function lesson(id){
  const L=S3.L[id],me=allL.find(x=>x.id===id),c=me.c,p=P(id),CR=CRS[me.k];LMETA={t:me.t,id};
+ if(L.chal){const C=CHAL[L.chal.key],q=P(id);if(Array.isArray(q.chv)&&q.chv.length===C.vals.length)C.vals.splice(0,C.vals.length,...q.chv);else{q.chv=C.vals.slice();save()}}
  const i=allL.indexOf(me),prev=allL.slice(0,i).reverse().find(x=>S3.L[x.id]&&x.k===me.k),next=allL.slice(i+1).find(x=>S3.L[x.id]&&x.k===me.k);
  const steps=[['s-pred','توقّع'],['s-lab','جرّب'],['s-life','حولك'],['s-quiz','تحقّق'],...(L.chal?[['s-chal','تحدي الخبير']]:[]),['s-bridge','إلى الجامعة']];
  const no=k=>steps.findIndex(x=>x[0]===k)+1;
@@ -66,6 +67,7 @@ function lesson(id){
 function chal(L,p){const C=CHAL[L.chal.key],sel=document.getElementById('chC'),inp=document.getElementById('chV'),out=document.getElementById('chOut');p.chal=p.chal||{};p.tries=p.tries||{};
  document.getElementById('chH').onclick=e=>{document.getElementById('chHt').hidden=false;e.target.remove()};
  document.getElementById('chB').onclick=()=>{const k=+sel.value,x=parseFloat(String(inp.value).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace('٫','.').replace(',','.')),m=C.vals[k],tol=C.tol||0.03;
+  if(isFinite(x)&&/×10/.test(C.unit)&&Math.abs(x)<Math.abs(m)*1e-3){out.innerHTML='اكتب العدد الذي يُضرب في <bdi dir="ltr">'+esc(C.unit.split(' ')[0].replace('×',''))+'</bdi> فقط.';return}
   if(!isFinite(x)||(x<=0&&!C.neg)){out.innerHTML='اكتب قيمة موجبة بالوحدة '+'<bdi dir="ltr">'+esc(C.unit)+'</bdi>.';return}
   const e=(x-m)/m;p.tries[k]=(p.tries[k]||0)+1;
   if(Math.abs(e)<=tol){p.chal[k]=1;save();asgR();sel.options[k].text=C.opts[k]+' ✓';out.innerHTML=`<span class="okc">أحسنت! القيمة الحقيقية <bdi dir="ltr">${C.fmt?C.fmt(m):f2(m)} ${esc(C.unit)}</bdi>، وخطؤك <bdi dir="ltr">${f2(Math.abs(e)*100,1)}%</bdi>.</span> ${Object.keys(p.chal).length===C.opts.length?esc(C.done):'جرّب خيارًا آخر.'}`}

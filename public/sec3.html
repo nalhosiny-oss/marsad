@@ -1287,7 +1287,7 @@ bridge:[{t:'الجهد الكهربي',c:'فيزياء عامة 1 · الفصل 
 });
 </script>
 <script>// ===== generic lab engine =====
-function bidiH(h){const C="A-Za-z0-9 .=×÷+\\-−²³⁻¹⁰⁴⁵⁶⁷⁸⁹√()πθλΔαβωτ/½≈°_'′₀₁₂ₛₚ·,%|",S="A-Za-z0-9π√½(λθΔαβωτ−+\\-|",E="A-Za-z0-9)²³⁻¹⁰⁴⁵⁶⁷⁸⁹°₀₁₂ₛₚ'′%θωατ";
+function bidiH(h){const C="A-Za-z0-9 .=×÷+\\-−²³⁻¹⁰⁴⁵⁶⁷⁸⁹√()πθλΔαβωτγρμ/½≈°_'′₀₁₂ₛₚ·,%|",S="A-Za-z0-9π√½(λθΔαβωτγρμ−+\\-|",E="A-Za-z0-9)²³⁻¹⁰⁴⁵⁶⁷⁸⁹°₀₁₂ₛₚ'′%θωατγρμ";
  const re=new RegExp(`(?:[${S}]|<b>)(?:[${C}]|</?b>)*(?:[${E}]|</b>)`,'g');
  return h.split(/(<br>|<span[^>]*>[^<]*<\/span>)/).map((p,k)=>k%2?p:p.replace(re,m=>{const plain=m.replace(/<\/?b>/g,'');if(!/[A-Za-z=]/.test(plain)&&!/^[−\-]\s?\d/.test(plain))return m;let o=(m.match(/<b>/g)||[]).length,c=(m.match(/<\/b>/g)||[]).length;let x=m;while(c>o&&x.startsWith('</b>')){x=x.slice(4);c--}return (m.length>x.length?'</b>':'')+'<bdi dir="ltr">'+x+(o>c?'</b>':'')+'</bdi>'+(o>c?'<b>':'')})).join('')}
 function bidi(el){el.innerHTML=bidiH(el.innerHTML)}
@@ -2281,6 +2281,77 @@ LABS.particles={
   read:v=>['الكواركات ستة أنواع، وتتحد لتكوّن البروتونات والنيوترونات وغيرها. (أسماء الكواركات بالعربية للاستزادة.)','الليبتونات ستة، منها الإلكترون، وهي جسيمات أولية لا تتأثر بالقوة النووية القوية.','تتفاعل المادة عن طريق حاملات القوة: الفوتون للقوة الكهرومغناطيسية، والجلونات للقوة النووية القوية، وبوزونات W و Z للقوة النووية الضعيفة.'][v.k]}
 };
 
+// ===== تحديات الخبير: فيزياء 3-1، الفصل الأول (حالات المادة) =====
+// كل تحدٍّ: قيم مخفية عشوائية في CHAL، وتبويب معمل يقيس فيه الطالب، وبطاقة التحدي في الدرس.
+const chNz=(k,x)=>1+0.004*Math.sin(x*91.7+k*13.3);   // خطأ قراءة صغير ثابت لكل وضع (كأنه دقة الجهاز)
+const chAdd=(id,lab,tab,T,spec,chal)=>{LABS[lab][tab]=spec;S3.L[id].tabs[tab]=T;S3.L[id].chal=chal};
+
+// ---- 1-1 خصائص الموائع: عدد مولات غاز مجهول
+CHAL.gas={what:'الأسطوانة',opts:['الأسطوانة 1','الأسطوانة 2','الأسطوانة 3'],label:'عدد مولات الغاز n',unit:'mol',vals:hid(3,0.05,0.30,3,0.04),tol:0.03,fmt:v=>v.toFixed(3),
+ done:'حسبت كمية الغاز في الأسطوانات الثلاث من قراءات الضغط والحجم فقط.',tip:'ميل P مقابل 1/V يساوي nRT. إذا كان P بوحدة kPa و V بوحدة L فالميل بوحدة J مباشرة.'};
+chAdd('1-1','fluids','xgas',{n:'تحدي الخبير: الغاز المجهول',task:['اختر أسطوانة، وغيّر حجم الغاز، وسجّل الضغط عند أربعة أحجام على الأقل.','درجة الحرارة ثابتة عند 300 K، وعدد مولات الغاز مجهول.','ارسم P مقابل 1/V، واقرأ الميل.','احسب n من الميل، ثم كرّر مع الأسطوانتين الأخريين.']},
+ {ctl:[{id:'g',l:'الأسطوانة',opt:[['u0','الأسطوانة 1'],['u1','الأسطوانة 2'],['u2','الأسطوانة 3']],v:'u0'},{id:'V',l:'حجم الغاز V',min:1,max:5,step:0.25,v:2.5,u:'L',dec:2}],
+  draw(c,v,W,H,d,t){gasCyl(c,W,H,d,v.V/5,300,t,'T = 300 K ثابتة · n مجهول')},
+  read:v=>{const k=+v.g[1],P=CHAL.gas.vals[k]*R_GAS*300/(v.V/1000)*chNz(k,v.V);return `الحجم V = ${f2(v.V)} L<br>قراءة مقياس الضغط P = <b>${f2(P/1000,1)} kPa</b>`},
+  rec:v=>{const k=+v.g[1];return{k,V:v.V,P:CHAL.gas.vals[k]*R_GAS*300/(v.V/1000)*chNz(k,v.V)}},
+  cols:[['الأسطوانة',r=>'الأسطوانة '+(r.k+1)],['V (L)',r=>f2(r.V)],['1/V (L⁻¹)',r=>f2(1/r.V,3)],['P (kPa)',r=>f2(r.P/1000,1)]],
+  xy:r=>[1/r.V,r.P/1000,'الأسطوانة '+(r.k+1)],xl:'1/V (L⁻¹)',yl:'الضغط P (kPa)',fit:'o',fitTxt:m=>`الميل ≈ <b>${f2(m,1)} kPa·L</b>`},
+ {key:'gas',p:'ثلاث أسطوانات مغلقة بمكبس، فيها كميات مجهولة من الغاز نفسه عند 300 K. استخدم تبويب «تحدي الخبير: الغاز المجهول» في المعمل لتقيس ضغط كل أسطوانة عند أحجام مختلفة، ثم احسب عدد مولات الغاز n فيها. تُقبل الإجابة إذا كانت ضمن 3%.',
+  hint:'قانون الغاز المثالي PV = nRT يعني أن P = nRT·(1/V): خط يمر بالأصل ميله nRT. احسب الميل من الرسم (kPa·L = J)، ثم n = الميل ÷ (8.31 × 300).'});
+
+// ---- 1-2 القوى داخل السوائل: التوتر السطحي لسائل مجهول بالخاصية الشعرية
+const XRHO=[800,1050,1260];
+CHAL.surf={what:'السائل',opts:['السائل 1','السائل 2','السائل 3'],label:'التوتر السطحي γ',unit:'N/m',vals:[[0.020,0.035],[0.035,0.060],[0.045,0.075]].map(([a,b])=>rnd(a,b,3)),tol:0.04,fmt:v=>v.toFixed(3),
+ done:'قست التوتر السطحي لثلاثة سوائل بأنابيب شعرية ومسطرة.',tip:'الميل بوحدة cm·mm، وكل 1 cm·mm = 10⁻⁵ m². حوّل الميل إلى m² قبل التعويض.'};
+const xcapH=v=>{const k=+v.liq[1];return 2*CHAL.surf.vals[k]/(XRHO[k]*G*v.r*1e-3)*100*chNz(k,v.r)}; // cm
+chAdd('1-2','liquids','xcap',{n:'تحدي الخبير: التوتر السطحي',task:['اختر سائلًا مجهولًا (كثافته مكتوبة بجانبه)، وضع فيه أنابيب شعرية مختلفة.','سجّل ارتفاع السائل h في كل أنبوب.','ارسم h مقابل 1/r، واقرأ الميل.','احسب التوتر السطحي γ من الميل والكثافة.']},
+ {ctl:[{id:'liq',l:'السائل',opt:XRHO.map((r,k)=>['u'+k,`السائل ${k+1} · ${r} kg/m³`]),v:'u0'},{id:'r',l:'نصف قطر الأنبوب الشعري r',opt:[[0.25,'0.25 mm'],[0.5,'0.5 mm'],[1,'1 mm'],[2,'2 mm']],v:0.5}],
+  draw(c,v,W,H,d){const h=xcapH(v),lvl=H*.6,bot=H*.9,sc=H*.07,wc='rgba(212,165,255,.45)';DH.rect(c,W*.08,lvl,W*.84,bot-lvl,wc);
+   const tw=Math.max(6*d,v.r*16*d),tx=W*.4-tw/2,top=lvl-Math.min(h,7.8)*sc;DH.rect(c,tx,lvl-2,tw,bot-lvl+2,'#0B1736');DH.rect(c,tx,top,tw,bot-top,wc);
+   c.strokeStyle='#C9D5F2';c.lineWidth=1.5*d;c.strokeRect(tx,H*.04,tw,bot-H*.04);
+   DH.line(c,tx+tw+6*d,lvl,W*.72,lvl,d,'#9FB3E0',1,[3,3]);DH.line(c,tx+tw+6*d,top,W*.72,top,d,'#F0C35A',1,[3,3]);DH.line(c,W*.7,lvl,W*.7,top,d,'#F0C35A',1.5);
+   DH.txt(c,'h',W*.72,(lvl+top)/2+4*d,d,{a:'left',c:'#F0C35A',b:1})},
+  read:v=>`الكثافة ρ = ${XRHO[+v.liq[1]]} kg/m³، وزاوية التلامس 0° (السائل يبلل الزجاج تمامًا)<br>ارتفاع السائل في الأنبوب h = <b>${f2(xcapH(v),2)} cm</b>`,
+  rec:v=>({k:+v.liq[1],r:v.r,h:xcapH(v)}),cols:[['السائل',r=>'السائل '+(r.k+1)],['r (mm)',r=>r.r],['1/r (mm⁻¹)',r=>f2(1/r.r)],['h (cm)',r=>f2(r.h)]],
+  xy:r=>[1/r.r,r.h,'السائل '+(r.k+1)],xl:'1/r (mm⁻¹)',yl:'h (cm)',fit:'o',fitTxt:m=>`الميل ≈ <b>${f2(m,3)} cm·mm</b>`},
+ {key:'surf',p:'ثلاثة سوائل مجهولة، كثافة كل منها معلومة. استخدم الأنابيب الشعرية في تبويب «تحدي الخبير: التوتر السطحي» لتقيس التوتر السطحي γ لكل سائل، علمًا أن ارتفاع السائل في أنبوب نصف قطره r هو h = 2γ/(ρgr) عندما يبلل السائل الزجاج تمامًا. تُقبل الإجابة إذا كانت ضمن 4%.',
+  hint:'h = (2γ/ρg)·(1/r): خط يمر بالأصل ميله 2γ/(ρg). حوّل الميل من cm·mm إلى m² بضربه في 10⁻⁵، ثم γ = الميل × ρ × g ÷ 2.'});
+
+// ---- 1-3 الموائع الساكنة والمتحركة: كثافة جسم مجهول بمبدأ أرخميدس
+const XFL=[[0,'الهواء'],[800,'زيت'],[1000,'ماء'],[1260,'غليسرين']];
+CHAL.dens={what:'الجسم',opts:['الجسم 1','الجسم 2','الجسم 3'],label:'كثافة مادة الجسم ρ',unit:'kg/m³',vals:hid(3,2000,11000,0,1500),tol:0.03,fmt:v=>String(Math.round(v)),
+ done:'قست كثافة ثلاثة أجسام دون أن تقيس حجم أي منها مباشرة.',tip:'الجزء المقطوع من المحور الرأسي هو الوزن في الهواء، والميل سالب ومقداره V·g. الكثافة = المقطع ÷ مقدار الميل.'};
+// كتلة الجسم بين 0.5 و1.5 kg تُشتق من كثافته (ثابتة لكل جسم)، والحجم V = m/ρ؛ والضجيج على قوة الطفو وحدها
+const xMass=r=>0.5+1.0*Math.abs(Math.sin(r*0.0137)*997%1);
+const xbuoyF=v=>{const k=+v.o[1],r=CHAL.dens.vals[k],V=xMass(r)/r;return r*V*G-XFL[v.fl][0]*V*G*chNz(k,v.fl+1)};
+chAdd('1-3','fluids2','xbuoy',{n:'تحدي الخبير: كثافة جسم مجهول',task:['علّق جسمًا مجهولًا بالميزان النابضي.','سجّل قراءة الميزان والجسم في الهواء، ثم اغمره في السوائل الثلاثة واحدًا بعد الآخر وسجّل القراءة في كل منها.','ارسم قراءة الميزان مقابل كثافة المائع: خط مستقيم.','من المقطع والميل احسب كثافة مادة الجسم.']},
+ {ctl:[{id:'o',l:'الجسم المعلّق',opt:[['u0','الجسم 1'],['u1','الجسم 2'],['u2','الجسم 3']],v:'u0'},{id:'fl',l:'المائع الذي يُغمر فيه الجسم',opt:XFL.map((f,i)=>[i,f[1]+(f[0]?` · ${f[0]} kg/m³`:'')]),v:2}],
+  draw(c,v,W,H,d){const F=xbuoyF(v),k=+v.o[1],lvl=H*.5,bot=H*.92,fc=['rgba(0,0,0,0)','rgba(240,195,90,.35)','rgba(111,214,255,.32)','rgba(212,165,255,.35)'][v.fl];
+   if(v.fl)DH.rect(c,W*.2,lvl,W*.6,bot-lvl,fc);c.strokeStyle='#9FB3E0';c.lineWidth=2*d;c.beginPath();c.moveTo(W*.2,H*.36);c.lineTo(W*.2,bot);c.lineTo(W*.8,bot);c.lineTo(W*.8,H*.36);c.stroke();
+   const s=W*.13,y=lvl+28*d;DH.line(c,W/2,H*.16,W/2,y,d,'#C9D5F2',1);DH.rect(c,W/2-30*d,H*.04,60*d,26*d,'#22325e','#9FB3E0');DH.txt(c,f2(F,3)+' N',W/2,H*.04+18*d,d,{b:1,c:'#F0C35A'});
+   DH.rect(c,W/2-s/2,y,s,s*.8,['#AEB8C8','#C9A26B','#8E9BB5'][k]);DH.txt(c,'?',W/2,y+s*.5,d,{s:16,b:1,c:'#0A1430'})},
+  read:v=>`الجسم ${+v.o[1]+1} معلّق في ${XFL[v.fl][1]}${XFL[v.fl][0]?`، وكثافته ${XFL[v.fl][0]} kg/m³`:' (تُهمل كثافة الهواء)'}<br>قراءة الميزان النابضي الرقمي = <b>${f2(xbuoyF(v),3)} N</b>`,
+  rec:v=>({k:+v.o[1],rf:XFL[v.fl][0],n:XFL[v.fl][1],F:xbuoyF(v)}),cols:[['الجسم',r=>'الجسم '+(r.k+1)],['المائع',r=>r.n],['ρ المائع (kg/m³)',r=>r.rf],['قراءة الميزان (N)',r=>f2(r.F,3)]],
+  xy:r=>[r.rf,r.F,'الجسم '+(r.k+1)],xl:'كثافة المائع (kg/m³)',yl:'قراءة الميزان (N)',fit:'l',fitTxt:(m,b)=>`الميل ≈ <b>${(m*1e3).toFixed(3)}×10⁻³ N·m³/kg</b>، والمقطع ≈ <b>${f2(b,3)} N</b>`},
+ {key:'dens',p:'ثلاثة أجسام مجهولة المادة والحجم. استخدم الميزان النابضي والموائع الأربعة في تبويب «تحدي الخبير: كثافة جسم مجهول» لتحسب كثافة مادة كل جسم. تُقبل الإجابة إذا كانت ضمن 3%.',
+  hint:'قراءة الميزان = الوزن − قوة الطفو، والوزن = كثافة الجسم × V × g، وقوة الطفو = كثافة المائع × V × g. فرسم القراءة مقابل كثافة المائع خط مستقيم: الجزء المقطوع من المحور الرأسي هو وزن الجسم، والميل سالب ومقداره V × g. اقسم المقطع على مقدار الميل تحصل على كثافة الجسم. وتُهمل كثافة الهواء.'});
+
+// ---- 1-4 المواد الصلبة: معامل التمدد الطولي لقضيب مجهول
+CHAL.alpha={what:'القضيب',opts:['القضيب 1','القضيب 2','القضيب 3'],label:'معامل التمدد الطولي α',unit:'×10⁻⁶ °C⁻¹',vals:hid(3,8,30,1,4),tol:0.04,fmt:v=>v.toFixed(1),
+ done:'عرفت معامل التمدد لثلاثة قضبان مجهولة، وهذه أول خطوة لتعرف مادتها.',tip:'الميل بوحدة mm/°C. حوّله إلى m/°C بالقسمة على 1000، ثم اقسم على الطول 1.50 m.'};
+const XL1=1.5;
+const xdL=v=>{const k=+v.b[1];return CHAL.alpha.vals[k]*1e-6*XL1*v.dT*1000*chNz(k,v.dT)}; // mm
+chAdd('1-4','solids','xlin',{n:'تحدي الخبير: قضيب مجهول',task:['اختر قضيبًا مجهول المادة طوله 1.50 m.','سخّنه بمقادير مختلفة ΔT، وسجّل قراءة مقياس الإزاحة ΔL.','ارسم ΔL مقابل ΔT، واقرأ الميل.','احسب معامل التمدد الطولي α.']},
+ {ctl:[{id:'b',l:'القضيب',opt:[['u0','القضيب 1'],['u1','القضيب 2'],['u2','القضيب 3']],v:'u0'},{id:'dT',l:'التغير في درجة الحرارة ΔT',min:0,max:100,step:10,v:40,u:'°C'}],
+  draw(c,v,W,H,d){const dL=xdL(v),x=W*.08,y=H*.45,len=W*.6;DH.rect(c,x,y,len,14*d,['#AEB8C8','#C9A26B','#8E9BB5'][+v.b[1]]);DH.rect(c,x-8*d,y-20*d,8*d,54*d,'#4B5A85');
+   for(let i=0;i<8;i++){const fx=x+len*(i+.5)/8;DH.txt(c,'🔥',fx,y+46*d,d,{s:Math.min(16,6+v.dT/10)})}
+   const gx=W*.82,gy=H*.4;DH.circ(c,gx,gy,34*d,'#0B1736','#9FB3E0',d);const ang=-Math.PI/2+dL/5*Math.PI*2;DH.line(c,gx,gy,gx+Math.cos(ang)*28*d,gy+Math.sin(ang)*28*d,d,'#F0C35A',2);DH.txt(c,'مقياس الإزاحة',gx,gy+50*d,d,{s:10});DH.line(c,x+len,y+7*d,gx-34*d,gy,d,'#9FB3E0',1,[3,3]);
+   DH.txt(c,'L₁ = 1.50 m',x+len/2,y-10*d,d,{s:11,c:'#9FB3E0'})},
+  read:v=>`L₁ = 1.50 m، ΔT = ${v.dT} °C<br>قراءة مقياس الإزاحة ΔL = <b>${f2(xdL(v),3)} mm</b>`,
+  rec:v=>({k:+v.b[1],dT:v.dT,dL:xdL(v)}),cols:[['القضيب',r=>'القضيب '+(r.k+1)],['ΔT (°C)',r=>r.dT],['ΔL (mm)',r=>f2(r.dL,3)]],
+  xy:r=>[r.dT,r.dL,'القضيب '+(r.k+1)],xl:'ΔT (°C)',yl:'ΔL (mm)',fit:'o',fitTxt:m=>`الميل ≈ <b>${m.toFixed(5)} mm/°C</b>`},
+ {key:'alpha',p:'ثلاثة قضبان مجهولة المادة، طول كل منها 1.50 m. سخّنها في تبويب «تحدي الخبير: قضيب مجهول» واقرأ مقياس الإزاحة، ثم احسب معامل التمدد الطولي α لكل قضيب. تُقبل الإجابة إذا كانت ضمن 4%.',
+  hint:'ΔL = αL₁ΔT: رسم ΔL مقابل ΔT خط يمر بالأصل ميله αL₁. حوّل الميل إلى m/°C ثم اقسمه على 1.50 m، واكتب الناتج بوحدة 10⁻⁶ °C⁻¹.'});
 </script>
 <script src="nb-store.js"></script>
 <script src="asg.js"></script>
@@ -2288,7 +2359,7 @@ LABS.particles={
 {
 const BASE='https://vl.najmalhosiny.com/';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fx=s=>esc(s).replace(/[A-Za-z0-9π√½(lλθΔαβωτμρφ−|][A-Za-z0-9 .=×÷+\-−²³⁻¹⁰⁴⁵⁶⁷⁸⁹√()πθλΔαβωτμρφ/½≈°_'′₀₁₂ₛₚ·,%|]*[A-Za-z0-9)²³⁻¹⁰⁴⁵⁶⁷⁸⁹°₀₁₂ₛₚ'′%θωατλ|]|[A-Za-z0-9]/g,m=>'<bdi dir="ltr">'+m+'</bdi>');
+const fx=s=>esc(s).replace(/[A-Za-z0-9π√½(lλθΔαβωτγμρφ−|][A-Za-z0-9 .=×÷+\-−²³⁻¹⁰⁴⁵⁶⁷⁸⁹√()πθλΔαβωτγμρφ/½≈°_'′₀₁₂ₛₚ·,%|]*[A-Za-z0-9)²³⁻¹⁰⁴⁵⁶⁷⁸⁹°₀₁₂ₛₚ'′%θωατγλρμ|]|[A-Za-z0-9]/g,m=>'<bdi dir="ltr">'+m+'</bdi>');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let st={};try{st=JSON.parse(localStorage.getItem('marsad-sec3')||'{}')}catch(e){}
 const save=()=>{try{localStorage.setItem('marsad-sec3',JSON.stringify(st))}catch(e){}};
@@ -2309,6 +2380,7 @@ function home(k){k=k||1;const C=CRS[k],mine=allL.filter(x=>x.k===k&&S3.L[x.id]),
 
 function lesson(id){
  const L=S3.L[id],me=allL.find(x=>x.id===id),c=me.c,p=P(id),CR=CRS[me.k];LMETA={t:me.t,id};
+ if(L.chal){const C=CHAL[L.chal.key],q=P(id);if(Array.isArray(q.chv)&&q.chv.length===C.vals.length)C.vals.splice(0,C.vals.length,...q.chv);else{q.chv=C.vals.slice();save()}}
  const i=allL.indexOf(me),prev=allL.slice(0,i).reverse().find(x=>S3.L[x.id]&&x.k===me.k),next=allL.slice(i+1).find(x=>S3.L[x.id]&&x.k===me.k);
  const steps=[['s-pred','توقّع'],['s-lab','جرّب'],['s-life','حولك'],['s-quiz','تحقّق'],...(L.chal?[['s-chal','تحدي الخبير']]:[]),['s-bridge','إلى الجامعة']];
  const no=k=>steps.findIndex(x=>x[0]===k)+1;
@@ -2352,6 +2424,7 @@ function lesson(id){
 function chal(L,p){const C=CHAL[L.chal.key],sel=document.getElementById('chC'),inp=document.getElementById('chV'),out=document.getElementById('chOut');p.chal=p.chal||{};p.tries=p.tries||{};
  document.getElementById('chH').onclick=e=>{document.getElementById('chHt').hidden=false;e.target.remove()};
  document.getElementById('chB').onclick=()=>{const k=+sel.value,x=parseFloat(String(inp.value).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace('٫','.').replace(',','.')),m=C.vals[k],tol=C.tol||0.03;
+  if(isFinite(x)&&/×10/.test(C.unit)&&Math.abs(x)<Math.abs(m)*1e-3){out.innerHTML='اكتب العدد الذي يُضرب في <bdi dir="ltr">'+esc(C.unit.split(' ')[0].replace('×',''))+'</bdi> فقط.';return}
   if(!isFinite(x)||(x<=0&&!C.neg)){out.innerHTML='اكتب قيمة موجبة بالوحدة '+'<bdi dir="ltr">'+esc(C.unit)+'</bdi>.';return}
   const e=(x-m)/m;p.tries[k]=(p.tries[k]||0)+1;
   if(Math.abs(e)<=tol){p.chal[k]=1;save();asgR();sel.options[k].text=C.opts[k]+' ✓';out.innerHTML=`<span class="okc">أحسنت! القيمة الحقيقية <bdi dir="ltr">${C.fmt?C.fmt(m):f2(m)} ${esc(C.unit)}</bdi>، وخطؤك <bdi dir="ltr">${f2(Math.abs(e)*100,1)}%</bdi>.</span> ${Object.keys(p.chal).length===C.opts.length?esc(C.done):'جرّب خيارًا آخر.'}`}

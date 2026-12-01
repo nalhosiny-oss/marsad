@@ -27,10 +27,13 @@ const LT = (window.LEARN || {}).tot || {};
 { const Q = JSON.stringify(arr(P('public.html'), 'Q').map(x => [x.n, x.q])), t = read('index.html');
   fs.writeFileSync(P('index.html'), t.replace(/\/\*WHYQ\*\/.*?\/\*END\*\//, () => '/*WHYQ*/' + Q + '/*END*/')); }
 
+// التجارب العملية الفعلية: تُستثنى دروس «المقدمة»
+const isExp = p => /^(التجربة|Experiment)/.test(p.t);
+
 const S = {
-  labs: D.L.length + D.P.length,
+  labs: D.L.length + D.P.filter(isExp).length,
   courses: D.C.length,
-  practical: D.P.length,
+  practical: D.P.filter(isExp).length,
   sec3: uniq('sec3.html', /'b?\d-\d{1,2}'/g),
   sec2: count('sec2.html', /'\d-\d':\{lab:/g),
   why: arr(P('public.html'), 'Q').length,

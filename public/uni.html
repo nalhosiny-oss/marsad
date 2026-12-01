@@ -91,6 +91,7 @@ a.door:hover{border-color:var(--gold);transform:translateY(-2px)}
 .rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px}
 .rcount{color:var(--mute);margin:4px 0 0}
 .note{color:var(--mute);font-size:14px;margin-top:14px}
+.course.hl{border-color:var(--gold);box-shadow:0 0 0 2px rgba(240,195,90,.25)}
 .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
 .course{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
 .course b{font-size:17px}
@@ -193,7 +194,7 @@ header.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}he
 </a>
 <nav aria-label="أقسام المرصد" class="mnav" id="mnav">
 <a href="index.html">الرئيسية</a>
-<div class="dd cur"><button type="button" aria-expanded="false" aria-controls="dd-learn">تعلّم</button><div class="ddm" id="dd-learn"><a href="courses.html" aria-current="page">المعامل الجامعية<small><span data-stat="courses">32</span> مقررًا نظريًا</small></a><a href="practical.html">المعامل العملية الجامعية<small><span data-stat="practical">48</span> تجربة</small></a><a href="sec3.html">الثالث الثانوي<small>دروس فيزياء 3 بمعاملها</small></a><a href="sec2.html">الثاني الثانوي<small>دروس فيزياء 2 بمعاملها</small></a><a href="inquiry.html">المختبر الاستقصائي<small>توقّع، جرّب، تحقّق، فسّر، انقل</small></a><a href="sky.html">سماء المفاهيم<small>خريطة المفاهيم وروابطها</small></a><a href="trips.html">الرحلات العلمية<small><span data-stat="trips">15</span> رحلة بين المقررات</small></a></div></div>
+<div class="dd cur"><button type="button" aria-expanded="false" aria-controls="dd-learn">تعلّم</button><div class="ddm" id="dd-learn"><a href="courses.html" aria-current="page">المعامل الجامعية<small><span data-stat="courses">32</span> مقررًا نظريًا</small></a><a href="practical.html">المعامل العملية الجامعية<small><span data-stat="practical">45</span> تجربة</small></a><a href="sec3.html">الثالث الثانوي<small>دروس فيزياء 3 بمعاملها</small></a><a href="sec2.html">الثاني الثانوي<small>دروس فيزياء 2 بمعاملها</small></a><a href="inquiry.html">المختبر الاستقصائي<small>توقّع، جرّب، تحقّق، فسّر، انقل</small></a><a href="sky.html">سماء المفاهيم<small>خريطة المفاهيم وروابطها</small></a><a href="trips.html">الرحلات العلمية<small><span data-stat="trips">15</span> رحلة بين المقررات</small></a></div></div>
 <div class="dd"><button type="button" aria-expanded="false" aria-controls="dd-explore">استكشف</button><div class="ddm" id="dd-explore"><a href="phone.html">معمل الجوال<small>جوالك جهاز قياس</small></a><a href="public.html">الفيزياء للجميع<small>أسئلة «ليش؟» بمحاكيات</small></a><a href="ksa.html">فيزياء من المملكة<small>ظواهر من بيئتنا</small></a><a href="heritage.html">ابن الهيثم ورفاقه<small>محطات من تراثنا العلمي</small></a><a href="challenge.html">تحدي الأسبوع<small>لغز جديد كل أحد</small></a></div></div><div class="dd"><button type="button" aria-expanded="false" aria-controls="dd-tools">أدوات</button><div class="ddm" id="dd-tools"><a href="notebook.html">دفتر المختبر<small>سجّل، ارسم، طابق، قدّر الخطأ</small></a><a href="unc.html">حاسبة عدم اليقين<small>الأرقام المعنوية وانتشار الخطأ</small></a><a href="units.html">محوّل الوحدات<small>البادئات وتجانس الوحدات</small></a><a href="consts.html">الثوابت وخصائص المواد<small>القيم المعتمدة في الكتب</small></a><a href="plot.html">مرسم الدوال وقارئ الرسوم<small>ارسم علاقة أو استخرج نقاطًا من صورة</small></a></div></div>
 <div class="dd"><button type="button" aria-expanded="false" aria-controls="dd-afaq">آفاق</button><div class="ddm" id="dd-afaq"><a href="nobel.html">منصة نوبل<small>فائزو نوبل في الفيزياء</small></a><a href="huna.html">هنا وقف العلم<small>ألغاز تنتظر الإثبات</small></a><a href="news.html">أخبار الفيزياء<small>أحدث الاكتشافات كل شهر</small></a></div></div><a href="teacher.html">ركن المعلم</a>
 <a href="research.html" title="من المعمل إلى البحث">البحث</a>
@@ -238,13 +239,15 @@ const cnt=(n,k)=>{const f=NUM[k],r=n%100;return n===1?f[0]:n===2?f[1]:r>=3&&r<=1
 const keyName={'Physics 1':'فيزياء 1 (هندسة وحاسب)','Physics 2':'فيزياء 2 (هندسة وحاسب)'};
 const unitsOf=c=>{const k=keyName[c.name]||c.name;return L.filter(l=>l.c===k||l.c.startsWith(k+' ('))};
 const courseOf=l=>C.find(c=>{const k=keyName[c.name]||c.name;return l.c===k||l.c.startsWith(k+' (')});
+const _tx=document.createElement('textarea'),dec=v=>{_tx.innerHTML=v;return _tx.value};
 const T=s=>`<bdi>${esc(s)}</bdi>`;
 const card=c=>{
  const us=unitsOf(c),dir=c.href.split('/')[0];
- const prac=c.lab?`<a href="${esc(url(dir+'/lab/index.html'))}">العملي · ${cnt(c.lab,'exp')}</a>`:'';
+ const nx=P.filter(p=>p.c===c.name+' (عملي)'&&/^(التجربة|Experiment)/.test(p.t)).length;
+ const prac=c.lab?`<a href="practical.html#c-${dir}">العملي · ${cnt(nx||c.lab,'exp')}</a>`:'';
  const lrn=LEARNK.includes(dir)?`<a href="learn.html#${dir}">مسار التعلّم</a>`:'';
- const list=us.length?`<details class="units"><summary>عرض المعامل</summary><ol>${us.map(l=>`<li><a href="${esc(url(l.u))}" dir="auto">${esc(l.t)}</a></li>`).join('')}</ol></details>`:'';
- return `<div class="course"><b${c.en?' dir="ltr" style="text-align:right"':''}>${esc(c.name)}</b><small><bdi dir="ltr">${esc(c.code)}</bdi>${us.length?' · '+cnt(us.length,'lab'):''}</small><div class="row"><a class="th" href="${esc(url(c.href))}">افتح المقرر</a>${lrn}${prac}</div>${list}</div>`;
+ const list=us.length?`<details class="units"><summary>عرض المعامل</summary><ol${c.en?' dir="ltr"':''}>${us.map(l=>`<li><a href="${esc(url(l.u))}" dir="auto">${esc(dec(l.t))}</a></li>`).join('')}</ol></details>`:'';
+ return `<div class="course" id="c-${dir}"><b${c.en?' dir="ltr" style="text-align:right"':''}>${esc(c.name)}</b><small><bdi dir="ltr">${esc(c.code)}</bdi>${us.length?' · '+cnt(us.length,'lab'):''}</small><div class="row"><a class="th" href="${esc(url(c.href))}">افتح المقرر</a>${lrn}${prac}</div>${list}</div>`;
 };
 const LVOF=c=>{if(c.lv)return c.lv;const d=String(c.code||'').replace(/-.*/,'');return d.length===7&&+d[3]>2?+d[3]:1};
 const LV=['','السنة المشتركة (المستويان 1–2)','','المستوى الثالث','المستوى الرابع','المستوى الخامس','المستوى السادس','المستوى السابع','المستوى الثامن'];
@@ -263,8 +266,8 @@ function search(){
  const ws=v.split(/\s+/).map(w=>{const x=w.replace(/^(وال|بال|فال|كال|لل|ال)/,'');return x.length>=3?x:w}),hit=s=>{const n=norm(s);return ws.every(w=>n.includes(w))};
  const cs=C.filter(c=>hit(c.name));
  const G=new Map();
- L.forEach(l=>{if(hit(l.t+' '+l.x)){const c=courseOf(l);if(!c)return;if(!G.has(c))G.set(c,[]);G.get(c).push(`<li><a href="${esc(url(l.u))}" dir="auto">${esc(l.t)}</a></li>`)}});
- P.forEach(l=>{if(hit(l.t)){const nm=l.c.replace(/\s*\(عملي\)$/,'');const c=C.find(x=>(keyName[x.name]||x.name)===nm);if(!c)return;if(!G.has(c))G.set(c,[]);G.get(c).push(`<li><a href="${esc(url(l.u))}" dir="auto">${esc(l.t)}</a> <em>عملي</em></li>`)}});
+ L.forEach(l=>{if(hit(l.t+' '+l.x)){const c=courseOf(l);if(!c)return;if(!G.has(c))G.set(c,[]);G.get(c).push(`<li><a href="${esc(url(l.u))}" dir="auto">${esc(dec(l.t))}</a></li>`)}});
+ P.forEach(l=>{if(hit(l.t)){const nm=l.c.replace(/\s*\(عملي\)$/,'');const c=C.find(x=>(keyName[x.name]||x.name)===nm);if(!c)return;if(!G.has(c))G.set(c,[]);G.get(c).push(`<li><a href="${esc(url(l.u))}" dir="auto">${esc(dec(l.t))}</a> <em>عملي</em></li>`)}});
  const nRes=cs.length+[...G.values()].reduce((a,x)=>a+x.length,0);
  let h=`<p class="rcount" role="status">${nRes?cnt(nRes,'res'):'لا نتائج'} لـ«${esc(q.value.trim())}»</p>`;
  if(cs.length)h+=`<p class="lvl">مقررات</p><div class="cgrid">${cs.map(card).join('')}</div>`;
@@ -276,6 +279,7 @@ document.getElementById('cform').addEventListener('submit',e=>{e.preventDefault(
 document.querySelectorAll('#tabs button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.t)));
 const setHH=()=>document.documentElement.style.setProperty('--hh',(document.querySelector('header')||{offsetHeight:64}).offsetHeight+'px');setHH();addEventListener('resize',setHH);
 showTab('ba');
+{const m=location.hash.match(/^#c-(\w+)$/);if(m){const c=C.find(x=>x.href.startsWith(m[1]+'/'));if(c&&c.g==='msc')showTab('msc');const el=document.getElementById('c-'+m[1]);if(el){const d=el.querySelector('details');if(d)d.open=true;el.classList.add('hl');setTimeout(()=>el.scrollIntoView({block:'center'}),60)}}}
 
 }
 </script>

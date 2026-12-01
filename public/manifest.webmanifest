@@ -1,0 +1,20 @@
+{
+  "name": "مرصد الفيزياء",
+  "short_name": "مرصد الفيزياء",
+  "description": "منصة عربية لتعلّم الفيزياء بالتجربة: معامل جامعية وثانوية، وتحديات، وأسئلة يومية.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "index.html?src=app",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0A1430",
+  "theme_color": "#0A1430",
+  "icons": [
+    {"src": "img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ],
+  "shortcuts": [
+    {"name": "مسيرتي", "url": "me.html", "icons": [{"src": "img/icon-192.png", "sizes": "192x192"}]},
+    {"name": "الثالث الثانوي", "url": "sec3.html", "icons": [{"src": "img/icon-192.png", "sizes": "192x192"}]}
+  ]
+}

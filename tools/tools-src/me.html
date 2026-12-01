@@ -1,0 +1,85 @@
+<!--TITLE:مسيرتي--><!--SOLO-->
+<section class="band"><div class="wrap tool">
+<h1>مسيرتي في المرصد</h1>
+<p class="lead2">رتبتك ونقاطك وشاراتك وسلسلة أيامك. تُحسب كلها من تقدّمك في هذا المتصفح، ولا تُرسل إلى أي مكان.</p>
+
+<div class="tcard me-rank" id="meRank"></div>
+<div class="tcard" id="meCont" hidden></div>
+<div class="tcard"><h2>الشارات</h2><div class="me-bdg" id="meBdg"></div></div>
+<div class="tcard"><h2>تقدّمك في الأبواب</h2><div class="me-grid" id="meProg"></div></div>
+<div class="tcard" id="mfxDaily"></div>
+<div class="tcard"><h2>كيف أجمع النقاط؟</h2>
+<table class="ttbl"><thead><tr><th>النشاط</th><th>النقاط</th></tr></thead><tbody>
+<tr><td>إنهاء اختبار درس في الثاني أو الثالث الثانوي</td><td>30</td></tr>
+<tr><td>حل حالة في تحدي الخبير</td><td>20</td></tr>
+<tr><td>إنهاء نشاط في المختبر الاستقصائي، والوصول إلى أفضل نتيجة فيه</td><td>40 + 30</td></tr>
+<tr><td>إجابة صحيحة عن سؤال اليوم</td><td>15</td></tr>
+<tr><td>حل لغز تحدي الأسبوع</td><td>15</td></tr>
+<tr><td>إرسال مجموعة قراءات إلى دفتر المختبر</td><td>10</td></tr>
+<tr><td>قطع محطة في رحلة علمية</td><td>10</td></tr>
+<tr><td>تسجيل توقّعك قبل المعمل</td><td>5</td></tr>
+<tr><td>كل يوم تزور فيه المرصد</td><td>2</td></tr>
+</tbody></table>
+<p class="hint">الرتب: <span id="meLadder"></span></p></div>
+
+<div class="tcard"><h2>المرصد على شاشتك الرئيسية</h2>
+<p style="margin:0 0 10px;color:var(--soft)">ثبّت المرصد كتطبيق، فيفتح بنقرة واحدة من شاشة جوالك أو حاسوبك بلا شريط المتصفح.</p>
+<button class="tbtn2" type="button" id="meInst" hidden>ثبّت المرصد</button>
+<p class="hint" id="meInstHint"></p></div>
+
+<div class="tcard"><h2>نقل تقدّمي أو حذفه</h2>
+<p style="margin:0 0 10px;color:var(--soft)">تقدّمك محفوظ في هذا المتصفح فقط. انقله إلى جهاز آخر بتنزيل ملفه ثم رفعه هناك.</p>
+<div class="frm"><button class="tbtn2" type="button" id="meExp">نزّل ملف تقدّمي</button><label class="tbtn2" style="cursor:pointer">ارفع ملف تقدّم<input type="file" id="meImp" accept=".json,application/json" hidden></label><button class="tbtn" type="button" id="meDel">احذف كل تقدّمي</button></div>
+<p class="hint" id="meMsg"></p></div>
+</div></section>
+<style>
+.me-rank{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
+.me-orb{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#FFE9A8,#F0C35A 45%,#8A6A1E);color:#0A1430;font-weight:800;font-size:28px;box-shadow:0 0 0 6px rgba(240,195,90,.15),0 0 40px rgba(240,195,90,.35)}
+.me-rank h2{margin:0 0 4px}.me-bar{height:12px;border-radius:8px;background:#0A1430;border:1px solid var(--line);overflow:hidden;margin:10px 0 6px}
+.me-bar i{display:block;height:100%;background:linear-gradient(90deg,#F0C35A,#FFE08A);border-radius:8px;transition:width 1s}
+.me-kpi{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--soft);font-size:14px}.me-kpi b{color:var(--gold);font-size:18px}
+.me-bdg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.me-bdg div{border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center;background:#0E1A3A}
+.me-bdg div.off{opacity:.38;filter:grayscale(1)}.me-bdg b{display:block;margin:6px 0 2px;color:var(--ink)}.me-bdg span{font-size:12.5px;color:var(--mute)}.me-bdg i{font-style:normal;font-size:30px}
+.me-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.me-grid a{display:block;border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--ink);text-decoration:none;background:#0E1A3A}
+.me-grid a:hover{border-color:var(--gold)}.me-grid small{color:var(--mute)}
+@media(max-width:560px){.me-rank{grid-template-columns:1fr;text-align:center}.me-orb{margin:auto}}
+</style>
+<!--SCRIPT-->
+<script>
+(function(){
+function go(){var F=window.MarsadFX;if(!F){return setTimeout(go,60)}
+ var s=F.stats(),x=F.xp(s),r=F.rank(x),k=Math.round(100*(r.need?(x-r.at)/(r.need-r.at):1));
+ var ICON=['🔭','🌙','🧭','🪐','⚛️','🌌'];
+ document.getElementById('meRank').innerHTML='<div class="me-orb" aria-hidden="true">'+ICON[r.i]+'</div><div><h2>'+r.name+'</h2><div class="me-kpi"><span><b>'+x+'</b> نقطة</span><span><b>'+F.streak()+'</b> يوم متتالي</span><span><b>'+s.days+'</b> يوم في المرصد</span></div>'+
+  '<div class="me-bar" role="progressbar" aria-valuenow="'+k+'" aria-valuemin="0" aria-valuemax="100"><i style="width:'+k+'%"></i></div><small style="color:var(--mute)">'+(r.next?('بقي لك '+(r.need-x)+' نقطة لتصبح «'+r.next+'»'):'بلغت أعلى رتبة في المرصد!')+'</small></div>';
+ var B=F.badges(s),BI=['📘','📚','🎓','🧪','🔎','🧠','📓','🧭','🚀','🔥','💪','🏆','🎯','🧩'];
+ document.getElementById('meBdg').innerHTML=B.map(function(b,i){return '<div class="'+(b.on?'':'off')+'"><i aria-hidden="true">'+BI[i%BI.length]+'</i><b>'+b.t+'</b><span>'+b.d+'</span></div>'}).join('')+'';
+ var P=[['sec3.html','الثالث الثانوي'],['sec2.html','الثاني الثانوي'],['inquiry.html','المختبر الاستقصائي'],['trips.html','الرحلات العلمية'],['challenge.html','تحدي الأسبوع'],['notebook.html','دفتر المختبر']];
+ var g=function(k){try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return{}}};
+ var cnt=function(key){var o=g(key),d=0;Object.keys(o).forEach(function(i){if(o[i]&&o[i].quiz)d++});return d};
+ var txt=['أنهيت '+cnt('marsad-sec3')+' درسًا من '+(window.MARSAD_STATS?MARSAD_STATS.sec3:''),'أنهيت '+cnt('marsad-sec2')+' درسًا من '+(window.MARSAD_STATS?MARSAD_STATS.sec2:''),
+  'أنهيت '+s.inqDone+' نشاطًا من '+(window.MARSAD_STATS?MARSAD_STATS.inquiry:''),'قطعت '+s.stations+' محطة، وأتممت '+s.tripsDone+' رحلة','حللت '+s.weekly+' لغزًا أسبوعيًا','أرسلت '+s.nb+' مجموعة قراءات'];
+ document.getElementById('meProg').innerHTML=P.map(function(p,i){return '<a href="'+p[0]+'"><b>'+p[1]+'</b><br><small>'+txt[i]+'</small></a>'}).join('');
+ document.getElementById('meLadder').textContent=F.ranks.map(function(q){return q[1]+' ('+q[0]+')'}).join(' ← ');
+ var l=F.last(),c=document.getElementById('meCont');if(l&&l.u){c.hidden=false;c.innerHTML='<h2>تابع من حيث توقفت</h2><p style="margin:0 0 10px;color:var(--soft)">'+l.t.replace(/</g,'&lt;')+'</p><a class="tbtn2" style="display:inline-block;text-decoration:none" href="'+l.u.replace(/"/g,'&quot;')+'">تابع</a>'}
+ F.daily(document.getElementById('mfxDaily'));
+ inst()}
+function inst(){var b=document.getElementById('meInst'),h=document.getElementById('meInstHint');
+ var standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+ if(standalone){h.textContent='المرصد مثبّت على جهازك، وأنت تستخدمه الآن كتطبيق.';return}
+ var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ function show(){if(window.MFX_INSTALL){b.hidden=false;h.textContent=''}}
+ b.onclick=function(){var e=window.MFX_INSTALL;if(!e)return;e.prompt();e.userChoice.then(function(c){if(c.outcome==='accepted'){b.hidden=true;h.textContent='ثُبّت المرصد. تجده في شاشتك الرئيسية.'}window.MFX_INSTALL=null})};
+ document.addEventListener('mfx-install',show);show();
+ if(!window.MFX_INSTALL)h.textContent=ios?'في آيفون أو آيباد: افتح المرصد في Safari، واضغط زر المشاركة ⬆️، ثم اختر «إضافة إلى الشاشة الرئيسية».':'في Chrome أو Edge: افتح قائمة المتصفح ⋮ واختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية». وإن ظهر زر التثبيت هنا فاضغطه.'}
+var msg=function(t){document.getElementById('meMsg').textContent=t};
+document.getElementById('meExp').onclick=function(){var o={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^marsad-/.test(k))o[k]=localStorage.getItem(k)}
+ var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({marsad:1,at:new Date().toISOString(),data:o})],{type:'application/json'}));a.download='marsad-progress.json';a.click();msg('نُزّل ملف تقدّمك.')};
+document.getElementById('meImp').onchange=function(e){var f=e.target.files[0];if(!f)return;f.text().then(function(t){var j=JSON.parse(t);if(!j||!j.data)throw 0;
+ if(!confirm('سيُستبدل تقدّمك الحالي في هذا المتصفح بما في الملف. هل تتابع؟'))return;Object.keys(j.data).forEach(function(k){if(/^marsad-/.test(k))localStorage.setItem(k,j.data[k])});msg('رُفع تقدّمك.');setTimeout(function(){location.reload()},500)}).catch(function(){msg('تعذّرت قراءة الملف. تأكد أنه ملف تقدّم من المرصد.')})};
+document.getElementById('meDel').onclick=function(){if(!confirm('سيُحذف كل تقدّمك في المرصد من هذا المتصفح: الدروس والتحديات والدفتر والنقاط. لا يمكن التراجع. هل تتابع؟'))return;
+ var ks=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^marsad-/.test(k))ks.push(k)}ks.forEach(function(k){localStorage.removeItem(k)});msg('حُذف تقدّمك.');setTimeout(function(){location.reload()},500)};
+go()})();
+</script>

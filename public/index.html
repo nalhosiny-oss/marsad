@@ -165,7 +165,7 @@ header.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}he
 .statband{padding:0 0 8px;margin-top:-8px}
 @media(max-width:900px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:640px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-</head>
+<!--MFX--><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0A1430"><link rel="apple-touch-icon" href="img/icon-192.png"><link rel="stylesheet" href="marsad-fx.css"></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF1C9"/><stop offset=".35" stop-color="#E9C278"/><stop offset=".6" stop-color="#B98A3E"/><stop offset=".85" stop-color="#F3D9A0"/><stop offset="1" stop-color="#8E6328"/></linearGradient>
@@ -235,6 +235,7 @@ header.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}he
 <div class="who" id="who"><button type="button" data-w="s" aria-pressed="false">طالب ثانوي</button><button type="button" data-w="u" aria-pressed="false">طالب جامعي</button><button type="button" data-w="t" aria-pressed="false">معلم</button><button type="button" data-w="f" aria-pressed="false">محب للفيزياء</button></div>
 <div class="wpanel" id="wpanel" aria-live="polite" hidden></div>
 <p class="wq" id="wq"></p>
+<p class="mfx-cont" id="mfxContinue" hidden></p>
 </div>
 </div>
 <div class="logoBig">
@@ -246,6 +247,8 @@ header.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}he
 </section>
 
 <section class="statband"><div class="wrap"><div class="stats six" id="stats"></div><details class="allst"><summary>كل الأرقام</summary><div class="stats" id="stats2"></div></details></div></section>
+
+<section class="band dqband"><div class="wrap"><div id="mfxDaily"></div></div></section>
 
 <section class="band" id="doors">
 <div class="wrap">
@@ -318,5 +321,5 @@ document.getElementById('chips').innerHTML=['التداخل','الرنين','ا�
 document.querySelectorAll('#chips button').forEach(b=>b.addEventListener('click',()=>{q.value=b.textContent;run()}));
 }
 </script>
-</body>
+<!--MFX--><script src="marsad-fx.js" defer></script></body>
 </html>

@@ -31,6 +31,12 @@
 
     python3 tools/build-tools.py
 
+## الواجهة الحيّة (سماء المرصد)
+- `public/marsad-fx.js` و`public/marsad-fx.css`: السماء المتحركة، والظهور عند التمرير، والبحث الفوري (Ctrl+K)، والنقاط والرتب والشارات، وسؤال اليوم، والتثبيت كتطبيق (manifest.webmanifest وsw.js).
+- `node tools/update-stats.js` يستدعي `tools/build-fx.js`، فيولّد `search-index.js` و`daily-data.js` ويربط الطبقة بكل صفحة (العلامة `<!--MFX-->`). أي صفحة جديدة تُربط تلقائيًا.
+- صفحة «مسيرتي» (me.html) مصدرها `tools/tools-src/me.html` وتُبنى بـ build-tools.py.
+- عند تغيير ملفات ثابتة مهمة ارفع رقم الذاكرة `C` في `public/sw.js`.
+
 ## قواعد أخرى
 - الفرع main ينشر الموقع مباشرة عبر Cloudflare؛ لا تنشر عليه إلا بعد موافقة أ.د. نجم الحصيني.
 - عدد «أخبار الفيزياء» الشهري يُضاف في `public/news-data.js` (عدد جديد في أول القائمة).

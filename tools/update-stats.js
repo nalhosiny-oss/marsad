@@ -66,3 +66,6 @@ for (const f of fs.readdirSync(path.join(__dirname, '..', 'public')).filter(x =>
   if (u !== t) fs.writeFileSync(P(f), u);
 }
 console.log('تم تحديث الأرقام:', S, '— مواضع نصية:', n);
+
+// الواجهة الحيّة: فهرس البحث، وبنك سؤال اليوم، وربط marsad-fx بكل الصفحات
+console.log('الواجهة الحيّة:', require('./build-fx.js')(D));

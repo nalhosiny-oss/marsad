@@ -1,0 +1,51 @@
+/* طبقة الواجهة الحيّة لمرصد الفيزياء: الخلفية، والحركة، والبحث، والرتب */
+html{background:#0A1430}
+body{background:transparent!important}
+#mfxSky{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none;display:block}
+/* ظهور عند التمرير */
+.mfx-pre{opacity:0;transform:translateY(16px)}
+.mfx-in{opacity:1;transform:none;transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+/* بطاقات حيّة */
+.door,.course,.chap,.lc,.tcard{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.door:hover,.course:hover,.chap:hover,.tcard:hover{transform:translateY(-3px);box-shadow:0 8px 28px rgba(240,195,90,.12),0 0 0 1px rgba(240,195,90,.35)}
+.brand svg{transition:transform .6s ease}.brand:hover svg{transform:rotate(-8deg) scale(1.06)}
+/* أدوات الشريط العلوي */
+.mfx-tools{display:flex;align-items:center;gap:6px;margin-inline-start:8px}
+.mfx-btn{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 10px;border-radius:999px;border:1px solid #22356A;background:rgba(17,30,66,.7);color:#E8ECF6;font:inherit;font-size:13px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.mfx-btn:hover,.mfx-btn:focus-visible{border-color:#F0C35A;color:#F0C35A}
+.mfx-btn svg{width:16px;height:16px}
+.mfx-rank b{color:#F0C35A;font-weight:600}
+.mfx-kbd{font-size:11px;color:#8FA0C8;border:1px solid #22356A;border-radius:5px;padding:0 4px;direction:ltr}
+@media(max-width:900px){.mfx-kbd,.mfx-rank .mfx-rn{display:none}}
+/* لوحة البحث */
+.mfx-ov{position:fixed;inset:0;z-index:100;background:rgba(5,10,26,.72);backdrop-filter:blur(4px);display:flex;justify-content:center;align-items:flex-start;padding:10vh 12px 12px}
+.mfx-ov[hidden]{display:none}
+.mfx-pal{width:min(640px,100%);background:#0F1B3D;border:1px solid #2B3E70;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.5);overflow:hidden;direction:rtl}
+.mfx-pal input{width:100%;box-sizing:border-box;background:transparent;border:0;border-bottom:1px solid #22356A;color:#E8ECF6;font:inherit;font-size:18px;padding:16px 18px;outline:none}
+.mfx-res{max-height:min(60vh,480px);overflow:auto;margin:0;padding:6px;list-style:none}
+.mfx-res a{display:flex;gap:10px;align-items:baseline;padding:10px 12px;border-radius:10px;color:#E8ECF6;text-decoration:none}
+.mfx-res a small{color:#8FA0C8;font-size:12.5px}
+.mfx-res a .k{flex:0 0 auto;font-size:11.5px;color:#0A1430;background:#F0C35A;border-radius:6px;padding:1px 7px}
+.mfx-res a[aria-selected=true],.mfx-res a:hover{background:#1A2A57}
+.mfx-hint{padding:8px 16px;color:#8FA0C8;font-size:12.5px;border-top:1px solid #22356A}
+/* نافذة الرتبة الجديدة */
+.mfx-toast{position:fixed;inset-inline-start:16px;bottom:16px;z-index:90;background:#111E42;border:1px solid #F0C35A;color:#E8ECF6;border-radius:14px;padding:12px 16px;box-shadow:0 10px 30px rgba(0,0,0,.45);direction:rtl;max-width:320px;animation:mfxUp .5s ease}
+.mfx-toast b{color:#F0C35A}
+@keyframes mfxUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+/* سؤال اليوم */
+.mfx-daily{background:#111E42;border:1px solid #22356A;border-radius:18px;padding:18px 20px;direction:rtl}
+.mfx-daily h3{margin:0 0 4px;color:#F0C35A;font-size:18px}
+.mfx-daily .dq{font-size:17px;margin:10px 0}
+.mfx-daily .do{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px}
+.mfx-daily .do button{font:inherit;text-align:start;background:#0F1B3D;color:#E8ECF6;border:1px solid #2B3E70;border-radius:12px;padding:10px 14px;cursor:pointer;min-height:44px}
+.mfx-daily .do button:hover{border-color:#F0C35A}
+.mfx-daily .do button.right{border-color:#7BE495;background:rgba(123,228,149,.12)}
+.mfx-daily .do button.wrong{border-color:#FF7FA8;background:rgba(255,127,168,.1)}
+.mfx-daily .dm{color:#B5C2E2;font-size:14px;margin:10px 0 0}
+.mfx-daily .dr{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+@media(prefers-reduced-motion:reduce){.mfx-pre{opacity:1;transform:none}.mfx-in{transition:none}.door,.course,.chap,.tcard{transition:none}}
+/* السماء الحيّة تغني عن نجوم الصفحات الثابتة */
+.hero>.stars{display:none}
+.mfx-cont{margin:10px 0 0}.mfx-cont .mfx-btn{white-space:normal;text-align:start}
+.dqband{padding-block:clamp(8px,2vw,20px) 0}
+.dqband #mfxDaily{max-width:860px;margin-inline:auto}

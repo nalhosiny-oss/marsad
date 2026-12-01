@@ -74,6 +74,23 @@ a.door:hover{border-color:var(--gold);transform:translateY(-2px)}
 .tabs button{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:8px 18px;font:inherit;font-weight:600;cursor:pointer;min-height:44px}
 .tabs button[aria-selected=true]{background:var(--gold);color:#0A1430;border-color:var(--gold)}
 .lvl{font-family:'Reem Kufi',sans-serif;color:var(--gold);font-size:18px;margin:18px 0 10px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.csearch{margin:0 0 14px}
+.csearch input{width:100%;max-width:560px;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:0 14px;min-height:46px;font:inherit}
+.csearch input:focus{outline:2px solid var(--gold);outline-offset:1px}
+.jump{position:sticky;top:var(--hh,64px);z-index:5;display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:rgba(10,20,48,.94);backdrop-filter:blur(6px);padding:8px 0;margin-bottom:4px;border-bottom:1px solid var(--line)}
+.jump span{color:var(--mute);font-size:14px;margin-inline-end:4px}
+.jump a{border:1px solid var(--line);border-radius:999px;padding:4px 12px;min-height:34px;display:inline-flex;align-items:center;text-decoration:none;font-size:14px}
+.jump a:hover,.jump a:focus-visible{border-color:var(--gold);color:var(--gold)}
+.lvl{scroll-margin-top:calc(var(--hh,64px) + 60px)}
+.units{margin-top:4px}
+.units summary{cursor:pointer;color:var(--gold2,var(--gold));font-size:14px;min-height:32px;display:inline-flex;align-items:center}
+.units ol,.rl{margin:6px 0 0;padding-inline-start:22px;font-size:14px;line-height:1.7}
+.units a,.rl a{text-decoration:none}.units a:hover,.rl a:hover{color:var(--gold);text-decoration:underline}
+.rl em{font-style:normal;font-size:12px;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:0 6px}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px}
+.rcount{color:var(--mute);margin:4px 0 0}
+.note{color:var(--mute);font-size:14px;margin-top:14px}
 .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
 .course{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
 .course b{font-size:17px}

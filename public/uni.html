@@ -74,6 +74,23 @@ a.door:hover{border-color:var(--gold);transform:translateY(-2px)}
 .tabs button{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:8px 18px;font:inherit;font-weight:600;cursor:pointer;min-height:44px}
 .tabs button[aria-selected=true]{background:var(--gold);color:#0A1430;border-color:var(--gold)}
 .lvl{font-family:'Reem Kufi',sans-serif;color:var(--gold);font-size:18px;margin:18px 0 10px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.csearch{margin:0 0 14px}
+.csearch input{width:100%;max-width:560px;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:0 14px;min-height:46px;font:inherit}
+.csearch input:focus{outline:2px solid var(--gold);outline-offset:1px}
+.jump{position:sticky;top:var(--hh,64px);z-index:5;display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:6px;align-items:center;background:rgba(10,20,48,.94);backdrop-filter:blur(6px);padding:8px 0;margin-bottom:4px;border-bottom:1px solid var(--line)}
+.jump span{flex:0 0 auto;color:var(--mute);font-size:14px;margin-inline-end:4px}
+.jump a{flex:0 0 auto;border:1px solid var(--line);border-radius:999px;padding:4px 12px;min-height:34px;display:inline-flex;align-items:center;text-decoration:none;font-size:14px}
+.jump a:hover,.jump a:focus-visible{border-color:var(--gold);color:var(--gold)}
+.lvl{scroll-margin-top:calc(var(--hh,64px) + 60px)}
+.units{margin-top:4px}
+.units summary{cursor:pointer;color:var(--gold2,var(--gold));font-size:14px;min-height:32px;display:inline-flex;align-items:center}
+.units ol,.rl{margin:6px 0 0;padding-inline-start:22px;font-size:14px;line-height:1.7}
+.units a,.rl a{text-decoration:none}.units a:hover,.rl a:hover{color:var(--gold);text-decoration:underline}
+.rl em{font-style:normal;font-size:12px;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:0 6px}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px}
+.rcount{color:var(--mute);margin:4px 0 0}
+.note{color:var(--mute);font-size:14px;margin-top:14px}
 .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
 .course{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
 .course b{font-size:17px}
@@ -191,11 +208,13 @@ header.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}he
 <section class="band" id="courses" >
 <div class="wrap">
 <h1 class="ph">المعامل الجامعية</h1>
-<p class="sub">كل مقرر يفتح على صفحته في موقع المعامل بفصوله ومحاكياته. و«مسار التعلّم» يقودك في كل فصل بثلاث مراحل: اختبار قبل المعمل، ثم توقّع ثم جرّب، ثم أسئلة بعده.</p>
+<p class="sub">لكل فصل معمل تفاعلي بمحاكياته. افتح المقرر على موقع المعامل، أو اعرض معامله هنا وادخل أيّها مباشرة. و«مسار التعلّم» يقودك في كل فصل بثلاث مراحل: اختبار قبل المعمل، ثم توقّع ثم جرّب، ثم أسئلة بعده.</p>
 <div class="tabs" role="tablist" id="tabs">
 <button role="tab" aria-selected="true" data-t="ba">البكالوريوس</button>
 <button role="tab" aria-selected="false" data-t="msc">الماجستير</button>
 </div>
+<form class="csearch" id="cform" role="search"><label for="cq" class="vh">ابحث في المقررات والمعامل</label><input id="cq" type="search" autocomplete="off" placeholder="ابحث في المقررات والمعامل: التداخل، الليزر، الكم…"></form>
+<nav class="jump" id="jump" aria-label="الانتقال إلى مستوى" hidden></nav>
 <div id="clist"></div>
 </div>
 </section>
@@ -213,25 +232,49 @@ const {C,L,P}=DATA;
 const LEARNK=/*LEARNK*/["gp1","p1","p2","thermo","gp2","em","ca1","vib","cm1","de","mod","laser","ca2","mp1","cm2","optics","ss1","qm1","mp2","stat","emt","elec","ss2","nuc","spec","qm2","rad"]/*END*/;
 const norm=s=>String(s).replace(/[ً-ْـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').toLowerCase();
 
-// courses
-const labsOf=n=>L.filter(l=>l.c===n||l.c.startsWith(n+' ')).length;
-const keyName={'Physics 1':'فيزياء 1 (هندسة وحاسب)','Physics 2':'فيزياء 2 (هندسة وحاسب)','فيزياء عامة 1':'فيزياء عامة 1'};
+// صيغ العدد: [واحد، اثنان، 3–10، 11 فأكثر، المئات]
+const NUM={lab:['معمل واحد','معملان','معامل','معملًا','معمل'],exp:['تجربة واحدة','تجربتان','تجارب','تجربة','تجربة'],res:['نتيجة واحدة','نتيجتان','نتائج','نتيجة','نتيجة']};
+const cnt=(n,k)=>{const f=NUM[k],r=n%100;return n===1?f[0]:n===2?f[1]:r>=3&&r<=10?n+' '+f[2]:r>=11?n+' '+f[3]:n+' '+f[4]};
+const keyName={'Physics 1':'فيزياء 1 (هندسة وحاسب)','Physics 2':'فيزياء 2 (هندسة وحاسب)'};
+const unitsOf=c=>{const k=keyName[c.name]||c.name;return L.filter(l=>l.c===k||l.c.startsWith(k+' ('))};
+const courseOf=l=>C.find(c=>{const k=keyName[c.name]||c.name;return l.c===k||l.c.startsWith(k+' (')});
+const T=s=>`<bdi>${esc(s)}</bdi>`;
 const card=c=>{
- const k=keyName[c.name]||c.name;let n=labsOf(k);if(!n)n=L.filter(l=>l.c.startsWith(c.name)).length;
- const dir=c.href.split('/')[0];
- const prac=c.lab?`<a href="${esc(url(dir+'/lab/index.html'))}">العملي · ${c.lab} تجربة</a>`:'';
- const lrn=LEARNK.includes(dir)?`<a href="learn.html#${dir}">${c.en?'Learning path':'مسار التعلّم'}</a>`:'';
- return `<div class="course"${c.en?' dir="ltr" style="text-align:left"':''}><b>${esc(c.name)}</b><small>${esc(c.code)}${n?' · '+n+(c.en?' chapters':' فصول'):''}</small><div class="row"><a class="th" href="${esc(url(c.href))}">${c.en?'Open course':'افتح المقرر'}</a>${lrn}${prac}</div></div>`;
+ const us=unitsOf(c),dir=c.href.split('/')[0];
+ const prac=c.lab?`<a href="${esc(url(dir+'/lab/index.html'))}">العملي · ${cnt(c.lab,'exp')}</a>`:'';
+ const lrn=LEARNK.includes(dir)?`<a href="learn.html#${dir}">مسار التعلّم</a>`:'';
+ const list=us.length?`<details class="units"><summary>عرض المعامل</summary><ol>${us.map(l=>`<li><a href="${esc(url(l.u))}" dir="auto">${esc(l.t)}</a></li>`).join('')}</ol></details>`:'';
+ return `<div class="course"><b${c.en?' dir="ltr" style="text-align:right"':''}>${esc(c.name)}</b><small><bdi dir="ltr">${esc(c.code)}</bdi>${us.length?' · '+cnt(us.length,'lab'):''}</small><div class="row"><a class="th" href="${esc(url(c.href))}">افتح المقرر</a>${lrn}${prac}</div>${list}</div>`;
 };
 const LVOF=c=>{if(c.lv)return c.lv;const d=String(c.code||'').replace(/-.*/,'');return d.length===7&&+d[3]>2?+d[3]:1};
-const LV=['','السنة الأولى','','المستوى الثالث','المستوى الرابع','المستوى الخامس','المستوى السادس','المستوى السابع','المستوى الثامن'];
+const LV=['','السنة المشتركة (المستويان 1–2)','','المستوى الثالث','المستوى الرابع','المستوى الخامس','المستوى السادس','المستوى السابع','المستوى الثامن'];
+const LVS=['','1–2','','3','4','5','6','7','8'];
+const box=document.getElementById('clist'),jump=document.getElementById('jump'),q=document.getElementById('cq');
+let tab='ba';
 function showTab(t){
- document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));
- const box=document.getElementById('clist');
- if(t==='ba'){let h='';for(let lv=1;lv<=8;lv++){const cs=C.filter(c=>c.g!=='msc'&&LVOF(c)===lv);if(cs.length)h+=`<p class="lvl">${LV[lv]}</p><div class="cgrid">${cs.map(card).join('')}</div>`}box.innerHTML=h}
- else box.innerHTML=`<div class="cgrid">${C.filter(c=>c.g===t).map(card).join('')}</div>`;
+ tab=t;document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));
+ if(q.value.trim())return search();
+ if(t==='ba'){let h='',j='';for(let lv=1;lv<=8;lv++){const cs=C.filter(c=>c.g!=='msc'&&LVOF(c)===lv);if(cs.length){h+=`<p class="lvl" id="lv${lv}">${LV[lv]}</p><div class="cgrid">${cs.map(card).join('')}</div>`;j+=`<a href="#lv${lv}">${LVS[lv]}</a>`}}box.innerHTML=h;jump.innerHTML='<span>المستوى:</span>'+j;jump.hidden=false}
+ else{box.innerHTML=`<div class="cgrid">${C.filter(c=>c.g===t).map(card).join('')}</div><p class="note">«مسار التعلّم» متاح حاليًا لمقررات البكالوريوس.</p>`;jump.hidden=true}
 }
+// البحث في المقررات والمعامل والتجارب العملية
+function search(){
+ const v=norm(q.value.trim());if(!v)return showTab(tab);
+ const ws=v.split(/\s+/).map(w=>{const x=w.replace(/^(وال|بال|فال|كال|لل|ال)/,'');return x.length>=3?x:w}),hit=s=>{const n=norm(s);return ws.every(w=>n.includes(w))};
+ const cs=C.filter(c=>hit(c.name));
+ const G=new Map();
+ L.forEach(l=>{if(hit(l.t+' '+l.x)){const c=courseOf(l);if(!c)return;if(!G.has(c))G.set(c,[]);G.get(c).push(`<li><a href="${esc(url(l.u))}" dir="auto">${esc(l.t)}</a></li>`)}});
+ P.forEach(l=>{if(hit(l.t)){const nm=l.c.replace(/\s*\(عملي\)$/,'');const c=C.find(x=>(keyName[x.name]||x.name)===nm);if(!c)return;if(!G.has(c))G.set(c,[]);G.get(c).push(`<li><a href="${esc(url(l.u))}" dir="auto">${esc(l.t)}</a> <em>عملي</em></li>`)}});
+ const nRes=cs.length+[...G.values()].reduce((a,x)=>a+x.length,0);
+ let h=`<p class="rcount" role="status">${nRes?cnt(nRes,'res'):'لا نتائج'} لـ«${esc(q.value.trim())}»</p>`;
+ if(cs.length)h+=`<p class="lvl">مقررات</p><div class="cgrid">${cs.map(card).join('')}</div>`;
+ if(G.size)h+=`<p class="lvl">معامل وتجارب</p><div class="rgrid">${[...G].map(([c,li])=>`<div class="course"><b${c.en?' dir="ltr" style="text-align:right"':''}>${esc(c.name)}</b><ol class="rl">${li.join('')}</ol></div>`).join('')}</div>`;
+ box.innerHTML=h;jump.hidden=true;
+}
+let st;q.addEventListener('input',()=>{clearTimeout(st);st=setTimeout(search,150)});
+document.getElementById('cform').addEventListener('submit',e=>{e.preventDefault();search()});
 document.querySelectorAll('#tabs button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.t)));
+const setHH=()=>document.documentElement.style.setProperty('--hh',(document.querySelector('header')||{offsetHeight:64}).offsetHeight+'px');setHH();addEventListener('resize',setHH);
 showTab('ba');
 
 }

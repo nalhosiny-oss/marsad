@@ -209,9 +209,10 @@ const {C,L,P}=DATA;
 const norm=s=>String(s).replace(/[ً-ْـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').toLowerCase();
 
 // practical
+const cnt=n=>{const r=n%100;return n===1?'تجربة عملية واحدة':n===2?'تجربتان عمليتان':r>=3&&r<=10?n+' تجارب عملية':n+' تجربة عملية'};
 document.getElementById('plist').innerHTML=C.filter(c=>c.lab).map(c=>{
  const dir=c.href.split('/')[0];
- return `<div class="course"${c.en?' dir="ltr" style="text-align:left"':''}><b>${esc(c.name)}</b><small>${c.lab} ${c.en?'experiments':'تجربة عملية'}</small><div class="row"><a class="th" href="${esc(url(dir+'/lab/index.html'))}">${c.en?'Open lab':'افتح المعمل العملي'}</a></div></div>`}).join('');
+ return `<div class="course"><b${c.en?' dir="ltr" style="text-align:right"':''}>${esc(c.name)}</b><small>${cnt(c.lab)}</small><div class="row"><a class="th" href="${esc(url(dir+'/lab/index.html'))}">افتح المعمل العملي</a></div></div>`}).join('');
 
 }
 </script>

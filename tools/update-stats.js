@@ -22,6 +22,7 @@ const S = {
   courses: D.C.length,
   practical: D.P.length,
   sec3: uniq('sec3.html', /'b?\d-\d{1,2}'/g),
+  sec2: count('sec2.html', /'\d-\d':\{lab:/g),
   why: arr(P('public.html'), 'Q').length,
   trips: arr(P('index.html'), 'TL').length,
   phone: count('phone.html', /<section class="ex"/g),

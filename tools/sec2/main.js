@@ -2,7 +2,7 @@
 {
 const BASE='https://vl.najmalhosiny.com/';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fx=s=>esc(s).replace(/[A-Za-z0-9π√½(lλθΔαβ−|][A-Za-z0-9 .=×÷+\-−²³⁻¹⁰⁴⁵⁶⁷⁸⁹√()πθλΔαβ/½≈°_'′₀₁₂ₛₚ·,%|]*[A-Za-z0-9)²³⁻¹⁰⁴⁵⁶⁷⁸⁹°₀₁₂ₛₚ'′%|]|[A-Za-z0-9]/g,m=>'<bdi dir="ltr">'+m+'</bdi>');
+const fx=s=>esc(s).replace(/[A-Za-z0-9π√½(lλθΔαβωτμρφ−|][A-Za-z0-9 .=×÷+\-−²³⁻¹⁰⁴⁵⁶⁷⁸⁹√()πθλΔαβωτμρφ/½≈°_'′₀₁₂ₛₚ·,%|]*[A-Za-z0-9)²³⁻¹⁰⁴⁵⁶⁷⁸⁹°₀₁₂ₛₚ'′%θωατλ|]|[A-Za-z0-9]/g,m=>'<bdi dir="ltr">'+m+'</bdi>');
 let st={};try{st=JSON.parse(localStorage.getItem('marsad-sec2')||'{}')}catch(e){}
 const save=()=>{try{localStorage.setItem('marsad-sec2',JSON.stringify(st))}catch(e){}};
 const P=id=>st[id]||(st[id]={});
@@ -26,17 +26,17 @@ function lesson(id){
  const no=k=>steps.findIndex(x=>x[0]===k)+1;
  app.innerHTML=`<section class="wrap lhead" style="--cc:${c.col}"><a class="back" href="#">← خريطة ${CRS.t}</a>
  <p class="cn">${CRS.t} · الفصل ${AR[c.n-1]}: ${esc(c.t)} · الدرس <bdi dir="ltr">${id}</bdi></p><h1>${esc(me.t)}</h1>
- <div class="ttools"><button class="btn2" type="button" id="presBtn">وضع العرض</button></div>
+ <div class="ttools"><button class="btn2" type="button" id="presBtn">وضع العرض</button><a class="btn2" href="teacher.html#p-m${id}">حزمة المعلم</a></div><div id="asgBar"></div>
  <div class="gv"><details class="goals" open><summary>الأهداف</summary><ul>${L.goals.map(g=>`<li>${fx(g)}</li>`).join('')}</ul></details>${L.vocab?`<details class="goals"><summary>المفردات</summary><dl class="voc">${L.vocab.map(v=>`<dt>${fx(v[0])}</dt><dd>${fx(v[1])}</dd>`).join('')}</dl></details>`:''}</div>
  <ol class="steps">${steps.map(s=>`<li><a href="#${s[0]}">${s[1]}</a></li>`).join('')}</ol></section>
  <section class="wrap blk" id="s-pred"><h2><span>${no('s-pred')}</span> توقّع قبل أن تجرّب</h2><div class="card"><p class="pq">${fx(L.pred.q)}</p><div class="opts" id="pred">${L.pred.o.map((o,k)=>`<button type="button" data-k="${k}" aria-pressed="${p.pred===k}">${fx(o)}</button>`).join('')}</div><div id="predOut"></div></div></section>
  <section class="wrap blk" id="s-lab"><h2><span>${no('s-lab')}</span> المعمل</h2><div id="lab"></div></section>
  <section class="wrap blk" id="s-life"><h2><span>${no('s-life')}</span> الفيزياء حولك</h2><div class="life">${L.life.map(x=>`<div class="lc"><h3>${esc(x.h)}</h3><p>${fx(x.p)}</p></div>`).join('')}</div></section>
  <section class="wrap blk" id="s-quiz"><h2><span>${no('s-quiz')}</span> تحقّق من فهمك</h2><p class="sub">أسئلة بنمط اختبار التحصيلي. اطلب التلميح إن احتجته قبل أن تجيب.</p><div id="quiz"></div></section>
- ${L.chal?`<section class="wrap blk" id="s-chal"><h2><span>${no('s-chal')}</span> تحدي الخبير</h2><div class="card chal"><p>${fx(L.chal.p)}</p>
-  <div class="chrow"><label>العربة <select id="chC">${[0,1,2].map(k=>`<option value="${k}">العربة ${k+1}${p.chal&&p.chal[k]?' ✓':''}</option>`).join('')}</select></label>
-  <label>كتلة العربة D <input id="chV" inputmode="decimal" dir="ltr" placeholder="0.00"> <bdi dir="ltr">kg</bdi></label><button class="btn" type="button" id="chB">تحقّق</button></div>
-  <p id="chOut" aria-live="polite"></p><button class="hint" type="button" id="chH">تلميح</button><p class="hn" id="chHt" hidden>${fx(L.chal.hint)}</p></div></section>`:''}
+ ${L.chal?(()=>{const C=CHAL[L.chal.key];return `<section class="wrap blk" id="s-chal"><h2><span>${no('s-chal')}</span> تحدي الخبير</h2><div class="card chal"><p>${fx(L.chal.p)}</p>
+  <div class="chrow"><label>${esc(C.what)} <select id="chC">${C.opts.map((o,k)=>`<option value="${k}">${esc(o)}${p.chal&&p.chal[k]?' ✓':''}</option>`).join('')}</select></label>
+  <label>${fx(C.label)} <input id="chV" inputmode="decimal" dir="ltr" placeholder="?"> <bdi dir="ltr">${esc(C.unit)}</bdi></label><button class="btn" type="button" id="chB">تحقّق</button></div>
+  <p id="chOut" aria-live="polite"></p><button class="hint" type="button" id="chH">تلميح</button><p class="hn" id="chHt" hidden>${fx(L.chal.hint)}</p></div></section>`})():''}
  <section class="wrap blk" id="s-bridge"><h2><span>${no('s-bridge')}</span> جسر إلى الجامعة</h2><p class="sub">ما تعلمته هنا تجده أعمق في هذه المعامل الجامعية:</p>
  <div class="bridge">${L.bridge.map(b=>`<a href="${esc(BASE+b.u)}"><small>${esc(b.c)}</small><b>${esc(b.t)}</b></a>`).join('')}</div>
  ${L.trip?`<a class="tripl" href="trips.html#${esc(L.trip[0])}"><small>رحلة علمية تبدأ من هذا الدرس</small><b>${esc(L.trip[1])}</b><span>${esc(L.trip[2])}</span></a>`:''}</section>
@@ -52,18 +52,22 @@ function lesson(id){
  quiz(L,p);
  if(LABS[L.lab])stopLab=makeLab(document.getElementById('lab'),LABS[L.lab],L.tabs,c.col,fx,{t:me.t,id});
  if(L.chal)chal(L,p);
+ ASGR=null;const T=window.MarsadAsg&&MarsadAsg.fromURL();if(T&&T.task.k==='s'&&T.task.a===id){const md=T.task.m||'a',n=L.quiz.length;
+  ASGR=MarsadAsg.mount(document.getElementById('asgBar'),T,()=>{const ans=Object.keys(p.qa||{}).length,got=L.quiz.filter((x,i)=>(p.qa||{})[i]===x.k).length,sol=Object.keys(p.chal||{}).length;
+   if(md==='q')return{done:ans===n,s:got/n*100,x:got,msg:'أجب عن كل أسئلة التحصيلي في القسم «تحقّق من فهمك».'};
+   if(md==='c')return{done:sol>=1,s:sol/3*100,x:sol,msg:'حلّ حالة واحدة على الأقل في «تحدي الخبير».'};
+   return{done:ans===n&&sol>=1,s:50*got/n+50*sol/3,x:got,msg:'أجب عن كل أسئلة التحصيلي، وحلّ حالة واحدة على الأقل في «تحدي الخبير».'}},{title:'الدرس '+id+': '+me.t,rule:{q:'الدرجة: نسبة إجاباتك الصحيحة في أسئلة التحصيلي.',c:'الدرجة: عدد الحالات التي حللتها في تحدي الخبير من ثلاث.',a:'الدرجة: 50 لأسئلة التحصيلي و50 لتحدي الخبير.'}[md]})}
  document.getElementById('presBtn').onclick=()=>setPresent(true,id);
  if(PRES)setPresent(true,id);
 }
-function chal(L,p){const sel=document.getElementById('chC'),inp=document.getElementById('chV'),out=document.getElementById('chOut');p.chal=p.chal||{};p.tries=p.tries||{};
+function chal(L,p){const C=CHAL[L.chal.key],sel=document.getElementById('chC'),inp=document.getElementById('chV'),out=document.getElementById('chOut');p.chal=p.chal||{};p.tries=p.tries||{};
  document.getElementById('chH').onclick=e=>{document.getElementById('chHt').hidden=false;e.target.remove()};
- document.getElementById('chB').onclick=()=>{const k=+sel.value,x=parseFloat(String(inp.value).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace('٫','.').replace(',','.')),m=MOM.hidden[k];
-  if(!isFinite(x)||x<=0){out.innerHTML='اكتب كتلة موجبة بالكيلوجرام.';return}
+ document.getElementById('chB').onclick=()=>{const k=+sel.value,x=parseFloat(String(inp.value).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace('٫','.').replace(',','.')),m=C.vals[k],tol=C.tol||0.03;
+  if(!isFinite(x)||(x<=0&&!C.neg)){out.innerHTML='اكتب قيمة موجبة بالوحدة '+'<bdi dir="ltr">'+esc(C.unit)+'</bdi>.';return}
   const e=(x-m)/m;p.tries[k]=(p.tries[k]||0)+1;
-  if(Math.abs(e)<=0.03){p.chal[k]=1;save();sel.options[k].text='العربة '+(k+1)+' ✓';out.innerHTML=`<span class="okc">أحسنت! كتلة العربة ${k+1} الحقيقية <bdi dir="ltr">${f2(m)} kg</bdi>، وخطؤك <bdi dir="ltr">${f2(Math.abs(e)*100,1)}%</bdi>.</span>${Object.keys(p.chal).length===3?' أنهيت العربات الثلاث: أنت خبير في حفظ الزخم.':' جرّب عربة أخرى.'}`}
-  else{save();out.innerHTML=`ليست ضمن 3%: تقديرك ${e>0?'أكبر':'أصغر'} من الكتلة الحقيقية.${p.tries[k]>=3?' راجع التلميح، وتأكد أنك تستخدم v_f بعد التصادم لا قبله.':''}`}
-  out.innerHTML=fx2(out.innerHTML)}}
-const fx2=h=>h.replace(/v_f/g,'<bdi dir="ltr">v_f</bdi>');
+  if(Math.abs(e)<=tol){p.chal[k]=1;save();asgR();sel.options[k].text=C.opts[k]+' ✓';out.innerHTML=`<span class="okc">أحسنت! القيمة الحقيقية <bdi dir="ltr">${C.fmt?C.fmt(m):f2(m)} ${esc(C.unit)}</bdi>، وخطؤك <bdi dir="ltr">${f2(Math.abs(e)*100,1)}%</bdi>.</span> ${Object.keys(p.chal).length===C.opts.length?esc(C.done):'جرّب خيارًا آخر.'}`}
+  else{save();out.innerHTML=`ليست ضمن <bdi dir="ltr">${Math.round(tol*100)}%</bdi>: تقديرك ${e>0?'أكبر':'أصغر'} من القيمة الحقيقية.${p.tries[k]>=3?' '+fx(C.tip||'راجع التلميح.'):''}`}}}
+let ASGR=null;const asgR=()=>{if(ASGR)ASGR.refresh()};
 let PRES=new URLSearchParams(location.search).get('present')==='1';
 function setPresent(on,id){PRES=on;document.body.classList.toggle('present',on);let b=document.getElementById('pbadge');if(!on){if(b)b.remove();return}
  if(!b){b=document.createElement('div');b.id='pbadge';b.className='pbadge';document.body.appendChild(b)}
@@ -78,13 +82,13 @@ function quiz(L,p){
   q.innerHTML=L.quiz.map((x,i)=>{const a=p.qa[i];return `<div class="qc"><p class="qq"><span>${i+1}</span><span>${fx(x.q)}</span></p><div class="opts">${x.o.map((o,k)=>`<button type="button" data-i="${i}" data-k="${k}" ${a!=null?'disabled':''} class="${a!=null?(k===x.k?'right':(k===a?'wrong':'')):''}">${fx(o)}</button>`).join('')}</div>
   ${a==null?(x.hint?`<button class="hint" type="button" data-h="${i}">تلميح</button><p class="hn" id="h${i}" hidden>${fx(x.hint)}</p>`:''):`<p class="ex"><b>${a===x.k?'إجابة صحيحة.':'الإجابة الصحيحة: '+fx(x.o[x.k])+'.'}</b> ${fx(x.ex)}</p>`}</div>`}).join('')+
   (ans===n?`<div class="score"><b>${got} من ${n}</b><span>${got===n?'ممتاز! أتقنت هذا الدرس.':got>=n-2?'جيد جدًا. راجع الحلول للأسئلة التي أخطأت فيها.':'راجع المعمل والحلول، ثم أعد المحاولة.'}</span><button class="btn2" id="redo" type="button">أعد المحاولة</button></div>`:'');
-  q.querySelectorAll('button[data-k]').forEach(b=>b.onclick=()=>{p.qa[+b.dataset.i]=+b.dataset.k;if(Object.keys(p.qa).length===n)p.quiz=1;save();draw()});
+  q.querySelectorAll('button[data-k]').forEach(b=>b.onclick=()=>{p.qa[+b.dataset.i]=+b.dataset.k;if(Object.keys(p.qa).length===n)p.quiz=1;save();draw();asgR()});
   q.querySelectorAll('button[data-h]').forEach(b=>b.onclick=()=>{document.getElementById('h'+b.dataset.h).hidden=false;b.remove()});
-  const r=document.getElementById('redo');if(r)r.onclick=()=>{p.qa={};save();draw()}};
+  const r=document.getElementById('redo');if(r)r.onclick=()=>{p.qa={};save();draw();asgR()}};
  draw();
 }
 
-function route(){if(stopLab){stopLab();stopLab=null}const h=location.hash.slice(1);
+function route(){if(stopLab){stopLab();stopLab=null}let h=location.hash.slice(1);const T0=window.MarsadAsg&&MarsadAsg.fromURL();if(!h&&T0&&T0.task.k==='s'&&S2.L[T0.task.a]){h='l'+T0.task.a;history.replaceState(null,'','#'+h)}
  if(h.startsWith('l')&&S2.L[h.slice(1)]){lesson(h.slice(1));scrollTo(0,0)}else if(!h.startsWith('s-')){home();scrollTo(0,0)}}
 addEventListener('hashchange',route);route();
 }

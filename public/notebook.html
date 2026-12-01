@@ -329,6 +329,8 @@ const TF={
  id:{o:'x',l:n=>n,u:u=>u,f:v=>v},
  sq:{o:'x²',l:n=>n+'²',u:u=>u?u+'²':'',f:v=>v*v},
  inv:{o:'1/x',l:n=>'1/'+n,u:u=>u?'1/'+u:'',f:v=>1/v},
+ cube:{o:'x³',l:n=>n+'³',u:u=>u?u+'³':'',f:v=>v*v*v},
+ inv2:{o:'1/x²',l:n=>'1/'+n+'²',u:u=>u?'1/'+u+'²':'',f:v=>1/(v*v)},
  sqrt:{o:'√x',l:n=>'√'+n,u:u=>u?'√'+u:'',f:v=>Math.sqrt(v)},
  ln:{o:'ln x',l:n=>'ln '+n,u:()=>'',f:v=>Math.log(v)},
  log:{o:'log₁₀ x',l:n=>'log '+n,u:()=>'',f:v=>Math.log10(v)},

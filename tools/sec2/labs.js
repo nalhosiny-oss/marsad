@@ -42,6 +42,10 @@ const MOM={
   else if(st.m.done)DH.txt(c,'حدث التصادم. اقرأ القياسات ثم سجّل.',W/2,H-10*d,d,{s:11,c:'#7BE495'});
  }
 };
+const CHAL={};
+const GG=6.67e-11;
+const rnd=(a,b,dp=2)=>Math.round((a+Math.random()*(b-a))*10**dp)/10**dp;
+const hid=(n,a,b,dp,gap)=>{const r=[];while(r.length<n){const x=rnd(a,b,dp);if(r.every(y=>Math.abs(y-x)>(gap||(b-a)/8)))r.push(x)}return r};
 const MV=(x,n=3)=>(x<0?'−':'')+f2(Math.abs(x),n);
 LABS.momentum={
  stick:{anim:true,
@@ -121,3 +125,5 @@ LABS.momentum={
   xy:r=>[r.vC,r.vf,'العربة '+(r.cart+1)+' (m_C = '+f2(r.mC)+' kg)'],xl:'v_Ci (m/s)',yl:'v_f (m/s)',fit:'o',fitTxt:(m,b,g)=>`${g}: الميل ≈ <b>${f2(m,3)}</b>`,
   nb:{cols:[{n:'v_Ci',u:'m/s'},{n:'v_f',u:'m/s'}],row:r=>[r.vC,r.vf],an:{x:0,y:1,m:'prop',res:[{n:'الميل',e:'b',u:''}],th:''},note:'تحدي الخبير: الميل يساوي m_C/(m_C + m_D). احسب منه كتلة العربة المجهولة. (سجّل قراءات عربة واحدة وكتلة C واحدة في كل مجموعة.)'}}
 };
+
+CHAL.mom={what:'العربة',opts:['العربة 1','العربة 2','العربة 3'],label:'كتلة العربة D',unit:'kg',vals:MOM.hidden,tol:0.03,done:'أنهيت العربات الثلاث: أنت خبير في حفظ الزخم.',tip:'تأكد أنك تستخدم v_f بعد التصادم، وأن m_D = m_C (v_Ci − v_f) / v_f.'};

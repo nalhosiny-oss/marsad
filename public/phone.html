@@ -207,6 +207,7 @@ header.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}he
 <h1>معمل الجوال</h1>
 <p class="intro">في جوالك مقياس تسارع، ومقياس دوران (جيروسكوب)، وميكروفون. هنا تستعملها أجهزة قياس حقيقية: تقيس ظاهرة بيدك، ثم تقارن قياسك بالقانون وبالمحاكي. افتح الصفحة على الجوال، واختر التجربة.</p>
 <div class="perm" id="perm"><p id="permt">تحتاج تجارب الحركة إلى إذن باستعمال حساسات الحركة، وتجربة الصوت إلى إذن الميكروفون. يُطلب الإذن عند الضغط على «ابدأ».</p></div>
+<div id="asgBox"></div>
 <nav class="toc" aria-label="التجارب"><a href="#pend">البندول</a><a href="#spring">النابض</a><a href="#fall">السقوط الحر</a><a href="#elev">المصعد</a><a href="#incl">زاوية الميل</a><a href="#circ">الحركة الدائرية</a><a href="#snd">الرنين في أنبوب</a><a href="#echo">صدى التصفيق</a><a href="#inv">الصوت والبعد</a><a href="#beat">الضربات</a><a href="#angm">الزخم الزاوي</a><a href="#stat">الاحتكاك السكوني</a><a href="#kin">الاحتكاك الحركي</a><a href="#damp">التخميد</a><a href="#bigp">البندول بزوايا كبيرة</a><a href="#walk">فيزياء المشي</a><a href="#str">الوتر المهتز</a><a href="#harm">التوافقيات</a><a href="#dopp">أثر دوبلر</a><a href="#noise">مقياس الضجيج</a></nav>
 
 <section class="ex" id="pend">
@@ -420,6 +421,7 @@ header.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}he
 </main>
 <footer><div class="wrap">مرصد الفيزياء · بُني بالذكاء الاصطناعي تحت إشراف أ.د. نجم الحصيني · استخدام تعليمي مجاني مع نسبة العمل إلى صاحبه</div></footer>
 <script src="nb-store.js"></script>
+<script src="asg.js"></script>
 <script>{
 const $=id=>document.getElementById(id);
 const nf=(v,d=2)=>Number(v).toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d});
@@ -757,6 +759,16 @@ function nbData(x){const d=LASTD[x];
  if(x==='dopp'&&d&&d.length)return{cols:[{n:'t',u:'s'},{n:'f',u:'Hz'}],rows:thin(d).map(p=>[+p.t.toFixed(3),+p.f.toFixed(2)]),an:{x:0,y:1,m:'none'}};
  if(x==='noise'&&nzT.length)return{cols:[{n:'t',u:'s'},{n:'L',u:'dB'}],rows:thin(nzT).map(p=>[+p.t.toFixed(2),+p.L.toFixed(1)]),an:{x:0,y:1,m:'none'}};
  return null}
+/* ---------- مهمة المعلم (?t=…) ---------- */
+{const TK=window.MarsadAsg&&MarsadAsg.fromURL();if(TK&&TK.task.k==='p'&&$(TK.task.a)){const t=TK.task,sec=$(t.a),title=sec.querySelector('h2').textContent.replace(/^\d+\.\s*/,''),q=t.q||'النتيجة',u=t.u||'';
+ const ex=`<label>نتيجتك النهائية: ${MarsadAsg.esc(q)} <input id="asgX" inputmode="decimal" style="width:8em;direction:ltr"> ${MarsadAsg.esc(u)}</label>`;
+ const res=()=>{const R=$(t.a+'R'),txt=R?R.textContent.trim():'',demo=!!(R&&R.querySelector('.demo-tag')),xv=parseFloat(String($('asgX').value||'').replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[٫,]/g,'.'));
+  if(txt.length<12)return{done:false,msg:'نفّذ التجربة «'+title+'» أولًا.'};if(!isFinite(xv))return{done:false,msg:'اكتب نتيجتك النهائية في الخانة.'};
+  let s=demo?50:100;const e=+t.e;if(isFinite(e)&&e!==0&&t.e!==''){const er=Math.abs(xv-e)/Math.abs(e)*100;s=(demo?20:70)+(er<=5?30:er<=10?20:er<=20?10:0)}
+  return{done:true,s,x:xv,f:demo?MarsadAsg.F.DEMO:0}};
+ const ui=MarsadAsg.mount($('asgBox'),TK,res,{title:'التجربة: '+title,extra:ex,rule:'نفّذ التجربة بجوالك (لا بالبيانات النموذجية)، ثم اكتب نتيجتك النهائية وأنشئ الرمز. البيانات النموذجية تُقبل للتجربة فقط، ويظهر استعمالها لمعلمك.'+(t.e!==undefined&&t.e!==''?' تُحسب الدرجة أيضًا من قرب نتيجتك من القيمة المتوقعة.':'')});
+ $('asgX').oninput=ui.refresh;new MutationObserver(ui.refresh).observe($(t.a+'R'),{childList:true,subtree:true,characterData:true});
+ const go=sec.querySelector('h2');const lk=document.createElement('p');lk.innerHTML=`<a class="btn2" href="#${t.a}" style="display:inline-flex;align-items:center;text-decoration:none">انتقل إلى التجربة المطلوبة ↓</a>`;$('asgBox').appendChild(lk);sec.style.outline='2px solid var(--gold)';sec.style.outlineOffset='6px';sec.style.borderRadius='12px';}}
 document.querySelectorAll('section.ex').forEach(sec=>{const x=sec.id,g=sec.querySelector('[data-a="go"]');if(!g)return;const b=document.createElement('button');b.type='button';b.className='btn2';b.textContent='أضف إلى دفتري';const m=document.createElement('p');m.className='nbm';m.setAttribute('aria-live','polite');
  g.parentElement.appendChild(b);g.parentElement.after(m);
  b.onclick=()=>{if(!window.MarsadNB)return;const res=($(x+'R')||{}).textContent||'',dd=nbData(x);if(!dd&&res.trim().length<12){m.textContent='شغّل التجربة أو «بيانات نموذجية» أولًا، ثم أضفها إلى دفترك.';return}

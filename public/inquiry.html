@@ -274,6 +274,7 @@ canvas.small{width:100%;height:220px;display:block;border-radius:12px;margin-top
 <p class="intro">كل نشاط يبدأ بسؤال من الحياة، ويمر بخمس مراحل: تتوقّع، ثم تجرّب، ثم تتحقق بقياسك وحسابك، ثم تفسّر بكلماتك، ثم تنقل ما تعلمته إلى موقف جديد. ويمكنك أن تستكشف بحرية، أو تواجه «تحدي الخبير»، أو تنقل المعمل إلى «المعمل الحقيقي» بأخطائه وضوضائه.</p>
 <nav class="acts" id="acts" aria-label="الأنشطة"></nav>
 
+<div id="asgBox"></div>
 <section class="ws" id="ws">
 <div class="wsh">
 <div><h2 id="wsT"></h2><p class="life" id="wsQ"></p></div>
@@ -307,6 +308,7 @@ canvas.small{width:100%;height:220px;display:block;border-radius:12px;margin-top
 
 <footer><div class="wrap">مرصد الفيزياء · بُني بالذكاء الاصطناعي تحت إشراف أ.د. نجم الحصيني · استخدام تعليمي مجاني مع نسبة العمل إلى صاحبه</div></footer>
 <script src="nb-store.js"></script>
+<script src="asg.js"></script>
 <script>{/* ================= أدوات مشتركة ================= */
 const $=id=>document.getElementById(id);
 const nf=(v,d=2)=>Number(v).toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d});
@@ -549,6 +551,17 @@ const STEPS=['توقّع','جرّب','تحقّق','فسّر','انقل'];
 const KEY='marsad-inq-v1';
 const store={get(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}},set(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}};
 const E={A:null,S:null,st:null,real:false,mode:'guided',step:0,max:0,pred:null,tries:0,rows:[],hid:null,chDone:false,lastRead:0};
+/* ---------- مهمة المعلم (?t=…) ---------- */
+const TK=window.MarsadAsg&&MarsadAsg.fromURL(),TA=TK&&TK.task.k==='i'&&ACTS.some(a=>a.id===TK.task.a)?TK:null;
+const TR={pred:0,ok:0,tries:0,method:0,x:NaN,ex:-1,tr:null,ch:null,rev:0};let ASGUI=null;
+function trk(ev,d){if(!TA||!E.A||E.A.id!==TA.task.a)return;d=d||{};
+ if(ev==='pred')TR.pred=1;else if(ev==='ver'&&E.mode==='guided'&&!TR.ok){TR.ok=1;TR.x=d.x;TR.tries=E.tries}else if(ev==='method')TR.method=1;else if(ev==='ex')TR.ex=Math.max(TR.ex,d.n);else if(ev==='tr'&&TR.tr===null)TR.tr=!!d.ok;
+ else if(ev==='ch'&&E.mode==='challenge'&&!TR.rev){if(!TR.ch||d.e<TR.ch.e)TR.ch={e:d.e,x:d.x}}else if(ev==='rev')TR.rev=1;else if(ev==='newch')TR.rev=0;
+ if(ASGUI)ASGUI.refresh()}
+function asgRes(){const F=MarsadAsg.F,real=TA.task.r?F.REAL:0;
+ if(TA.task.m==='c'){if(!TR.ch)return{done:false,msg:'لم تُرسل تقديرًا في «تحدي الخبير» بعد.'};const e=TR.ch.e;return{done:true,s:e<=2?100:e<=5?85:e<=10?70:e<=20?50:30,x:TR.ch.x,f:real}}
+ const v=TR.ok?(TR.method||TR.tries>=3?10:[40,30,20][TR.tries]):TR.method?5:0,s=(TR.pred?10:0)+v+(TR.ex>=15?20:TR.ex>0?10:0)+(TR.tr===null?0:TR.tr?30:10);
+ return TR.tr===null?{done:false,s,msg:'أكمل المراحل الخمس حتى سؤال «نقل المعرفة».'}:{done:true,s,x:TR.x,f:real|(TR.method?F.METHOD:0)}}
 const num=s=>{s=String(s||'').trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫,]/g,'.').replace(/[^\d.eE+-]/g,'');const v=parseFloat(s);return isFinite(v)?v:NaN};
 function resetSim(){const S=E.S;if(S.reset)S.reset(E.st);if(S===YOUNG){YOUNG.pts=[];YOUNG.noise=null;YOUNG.mono=E.mode==='challenge'&&!!S.hidden.mono}if(S===PEND)PEND.sw={on:false,t0:0,acc:0}}
 function cards(){const done=store.get().done||{};$('acts').innerHTML=ACTS.map(a=>`<a class="act${E.A&&E.A.id===a.id?' on':''}" href="#${a.id}"><small>${esc(a.t)}${done[a.id]?' · <b>أنهيته ✓</b>':''}</small><span>${esc(a.q)}</span></a>`).join('')}
@@ -556,7 +569,7 @@ function open(id){const A=ACTS.find(a=>a.id===id)||ACTS[0];E.A=A;E.S=SIMS[A.sim]
  $('wsT').textContent=A.t;$('wsQ').textContent=A.q;cards();modeBtns();controls();rec();realNotes();panel()}
 function modeBtns(){$('modes').querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.m===E.mode?'true':'false'))}
 function setMode(m){E.mode=m;E.st=E.S.init();E.rows=[];E.hid=null;E.chDone=false;if(m==='challenge')newChallenge();resetSim();modeBtns();controls();rec();panel()}
-function newChallenge(){const h=E.S.hidden;E.st=E.S.init();if(h.fix)Object.assign(E.st,h.fix);E.st[h.k]=h.make();if(h.also)h.also(E.st);E.hid=h;E.rows=[];E.chDone=false;resetSim();controls();rec()}
+function newChallenge(){const h=E.S.hidden;E.st=E.S.init();if(h.fix)Object.assign(E.st,h.fix);E.st[h.k]=h.make();if(h.also)h.also(E.st);E.hid=h;E.rows=[];E.chDone=false;trk('newch');resetSim();controls();rec()}
 function controls(){const S=E.S,h=E.mode==='challenge'?S.hidden:null;
  $('ctl').innerHTML=S.controls.map(c=>{const hidden=h&&h.k===c.k,fixed=h&&h.fix&&c.k in h.fix;
   if(c.type==='seg')return `<div class="seg" data-k="${c.k}"><span class="lb">${esc(c.l)}</span>${hidden?'<span class="hid">مخفي: كوكب مجهول</span>':c.o.map(([v,t])=>`<button type="button" data-v="${v}" aria-pressed="${E.st[c.k]==v}"${fixed?' disabled':''}>${esc(t)}</button>`).join('')}</div>`;
@@ -596,11 +609,11 @@ function panel(){const A=E.A,P=$('panel');
  if(E.mode==='challenge'){const h=E.S.hidden;P.innerHTML=`<h3>تحدي الخبير: ${esc(h.label)}</h3><p>${A.challenge.p}</p><p class="sub">القيمة المخفية: ${esc(h.name)}. ${E.real?'أنت في «المعمل الحقيقي»: التحدي أصعب.':'جرّب التحدي في «المعمل الحقيقي» أيضًا.'}</p>
   <div class="ans"><label for="chIn">تقديرك لـ ${esc(h.name)}</label><span class="inu"><input id="chIn" inputmode="decimal" autocomplete="off"><bdi dir="ltr">${esc(h.unit)}</bdi></span><button type="button" class="btn" id="chGo">تحقّق</button></div>
   <p class="fb" id="chFb" aria-live="polite"></p><p class="row2"><button type="button" class="tb" id="chHint">تلميح</button><button type="button" class="tb" id="chShow">اكشف القيمة</button><button type="button" class="tb" id="chNew">تحدٍّ جديد</button></p>`;
-  $('chGo').onclick=()=>{const v=num($('chIn').value),t=h.truth?h.truth(E.st):E.st[h.k];if(!isFinite(v)){$('chFb').textContent='اكتب رقمًا.';return}const e=Math.abs(v-t)/t*100;
+  $('chGo').onclick=()=>{const v=num($('chIn').value),t=h.truth?h.truth(E.st):E.st[h.k];if(!isFinite(v)){$('chFb').textContent='اكتب رقمًا.';return}const e=Math.abs(v-t)/t*100;trk('ch',{e,x:v});
    const g=e<=2?['ممتاز','ok']:e<=5?['جيد جدًا','ok']:e<=10?['مقبول','mid']:['بعيد عن القيمة؛ راجع قياسك','no'];$('chFb').className='fb '+g[1];$('chFb').innerHTML=`${g[0]}: الفرق عن القيمة الحقيقية ${B(nf(e,1)+'%')}.${e<=10?' اكشف القيمة لتقارن، أو ابدأ تحديًا جديدًا.':''}`;
    if(e<=5){const s=store.get();s.best=s.best||{};const k=E.A.id+(E.real?'R':'');if(!(s.best[k]<=e)){s.best[k]=+e.toFixed(1);store.set(s)}}};
   $('chHint').onclick=()=>{$('chFb').className='fb';$('chFb').innerHTML=A.challenge.hint};
-  $('chShow').onclick=()=>{const t=h.truth?h.truth(E.st):E.st[h.k];$('chFb').className='fb';$('chFb').innerHTML=`القيمة الحقيقية: <b>${B(nf(t,h.dp)+' '+h.unit)}</b>.`};
+  $('chShow').onclick=()=>{trk('rev');const t=h.truth?h.truth(E.st):E.st[h.k];$('chFb').className='fb';$('chFb').innerHTML=`القيمة الحقيقية: <b>${B(nf(t,h.dp)+' '+h.unit)}</b>.`};
   $('chNew').onclick=()=>{newChallenge();panel()};return}
  const st=STEPS.map((s,i)=>`<button type="button" class="stp${i===E.step?' cur':''}${i<E.max?' done':''}" data-i="${i}"${i>E.max?' disabled':''}><span>${i+1}</span>${s}</button>`).join('');
  let h='';const p=A.predict;
@@ -612,20 +625,20 @@ function panel(){const A=E.A,P=$('panel');
  P.innerHTML=`<div class="stps" role="tablist" aria-label="مراحل النشاط">${st}</div><h3>${STEPS[E.step]}</h3>${h}`;
  P.querySelectorAll('.stp').forEach(b=>b.onclick=()=>{E.step=+b.dataset.i;panel()});
  const go=i=>{E.step=i;E.max=Math.max(E.max,i);panel()};
- if(E.step===0){P.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{E.pred=+b.dataset.i;panel()});$('go1').onclick=()=>go(1)}
+ if(E.step===0){P.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{E.pred=+b.dataset.i;panel()});$('go1').onclick=()=>{trk('pred');go(1)}}
  if(E.step===1){$('setup').onclick=()=>{Object.assign(E.st,A.setup);resetSim();controls()};$('go2').onclick=()=>{E.tries=0;go(2)}}
  if(E.step===2){const v=A.verify;$('vGo').onclick=()=>{const fb=$('vFb'),x=num($('vIn').value);if(!isFinite(x)){fb.className='fb';fb.textContent='اكتب رقمًا.';return}
    if(v.need&&E.rows.length<v.need){fb.className='fb mid';fb.textContent=`سجّل ${v.need} قراءات على الأقل في الجدول أولًا.`;return}
    const t=v.truth(E.st,E.S,E.real);if(t===null||!isFinite(t)){fb.className='fb mid';fb.innerHTML=v.nul||'اضبط المعمل على المهمة أولًا.';return}
    const e=Math.abs(x-t)/Math.abs(t),tol=E.real?v.tol[1]:v.tol[0];
-   if(e<=tol){fb.className='fb ok';fb.innerHTML=`قياسك وحسابك صحيحان: الفرق عن قيمة المعمل ${B(nf(e*100,1)+'%')}${E.real?' (مقبول في المعمل الحقيقي)':''}.`;$('vNext').hidden=false;return}
+   if(e<=tol){fb.className='fb ok';fb.innerHTML=`قياسك وحسابك صحيحان: الفرق عن قيمة المعمل ${B(nf(e*100,1)+'%')}${E.real?' (مقبول في المعمل الحقيقي)':''}.`;$('vNext').hidden=false;trk('ver',{x});return}
    E.tries++;const d=v.diag?v.diag(x,t,E.st):null;let m=d?d+' ':'';
-   if(E.tries<=v.hints.length)m+=`<b>تلميح ${E.tries}:</b> ${v.hints[E.tries-1]}`;else{m+=`<b>طريقة الحل:</b> ${v.method}`;$('vNext').hidden=false}
+   if(E.tries<=v.hints.length)m+=`<b>تلميح ${E.tries}:</b> ${v.hints[E.tries-1]}`;else{m+=`<b>طريقة الحل:</b> ${v.method}`;$('vNext').hidden=false;trk('method')}
    fb.className='fb no';fb.innerHTML=`ليس بعد (الفرق ${B(nf(e*100,0)+'%')}). ${m}`};$('go3').onclick=()=>go(3)}
- if(E.step===3){$('showEx').onclick=()=>{const ok=E.pred===p.a,mm=!ok&&p.mis&&MISM[p.mis[E.pred]];
+ if(E.step===3){$('showEx').onclick=()=>{trk('ex',{n:($('myEx').value||'').trim().length});const ok=E.pred===p.a,mm=!ok&&p.mis&&MISM[p.mis[E.pred]];
    $('exBox').hidden=false;$('exBox').innerHTML=`<p class="ex2"><b>التفسير العلمي:</b> ${A.explain}</p>${ok?`<p class="fb ok">كان توقعك صحيحًا: «${p.o[p.a]}».</p>`:`<p class="fb mid">توقعت «${p.o[E.pred]}»، والتجربة أظهرت «${p.o[p.a]}».</p>${mm?`<div class="mis"><b>خطأ مفاهيمي شائع: ${mm.n}</b><p><span>لماذا يبدو مقنعًا؟</span> ${mm.why}</p><p><span>ماذا أظهر المعمل؟</span> ${mm.fix}</p></div>`:''}`}<p><button type="button" class="btn" id="go4">انتقل إلى نقل المعرفة</button></p>`;$('go4').onclick=()=>go(4)}}
  if(E.step===4){const T=A.transfer;$('trO').querySelectorAll('button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;$('trO').querySelectorAll('button').forEach(x=>{x.disabled=true;if(+x.dataset.i===T.a)x.classList.add('ok');else if(x===b)x.classList.add('no')});
-   const mm=i!==T.a&&T.mis&&MISM[T.mis[i]];const s=store.get();s.done=s.done||{};s.done[A.id]=true;store.set(s);cards();
+   trk('tr',{ok:i===T.a});const mm=i!==T.a&&T.mis&&MISM[T.mis[i]];const s=store.get();s.done=s.done||{};s.done[A.id]=true;store.set(s);cards();
    $('trFb').innerHTML=`<p class="fb ${i===T.a?'ok':'mid'}">${i===T.a?'إجابة صحيحة.':'ليست هذه.'} ${T.e}</p>${mm?`<div class="mis"><b>خطأ مفاهيمي شائع: ${mm.n}</b><p>${mm.fix}</p></div>`:''}<div class="fin"><b>أنهيت النشاط بمراحله الخمس.</b><p class="row2"><button type="button" class="btn" id="toCh">جرّب «تحدي الخبير»</button>${nextAct()?`<a class="tb" href="#${nextAct().id}">النشاط التالي: ${esc(nextAct().t)}</a>`:''}</p></div>`;
    $('toCh').onclick=()=>setMode('challenge')})}}
 const nextAct=()=>{const i=ACTS.indexOf(E.A);return ACTS[i+1]||null};
@@ -636,7 +649,11 @@ function loop(now){const dt=Math.min(0.05,(now-lastT)/1000);lastT=now;if(E.S){if
 $('modes').querySelectorAll('button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
 $('realT').onchange=()=>{E.real=$('realT').checked;YOUNG.noise=null;E.rows=[];rec();realNotes();if(E.mode!=='guided')panel()};
 $('cv').addEventListener('click',ev=>{if(E.S&&E.S.click)E.S.click(E.st,ev,$('cv'),E.real)});
-const route=()=>{const h=location.hash.slice(1);if(ACTS.some(a=>a.id===h)){open(h);if(window._booted)$('ws').scrollIntoView({behavior:'smooth',block:'start'})}else if(!E.A)open(ACTS[0].id)};
+function applyTask(){const t=TA.task,A=ACTS.find(a=>a.id===t.a);$('acts').style.display='none';open(t.a);E.real=!!t.r;$('realT').checked=E.real;$('realT').disabled=true;
+ if(t.m==='c')setMode('challenge');realNotes();rec();panel();$('modes').querySelectorAll('button').forEach(b=>{b.disabled=true;b.title='حدّدها المعلم في المهمة'});
+ ASGUI=MarsadAsg.mount($('asgBox'),TA,asgRes,{title:'النشاط: '+A.t+' · '+(t.m==='c'?'تحدي الخبير':'تعلّم موجّه بمراحله الخمس')+(t.r?' · المعمل الحقيقي':''),
+  rule:t.m==='c'?'الدرجة حسب دقة تقديرك: ضمن 2% = 100، وضمن 5% = 85، وضمن 10% = 70، وضمن 20% = 50. تُحسب أفضل محاولة، ولا تُحسب المحاولات بعد كشف القيمة.':'الدرجة من 100: التوقع 10، والتحقق بقياسك 40 (تنقص مع كل تلميح)، والتفسير بكلماتك 20، ونقل المعرفة 30.'})}
+const route=()=>{if(TA){if(!E.A)applyTask();return}const h=location.hash.slice(1);if(ACTS.some(a=>a.id===h)){open(h);if(window._booted)$('ws').scrollIntoView({behavior:'smooth',block:'start'})}else if(!E.A)open(ACTS[0].id)};
 window.MarsadInq=E;addEventListener('hashchange',route);route();window._booted=true;bank();requestAnimationFrame(loop);
 }</script>
 </body>

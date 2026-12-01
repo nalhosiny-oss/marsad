@@ -617,20 +617,22 @@ function pack(id){
 
 
 /* ---------- university course packs ---------- */
-const UG=[['mine','مقرراتي'],['plan','مقررات الخطة'],['msc','الماجستير']];
-const LVN={3:'المستوى الثالث',4:'المستوى الرابع',5:'المستوى الخامس',6:'المستوى السادس',7:'المستوى السابع',8:'المستوى الثامن'};
+const UG=[['ba','البكالوريوس'],['msc','الماجستير']];
+const LVOF=c=>{if(c.lv)return c.lv;const d=String(c.code||'').replace(/-.*/,'');return d.length===7&&+d[3]>2?+d[3]:1};
+const UGOF=c=>c.g==='msc'?'msc':'ba';
+const LVN={1:'السنة الأولى',3:'المستوى الثالث',4:'المستوى الرابع',5:'المستوى الخامس',6:'المستوى السادس',7:'المستوى السابع',8:'المستوى الثامن'};
 const UB={};UNI.forEach(c=>UB[c.s]=c);
-let ug='mine';
+let ug='ba';
 function uniList(){
  app.innerHTML=`<div class="wrap tw">${crumb('حزم المقررات الجامعية')}
  <h1>حزم المقررات الجامعية</h1>
  <p class="intro">لكل مقرر حزمة واحدة: مخرجات التعلم كما في توصيف المقرر المعتمد، وجدول بكل وحداته وتجاربه، لكل منها رمز QR وزر للعرض في القاعة، وورقة رموز تُطبع وتُعلّق للطلاب.</p>
- <div class="crs2" role="group" aria-label="المجموعة">${UG.map(([k,t])=>`<button data-g="${k}" aria-pressed="${ug===k}">${t} (${UNI.filter(c=>c.g===k).length})</button>`).join('')}</div>
+ <div class="crs2" role="group" aria-label="المجموعة">${UG.map(([k,t])=>`<button data-g="${k}" aria-pressed="${ug===k}">${t} (${UNI.filter(c=>UGOF(c)===k).length})</button>`).join('')}</div>
  <div id="ul"></div></div>`;
  app.querySelectorAll('.crs2 button').forEach(b=>b.onclick=()=>{ug=b.dataset.g;uniList()});
- const L=UNI.filter(c=>c.g===ug);
+ const L=UNI.filter(c=>UGOF(c)===ug);
  const card=c=>`<a class="item" href="#u-${c.s}"><span${c.en?' dir="ltr" style="text-align:left"':''}>${esc(c.n)}<small><bdi dir="ltr">${esc(c.code||'')}</bdi> · ${c.U.length} ${c.g==='plan'&&/^الوحدة/.test((c.U[0]||{}).t||'')?'وحدات':(c.en?'chapters':'فصول')}${c.P.length?' · '+c.P.length+' '+(c.en?'experiments':'تجارب عملية'):''}</small></span><span class="go">الحزمة ←</span></a>`;
- document.getElementById('ul').innerHTML=ug==='plan'?[...new Set(L.map(c=>c.lv))].map(v=>`<div class="chap"><h3>${LVN[v]}</h3><div class="list">${L.filter(c=>c.lv===v).map(card).join('')}</div></div>`).join(''):`<div class="list" style="margin-top:16px">${L.map(card).join('')}</div>`}
+ document.getElementById('ul').innerHTML=ug==='ba'?[...new Set(L.map(LVOF))].sort((a,b)=>a-b).map(v=>`<div class="chap"><h3>${LVN[v]}</h3><div class="list">${L.filter(c=>LVOF(c)===v).map(card).join('')}</div></div>`).join(''):`<div class="list" style="margin-top:16px">${L.map(card).join('')}</div>`}
 function uniPack(sl){
  const c=UB[sl];if(!c)return uniList();
  const cu=VB+c.cu,d=c.en?' dir="ltr" style="text-align:left"':'';
@@ -645,7 +647,7 @@ function uniPack(sl){
   <a class="btn2" href="${esc(cu)}">افتح المقرر ↗</a></div>
  <article class="pk">
  <div class="sheet" data-s="t" style="border:0;margin:0;padding:0">
-  <div class="pkhead"><div><p class="crumb" style="margin:0">${c.g==='msc'?'الماجستير':c.g==='plan'?'مقررات الخطة · '+LVN[c.lv]:'مقررات البكالوريوس'} · <bdi dir="ltr">${esc(c.code||'')}</bdi></p><h1${d}>${esc(c.n)}</h1><p class="crumb">حزمة المقرر · مرصد الفيزياء</p></div><div><div class="qr">${qrSvg(cu)}</div><small>رابط المقرر للطلاب</small></div></div>
+  <div class="pkhead"><div><p class="crumb" style="margin:0">${c.g==='msc'?'الماجستير':'البكالوريوس · '+LVN[LVOF(c)]} · <bdi dir="ltr">${esc(c.code||'')}</bdi></p><h1${d}>${esc(c.n)}</h1><p class="crumb">حزمة المقرر · مرصد الفيزياء</p></div><div><div class="qr">${qrSvg(cu)}</div><small>رابط المقرر للطلاب</small></div></div>
   <h2>مخرجات التعلم للمقرر</h2>
   <div${d}>${c.clo.map(([h,it])=>`<h3>${esc(h)}</h3><ul class="clo">${it.map(([k,t])=>`<li><b><bdi dir="ltr">${esc(k)}</bdi></b> ${esc(t)}</li>`).join('')}</ul>`).join('')}</div>
   <p class="crumb">المصدر: توصيف المقرر المعتمد.</p>

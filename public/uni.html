@@ -193,8 +193,7 @@ header.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}he
 <h1 class="ph">المعامل الجامعية</h1>
 <p class="sub">كل مقرر يفتح على صفحته في موقع المعامل بفصوله ومحاكياته.</p>
 <div class="tabs" role="tablist" id="tabs">
-<button role="tab" aria-selected="true" data-t="mine">مقرراتي</button>
-<button role="tab" aria-selected="false" data-t="plan">مقررات الخطة</button>
+<button role="tab" aria-selected="true" data-t="ba">البكالوريوس</button>
 <button role="tab" aria-selected="false" data-t="msc">الماجستير</button>
 </div>
 <div id="clist"></div>
@@ -222,15 +221,16 @@ const card=c=>{
  const prac=c.lab?`<a href="${esc(url(dir+'/lab/index.html'))}">العملي · ${c.lab} تجربة</a>`:'';
  return `<div class="course"${c.en?' dir="ltr" style="text-align:left"':''}><b>${esc(c.name)}</b><small>${esc(c.code)}${n?' · '+n+(c.en?' chapters':' فصول'):''}</small><div class="row"><a class="th" href="${esc(url(c.href))}">${c.en?'Open course':'افتح المقرر'}</a>${prac}</div></div>`;
 };
-const LV=['','','','الثالث','الرابع','الخامس','السادس','السابع','الثامن'];
+const LVOF=c=>{if(c.lv)return c.lv;const d=String(c.code||'').replace(/-.*/,'');return d.length===7&&+d[3]>2?+d[3]:1};
+const LV=['','السنة الأولى','','المستوى الثالث','المستوى الرابع','المستوى الخامس','المستوى السادس','المستوى السابع','المستوى الثامن'];
 function showTab(t){
  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));
  const box=document.getElementById('clist');
- if(t==='plan'){let h='';for(let lv=3;lv<=8;lv++){const cs=C.filter(c=>c.g==='plan'&&c.lv===lv);if(cs.length)h+=`<p class="lvl">المستوى ${LV[lv]}</p><div class="cgrid">${cs.map(card).join('')}</div>`}box.innerHTML=h}
+ if(t==='ba'){let h='';for(let lv=1;lv<=8;lv++){const cs=C.filter(c=>c.g!=='msc'&&LVOF(c)===lv);if(cs.length)h+=`<p class="lvl">${LV[lv]}</p><div class="cgrid">${cs.map(card).join('')}</div>`}box.innerHTML=h}
  else box.innerHTML=`<div class="cgrid">${C.filter(c=>c.g===t).map(card).join('')}</div>`;
 }
 document.querySelectorAll('#tabs button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.t)));
-showTab('mine');
+showTab('ba');
 
 }
 </script>

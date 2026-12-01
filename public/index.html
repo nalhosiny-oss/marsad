@@ -104,6 +104,27 @@ a.door:hover{border-color:var(--gold);transform:translateY(-2px)}
 footer{border-top:1px solid #1E2E5C;padding:28px 0;color:var(--mute);font-size:14px;text-align:center}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 @media(max-width:760px){.hgrid{grid-template-columns:1fr}.logoBig{order:-1}.logoBig svg{width:min(70%,260px)}nav{width:100%;overflow-x:auto;flex-wrap:nowrap}nav a{flex:none}}
+.start{margin-top:18px}
+.sth{margin:0 0 8px;color:var(--gold2);font-weight:600}
+.who{display:flex;flex-wrap:wrap;gap:8px}
+.who button{font:inherit;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(240,195,90,.5);background:rgba(240,195,90,.06);color:var(--ink,#fff);cursor:pointer}
+.who button[aria-pressed="true"]{background:var(--gold);color:#0A1430;font-weight:600;border-color:var(--gold)}
+.wpanel{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.wpanel p{margin:0 0 10px;color:var(--soft);font-size:15px}
+.wlinks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.wlinks a{display:block;border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-decoration:none;color:inherit;font-weight:600}
+.wlinks a small{display:block;font-weight:400;color:var(--soft);font-size:13px;margin-top:2px}
+.wlinks a:hover,.wlinks a:focus-visible{border-color:var(--gold)}
+.wq{margin:14px 0 0;font-size:15px;color:var(--soft)}
+.wq a{color:var(--gold2)}
+.stats.six{grid-template-columns:repeat(6,minmax(0,1fr))}
+.allst{margin-top:10px;text-align:center}
+.allst summary{cursor:pointer;color:var(--gold2);display:inline-block;padding:8px 14px;min-height:44px;line-height:28px}
+.allst .stats{margin-top:10px;grid-template-columns:repeat(6,minmax(0,1fr));border:0;padding:8px 0}
+.allst .stats b{font-size:clamp(22px,2.4vw,30px)}
+@media(min-width:901px){.doors:has(>:nth-child(7):last-child),.doors:has(>:nth-child(8):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}.doors:has(>:nth-child(6):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){.stats.six,.allst .stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){.wlinks{grid-template-columns:1fr}.who button{flex:1 1 calc(50% - 8px)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}a.door{transition:none}}
 /*NAV2*/
 html{scroll-padding-top:84px}
@@ -199,14 +220,18 @@ header.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}he
 <h1>مرصد الفيزياء</h1>
 <p class="slogan">من السؤال إلى القياس</p>
 <p class="lead"><span data-stat="labs">281</span> معملًا تفاعليًا في <span data-stat="courses">32</span> مقررًا، من الفيزياء العامة إلى الماجستير. افتحها من جوالك دون تسجيل: اسأل، ثم جرّب، ثم قِس بنفسك.</p>
-<p class="aibadge" style="display:inline-flex;align-items:center;gap:8px;margin:0 0 16px;padding:6px 14px;border:1px solid rgba(240,195,90,.45);border-radius:999px;background:rgba(240,195,90,.08);color:var(--gold2);font-size:14px">✦ منصة مبنية بالذكاء الاصطناعي، تحت إشراف أ.د. نجم الحصيني</p>
 <form class="search" id="sform" role="search">
 <label for="q" style="position:absolute;width:1px;height:1px;overflow:hidden">ابحث عن مفهوم أو معمل</label>
 <div class="sbox"><input id="q" type="search" autocomplete="off" placeholder="ابحث عن مفهوم: التداخل، الرنين، الليزر…"><button type="submit">ابحث</button></div>
 <div class="res" id="res" aria-live="polite"></div>
 <div class="chips" id="chips"></div>
-<p style="margin:14px 0 0"><a class="btn" href="sky.html">استكشف سماء المفاهيم</a></p>
 </form>
+<div class="start" id="start">
+<p class="sth">ابدأ من هنا: من أنت؟</p>
+<div class="who" id="who"><button type="button" data-w="s" aria-pressed="false">طالب ثانوي</button><button type="button" data-w="u" aria-pressed="false">طالب جامعي</button><button type="button" data-w="t" aria-pressed="false">معلم</button><button type="button" data-w="f" aria-pressed="false">محب للفيزياء</button></div>
+<div class="wpanel" id="wpanel" aria-live="polite" hidden></div>
+<p class="wq" id="wq"></p>
+</div>
 </div>
 <div class="logoBig">
 <svg viewBox="0 0 240 226" role="img" aria-label="شعار مرصد الفيزياء: قبة مرصد ذهبية فوق مدارات ذرة"><use href="#logo"/></svg>
@@ -216,7 +241,7 @@ header.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}he
 </div>
 </section>
 
-<section class="statband"><div class="wrap"><div class="stats" id="stats"></div></div></section>
+<section class="statband"><div class="wrap"><div class="stats six" id="stats"></div><details class="allst"><summary>كل الأرقام</summary><div class="stats" id="stats2"></div></details></div></section>
 
 <section class="band" id="doors">
 <div class="wrap">
@@ -256,7 +281,20 @@ st.innerHTML=sv;
 
 // stats
 const nCourses=C.length;
-const ST=window.MARSAD_STATS||{};const stv=(k,d)=>ST[k]!=null?ST[k]:d;document.getElementById('stats').innerHTML=[[stv('labs',L.length+P.length),'معملًا تفاعليًا'],[stv('courses',nCourses),'مقررًا'],[stv('practical',P.length),'تجربة عملية'],[stv('sec2',13),'درسًا للثاني الثانوي'],[stv('sec3',41),'درسًا للثالث الثانوي'],[stv('why',34),'سؤال «ليش..؟»'],[stv('trips',15),'رحلة علمية'],[stv('phone',10),'تجارب بجوالك'],[stv('stations',20),'محطة من تراثنا وبيئتنا'],[stv('puzzles',52),'لغزًا أسبوعيًا'],[stv('nobel',5),'جوائز نوبل مشروحة'],[stv('mysteries',7),'ألغاز تنتظر الإثبات'],[stv('news',10),'خبرًا علميًا'],[stv('learnPoe',604),'موقفًا: توقّع ثم جرّب'],[stv('learnPre',904),'سؤالًا قبل المعمل'],[stv('inquiry',5),'أنشطة استقصائية'],[stv('mis',13),'خطأً مفاهيميًا نعالجه']].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+const ST=window.MARSAD_STATS||{};const stv=(k,d)=>ST[k]!=null?ST[k]:d;const SC=x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`;
+document.getElementById('stats').innerHTML=[[stv('labs',L.length+P.length),'معملًا تفاعليًا'],[stv('courses',nCourses),'مقررًا'],[stv('practical',P.length),'تجربة عملية'],[stv('sec2',13)+stv('sec3',41),'درسًا للثانوي'],[stv('phone',20),'تجربة بجوالك'],[stv('why',34),'سؤال «ليش..؟»']].map(SC).join('');
+document.getElementById('stats2').innerHTML=[[stv('sec3',41),'درسًا للثالث الثانوي'],[stv('sec2',13),'درسًا للثاني الثانوي'],[stv('trips',15),'رحلة علمية'],[stv('stations',20),'محطة من تراثنا وبيئتنا'],[stv('puzzles',52),'لغزًا أسبوعيًا'],[stv('nobel',5),'جوائز نوبل مشروحة'],[stv('mysteries',7),'ألغاز تنتظر الإثبات'],[stv('news',10),'خبرًا علميًا'],[stv('learnPre',904),'سؤالًا قبل المعمل'],[stv('learnPoe',604),'موقفًا: توقّع ثم جرّب'],[stv('inquiry',5),'أنشطة استقصائية'],[stv('mis',13),'خطأً مفاهيميًا نعالجه']].map(SC).join('');
+// ابدأ من هنا
+{const W={s:['اختر صفّك وابدأ بأول درس: توقّع، ثم جرّب في المعمل، ثم اختبر نفسك بأسئلة بنمط التحصيلي.',[['sec3.html','الثالث الثانوي','دروس فيزياء 3'],['sec2.html','الثاني الثانوي','دروس فيزياء 2'],['phone.html','معمل الجوال','جوالك جهاز قياس']]],
+u:['افتح مقررك واتبع «مسار التعلّم»: أسئلة قبل المعمل، ثم توقّع وجرّب، ثم أسئلة بعده.',[['uni.html','المعامل الجامعية','معامل مقررك'],['practical.html','المعامل العملية الجامعية','تحضير التجارب والتحقق'],['unc.html','حاسبة عدم اليقين','لتقرير المختبر']]],
+t:['اعرض المعامل في القاعة، واطبع حزم الدروس، وتابع إنجاز طلابك برموز الإنجاز.',[['teacher.html','ركن المعلم','وضع العرض والحزم'],['inquiry.html','المختبر الاستقصائي','أنشطة جاهزة للصف'],['challenge.html','تحدي الأسبوع','لغز تبدأ به حصتك']]],
+f:['ابدأ بسؤال من حياتك اليومية، ثم تجوّل بين المفاهيم وأحدث الاكتشافات.',[['public.html','الفيزياء للجميع','أسئلة «ليش..؟»'],['sky.html','سماء المفاهيم','خريطة المفاهيم'],['news.html','أخبار الفيزياء','عدد جديد كل شهر']]]};
+const who=document.getElementById('who'),wp=document.getElementById('wpanel');
+const pick=k=>{who.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===k));const w=W[k];if(!w){wp.hidden=true;return}wp.innerHTML=`<p>${w[0]}</p><div class="wlinks">${w[1].map(a=>`<a href="${a[0]}">${a[1]}<small>${a[2]}</small></a>`).join('')}</div>`;wp.hidden=false};
+who.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.getAttribute('aria-pressed')==='true'?'':b.dataset.w;pick(k);try{localStorage.setItem('marsad-who',k)}catch(_){}});
+try{const k=localStorage.getItem('marsad-who');if(k)pick(k)}catch(_){}
+const WQ=/*WHYQ*/[[1,"ليش السماء زرقاء؟"],[2,"ليش الغروب أحمر؟"],[3,"ليش نشوف ماء على الطريق في الصيف؟"],[4,"ليش فقاعة الصابون ملوّنة؟"],[5,"ليش الليزر يقطع الحديد والمصباح لا؟"],[6,"ليش الضوء يمشي داخل خيط الماء؟"],[7,"ليش الألماس يلمع؟"],[8,"ليش يطلع قوس قزح بعد المطر؟"],[9,"ليش عيون القطط تلمع بالليل؟"],[10,"كيف نقيس المسافة للقمر بالليزر؟"],[11,"ليش نسمع صوت البحر في الصدفة؟"],[12,"ليش الطيارة ما تطيح؟"],[13,"ليش الثلج يطفو على الماء؟"],[14,"ليش يكهربك مقبض الباب أحيانًا؟"],[15,"ليش نشوف البرق قبل ما نسمع الرعد؟"],[16,"ليش نشوف الشمس صفراء وهي في الحقيقة بيضاء؟"],[17,"ليش الحديد يحسّ أبرد من الخشب وهم بنفس الحرارة؟"],[18,"ليش صوتك يطلع غريب لما تسمع تسجيله؟"],[19,"ليش الطيور على أسلاك الكهرباء ما تنصعق؟"],[20,"ليش السماء سوداء بالليل والنجوم بالمليارات؟"],[21,"ليش النجوم ترمش والكواكب لا؟"],[22,"الأرض تدور بسرعة 1500 كم بالساعة… ليش ما نحس فيها؟"],[23,"ليش رواد الفضاء يطفون والجاذبية هناك قوية؟"],[24,"ليش المايكرويف يسخّن الأكل بدون نار؟"],[25,"ليش النظارة الشمسية المستقطبة تخفي لمعة الماء؟"],[26,"ليش البيضة ما تنكسر لما تضغطها من طرفيها؟"],[27,"ليش الصوت يوصل أبعد بالليل؟"],[28,"ليش كاسة الماء البارد تعرق في الصيف؟"],[29,"ليش الـGPS في جوالك يحتاج آينشتاين؟"],[30,"ليش ما يطلع حتى الضوء من الثقب الأسود؟"],[31,"ليش الماء المالح يغلي بحرارة أعلى؟"],[32,"كيف جوالك يعرف إنك قلبته؟"],[33,"ليش المغناطيس يجذب الحديد وما يجذب الألمنيوم؟"],[34,"ليش دخان البخور يطلع مستقيم وبعدين يتلوّى؟"]]/*END*/;if(WQ.length){const wk=Math.floor((Date.now()/864e5+4)/7),x=WQ[wk%WQ.length];document.getElementById('wq').innerHTML=`سؤال الأسبوع: <a href="public.html#q-${x[0]}">${x[1].replace(/[<>&]/g,'')}</a> ← جرّبه بنفسك`}}
+
 
 // search
 const ALL=L.map(l=>({t:l.t,c:l.c,u:l.u,x:l.x})).concat(P.map(p=>({t:p.t,c:p.c,u:p.u,x:''})));

@@ -23,6 +23,10 @@ const LT = (window.LEARN || {}).tot || {};
 { const K = JSON.stringify(((window.LEARN || {}).courses || []).map(c => c.k)), t = read('uni.html');
   fs.writeFileSync(P('uni.html'), t.replace(/\/\*LEARNK\*\/.*?\/\*END\*\//, '/*LEARNK*/' + K + '/*END*/')); }
 
+// أسئلة «ليش..؟» لسطر «سؤال الأسبوع» في الصفحة الرئيسية
+{ const Q = JSON.stringify(arr(P('public.html'), 'Q').map(x => [x.n, x.q])), t = read('index.html');
+  fs.writeFileSync(P('index.html'), t.replace(/\/\*WHYQ\*\/.*?\/\*END\*\//, () => '/*WHYQ*/' + Q + '/*END*/')); }
+
 const S = {
   labs: D.L.length + D.P.length,
   courses: D.C.length,

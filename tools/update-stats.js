@@ -19,6 +19,9 @@ global.window = {}; require(P('news-data.js'));
 const news = window.NEWS || [];
 require(P('learn-data.js'));
 const LT = (window.LEARN || {}).tot || {};
+// مفاتيح مقررات «مسار التعلّم» تُكتب في صفحة المعامل الجامعية
+{ const K = JSON.stringify(((window.LEARN || {}).courses || []).map(c => c.k)), t = read('uni.html');
+  fs.writeFileSync(P('uni.html'), t.replace(/\/\*LEARNK\*\/.*?\/\*END\*\//, '/*LEARNK*/' + K + '/*END*/')); }
 
 const S = {
   labs: D.L.length + D.P.length,

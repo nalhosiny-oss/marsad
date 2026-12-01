@@ -34,7 +34,7 @@ const MOM={
     const vC=o.real?(R.m.vCf):R.vCf,vD=o.real?(R.m.vDf):R.vDf;xc=xcc+vC*s;xd=xdc+vD*s}
    const cl=(x,w)=>Math.max(w/2/sc,Math.min(L-w/2/sc,x));xc=cl(xc,wC);xd=cl(xd,wD)}
   if(o.real){const gx=xd0-wD/2/sc-0.04,g2=gx+MOM.gate+0.1;[[gx,'بوابة 1'],[g2,'بوابة 2']].forEach(([g,s])=>{DH.line(c,X(g),y-h-26*d,X(g),y+6*d,d,'#FF7FA8',1.2,[4,3]);DH.txt(c,s,X(g),y-h-30*d,d,{s:10,c:'#FF7FA8'})})}
-  MOM.cart(c,X(xc),y,wC,h,d,o.colC,'C',o.labC);MOM.cart(c,X(xd),y,wD,h,d,'#6FD6FF','D',o.labD);
+  MOM.cart(c,X(xc),y,wC,h,d,o.colC,o.letC||'C',o.labC);MOM.cart(c,X(xd),y,wD,h,d,'#6FD6FF',o.letD||'D',o.labD);
   if(!st.m.go){const ar=(x,v,cc)=>{if(Math.abs(v)<1e-6)return;const len=Math.max(14*d,Math.abs(v)*40*d)*Math.sign(v);DH.arrow(c,x,y-h-24*d,x+len,y-h-24*d,d,cc,2)};
    ar(X(xc),o.vC,o.colC);ar(X(xd),o.vD,'#6FD6FF');
    DH.txt(c,'اضغط «'+o.go+'» لتبدأ',W/2,H-10*d,d,{s:11,c:'#9FB3E0'})}
@@ -62,7 +62,7 @@ LABS.momentum={
   nb:{cols:[{n:'p_i',u:'kg·m/s'},{n:'p_f',u:'kg·m/s'}],row:r=>[+r.pi.toFixed(4),+r.pf.toFixed(4)],an:{x:0,y:1,m:'prop',res:[{n:'p_f/p_i',e:'b',u:''}],th:'1'},note:'إذا كان الزخم محفوظًا فإن p_f = p_i، فيكون ميل p_f مقابل p_i مساويًا 1.'}},
 
  recoil:{anim:true,
-  ctl:[{id:'mC',l:'كتلة المتزلج C (الأكبر)',min:30,max:90,step:0.2,v:68,u:'kg',dec:1},{id:'mD',l:'كتلة المتزلج D (الأصغر)',min:20,max:90,step:0.2,v:45.4,u:'kg',dec:1},{id:'J',l:'دفع C للمتزلج D',min:20,max:120,step:5,v:60,u:'N·s'}],
+  ctl:[{id:'mC',l:'كتلة المتزلج C',min:30,max:90,step:0.2,v:68,u:'kg',dec:1},{id:'mD',l:'كتلة المتزلج D',min:20,max:90,step:0.2,v:45.4,u:'kg',dec:1},{id:'J',l:'دفع C للمتزلج D',min:20,max:120,step:5,v:60,u:'N·s'}],
   onchange(st){st.m={}},btn:'ادفع',act(st){st.m={go:1}},
   draw(c,v,W,H,d,t,col,st){const y=H*.7,sc=(W-40*d)/6,cx=W/2;DH.rect(c,0,y,W,H-y,'#16264f');DH.line(c,0,y,W,y,d,'#6FD6FF',1.5);
    const vC=-v.J/v.mC,vD=v.J/v.mD;let s=0;if(st.m.go){if(st.m.t0==null)st.m.t0=t;s=Math.min(t-st.m.t0,6);if(s>0.2)st.m.done=1}
@@ -117,8 +117,8 @@ LABS.momentum={
 
  chal:{anim:true,
   ctl:[{id:'cart',l:'العربة المجهولة D',opt:[[0,'العربة 1'],[1,'العربة 2'],[2,'العربة 3']],v:0},{id:'mC',l:'كتلة العربة C',opt:[[0.5,'0.50 kg'],[1,'1.00 kg'],[2,'2.00 kg']],v:1},{id:'vC',l:'سرعة العربة v_Ci',min:0.2,max:2,step:0.1,v:1,u:'m/s',dec:1}],
-  onchange(st){st.m={}},btn:'أطلق العربة C',act(st){const v=st.v,mD=MOM.hidden[v.cart],R=MOM.hit(v.mC,v.vC,mD,0,'s',0);const n=x=>Math.round(x*MOM.noise()*1000)/1000;R.m.vC=n(v.vC);R.m.vCf=R.m.vDf=n(R.vCf);st.m={go:1,res:R}},
-  draw(c,v,W,H,d,t,col,st){MOM.track(c,W,H,d,t,st,{mC:v.mC,vC:v.vC,mD:MOM.hidden[v.cart],vD:0,real:0,colC:col,labC:f2(v.mC)+' kg',labD:'? kg',go:'أطلق العربة C'})},
+  onchange(st){st.m={}},btn:'أطلق العربة C',act(st){const v=st.v,mD=MOM.hidden[v.cart],R=MOM.hit(v.mC,v.vC,mD,0,'s',0);const n=x=>Math.round(x*(1+(Math.random()+Math.random()-1)*0.004)*1000)/1000;R.m.vC=n(v.vC);R.m.vCf=R.m.vDf=n(R.vCf);st.m={go:1,res:R}},
+  draw(c,v,W,H,d,t,col,st){MOM.track(c,W,H,d,t,st,{mC:v.mC,vC:v.vC,mD:1.2,vD:0,real:0,colC:col,labC:f2(v.mC)+' kg',labD:'? kg',go:'أطلق العربة C'})},
   read(v,st){if(!st.m.done)return 'العربة D ساكنة وكتلتها مجهولة. أطلق العربة C لتصطدم بها وتلتحم.';const m=st.m.res.m;return `البوابة 1: <b>v_Ci = ${f2(m.vC,3)} m/s</b><br>البوابة 2: <b>v_f = ${f2(m.vCf,3)} m/s</b>`},
   rec(v,st){if(!st.m.done)return null;const m=st.m.res.m;return{cart:v.cart,mC:v.mC,vC:m.vC,vf:m.vCf}},recNo:'أطلق العربة C وانتظر التصادم، ثم سجّل.',
   cols:[['العربة',r=>'العربة '+(r.cart+1)],['m_C (kg)',r=>f2(r.mC)],['v_Ci (m/s)',r=>f2(r.vC,3)],['v_f (m/s)',r=>f2(r.vf,3)]],

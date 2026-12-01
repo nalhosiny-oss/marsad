@@ -17,6 +17,11 @@
     python3 tools/build-learn-data.py <مسار نسخة مستودع vl>
     node tools/update-stats.js
 
+## صفحات «أدوات»
+مصادرها في `tools/tools-src/` (unc، units، consts، plot + tools.css)، والدوال المشتركة في `public/tools.js`. بعد أي تعديل عليها أو على رأس الصفحات/التذييل في uni.html شغّل:
+
+    python3 tools/build-tools.py
+
 ## قواعد أخرى
 - الفرع main ينشر الموقع مباشرة عبر Cloudflare؛ لا تنشر عليه إلا بعد موافقة أ.د. نجم الحصيني.
 - عدد «أخبار الفيزياء» الشهري يُضاف في `public/news-data.js` (عدد جديد في أول القائمة).

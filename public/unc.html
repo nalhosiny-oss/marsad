@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة عدم اليقين · مرصد الفيزياء</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: هادئ وفخم، مرصد ليلي
+   IDEA: لوحة مرصد فلكي: قبة ذهبية تطل على سماء المفاهيم
+   PICTURE: الشعار الذهبي (قبة فوق مدارات ذرة) في قلب الواجهة
+   COLOUR and TYPE: كحلي ليلي، ذهبي معدني، أزرق سماوي خافت؛ Reem Kufi للعناوين وIBM Plex Sans Arabic للنص
+   LAYOUT: رأس ثابت، واجهة بشعار وبحث، أبواب، مقررات بتبويبات، رحلات، تذييل */
+:root{color-scheme:dark;--bg:#0A1430;--bg2:#0F1B3C;--card:#111E42;--line:#22356A;--ink:#E8ECF6;--soft:#B5C2E2;--mute:#8FA0C8;--gold:#F0C35A;--gold2:#FFE7A3}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 'IBM Plex Sans Arabic',system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1560px;margin:0 auto;padding:0 max(3vw,16px)}
+h1,h2,h3{font-family:'Reem Kufi',sans-serif;line-height:1.2;margin:0;text-wrap:balance}
+header{position:sticky;top:0;z-index:10;background:rgba(10,20,48,.92);backdrop-filter:blur(8px);border-bottom:1px solid #16264f}
+.hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding-block:10px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand svg{width:54px;height:51px;flex:none}
+.brand b{display:block;font-family:'Reem Kufi',sans-serif;font-size:24px;line-height:1.2}
+.brand span{display:block;font-size:13px;color:var(--gold)}
+nav{display:flex;flex-wrap:wrap;gap:2px}
+nav a{text-decoration:none;padding:10px 12px;border-radius:10px;font-size:15px;min-height:44px;display:flex;align-items:center}
+nav a:hover,nav a:focus-visible{background:#16264f}
+.hero{position:relative;overflow:hidden;padding-block:clamp(24px,3.5vw,52px)}
+.stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.8}
+.hgrid{position:relative;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.5fr);gap:clamp(24px,4vw,56px);align-items:center}
+.eyebrow{color:var(--gold);font-weight:600;margin:0 0 12px}
+.hero h1{font-size:clamp(40px,6vw,66px);font-weight:700}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--soft);max-width:46em;margin:18px 0 24px}
+.logoBig{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.logoBig svg{width:min(100%,300px);height:auto;filter:drop-shadow(0 18px 40px rgba(240,195,90,.18))}
+.logoBig b{font-family:'Reem Kufi',sans-serif;font-size:clamp(30px,3.4vw,42px)}
+.author{margin-top:6px;font-size:17px;font-weight:600;color:var(--ink);line-height:1.6}.author span{font-size:14px;font-weight:400;color:var(--soft)}
+.logoBig small{color:var(--mute);letter-spacing:.06em;font-size:13px}
+.search{position:relative;max-width:520px}
+.slogan{font-family:'Reem Kufi',sans-serif;font-size:clamp(22px,2.6vw,30px);color:var(--gold);margin:6px 0 14px}
+.sbox{display:flex;gap:8px;background:#13224A;border:1px solid #2B3E70;border-radius:14px;padding:6px}
+.sbox:focus-within{border-color:var(--gold)}
+.sbox input{flex:1;background:transparent;border:0;color:var(--ink);font:inherit;font-size:16px;padding:10px 12px;outline:0}
+.sbox button,.btn{background:var(--gold);color:#0A1430;border:0;border-radius:10px;font:inherit;font-weight:600;padding:0 20px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.res{margin-top:10px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;max-height:380px;overflow:auto;display:none}
+.res.on{display:block}
+.res a{display:block;padding:10px 14px;text-decoration:none;border-bottom:1px solid #18295a}
+.res a:hover,.res a:focus-visible{background:#16264f}
+.res small{display:block;color:var(--mute);font-size:13px}
+.res mark{background:none;color:var(--gold2);font-weight:600}
+.res p{margin:0;padding:12px 14px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips button{background:transparent;border:1px solid var(--line);color:var(--soft);border-radius:999px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer;min-height:36px}
+.chips button:hover{border-color:var(--gold);color:var(--gold)}
+.band{padding-block:clamp(32px,5vw,64px)}
+.band h2{font-size:clamp(28px,3vw,38px);margin-bottom:8px}
+.sub{color:var(--soft);margin:0 0 24px}
+.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px}
+.door{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;text-decoration:none;display:flex;flex-direction:column;gap:8px;transition:border-color .2s,transform .2s}
+a.door:hover{border-color:var(--gold);transform:translateY(-2px)}
+.door h3{font-size:22px}
+.door p{margin:0;color:var(--soft);font-size:15px}
+.door{border-top:3px solid var(--dc,var(--gold))}
+.dic{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:color-mix(in srgb,var(--dc) 16%,transparent);color:var(--dc);margin-bottom:4px}
+.dic svg{width:30px;height:30px}
+.door h3{font-size:20px}.door p{font-size:14.5px}
+.dgrp{display:flex;align-items:center;gap:12px;font-size:22px;color:var(--dc);margin:28px 0 14px}.dgrp::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--dc))}
+
+.soon{align-self:flex-start;font-size:12px;color:#0A1430;background:#9FB3E0;border-radius:999px;padding:2px 10px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.tabs button{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:8px 18px;font:inherit;font-weight:600;cursor:pointer;min-height:44px}
+.tabs button[aria-selected=true]{background:var(--gold);color:#0A1430;border-color:var(--gold)}
+.lvl{font-family:'Reem Kufi',sans-serif;color:var(--gold);font-size:18px;margin:18px 0 10px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
+.course{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.course b{font-size:17px}
+.course small{color:var(--mute);font-size:13px}
+.course .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.course .row a{font-size:14px;text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:6px 12px;min-height:36px;display:inline-flex;align-items:center}
+.course .row a:hover{border-color:var(--gold);color:var(--gold)}
+.course .row a.th{background:#16264f}
+.trips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.trip{background:var(--bg2);border-top:3px solid var(--gold);border-radius:6px 6px 18px 18px;padding:22px}
+.trip h3{font-size:22px;margin-bottom:12px}
+.trip ol{margin:0;padding:0;list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:6px}
+.trip li{counter-increment:s;display:flex;gap:10px;align-items:baseline}
+.trip li::before{content:counter(s);flex:none;width:24px;height:24px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);font-size:13px;display:grid;place-items:center}
+.trip li a{text-decoration:none;color:var(--soft)}
+.trip li a:hover{color:var(--gold2)}
+.trip .q{margin:14px 0 0;color:var(--gold2);font-size:15px;border-top:1px solid var(--line);padding-top:12px}
+.stats{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:16px;border:1px solid var(--line);border-radius:18px;padding:20px;text-align:center}
+.stats b{display:block;font-family:'Reem Kufi',sans-serif;font-size:clamp(26px,3.3vw,40px);color:var(--gold)}
+.stats span{font-size:14px;line-height:1.35;display:block}
+.stats span{color:var(--soft)}
+footer{border-top:1px solid #1E2E5C;padding:28px 0;color:var(--mute);font-size:14px;text-align:center}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media(max-width:760px){.hgrid{grid-template-columns:1fr}.logoBig{order:-1}.logoBig svg{width:min(70%,260px)}nav{width:100%;overflow-x:auto;flex-wrap:nowrap}nav a{flex:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}a.door{transition:none}}
+/*NAV2*/
+html{scroll-padding-top:84px}
+.hd{flex-wrap:nowrap}
+nav.mnav{display:flex;align-items:center;gap:2px;width:auto;overflow:visible;flex-wrap:nowrap}
+nav.mnav>a,.dd>button{text-decoration:none;padding:10px 12px;border-radius:10px;font:inherit;font-size:15px;min-height:44px;display:flex;align-items:center;gap:6px;background:none;border:0;color:var(--ink);cursor:pointer;white-space:nowrap}
+nav.mnav>a:hover,nav.mnav>a:focus-visible,.dd>button:hover,.dd>button:focus-visible,.dd.open>button{background:#16264f}
+nav.mnav a[aria-current=page],.dd.cur>button{color:var(--gold)}
+.dd{position:relative}
+.dd>button::after{content:'';width:6px;height:6px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.dd.open>button::after{transform:translateY(2px) rotate(225deg)}
+.ddm{position:absolute;top:calc(100% + 6px);inset-inline-start:0;min-width:270px;background:#0F1B3C;border:1px solid #22356A;border-radius:14px;padding:8px;box-shadow:0 18px 40px rgba(0,0,0,.5);display:none;gap:2px;z-index:40}
+.dd.open .ddm{display:grid}
+.ddm a{display:block;padding:9px 12px;border-radius:10px;text-decoration:none;color:var(--ink);font-size:15px}
+.ddm a small{display:block;color:var(--mute);font-size:12.5px;margin-top:1px}
+.ddm a:hover,.ddm a:focus-visible{background:#16264f}
+.ddm a[aria-current=page]{color:var(--gold);background:#13224A}
+.burger{display:none;flex-direction:column;justify-content:center;gap:5px;width:46px;height:46px;border-radius:12px;background:#13224A;border:1px solid #2B3E70;cursor:pointer;padding:0 12px;flex:none}
+.burger span{display:block;height:2px;background:var(--ink);border-radius:2px;transition:transform .2s,opacity .2s}
+header.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}header.open .burger span:nth-child(2){opacity:0}header.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media (max-width:900px){
+ html{scroll-padding-top:76px}
+ .hd{padding-block:8px}
+ .brand svg{width:40px;height:38px}.brand b{font-size:20px}.brand span span{font-size:11.5px}
+ .burger{display:flex}
+ nav.mnav{display:none}
+ header.open nav.mnav{display:flex;flex-direction:column;align-items:stretch;position:absolute;top:100%;inset-inline:0;background:#0A1430;border-bottom:1px solid #16264f;max-height:calc(100vh - 70px);overflow-y:auto;padding:10px 16px 22px;gap:2px;box-shadow:0 20px 40px rgba(0,0,0,.5)}
+ header.open .dd>button{pointer-events:none;color:var(--gold2);font-size:13px;min-height:30px;padding:12px 12px 2px}
+ header.open .dd>button::after{display:none}
+ header.open .ddm{display:grid;position:static;min-width:0;box-shadow:none;border:0;background:none;padding:0}
+ header.open nav.mnav>a{font-size:16px}
+}
+@media (max-width:420px){.brand span span{display:none}}
+.statband{padding:0 0 8px;margin-top:-8px}
+@media(max-width:900px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:640px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.crumbs{color:var(--mute);font-size:14px;margin:0 auto;padding-top:22px}.crumbs a{color:var(--gold)}
+.band h1.ph{font-size:clamp(30px,3.4vw,42px);margin-bottom:8px}
+.tool{max-width:1100px}
+.tool h1{font-size:clamp(30px,3.4vw,42px);margin:10px 0 6px}
+.tool .lead2{color:var(--soft);margin:0 0 22px;max-width:70ch}
+.tcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin:0 0 20px}
+.tcard h2{font-size:22px;margin:0 0 10px}
+.tcard p.hint{color:var(--mute);font-size:14px;margin:6px 0 0}
+.frm{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end}
+.frm label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--soft)}
+.frm input,.frm select,.tcard textarea{background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font:inherit;min-height:42px}
+.frm input[dir=ltr]{text-align:left}
+.tbtn{background:var(--gold);color:#0A1430;border:0;border-radius:10px;padding:10px 16px;font:600 15px 'IBM Plex Sans Arabic',sans-serif;cursor:pointer;min-height:42px}
+.tbtn2{background:transparent;color:var(--gold);border:1px solid var(--gold);border-radius:10px;padding:9px 14px;font:inherit;cursor:pointer;min-height:42px}
+.out{margin-top:14px;font-size:16px;line-height:1.9}
+.out b{color:var(--gold2)}
+.ttbl{width:100%;border-collapse:collapse;font-size:14.5px}
+.ttbl th,.ttbl td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:right}
+.ttbl th{color:var(--gold)}
+.ttbl td.n{direction:ltr;text-align:left;font-variant-numeric:tabular-nums;white-space:nowrap}
+.seg2{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.seg2 button{background:var(--bg2);color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font:inherit;cursor:pointer}
+.seg2 button[aria-pressed=true]{background:var(--gold);color:#0A1430;border-color:var(--gold)}
+.err{color:#FF7FA8}
+.bar{height:10px;border-radius:5px;background:var(--gold);display:inline-block;vertical-align:middle}
+@media(max-width:520px){.ttbl th,.ttbl td{padding:6px 4px}.ttbl{font-size:13px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF1C9"/><stop offset=".35" stop-color="#E9C278"/><stop offset=".6" stop-color="#B98A3E"/><stop offset=".85" stop-color="#F3D9A0"/><stop offset="1" stop-color="#8E6328"/></linearGradient>
+<linearGradient id="mgv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF1C9"/><stop offset=".45" stop-color="#D9AE62"/><stop offset="1" stop-color="#7E5622"/></linearGradient>
+<linearGradient id="dome" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7E5622"/><stop offset=".3" stop-color="#E9C278"/><stop offset=".55" stop-color="#FFF1C9"/><stop offset=".8" stop-color="#C79B52"/><stop offset="1" stop-color="#6E4A1C"/></linearGradient>
+<radialGradient id="gal" cx="45%" cy="40%" r="70%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".15" stop-color="#C9B8FF"/><stop offset=".45" stop-color="#4C4FC4"/><stop offset=".8" stop-color="#151A4A"/><stop offset="1" stop-color="#0A0E2C"/></radialGradient>
+<radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFE7A3" stop-opacity=".9"/><stop offset="1" stop-color="#FFE7A3" stop-opacity="0"/></radialGradient>
+<clipPath id="slit"><path d="M118 36 L140 40 L146 92 L114 92 Z"/></clipPath>
+</defs><symbol id="logo" viewBox="0 24 240 226">
+
+
+<g fill="none" stroke="url(#mg)" stroke-width="5">
+<ellipse cx="120" cy="150" rx="92" ry="34"/>
+<ellipse cx="120" cy="150" rx="92" ry="34" transform="rotate(60 120 150)"/>
+<ellipse cx="120" cy="150" rx="92" ry="34" transform="rotate(-60 120 150)"/>
+</g>
+
+
+<path d="M52 98 A68 66 0 0 1 188 98 Z" fill="url(#dome)"/>
+<g fill="none" stroke="#7E5622" stroke-width="1.6" opacity=".7"><path d="M78 98 A44 64 0 0 1 120 33"/><path d="M162 98 A44 64 0 0 0 120 33"/><path d="M57 80 H183"/><path d="M66 62 H174"/></g>
+<path d="M118 36 L140 40 L146 92 L114 92 Z" fill="#0A0E2C"/>
+<g clip-path="url(#slit)"><rect x="100" y="30" width="60" height="70" fill="url(#gal)"/><g fill="#fff"><circle cx="122" cy="52" r="1"/><circle cx="136" cy="70" r=".8"/><circle cx="128" cy="82" r="1.1"/></g></g>
+<path d="M114 92 L118 36" stroke="url(#mgv)" stroke-width="3"/><path d="M146 92 L140 40" stroke="url(#mgv)" stroke-width="3"/>
+<rect x="44" y="96" width="152" height="12" rx="3" fill="url(#mg)"/>
+<rect x="56" y="108" width="128" height="6" rx="2" fill="#7E5622"/>
+<g fill="url(#mgv)"><circle cx="212" cy="150" r="7"/><circle cx="166" cy="229.7" r="7"/><circle cx="74" cy="229.7" r="7"/></g>
+
+<circle cx="120" cy="158" r="26" fill="url(#glow)"/>
+<path d="M120 138 L124.5 153.5 L140 158 L124.5 162.5 L120 178 L115.5 162.5 L100 158 L115.5 153.5 Z" fill="url(#mg)"/>
+<path d="M120 146 L122 156 L132 158 L122 160 L120 170 L118 160 L108 158 L118 156 Z" transform="rotate(45 120 158)" fill="#FFF1C9"/>
+</symbol></svg>
+<header>
+<div class="wrap hd">
+<a class="brand" href="#top" aria-label="مرصد الفيزياء، الصفحة الرئيسية">
+<svg viewBox="0 0 240 226" aria-hidden="true"><use href="#logo"/></svg>
+<span><b>مرصد الفيزياء</b><span>من السؤال إلى القياس · أ.د. نجم الحصيني</span></span>
+</a>
+<nav aria-label="أقسام المرصد" class="mnav" id="mnav">
+<a href="index.html">الرئيسية</a>
+<div class="dd"><button type="button" aria-expanded="false" aria-controls="dd-learn">تعلّم</button><div class="ddm" id="dd-learn"><a href="courses.html">المعامل الجامعية<small><span data-stat="courses">32</span> مقررًا نظريًا</small></a><a href="practical.html">المعامل العملية الجامعية<small><span data-stat="practical">48</span> تجربة</small></a><a href="sec3.html">الثالث الثانوي<small>دروس فيزياء 3 بمعاملها</small></a><a href="sec2.html">الثاني الثانوي<small>دروس فيزياء 2 بمعاملها</small></a><a href="inquiry.html">المختبر الاستقصائي<small>توقّع، جرّب، تحقّق، فسّر، انقل</small></a><a href="sky.html">سماء المفاهيم<small>خريطة المفاهيم وروابطها</small></a><a href="trips.html">الرحلات العلمية<small><span data-stat="trips">15</span> رحلة بين المقررات</small></a></div></div>
+<div class="dd"><button type="button" aria-expanded="false" aria-controls="dd-explore">استكشف</button><div class="ddm" id="dd-explore"><a href="phone.html">معمل الجوال<small>جوالك جهاز قياس</small></a><a href="public.html">الفيزياء للجميع<small>أسئلة «ليش؟» بمحاكيات</small></a><a href="ksa.html">فيزياء من المملكة<small>ظواهر من بيئتنا</small></a><a href="heritage.html">ابن الهيثم ورفاقه<small>محطات من تراثنا العلمي</small></a><a href="challenge.html">تحدي الأسبوع<small>لغز جديد كل أحد</small></a></div></div><div class="dd cur"><button type="button" aria-expanded="false" aria-controls="dd-tools">أدوات</button><div class="ddm" id="dd-tools"><a href="notebook.html">دفتر المختبر<small>سجّل، ارسم، طابق، قدّر الخطأ</small></a><a href="unc.html" aria-current="page">حاسبة عدم اليقين<small>الأرقام المعنوية وانتشار الخطأ</small></a><a href="units.html">محوّل الوحدات<small>البادئات وتجانس الوحدات</small></a><a href="consts.html">الثوابت وخصائص المواد<small>القيم المعتمدة في الكتب</small></a><a href="plot.html">مرسم الدوال وقارئ الرسوم<small>ارسم علاقة أو استخرج نقاطًا من صورة</small></a></div></div>
+<div class="dd"><button type="button" aria-expanded="false" aria-controls="dd-afaq">آفاق</button><div class="ddm" id="dd-afaq"><a href="nobel.html">منصة نوبل<small>فائزو نوبل في الفيزياء</small></a><a href="huna.html">هنا وقف العلم<small>ألغاز تنتظر الإثبات</small></a><a href="news.html">أخبار الفيزياء<small>أحدث الاكتشافات كل شهر</small></a></div></div><a href="teacher.html">ركن المعلم</a>
+<a href="research.html" title="من المعمل إلى البحث">البحث</a>
+</nav>
+<button type="button" class="burger" aria-expanded="false" aria-controls="mnav" aria-label="القائمة"><span></span><span></span><span></span></button>
+</div>
+</header>
+<!--NAVJS--><script>(()=>{const h=document.querySelector("header");if(!h)return;const b=h.querySelector(".burger"),D=[...h.querySelectorAll(".dd")];const shut=()=>D.forEach(x=>{x.classList.remove("open");x.firstElementChild.setAttribute("aria-expanded","false")});b.onclick=e=>{const o=h.classList.toggle("open");b.setAttribute("aria-expanded",o);e.stopPropagation()};D.forEach(d=>{const t=d.firstElementChild;t.onclick=e=>{if(h.classList.contains("open"))return;const o=!d.classList.contains("open");shut();if(o){d.classList.add("open");t.setAttribute("aria-expanded","true")}e.stopPropagation()}});document.addEventListener("click",e=>{if(!h.contains(e.target)){shut();h.classList.remove("open");b.setAttribute("aria-expanded","false")}});document.addEventListener("keydown",e=>{if(e.key==="Escape"){shut();h.classList.remove("open");b.setAttribute("aria-expanded","false")}});h.querySelectorAll("nav.mnav a").forEach(a=>a.addEventListener("click",()=>{shut();h.classList.remove("open")}))})()</script>
+
+<main id="top">
+<p class="wrap crumbs"><a href="index.html">الرئيسية</a> › أدوات › حاسبة عدم اليقين</p>
+
+<section class="band"><div class="wrap tool">
+<h1>حاسبة عدم اليقين والأرقام المعنوية</h1>
+<p class="lead2">اكتب قياسك فتعرف عدد أرقامه المعنوية وكيف تقرّبه، أو اكتب علاقة بقياساتك وعدم يقين كل منها، فتحسب النتيجة وعدم يقينها، وتعرف أي قياس يسهم في الخطأ أكثر من غيره.</p>
+
+<div class="tcard"><h2>1. الأرقام المعنوية</h2>
+<div class="frm"><label>القياس كما كتبته<input id="sgIn" dir="ltr" value="0.004050"></label><label>قرّب إلى عدد أرقام معنوية<select id="sgN"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></label></div>
+<div class="out" id="sgOut"></div>
+<p class="hint">القواعد: الأرقام غير الصفرية معنوية دائمًا. الأصفار بين أرقام معنوية معنوية. الأصفار في البداية ليست معنوية. الأصفار في النهاية معنوية إذا كان في العدد فاصلة عشرية، وغير محددة إذا لم تكن (اكتب العدد بالصيغة العلمية لتزيل الالتباس).</p></div>
+
+<div class="tcard"><h2>2. انتشار عدم اليقين</h2>
+<div class="seg2" id="ex"></div>
+<div class="frm"><label style="flex:1 1 320px">العلاقة (مثل 4*pi^2*L/T^2)<input id="eq" dir="ltr" value="4*pi^2*L/T^2"></label></div>
+<div id="vt" style="margin-top:12px"></div>
+<div class="out" id="uOut" aria-live="polite"></div>
+<p class="hint">الطريقة: نحسب لكل متغير مقدار تغيّر النتيجة إذا تغيّر بمقدار عدم يقينه (المشتقة الجزئية × عدم اليقين)، ثم نجمع الإسهامات بالجذر التربيعي لمجموع مربعاتها، لأن الأخطاء المستقلة لا تتراكم في اتجاه واحد عادة. وتُكتب النتيجة بتقريب عدم اليقين إلى رقم معنوي واحد (أو رقمين إذا بدأ بالرقم 1)، ثم تقريب القيمة إلى المنزلة نفسها. الدوال المتاحة: sin cos tan (بالراديان)، و sind cosd tand (بالدرجات)، و sqrt و ln و log و exp و abs، والثابتان pi و e.</p></div>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">مرصد الفيزياء · بُني بالذكاء الاصطناعي تحت إشراف أ.د. نجم الحصيني · استخدام تعليمي مجاني مع نسبة العمل إلى صاحبه، ويُمنع الاستخدام التجاري</div></footer>
+<script src="stats.js"></script>
+<script src="tools.js"></script>
+<script src="nb-store.js"></script>
+
+<script>
+{
+const T=MTools,$=id=>document.getElementById(id);
+// الأرقام المعنوية
+function sg(){const s=$('sgIn').value,n=+$('sgN').value,c=T.sigCount(s),v=T.num(s),o=$('sgOut');
+ if(!c||!isFinite(v)){o.innerHTML='<span class="err">اكتب عددًا مثل 0.004050 أو 1.20e3.</span>';return}
+ const r=T.roundSig(v,n),e=v===0?0:Math.floor(Math.log10(Math.abs(v)));
+ const sci=(x,k)=>{if(x===0)return '0';const t=x.toExponential(k-1).split('e'),e=+t[1];return (e===0?t[0]:t[0]+'×10'+String(e).replace(/./g,ch=>({'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'})[ch])).replace(/^-/,'−')};
+ const rs=(x,k)=>{if(x===0)return 0;const e=Math.floor(Math.log10(Math.abs(x)))-k+1,q=x/Math.pow(10,e);return Math.round(q+Math.sign(q)*1e-9)*Math.pow(10,e)};
+ o.innerHTML=`عدد الأرقام المعنوية: <b>${c.amb?c.n+' إلى '+c.max+' (الأصفار في النهاية غير محددة)':c.n}</b><br>بالصيغة العلمية: <b dir="ltr">${sci(v,Math.max(c.n,1))}</b><br>مقرّبًا إلى ${n} ${n===1?'رقم معنوي':n===2?'رقمين معنويين':'أرقام معنوية'}: <b dir="ltr">${rs(v,n).toPrecision(n).replace(/^-/,'−')}</b> = <b dir="ltr">${sci(rs(v,n),n)}</b>`}
+$('sgIn').oninput=sg;$('sgN').onchange=sg;sg();
+
+// انتشار عدم اليقين
+const EX=[['البندول: g','4*pi^2*L/T^2',{L:[1.000,0.002,'m'],T:[2.007,0.005,'s']},'m/s²'],
+ ['الكثافة','m/(a*b*c)',{m:[52.3,0.1,'g'],a:[2.50,0.01,'cm'],b:[3.10,0.01,'cm'],c:[2.00,0.01,'cm']},'g/cm³'],
+ ['الطاقة الحركية','0.5*m*v^2',{m:[0.250,0.001,'kg'],v:[3.40,0.05,'m/s']},'J'],
+ ['قانون سنل: n','sind(i)/sind(r)',{i:[40.0,0.5,'°'],r:[25.0,0.5,'°']},''],
+ ['المقاومة من أوم','V/I',{V:[6.00,0.05,'V'],I:[0.150,0.002,'A']},'Ω']];
+let V={},unit='';
+$('ex').innerHTML=EX.map((x,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===0}">${x[0]}</button>`).join('');
+$('ex').querySelectorAll('button').forEach(b=>b.onclick=()=>{const x=EX[+b.dataset.i];$('eq').value=x[1];V=JSON.parse(JSON.stringify(x[2]));unit=x[3];$('ex').querySelectorAll('button').forEach(y=>y.setAttribute('aria-pressed',y===b));table()});
+function table(){let names;try{names=T.vars($('eq').value)}catch(e){names=[]}
+ names.forEach(n=>{if(!V[n])V[n]=[1,0.01,'']});
+ $('vt').innerHTML=names.length?`<table class="ttbl"><thead><tr><th>المتغير</th><th>القيمة</th><th>± عدم اليقين</th><th>الوحدة</th></tr></thead><tbody>${names.map(n=>`<tr><td dir="ltr" style="text-align:right"><b>${T.esc(n)}</b></td><td><input data-n="${T.esc(n)}" data-k="0" dir="ltr" value="${V[n][0]}" style="width:100%;max-width:8em"></td><td><input data-n="${T.esc(n)}" data-k="1" dir="ltr" value="${V[n][1]}" style="width:100%;max-width:7em"></td><td><input data-n="${T.esc(n)}" data-k="2" dir="ltr" value="${T.esc(V[n][2]||'')}" style="width:100%;max-width:5em"></td></tr>`).join('')}</tbody></table>
+ <div class="frm" style="margin-top:10px"><label>وحدة النتيجة<input id="uu" dir="ltr" value="${T.esc(unit)}" style="width:100%;max-width:7em"></label></div>`:'';
+ $('vt').querySelectorAll('input[data-n]').forEach(i=>i.oninput=()=>{const n=i.dataset.n,k=+i.dataset.k;V[n][k]=k===2?i.value:T.num(i.value);calc()});
+ const u=$('uu');if(u)u.oninput=()=>{unit=u.value;calc()};calc()}
+function calc(){const o=$('uOut');let names,f;try{names=T.vars($('eq').value);f=T.compile($('eq').value,names)}catch(e){o.innerHTML='<span class="err">رمز غير معروف في العلاقة'+(e.message?': '+T.esc(e.message):'')+'</span>';return}
+ const X={};names.forEach(n=>X[n]=V[n][0]);let y;try{y=f(X)}catch(e){y=NaN}
+ if(!isFinite(y)){o.innerHTML='<span class="err">النتيجة غير معرّفة بهذه القيم.</span>';return}
+ const C=names.map(n=>{const h=Math.max(Math.abs(X[n])*1e-6,1e-9),A=Object.assign({},X),B=Object.assign({},X);A[n]+=h;B[n]-=h;const d=(f(A)-f(B))/(2*h);return{n,c:Math.abs(d*V[n][1])}});
+ const u=Math.sqrt(C.reduce((a,x)=>a+x.c*x.c,0)),tot=C.reduce((a,x)=>a+x.c*x.c,0)||1;C.sort((a,b)=>b.c-a.c);
+ o.innerHTML=`النتيجة: <b dir="ltr">${T.pm(y,u)} ${T.esc(unit)}</b><br>عدم اليقين النسبي: <b dir="ltr">${T.fmt(Math.abs(u/y)*100,2)}%</b><br>
+ <table class="ttbl" style="margin-top:8px"><thead><tr><th>المتغير</th><th>إسهامه في عدم اليقين</th><th>نسبته من التباين</th></tr></thead><tbody>${C.map(x=>`<tr><td dir="ltr" style="text-align:right">${T.esc(x.n)}</td><td class="n">${T.fmt(x.c,2)}</td><td><span class="bar" style="width:${Math.round(x.c*x.c/tot*140)}px"></span> ${Math.round(x.c*x.c/tot*100)}%</td></tr>`).join('')}</tbody></table>
+ <p class="hint">لتحسين النتيجة، حسّن قياس المتغير ذي الإسهام الأكبر أولًا.</p>`}
+$('eq').oninput=table;$('ex').querySelector('button').click();
+}
+</script>
+
+</body>
+</html>

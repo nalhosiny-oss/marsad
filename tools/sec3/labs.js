@@ -182,12 +182,12 @@ LABS.sound={
 // ---- 3-2 الرنين في الأعمدة الهوائية والأوتار
 LABS.reson={
  closed:{ctl:[{id:'f',l:'تردد الشوكة الرنانة',opt:[[256,'256 Hz'],[392,'392 Hz'],[512,'512 Hz']],v:392},{id:'L',l:'طول عمود الهواء فوق الماء L',min:5,max:95,step:0.5,v:15,u:'cm',dec:1}],anim:true,recL:'سجّل طول الرنين',minPts:2,
-  draw(c,v,W,H,d,t){const lam=34700/v.f,x=W*.32,w=W*.12,top=H*.08,bot=H*.92,sc=(bot-top)/100,wl=top+v.L*sc;DH.rect(c,x,wl,w,bot-wl,'rgba(111,214,255,.5)');c.strokeStyle='#C9D5F2';c.lineWidth=2*d;c.beginPath();c.moveTo(x,top);c.lineTo(x,bot);c.lineTo(x+w,bot);c.lineTo(x+w,top);c.stroke();
+  draw(c,v,W,H,d,t){const lam=34300/v.f,x=W*.32,w=W*.12,top=H*.08,bot=H*.92,sc=(bot-top)/100,wl=top+v.L*sc;DH.rect(c,x,wl,w,bot-wl,'rgba(111,214,255,.5)');c.strokeStyle='#C9D5F2';c.lineWidth=2*d;c.beginPath();c.moveTo(x,top);c.lineTo(x,bot);c.lineTo(x+w,bot);c.lineTo(x+w,top);c.stroke();
    for(let k=0;k<=100;k+=10){DH.line(c,x-6*d,top+k*sc,x,top+k*sc,d,'#9FB3E0',1);DH.txt(c,k+'',x-9*d,top+k*sc+4*d,d,{a:'right',s:10})}
    const loud=resLoud(v.L,lam);c.strokeStyle='rgba(240,195,90,.7)';c.lineWidth=1.5*d;c.beginPath();for(let y=top;y<=wl;y+=2*d){const s=(wl-y)/sc,a=Math.abs(Math.sin(2*Math.PI*s/lam))*w*.4*loud;y===top?c.moveTo(x+w/2+a,y):c.lineTo(x+w/2+a,y)}c.stroke();
    DH.txt(c,'🔊',W*.7,H*.35,d,{s:18+40*loud});DH.bar(c,W*.82,H*.15,16*d,H*.55,loud,'#F0C35A',d,'علو الصوت');DH.rect(c,x+w*.3,top-26*d,w*.4,14*d,'#9FB3E0');DH.txt(c,v.f+' Hz',x+w/2,top-30*d,d,{s:10})},
-  read:v=>{const lam=34700/v.f,lo=resLoud(v.L,lam);return lo>0.8?'<b>رنين!</b> الصوت أعلى ما يكون. سجّل هذا الطول.':lo>0.3?'الصوت يقوى… حرّك مستوى الماء ببطء.':'الصوت ضعيف.'},
-  rec:v=>{const lam=34.7e3/v.f;if(resLoud(v.L,lam)<0.8)return null;return{f:v.f,L:v.L,n:Math.round((4*v.L/lam+1)/2)}},cols:[['f (Hz)',r=>r.f],['رقم الرنين n',r=>r.n],['L (cm)',r=>f2(r.L,1)]],
+  read:v=>{const lam=34300/v.f,lo=resLoud(v.L,lam);return lo>0.8?'<b>رنين!</b> الصوت أعلى ما يكون. سجّل هذا الطول.':lo>0.3?'الصوت يقوى… حرّك مستوى الماء ببطء.':'الصوت ضعيف.'},
+  rec:v=>{const lam=34.3e3/v.f;if(resLoud(v.L,lam)<0.8)return null;return{f:v.f,L:v.L,n:Math.round((4*v.L/lam+1)/2)}},cols:[['f (Hz)',r=>r.f],['رقم الرنين n',r=>r.n],['L (cm)',r=>f2(r.L,1)]],
   xy:r=>[r.n,r.L,r.f+' Hz'],xl:'رقم الرنين n',yl:'L (cm)',fit:'l',fitTxt:(m,b,g)=>`${g}: المسافة بين رنينين متتاليين = λ/2 ≈ ${f2(m,1)} cm، فسرعة الصوت v = λf ≈ <b>${f2(2*m/100*parseFloat(g),0)} m/s</b>`},
  pipes:{ctl:[{id:'k',l:'نوع الأنبوب',opt:[['c','مغلق'],['o','مفتوح']],v:'c'},{id:'L',l:'طول الأنبوب L',min:0.2,max:1,step:0.05,v:0.5,u:'m',dec:2},{id:'n',l:'الرنين',opt:[[1,'الأساسي'],[2,'الثاني'],[3,'الثالث']],v:1}],anim:true,
   draw(c,v,W,H,d,t){const x0=W*.12,x1=W*.88,cy=H*.45,h=H*.22;c.strokeStyle='#C9D5F2';c.lineWidth=2.5*d;DH.line(c,x0,cy-h/2,x1,cy-h/2,d,'#C9D5F2',2.5);DH.line(c,x0,cy+h/2,x1,cy+h/2,d,'#C9D5F2',2.5);if(v.k==='c')DH.line(c,x1,cy-h/2,x1,cy+h/2,d,'#C9D5F2',5);

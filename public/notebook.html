@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دفتر المختبر · مرصد الفيزياء</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: هادئ وفخم، مرصد ليلي
+   IDEA: لوحة مرصد فلكي: قبة ذهبية تطل على سماء المفاهيم
+   PICTURE: الشعار الذهبي (قبة فوق مدارات ذرة) في قلب الواجهة
+   COLOUR and TYPE: كحلي ليلي، ذهبي معدني، أزرق سماوي خافت؛ Reem Kufi للعناوين وIBM Plex Sans Arabic للنص
+   LAYOUT: رأس ثابت، واجهة بشعار وبحث، أبواب، مقررات بتبويبات، رحلات، تذييل */
+:root{color-scheme:dark;--bg:#0A1430;--bg2:#0F1B3C;--card:#111E42;--line:#22356A;--ink:#E8ECF6;--soft:#B5C2E2;--mute:#8FA0C8;--gold:#F0C35A;--gold2:#FFE7A3}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 'IBM Plex Sans Arabic',system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1560px;margin:0 auto;padding:0 max(3vw,16px)}
+h1,h2,h3{font-family:'Reem Kufi',sans-serif;line-height:1.2;margin:0;text-wrap:balance}
+header{position:sticky;top:0;z-index:10;background:rgba(10,20,48,.92);backdrop-filter:blur(8px);border-bottom:1px solid #16264f}
+.hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding-block:10px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand svg{width:54px;height:51px;flex:none}
+.brand b{display:block;font-family:'Reem Kufi',sans-serif;font-size:24px;line-height:1.2}
+.brand span{display:block;font-size:13px;color:var(--gold)}
+nav{display:flex;flex-wrap:wrap;gap:2px}
+nav a{text-decoration:none;padding:10px 12px;border-radius:10px;font-size:15px;min-height:44px;display:flex;align-items:center}
+nav a:hover,nav a:focus-visible{background:#16264f}
+.hero{position:relative;overflow:hidden;padding-block:clamp(36px,6vw,84px)}
+.stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.8}
+.hgrid{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,56px);align-items:center}
+.eyebrow{color:var(--gold);font-weight:600;margin:0 0 12px}
+.hero h1{font-size:clamp(40px,6vw,66px);font-weight:700}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--soft);max-width:34em;margin:18px 0 24px}
+.logoBig{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.logoBig svg{width:min(100%,380px);height:auto;filter:drop-shadow(0 18px 40px rgba(240,195,90,.18))}
+.logoBig b{font-family:'Reem Kufi',sans-serif;font-size:clamp(30px,3.4vw,42px)}
+.author{margin-top:6px;font-size:17px;font-weight:600;color:var(--ink);line-height:1.6}.author span{font-size:14px;font-weight:400;color:var(--soft)}
+.logoBig small{color:var(--mute);letter-spacing:.06em;font-size:13px}
+.search{position:relative;max-width:600px}
+.sbox{display:flex;gap:8px;background:#13224A;border:1px solid #2B3E70;border-radius:14px;padding:6px}
+.sbox:focus-within{border-color:var(--gold)}
+.sbox input{flex:1;background:transparent;border:0;color:var(--ink);font:inherit;font-size:16px;padding:10px 12px;outline:0}
+.sbox button,.btn{background:var(--gold);color:#0A1430;border:0;border-radius:10px;font:inherit;font-weight:600;padding:0 20px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.res{margin-top:10px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;max-height:380px;overflow:auto;display:none}
+.res.on{display:block}
+.res a{display:block;padding:10px 14px;text-decoration:none;border-bottom:1px solid #18295a}
+.res a:hover,.res a:focus-visible{background:#16264f}
+.res small{display:block;color:var(--mute);font-size:13px}
+.res mark{background:none;color:var(--gold2);font-weight:600}
+.res p{margin:0;padding:12px 14px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips button{background:transparent;border:1px solid var(--line);color:var(--soft);border-radius:999px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer;min-height:36px}
+.chips button:hover{border-color:var(--gold);color:var(--gold)}
+.band{padding-block:clamp(32px,5vw,64px)}
+.band h2{font-size:clamp(28px,3vw,38px);margin-bottom:8px}
+.sub{color:var(--soft);margin:0 0 24px}
+.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px}
+.door{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;text-decoration:none;display:flex;flex-direction:column;gap:8px;transition:border-color .2s,transform .2s}
+a.door:hover{border-color:var(--gold);transform:translateY(-2px)}
+.door h3{font-size:22px}
+.door p{margin:0;color:var(--soft);font-size:15px}
+.soon{align-self:flex-start;font-size:12px;color:#0A1430;background:#9FB3E0;border-radius:999px;padding:2px 10px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.tabs button{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:8px 18px;font:inherit;font-weight:600;cursor:pointer;min-height:44px}
+.tabs button[aria-selected=true]{background:var(--gold);color:#0A1430;border-color:var(--gold)}
+.lvl{font-family:'Reem Kufi',sans-serif;color:var(--gold);font-size:18px;margin:18px 0 10px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
+.course{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.course b{font-size:17px}
+.course small{color:var(--mute);font-size:13px}
+.course .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.course .row a{font-size:14px;text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:6px 12px;min-height:36px;display:inline-flex;align-items:center}
+.course .row a:hover{border-color:var(--gold);color:var(--gold)}
+.course .row a.th{background:#16264f}
+.trips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.trip{background:var(--bg2);border-top:3px solid var(--gold);border-radius:6px 6px 18px 18px;padding:22px}
+.trip h3{font-size:22px;margin-bottom:12px}
+.trip ol{margin:0;padding:0;list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:6px}
+.trip li{counter-increment:s;display:flex;gap:10px;align-items:baseline}
+.trip li::before{content:counter(s);flex:none;width:24px;height:24px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);font-size:13px;display:grid;place-items:center}
+.trip li a{text-decoration:none;color:var(--soft)}
+.trip li a:hover{color:var(--gold2)}
+.trip .q{margin:14px 0 0;color:var(--gold2);font-size:15px;border-top:1px solid var(--line);padding-top:12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px;border:1px solid var(--line);border-radius:18px;padding:24px;text-align:center}
+.stats b{display:block;font-family:'Reem Kufi',sans-serif;font-size:clamp(30px,4vw,42px);color:var(--gold)}
+.stats span{color:var(--soft)}
+footer{border-top:1px solid #1E2E5C;padding:28px 0;color:var(--mute);font-size:14px;text-align:center}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media(max-width:760px){.hgrid{grid-template-columns:1fr}.logoBig{order:-1}.logoBig svg{width:min(70%,260px)}nav{width:100%;overflow-x:auto;flex-wrap:nowrap}nav a{flex:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}a.door{transition:none}}
+/*NAV2*/
+html{scroll-padding-top:84px}
+.hd{flex-wrap:nowrap}
+nav.mnav{display:flex;align-items:center;gap:2px;width:auto;overflow:visible;flex-wrap:nowrap}
+nav.mnav>a,.dd>button{text-decoration:none;padding:10px 12px;border-radius:10px;font:inherit;font-size:15px;min-height:44px;display:flex;align-items:center;gap:6px;background:none;border:0;color:var(--ink);cursor:pointer;white-space:nowrap}
+nav.mnav>a:hover,nav.mnav>a:focus-visible,.dd>button:hover,.dd>button:focus-visible,.dd.open>button{background:#16264f}
+nav.mnav a[aria-current=page],.dd.cur>button{color:var(--gold)}
+.dd{position:relative}
+.dd>button::after{content:'';width:6px;height:6px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.dd.open>button::after{transform:translateY(2px) rotate(225deg)}
+.ddm{position:absolute;top:calc(100% + 6px);inset-inline-start:0;min-width:270px;background:#0F1B3C;border:1px solid #22356A;border-radius:14px;padding:8px;box-shadow:0 18px 40px rgba(0,0,0,.5);display:none;gap:2px;z-index:40}
+.dd.open .ddm{display:grid}
+.ddm a{display:block;padding:9px 12px;border-radius:10px;text-decoration:none;color:var(--ink);font-size:15px}
+.ddm a small{display:block;color:var(--mute);font-size:12.5px;margin-top:1px}
+.ddm a:hover,.ddm a:focus-visible{background:#16264f}
+.ddm a[aria-current=page]{color:var(--gold);background:#13224A}
+.burger{display:none;flex-direction:column;justify-content:center;gap:5px;width:46px;height:46px;border-radius:12px;background:#13224A;border:1px solid #2B3E70;cursor:pointer;padding:0 12px;flex:none}
+.burger span{display:block;height:2px;background:var(--ink);border-radius:2px;transition:transform .2s,opacity .2s}
+header.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}header.open .burger span:nth-child(2){opacity:0}header.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media (max-width:900px){
+ html{scroll-padding-top:76px}
+ .hd{padding-block:8px}
+ .brand svg{width:40px;height:38px}.brand b{font-size:20px}.brand span span{font-size:11.5px}
+ .burger{display:flex}
+ nav.mnav{display:none}
+ header.open nav.mnav{display:flex;flex-direction:column;align-items:stretch;position:absolute;top:100%;inset-inline:0;background:#0A1430;border-bottom:1px solid #16264f;max-height:calc(100vh - 70px);overflow-y:auto;padding:10px 16px 22px;gap:2px;box-shadow:0 20px 40px rgba(0,0,0,.5)}
+ header.open .dd>button{pointer-events:none;color:var(--gold2);font-size:13px;min-height:30px;padding:12px 12px 2px}
+ header.open .dd>button::after{display:none}
+ header.open .ddm{display:grid;position:static;min-width:0;box-shadow:none;border:0;background:none;padding:0}
+ header.open nav.mnav>a{font-size:16px}
+}
+@media (max-width:420px){.brand span span{display:none}}
+.pw{max-width:980px;padding-bottom:40px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.toc a{background:#13224A;border:1px solid #2B3E70;border-radius:999px;padding:6px 14px;text-decoration:none;font-size:14px}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,26px);margin:18px 0}
+.ex h2{margin-top:4px}
+.who{margin:0;color:var(--gold);font-size:14px}
+.lab{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:12px}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 18px;margin-bottom:12px}
+.lb{display:block;color:var(--soft);font-size:14px;margin-bottom:4px}.lb b{color:var(--gold2)}
+.sl input{width:100%;accent-color:#F0C35A;min-height:32px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg .lb{width:100%}
+.seg button{flex:1 1 auto;background:#13224A;border:1px solid #2B3E70;color:var(--ink);border-radius:10px;font:inherit;font-size:14px;padding:6px 10px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{border-color:var(--gold);color:var(--gold);font-weight:600}
+canvas.big{width:100%;height:300px;display:block;border-radius:12px}
+canvas.small{width:100%;height:220px;display:block;border-radius:12px;margin-top:10px}
+.out{color:var(--soft);line-height:1.9;margin:12px 0 0}.out b{color:var(--gold2)}
+.ex .crumb a{color:var(--gold)}
+@media(max-width:560px){canvas.big{height:260px}}
+
+
+.pw h1{font-size:clamp(32px,4.4vw,48px);margin:6px 0 4px}
+.intro{color:var(--soft);font-size:17px;max-width:52em}
+.crumb{color:var(--mute);font-size:14px;margin:12px 0 6px}.crumb a{color:var(--gold);text-decoration:none}
+.sub{color:var(--mute);font-size:14px}
+.tb{font:inherit;font-size:14px;border:1px solid var(--line);background:#13224A;color:var(--ink);border-radius:10px;padding:6px 12px;min-height:40px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.tb:hover{border-color:var(--gold)}
+.tb.dang{border-color:#8A3A2E;color:#F3C2B6}.tb.dang.sure{background:#8A3A2E;color:#fff}
+.btn{font:inherit;font-size:15px;font-weight:600;border:0;background:var(--gold);color:#0A1430;border-radius:10px;padding:8px 16px;min-height:42px;cursor:pointer}
+.nbbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:16px 0 14px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.nbbar select,.ana select,.ana input,.me input{font:inherit;font-size:14px;background:#13224A;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:6px 10px;min-height:40px}
+.nbbar .sp{flex:1}
+.me{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--soft)}.me input{width:12em}
+.fileb input{position:absolute;opacity:0;width:1px;height:1px}
+.fileb:focus-within{outline:2px solid var(--gold);outline-offset:2px}
+.flash{min-height:0;margin:0 0 10px;color:var(--gold2);font-size:15px}
+.nbg{display:grid;grid-template-columns:minmax(200px,260px) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:980px){.nbg{grid-template-columns:1fr}.sets{max-height:none!important;display:flex;overflow-x:auto;gap:8px;padding-bottom:4px}.sets button{min-width:200px}}
+.sets{display:grid;gap:8px;max-height:80vh;overflow-y:auto}
+.sets button{font:inherit;text-align:start;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:10px 12px;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.sets button b{font-weight:600;line-height:1.4}.sets button small{color:var(--mute);font-size:12.5px}
+.sets button[aria-current=true]{border-color:var(--gold);background:linear-gradient(180deg,#1B2C5C,var(--card))}
+.tag{display:inline-block;border:1px dashed #4A5B8C;border-radius:999px;padding:0 8px;font-size:12px;color:var(--mute)}
+.ed{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:clamp(12px,2vw,20px)}
+.edh{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-bottom:8px}
+.tin{font:inherit;font-family:'Reem Kufi',sans-serif;font-size:clamp(20px,2.4vw,26px);background:transparent;border:1px solid transparent;border-radius:10px;color:var(--ink);padding:2px 8px;flex:1 1 18em}
+.tin:hover,.tin:focus{border-color:var(--line);outline:none}
+.edg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:18px;align-items:start}
+@media(max-width:1200px){.edg{grid-template-columns:1fr}}
+.ed h3{font-size:18px;color:var(--gold2);margin:12px 0 6px}
+.scroll{overflow-x:auto}
+.dt{border-collapse:collapse;font-size:14px}
+.dt th,.dt td{border-bottom:1px solid var(--line);padding:3px 4px;text-align:center;white-space:nowrap}
+.dt thead th{vertical-align:bottom}
+.dt input[type=text]{font:inherit;font-size:14px;width:6.2em;background:transparent;border:1px solid transparent;border-radius:6px;color:var(--ink);padding:4px 6px;direction:ltr;text-align:center}
+.dt input[type=text]:hover,.dt input[type=text]:focus{border-color:var(--line);background:#13224A;outline:none}
+.dt thead input[type=text]{font-weight:600;color:var(--gold2)}.dt thead input.u{font-weight:400;color:var(--mute);font-size:13px}
+.dt input[type=checkbox]{accent-color:var(--gold);width:18px;height:18px}
+.dt tr.off td{opacity:.45}
+.dt .x{font:inherit;background:transparent;border:0;color:var(--mute);cursor:pointer;font-size:16px;padding:2px 6px;border-radius:6px}.dt .x:hover{color:#F3C2B6;background:#3A1A16}
+.row2{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.st td,.st th{padding:3px 10px}
+.ana{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:8px 12px}
+.ana label{display:flex;flex-direction:column;gap:2px;font-size:13.5px;color:var(--soft)}
+.ana .pair{display:flex;gap:6px}.ana .pair select{flex:1}
+.ana input{width:100%;direction:ltr}
+.cv{width:100%;height:clamp(240px,30vw,330px);display:block;border-radius:12px;border:1px solid #22356A;background:#0B1736;margin-top:10px}
+.cvr{width:100%;height:110px;display:block;border-radius:10px;border:1px solid #22356A;background:#0B1736;margin-top:6px}
+.fo{background:#13224A;border-radius:12px;padding:10px 14px;margin-top:10px}
+.fo .eq{font-size:17px;font-weight:600;color:var(--gold2)}
+.fo dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:6px 14px;margin:6px 0 0}
+.fo dt{color:var(--mute);font-size:13px}.fo dd{margin:0;font-weight:600}
+.fo .warn{color:#F1DDB0;font-size:14px;margin:6px 0 0}
+.rs{display:grid;gap:8px;margin-top:6px}
+.rr{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr) minmax(0,.7fr) auto;gap:6px;align-items:center}
+.rr input{font:inherit;font-size:14px;background:#13224A;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:5px 8px;min-height:36px;width:100%}
+.rr input.e{direction:ltr}
+.rr output{grid-column:1/-1;font-weight:600;color:var(--ink);padding:0 4px}
+.rr .x{font:inherit;background:transparent;border:0;color:var(--mute);cursor:pointer;font-size:16px}
+.thv{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:6px;font-size:14px;color:var(--soft)}
+.thv input{font:inherit;font-size:14px;width:8em;background:#13224A;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:5px 8px;direction:ltr}
+.cmp{border-radius:10px;padding:8px 12px;margin-top:8px;font-size:15px}
+.cmp.ok{background:#123A2A;color:#BFF2D3}.cmp.no{background:#3A1A16;color:#F3C2B6}.cmp.mid{background:#2A2210;color:#F1DDB0}
+.ed textarea{width:100%;font:inherit;font-size:16px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:90px}
+.acts2{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:14px 16px;color:var(--soft)}
+.howg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin:22px 0 0}
+.how{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.how h3{margin:0 0 4px;font-size:17px;color:var(--gold2)}.how p{margin:0;color:var(--soft);font-size:15px}.how a{color:var(--gold)}
+.note{color:var(--mute);font-size:14px;border-top:1px solid var(--line);padding-top:14px;margin-top:26px}.note a{color:var(--gold)}
+.report{display:none}
+@media print{
+ @page{margin:14mm}
+ body{background:#fff!important;color:#000!important}
+ body>*:not(#report){display:none!important}
+ #report{display:block!important;font:12pt/1.55 'IBM Plex Sans Arabic',sans-serif;color:#000}
+ #report h1{font-family:'Reem Kufi',sans-serif;font-size:20pt;margin:0 0 4px}
+ #report h2{font-size:14pt;margin:14px 0 6px;border-bottom:1px solid #999}
+ #report table{border-collapse:collapse;font-size:10.5pt}
+ #report th,#report td{border:1px solid #999;padding:2px 8px;text-align:center}
+ #report img{width:100%;max-width:170mm;display:block;margin:6px auto}
+ #report .meta{color:#333}
+ #report footer{margin-top:16px;color:#555;font-size:9.5pt;border-top:1px solid #999;padding-top:4px;background:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF1C9"/><stop offset=".35" stop-color="#E9C278"/><stop offset=".6" stop-color="#B98A3E"/><stop offset=".85" stop-color="#F3D9A0"/><stop offset="1" stop-color="#8E6328"/></linearGradient>
+<linearGradient id="mgv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF1C9"/><stop offset=".45" stop-color="#D9AE62"/><stop offset="1" stop-color="#7E5622"/></linearGradient>
+<linearGradient id="dome" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7E5622"/><stop offset=".3" stop-color="#E9C278"/><stop offset=".55" stop-color="#FFF1C9"/><stop offset=".8" stop-color="#C79B52"/><stop offset="1" stop-color="#6E4A1C"/></linearGradient>
+<radialGradient id="gal" cx="45%" cy="40%" r="70%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".15" stop-color="#C9B8FF"/><stop offset=".45" stop-color="#4C4FC4"/><stop offset=".8" stop-color="#151A4A"/><stop offset="1" stop-color="#0A0E2C"/></radialGradient>
+<radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFE7A3" stop-opacity=".9"/><stop offset="1" stop-color="#FFE7A3" stop-opacity="0"/></radialGradient>
+<clipPath id="slit"><path d="M118 36 L140 40 L146 92 L114 92 Z"/></clipPath>
+</defs><symbol id="logo" viewBox="0 24 240 226">
+
+
+<g fill="none" stroke="url(#mg)" stroke-width="5">
+<ellipse cx="120" cy="150" rx="92" ry="34"/>
+<ellipse cx="120" cy="150" rx="92" ry="34" transform="rotate(60 120 150)"/>
+<ellipse cx="120" cy="150" rx="92" ry="34" transform="rotate(-60 120 150)"/>
+</g>
+
+
+<path d="M52 98 A68 66 0 0 1 188 98 Z" fill="url(#dome)"/>
+<g fill="none" stroke="#7E5622" stroke-width="1.6" opacity=".7"><path d="M78 98 A44 64 0 0 1 120 33"/><path d="M162 98 A44 64 0 0 0 120 33"/><path d="M57 80 H183"/><path d="M66 62 H174"/></g>
+<path d="M118 36 L140 40 L146 92 L114 92 Z" fill="#0A0E2C"/>
+<g clip-path="url(#slit)"><rect x="100" y="30" width="60" height="70" fill="url(#gal)"/><g fill="#fff"><circle cx="122" cy="52" r="1"/><circle cx="136" cy="70" r=".8"/><circle cx="128" cy="82" r="1.1"/></g></g>
+<path d="M114 92 L118 36" stroke="url(#mgv)" stroke-width="3"/><path d="M146 92 L140 40" stroke="url(#mgv)" stroke-width="3"/>
+<rect x="44" y="96" width="152" height="12" rx="3" fill="url(#mg)"/>
+<rect x="56" y="108" width="128" height="6" rx="2" fill="#7E5622"/>
+<g fill="url(#mgv)"><circle cx="212" cy="150" r="7"/><circle cx="166" cy="229.7" r="7"/><circle cx="74" cy="229.7" r="7"/></g>
+
+<circle cx="120" cy="158" r="26" fill="url(#glow)"/>
+<path d="M120 138 L124.5 153.5 L140 158 L124.5 162.5 L120 178 L115.5 162.5 L100 158 L115.5 153.5 Z" fill="url(#mg)"/>
+<path d="M120 146 L122 156 L132 158 L122 160 L120 170 L118 160 L108 158 L118 156 Z" transform="rotate(45 120 158)" fill="#FFF1C9"/>
+</symbol></svg>
+<header>
+<div class="wrap hd">
+<a class="brand" href="index.html" aria-label="مرصد الفيزياء، الصفحة الرئيسية">
+<svg viewBox="0 0 240 226" aria-hidden="true"><use href="#logo"/></svg>
+<span><b>مرصد الفيزياء</b><span>من السؤال إلى القياس · أ.د. نجم الحصيني</span></span>
+</a>
+<nav aria-label="أقسام المرصد" class="mnav" id="mnav">
+<a href="index.html">الرئيسية</a>
+<div class="dd cur"><button type="button" aria-expanded="false" aria-controls="dd-learn">تعلّم</button><div class="ddm" id="dd-learn"><a href="sec3.html">الثالث الثانوي<small>دروس فيزياء 3 بمعاملها</small></a><a href="index.html#courses">المعامل الجامعية<small><span data-stat="courses">32</span> مقررًا نظريًا</small></a><a href="index.html#practical">المعامل العملية<small><span data-stat="practical">48</span> تجربة</small></a><a href="trips.html">الرحلات العلمية<small><span data-stat="trips">15</span> رحلة بين المقررات</small></a><a href="sky.html">سماء المفاهيم<small>خريطة المفاهيم وروابطها</small></a><a href="learn.html">تعلّم بالتجربة<small>قبل المعمل، وتوقّع ثم جرّب، وبعده</small></a><a href="inquiry.html">المختبر الاستقصائي<small>توقّع، جرّب، تحقّق، فسّر، انقل</small></a><a href="notebook.html" aria-current="page">دفتر المختبر<small>سجّل، ارسم، طابق، قدّر الخطأ</small></a></div></div>
+<div class="dd"><button type="button" aria-expanded="false" aria-controls="dd-explore">استكشف</button><div class="ddm" id="dd-explore"><a href="public.html">الفيزياء للجميع<small>أسئلة «ليش؟» بمحاكيات</small></a><a href="phone.html">معمل الجوال<small>جوالك جهاز قياس</small></a><a href="challenge.html">تحدي الأسبوع<small>لغز جديد كل أحد</small></a><a href="heritage.html">ابن الهيثم ورفاقه<small>محطات من تراثنا العلمي</small></a><a href="ksa.html">فيزياء من المملكة<small>ظواهر من بيئتنا</small></a></div></div>
+<div class="dd"><button type="button" aria-expanded="false" aria-controls="dd-afaq">آفاق</button><div class="ddm" id="dd-afaq"><a href="nobel.html">منصة نوبل<small>فائزو نوبل في الفيزياء</small></a><a href="huna.html">هنا وقف العلم<small>ألغاز تنتظر الإثبات</small></a><a href="news.html">أخبار الفيزياء<small>أحدث الاكتشافات كل شهر</small></a></div></div><a href="teacher.html">ركن المعلم</a>
+<a href="research.html" title="من المعمل إلى البحث">البحث</a>
+</nav>
+<button type="button" class="burger" aria-expanded="false" aria-controls="mnav" aria-label="القائمة"><span></span><span></span><span></span></button>
+</div>
+</header>
+<!--NAVJS--><script>(()=>{const h=document.querySelector("header");if(!h)return;const b=h.querySelector(".burger"),D=[...h.querySelectorAll(".dd")];const shut=()=>D.forEach(x=>{x.classList.remove("open");x.firstElementChild.setAttribute("aria-expanded","false")});b.onclick=e=>{const o=h.classList.toggle("open");b.setAttribute("aria-expanded",o);e.stopPropagation()};D.forEach(d=>{const t=d.firstElementChild;t.onclick=e=>{if(h.classList.contains("open"))return;const o=!d.classList.contains("open");shut();if(o){d.classList.add("open");t.setAttribute("aria-expanded","true")}e.stopPropagation()}});document.addEventListener("click",e=>{if(!h.contains(e.target)){shut();h.classList.remove("open");b.setAttribute("aria-expanded","false")}});document.addEventListener("keydown",e=>{if(e.key==="Escape"){shut();h.classList.remove("open");b.setAttribute("aria-expanded","false")}});h.querySelectorAll("nav.mnav a").forEach(a=>a.addEventListener("click",()=>{shut();h.classList.remove("open")}))})()</script>
+<main class="wrap pw">
+<p class="crumb"><a href="index.html">الرئيسية</a> › تعلّم › دفتر المختبر</p>
+<h1>دفتر المختبر</h1>
+<p class="intro">اجمع قياساتك في جداول، وارسمها، وطابقها مع علاقة رياضية، واستخرج الميل والثوابت بعدم يقينها، ثم قارن نتيجتك بالقيمة النظرية، وصدّر جدولك إلى Excel أو اطبع تقريرك. تصل إلى هنا قراءات المختبر الاستقصائي وتجارب الجوال بضغطة زر، أو تبدأ جدولًا من قالب جاهز.</p>
+<div class="nbbar" role="toolbar" aria-label="أدوات الدفتر">
+<select id="tpl" aria-label="قالب الجدول الجديد"></select><button type="button" class="btn" id="newB">جدول جديد</button>
+<label class="tb fileb">استورد ملف CSV<input type="file" id="csvIn" accept=".csv,.txt,text/csv"></label>
+<span class="sp"></span>
+<label class="me">اسم الطالب<input id="me" autocomplete="name" placeholder="يظهر في التقرير"></label>
+<button type="button" class="tb" id="bkB">نسخة احتياطية</button>
+<label class="tb fileb">استعادة نسخة<input type="file" id="bkIn" accept=".json,application/json"></label>
+</div>
+<p class="flash" id="flash" aria-live="polite"></p>
+<div class="nbg">
+<nav class="sets" id="sets" aria-label="مجموعات البيانات"></nav>
+<section class="ed" id="ed" aria-label="محرر البيانات"></section>
+</div>
+<div class="howg">
+<div class="how"><h3>من المختبر الاستقصائي</h3><p>سجّل قراءاتك في أي نشاط، ثم اضغط «أرسل إلى دفتري»، فيصل الجدول مع طريقة التحليل المناسبة. <a href="inquiry.html">افتح المختبر</a></p></div>
+<div class="how"><h3>من تجارب الجوال</h3><p>بعد أي تجربة، اضغط «أضف إلى دفتري»، فتصل قراءات الحساسات ونتيجة التجربة. <a href="phone.html">افتح تجارب الجوال</a></p></div>
+<div class="how"><h3>من المعمل الحقيقي</h3><p>اختر قالبًا واكتب قراءاتك، أو استورد ملف CSV من Excel أو من جهاز قياس، فالصف الأول أسماء الأعمدة ووحداتها مثل <bdi dir="ltr">L (m)</bdi>.</p></div>
+</div>
+<p class="note">كل ما في الدفتر محفوظ في متصفحك على هذا الجهاز فقط، ولا يُرسل إلى أي مكان. إذا مسحت بيانات المتصفح يضيع الدفتر، فاحفظ «نسخة احتياطية» من حين لآخر، وتستطيع استعادتها على جهاز آخر.</p>
+</main>
+<div id="report" class="report"></div>
+
+
+<footer><div class="wrap">مرصد الفيزياء · بُني بالذكاء الاصطناعي تحت إشراف أ.د. نجم الحصيني · استخدام تعليمي مجاني مع نسبة العمل إلى صاحبه</div></footer>
+<script src="nb-store.js"></script>
+<script>{/* ================= دفتر المختبر ================= */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const B=s=>'<bdi dir="ltr">'+s+'</bdi>';
+const NB=window.MarsadNB;
+let D=NB.load(),cur=null,last=null;
+const persist=()=>{if(!NB.save(D))flash('تعذّر الحفظ: ذاكرة المتصفح ممتلئة أو محظورة. احذف مجموعات كبيرة أو احفظ نسخة احتياطية.')};
+let flT;function flash(s){$('flash').textContent=s;clearTimeout(flT);flT=setTimeout(()=>{$('flash').textContent=''},6000)}
+
+/* ---------- أرقام ---------- */
+const toNum=s=>{if(typeof s==='number')return s;if(s==null)return NaN;s=String(s).trim().replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[٫,]/g,'.').replace(/[−–]/g,'-');return s===''?NaN:Number(s)};
+const ok=v=>typeof v==='number'&&isFinite(v);
+const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+const sup=n=>String(n).split('').map(c=>SUP[c]||c).join('');
+function fmt(v,sig=4){if(!ok(v))return '—';if(v===0)return '0';const a=Math.abs(v);if(a>=1e5||a<1e-3){const E=Math.floor(Math.log10(a));return +(v/10**E).toPrecision(sig)+'×10'+sup(E)}return String(+v.toPrecision(sig))}
+function pm(v,s){if(!ok(v))return '—';if(!ok(s)||s<=Math.abs(v)*1e-9)return fmt(v,6);const a=Math.abs(v);const E=(a>=1e5||(a<1e-3&&a>0))?Math.floor(Math.log10(a)):0,vv=v/10**E,ss=s/10**E,e=Math.floor(Math.log10(ss))-1,dp=Math.max(0,Math.min(10,-e));
+ const r=vv.toFixed(dp)+' ± '+ss.toFixed(dp);return E?'('+r+')×10'+sup(E):r}
+const mean=a=>a.reduce((s,v)=>s+v,0)/a.length;
+const sd=a=>{if(a.length<2)return NaN;const m=mean(a);return Math.sqrt(a.reduce((s,v)=>s+(v-m)**2,0)/(a.length-1))};
+
+/* ---------- تحويل المحاور والنماذج ---------- */
+const TF={
+ id:{o:'x',l:n=>n,u:u=>u,f:v=>v},
+ sq:{o:'x²',l:n=>n+'²',u:u=>u?u+'²':'',f:v=>v*v},
+ inv:{o:'1/x',l:n=>'1/'+n,u:u=>u?'1/'+u:'',f:v=>1/v},
+ sqrt:{o:'√x',l:n=>'√'+n,u:u=>u?'√'+u:'',f:v=>Math.sqrt(v)},
+ ln:{o:'ln x',l:n=>'ln '+n,u:()=>'',f:v=>Math.log(v)},
+ log:{o:'log₁₀ x',l:n=>'log '+n,u:()=>'',f:v=>Math.log10(v)},
+ sin:{o:'sin x (x بالدرجات)',l:n=>'sin '+n,u:()=>'',f:v=>Math.sin(v*Math.PI/180)}};
+const MOD={
+ none:{n:'دون ملاءمة (رسم وإحصاء فقط)',p:[]},
+ lin:{n:'خطي',eq:'y = a + b·x',p:['a','b'],J:x=>[1,x],lin:1},
+ prop:{n:'تناسب طردي (يمر بنقطة الأصل)',eq:'y = b·x',p:['b'],J:x=>[x],lin:1},
+ quad:{n:'تربيعي',eq:'y = a + b·x + c·x²',p:['a','b','c'],J:x=>[1,x,x*x],lin:1},
+ exp:{n:'أُسّي',eq:'y = a·e^(b·x)',p:['a','b'],f:(x,p)=>p[0]*Math.exp(p[1]*x),J:(x,p)=>{const e=Math.exp(p[1]*x);return[e,p[0]*x*e]}},
+ pow:{n:'قوة',eq:'y = a·x^b',p:['a','b'],f:(x,p)=>p[0]*Math.pow(x,p[1]),J:(x,p)=>{const e=Math.pow(x,p[1]);return[e,p[0]*e*Math.log(x)]}}};
+
+/* ---------- جبر خطي صغير ---------- */
+function solve(M,v){const n=v.length,A=M.map((r,i)=>[...r,v[i]]);for(let c=0;c<n;c++){let p=c;for(let r=c+1;r<n;r++)if(Math.abs(A[r][c])>Math.abs(A[p][c]))p=r;if(Math.abs(A[p][c])<1e-300)throw 0;[A[c],A[p]]=[A[p],A[c]];for(let r=0;r<n;r++)if(r!==c){const f=A[r][c]/A[c][c];for(let k=c;k<=n;k++)A[r][k]-=f*A[c][k]}}return A.map((r,i)=>r[n]/r[i])}
+const inv=M=>{const n=M.length,I=M.map((_,i)=>M.map((_,j)=>+(i===j))),C=I.map(e=>solve(M,e));return M.map((_,i)=>M.map((_,j)=>C[j][i]))};
+const normal=(rows,w)=>{const k=rows[0].length,N=Array.from({length:k},()=>Array(k).fill(0)),g=Array(k).fill(0);rows.forEach((J,i)=>{for(let a=0;a<k;a++){g[a]+=J[a]*w[i];for(let b=0;b<k;b++)N[a][b]+=J[a]*J[b]}});return{N,g}};
+
+/* ---------- الملاءمة بالمربعات الصغرى، مع مصفوفة التغاير ---------- */
+function fit(m,X,Y){const M=MOD[m],n=X.length,k=M.p.length;if(n<k+1)return{err:`تحتاج ${k+1} نقاط صالحة على الأقل لهذا النموذج (لديك ${n}).`};
+ let p;const F=M.lin?(x,q)=>M.J(x).reduce((s,j,i)=>s+j*q[i],0):M.f;
+ try{
+  if(M.lin){const{N,g}=normal(X.map(M.J),Y);p=solve(N,g)}
+  else{
+   if(Y.some(y=>y<=0))return{err:'هذا النموذج يحتاج قيمًا موجبة للمحور الرأسي. جرّب نموذجًا آخر أو حوّل المحور.'};
+   if(m==='pow'&&X.some(x=>x<=0))return{err:'نموذج القوة يحتاج قيمًا موجبة للمحور الأفقي.'};
+   const lx=m==='pow'?X.map(Math.log):X,{N,g}=normal(lx.map(x=>[1,x]),Y.map(Math.log)),q=solve(N,g);p=[Math.exp(q[0]),q[1]];
+   const ssr=q=>Y.reduce((s,y,i)=>s+(y-F(X[i],q))**2,0);let S=ssr(p),lam=1e-3;
+   for(let it=0;it<200;it++){const{N:N2,g:g2}=normal(X.map(x=>M.J(x,p)),Y.map((y,i)=>y-F(X[i],p)));const Nl=N2.map((r,i)=>r.map((v,j)=>i===j?v*(1+lam):v));let dp;try{dp=solve(Nl,g2)}catch(e){lam*=10;continue}
+    const p2=p.map((v,i)=>v+dp[i]),S2=ssr(p2);if(ok(S2)&&S2<=S){const done=Math.abs(S-S2)<=1e-12*(S+1e-300);p=p2;S=S2;lam=Math.max(lam/10,1e-12);if(done)break}else{lam*=10;if(lam>1e12)break}}}
+  const res=Y.map((y,i)=>y-F(X[i],p)),ssr=res.reduce((s,r)=>s+r*r,0),dof=n-k,s2=ssr/dof,{N}=normal(X.map(x=>M.lin?M.J(x):M.J(x,p)),Y),Ci=inv(N),C=Ci.map(r=>r.map(v=>v*s2)),sig=C.map((r,i)=>Math.sqrt(Math.max(0,r[i])));
+  const ym=mean(Y),sst=Y.reduce((s,y)=>s+(y-ym)**2,0);
+  if(!p.every(ok))throw 0;
+  return{p,sig,C,R2:sst>0?1-ssr/sst:NaN,n,dof,s:Math.sqrt(s2),res,f:x=>F(x,p)}
+ }catch(e){return{err:'تعذّرت الملاءمة: القيم متطابقة أو غير كافية لهذا النموذج.'}}}
+
+/* ---------- تعابير النتائج المشتقة، وانتشار عدم اليقين ---------- */
+const FN={sqrt:'Math.sqrt',ln:'Math.log',log:'Math.log10',exp:'Math.exp',sin:'Math.sin',cos:'Math.cos',tan:'Math.tan',abs:'Math.abs'};
+function compile(expr,names){const s=String(expr).replace(/×|·/g,'*').replace(/π/g,'pi').replace(/[−–]/g,'-').replace(/²/g,'^2').replace(/√/g,'sqrt');
+ const T=s.match(/\d*\.?\d+(?:e[+-]?\d+)?|[A-Za-z_]\w*|\*\*|\S/gi)||[];let js='';
+ for(const t of T){if(/^\d*\.?\d+(e[+-]?\d+)?$/i.test(t))js+=t;else if(t==='pi')js+='Math.PI';else if(FN[t])js+=FN[t];else if(names.includes(t))js+='V["'+t+'"]';else if(t==='^'||t==='**')js+='**';else if('+-*/(),'.includes(t))js+=t;else throw new Error(t)}
+ if(!js)throw new Error('');return new Function('V','"use strict";return ('+js+')')}
+function derived(r,fitR,M,consts){let fn;const names=[...M.p,...Object.keys(consts||{})];try{fn=compile(r.e,names)}catch(e){return{err:e.message?'رمز غير معروف: '+e.message:'اكتب علاقة'}}
+ const V=Object.assign({},consts);M.p.forEach((k,i)=>V[k]=fitR.p[i]);let v;try{v=fn(V)}catch(e){return{err:'صيغة العلاقة غير صحيحة'}}if(!ok(v))return{err:'النتيجة غير معرّفة'};
+ const g=M.p.map((k,i)=>{const h=1e-6*Math.max(Math.abs(fitR.p[i]),1e-9),W=Object.assign({},V);W[k]=fitR.p[i]+h;const up=fn(W);W[k]=fitR.p[i]-h;return(up-fn(W))/(2*h)});
+ let s2=0;g.forEach((a,i)=>g.forEach((b,j)=>{s2+=a*b*fitR.C[i][j]}));return{v,s:fitR.dof>0?Math.sqrt(Math.max(0,s2)):NaN}}
+
+/* ---------- القوالب ---------- */
+const TPL=[
+ {k:'blank',t:'جدول فارغ',cols:[['x',''],['y','']],an:{m:'lin',res:[]}},
+ {k:'pend',t:'البندول البسيط',cols:[['L','m'],['T','s']],an:{x:0,y:1,ty:'sq',m:'prop',res:[{n:'g',e:'4*pi^2/b',u:'m/s²'}],th:'9.81'},note:'ارسم T² مقابل L: الخط يمر بنقطة الأصل، وميله 4π²/g.'},
+ {k:'spring',t:'النابض: الزمن الدوري والكتلة',cols:[['m','kg'],['T','s']],an:{x:0,y:1,ty:'sq',m:'lin',res:[{n:'k',e:'4*pi^2/b',u:'N/m'}]},note:'T² = (4π²/k)·m + ثابت صغير بسبب كتلة النابض نفسه، لذلك نستعمل نموذجًا خطيًا لا يمر بالأصل.'},
+ {k:'ohm',t:'قانون أوم',cols:[['I','A'],['V','V']],an:{x:0,y:1,m:'lin',res:[{n:'R',e:'b',u:'Ω'}]},note:'ميل V مقابل I هو المقاومة R. إذا كان التيار بالملّي أمبير فاضرب الميل في 1000.'},
+ {k:'lens',t:'العدسة المحدبة',cols:[['u','cm'],['v','cm']],an:{x:0,tx:'inv',y:1,ty:'inv',m:'lin',res:[{n:'f',e:'1/a',u:'cm'}]},note:'1/v = 1/f − 1/u: الميل قريب من −1، والمقطع مع المحور الرأسي يساوي 1/f.'},
+ {k:'fall',t:'السقوط الحر',cols:[['t','s'],['h','m']],an:{x:0,tx:'sq',y:1,m:'prop',res:[{n:'g',e:'2*b',u:'m/s²'}],th:'9.81'},note:'h = ½ g t²: ارسم h مقابل t²، فالميل g/2.'},
+ {k:'snell',t:'قانون سنل',cols:[['i','°'],['r','°']],an:{x:1,tx:'sin',y:0,ty:'sin',m:'prop',res:[{n:'n',e:'b',u:''}]},note:'sin i = n · sin r: ميل sin i مقابل sin r هو معامل الانكسار.'},
+ {k:'rc',t:'تفريغ مكثف',cols:[['t','s'],['V','V']],an:{x:0,y:1,m:'exp',res:[{n:'τ',e:'-1/b',u:'s'}]},note:'V = V₀·e^(−t/τ): الثابت الزمني τ = −1/b.'},
+ {k:'rep',t:'قياسات متكررة لكمية واحدة',cols:[['القياس','s']],an:{x:0,y:0,m:'none',res:[]},note:'كرّر القياس نفسه عدة مرات: المتوسط أفضل تقدير، والخطأ المعياري للمتوسط هو عدم اليقين.'}];
+const blankRows=(n,c)=>Array.from({length:n},()=>Array(c).fill(NaN));
+function fromTpl(T){return{t:T.t,src:'tpl',cols:T.cols.map(([n,u])=>({n,u})),rows:blankRows(T.k==='rep'?6:6,T.cols.length),an:normAn(JSON.parse(JSON.stringify(T.an)),T.cols.length),note:T.note||''}}
+function normAn(a,nc){a=Object.assign({x:0,tx:'id',y:Math.min(1,nc-1),ty:'id',m:'lin',lo:'',hi:'',res:[],th:''},a||{});a.x=Math.min(a.x,nc-1);a.y=Math.min(a.y,nc-1);if(!MOD[a.m])a.m='lin';if(!TF[a.tx])a.tx='id';if(!TF[a.ty])a.ty='id';return a}
+const SRC={inquiry:'المختبر الاستقصائي',phone:'تجارب الجوال',csv:'ملف مستورد',tpl:'قالب',copy:'نسخة',demo:'مثال'};
+const srcName=s=>SRC[String(s||'').split(':')[0]]||'جدول';
+const dstr=iso=>{try{return new Date(iso).toLocaleDateString('ar-SA-u-ca-gregory-nu-latn',{day:'numeric',month:'short',year:'numeric'})}catch(e){return iso.slice(0,10)}};
+
+/* ---------- القائمة الجانبية ---------- */
+function list(){$('sets').innerHTML=D.sets.length?D.sets.map(s=>`<button type="button" data-id="${esc(s.id)}" aria-current="${cur&&s.id===cur.id}"><b>${esc(s.t||'بلا عنوان')}</b><small>${esc(srcName(s.src))} · ${B(s.rows.length)} صفًا · ${esc(dstr(s.when))}${s.demo?' <span class="tag">مثال</span>':''}</small></button>`).join(''):'<p class="empty">الدفتر فارغ. ابدأ جدولًا من قالب، أو أرسل قراءات من المختبر الاستقصائي أو تجارب الجوال.</p>';
+ $('sets').querySelectorAll('button').forEach(b=>b.onclick=()=>{location.hash=b.dataset.id})}
+function openSet(id){cur=D.sets.find(s=>s.id===id)||null;if(cur){cur.an=normAn(cur.an,cur.cols.length);if(!cur.off||cur.off.length!==cur.rows.length)cur.off=cur.rows.map((_,i)=>!!(cur.off&&cur.off[i]))}list();editor()}
+
+/* ---------- المحرر ---------- */
+const BIG=200;
+function editor(){const E=$('ed');if(!cur){E.innerHTML='<p class="empty">اختر مجموعة بيانات من القائمة، أو ابدأ جدولًا جديدًا.</p>';return}
+ const s=cur,big=s.rows.length>BIG;
+ E.innerHTML=`<div class="edh"><input class="tin" id="tT" value="${esc(s.t)}" aria-label="عنوان الجدول"><span class="sub">${esc(srcName(s.src))} · ${esc(dstr(s.when))}${s.demo?' · <span class="tag">مثال للتجربة</span>':''}</span></div>
+ <div class="edg"><div>
+ <h3>البيانات</h3><div id="tbl"></div>
+ <h3>إحصاء الأعمدة</h3><div class="scroll" id="sts"></div>
+ </div><div>
+ <h3>الرسم والملاءمة</h3><div class="ana" id="ana"></div>
+ <canvas class="cv" id="cv" role="img" aria-label="رسم البيانات وخط الملاءمة"></canvas><canvas class="cvr" id="cvr" role="img" aria-label="رسم البواقي"></canvas>
+ <div class="fo" id="fo" aria-live="polite"></div>
+ <h3>نتائج مشتقة من الملاءمة</h3><p class="sub">اكتب العلاقة بدلالة ثوابت الملاءمة (a و b و c)، مثل <bdi dir="ltr">4*pi^2/b</bdi>. يُحسب عدم اليقين تلقائيًا.</p>
+ <div class="rs" id="rs"></div><div class="row2"><button type="button" class="tb" id="addR">+ نتيجة</button></div>
+ <div class="thv"><label for="thI">القيمة النظرية أو المرجعية للنتيجة الأولى</label><input id="thI" inputmode="decimal" value="${esc(s.an.th)}"><span id="thU"></span></div><div id="cmp"></div>
+ </div></div>
+ <h3>الملاحظات والاستنتاج</h3><textarea id="tN" aria-label="الملاحظات والاستنتاج" placeholder="ماذا لاحظت؟ هل تتفق نتيجتك مع المتوقع؟ ما أكبر مصدر للخطأ؟">${esc(s.note)}</textarea>
+ <div class="acts2"><button type="button" class="btn" id="repB">تقرير للطباعة أو PDF</button><button type="button" class="tb" id="csvB">نزّل الجدول CSV (Excel)</button><button type="button" class="tb" id="dupB">نسخة من الجدول</button><button type="button" class="tb dang" id="delB">احذف</button></div>`;
+ $('tT').oninput=e=>{s.t=e.target.value;persist();list()};
+ $('tN').oninput=e=>{s.note=e.target.value;persist()};
+ $('thI').oninput=e=>{s.an.th=e.target.value;persist();analyse()};
+ $('addR').onclick=()=>{s.an.res.push({n:'',e:'',u:''});persist();resEd();analyse()};
+ $('csvB').onclick=()=>dl(fname(s.t)+'.csv',csv(s),'text/csv;charset=utf-8');
+ $('repB').onclick=report;
+ $('dupB').onclick=()=>{const c=JSON.parse(JSON.stringify(s));c.id=NB.uid();c.t=s.t+' (نسخة)';c.src='copy';c.when=new Date().toISOString();delete c.demo;D.sets.unshift(c);persist();location.hash=c.id};
+ const del=$('delB');let armed=null;del.onclick=()=>{if(!armed){del.classList.add('sure');del.textContent='اضغط مرة أخرى للتأكيد';armed=setTimeout(()=>{armed=null;del.classList.remove('sure');del.textContent='احذف'},4000);return}
+  clearTimeout(armed);D.sets=D.sets.filter(x=>x.id!==s.id);persist();flash('حُذف الجدول «'+(s.t||'')+'».');cur=null;history.replaceState(null,'',location.pathname);if(D.sets[0])openSet(D.sets[0].id);else{list();editor()}};
+ table();anaCtl();resEd();analyse()}
+
+function table(){const s=cur,big=s.rows.length>BIG,nc=s.cols.length;
+ const head=`<tr><th title="ضمّن في الملاءمة">✓</th><th>#</th>${s.cols.map((c,j)=>`<th><input type="text" data-h="${j}" value="${esc(c.n)}" aria-label="اسم العمود ${j+1}"><br><input type="text" class="u" data-hu="${j}" value="${esc(c.u)}" placeholder="الوحدة" aria-label="وحدة العمود ${j+1}">${nc>1&&!big?`<br><button type="button" class="x" data-dc="${j}" aria-label="احذف العمود">×</button>`:''}</th>`).join('')}<th></th></tr>`;
+ const show=big?s.rows.slice(0,40):s.rows;
+ const body=show.map((r,i)=>`<tr class="${s.off[i]?'off':''}"><td><input type="checkbox" data-on="${i}" ${s.off[i]?'':'checked'} aria-label="ضمّن الصف ${i+1}"></td><td class="sub">${i+1}</td>${r.map((v,j)=>big?`<td>${B(fmt(v,6))}</td>`:`<td><input type="text" inputmode="decimal" data-r="${i}" data-c="${j}" value="${ok(v)?v:''}" aria-label="الصف ${i+1}، ${esc(s.cols[j].n)}"></td>`).join('')}<td>${big?'':`<button type="button" class="x" data-dr="${i}" aria-label="احذف الصف ${i+1}">×</button>`}</td></tr>`).join('');
+ $('tbl').innerHTML=`<div class="scroll"><table class="dt"><thead>${head}</thead><tbody>${body}</tbody></table></div>${big?`<p class="sub">الجدول كبير (${B(s.rows.length)} صفًا)، فنعرض أول 40 صفًا فقط، والتحليل يشمل الصفوف كلها. لتعديل القيم: نزّله CSV وعدّله في Excel ثم استورده.</p>`:'<div class="row2"><button type="button" class="tb" id="addRow">+ صف</button><button type="button" class="tb" id="addCol">+ عمود</button></div>'}`;
+ const T=$('tbl');
+ T.querySelectorAll('input[data-r]').forEach(inp=>{inp.oninput=()=>{s.rows[+inp.dataset.r][+inp.dataset.c]=toNum(inp.value);persist();stats();analyse()};
+  inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const i=+inp.dataset.r,j=+inp.dataset.c;let n=T.querySelector(`input[data-r="${i+1}"][data-c="${j}"]`);if(!n){s.rows.push(Array(nc).fill(NaN));s.off.push(false);persist();table();n=$('tbl').querySelector(`input[data-r="${i+1}"][data-c="${j}"]`)}n&&n.focus()}}});
+ T.querySelectorAll('input[data-h]').forEach(inp=>inp.oninput=()=>{s.cols[+inp.dataset.h].n=inp.value;persist();anaCtl(true);stats();analyse()});
+ T.querySelectorAll('input[data-hu]').forEach(inp=>inp.oninput=()=>{s.cols[+inp.dataset.hu].u=inp.value;persist();stats();analyse()});
+ T.querySelectorAll('input[data-on]').forEach(inp=>inp.onchange=()=>{const i=+inp.dataset.on;s.off[i]=!inp.checked;inp.closest('tr').className=s.off[i]?'off':'';persist();stats();analyse()});
+ T.querySelectorAll('[data-dr]').forEach(b=>b.onclick=()=>{const i=+b.dataset.dr;s.rows.splice(i,1);s.off.splice(i,1);persist();table();stats();analyse()});
+ T.querySelectorAll('[data-dc]').forEach(b=>b.onclick=()=>{const j=+b.dataset.dc;s.cols.splice(j,1);s.rows.forEach(r=>r.splice(j,1));s.an=normAn(s.an,s.cols.length);if(s.an.x>=j&&s.an.x>0&&s.an.x!==j)s.an.x--;persist();table();anaCtl();stats();analyse()});
+ if(!big){$('addRow').onclick=()=>{s.rows.push(Array(nc).fill(NaN));s.off.push(false);persist();table();const q=$('tbl').querySelectorAll(`input[data-r="${s.rows.length-1}"]`);q[0]&&q[0].focus()};
+  $('addCol').onclick=()=>{s.cols.push({n:'عمود '+(nc+1),u:''});s.rows.forEach(r=>r.push(NaN));persist();table();anaCtl();stats();analyse()}}
+ stats()}
+
+function colVals(j){return cur.rows.filter((_,i)=>!cur.off[i]).map(r=>r[j]).filter(ok)}
+function stats(){const s=cur;$('sts').innerHTML=`<table class="dt st"><thead><tr><th>العمود</th><th>العدد n</th><th>المتوسط</th><th>الانحراف المعياري s</th><th>الخطأ المعياري للمتوسط <bdi dir="ltr">s/√n</bdi></th></tr></thead><tbody>${s.cols.map((c,j)=>{const v=colVals(j),m=v.length?mean(v):NaN,d=sd(v),se=d/Math.sqrt(v.length);return`<tr><td><bdi dir="ltr">${esc(c.n)}${c.u?' ('+esc(c.u)+')':''}</bdi></td><td>${B(v.length)}</td><td>${B(fmt(m,5))}</td><td>${B(fmt(d,3))}</td><td>${B(ok(se)?pm(m,se):'—')}</td></tr>`}).join('')}</tbody></table>`}
+
+function anaCtl(keep){const s=cur,a=s.an,opt=(o,v)=>Object.entries(o).map(([k,x])=>`<option value="${k}"${k===v?' selected':''}>${esc(x)}</option>`).join('');
+ const cols=s.cols.map((c,j)=>`<option value="${j}"${''}>${esc(c.n||('عمود '+(j+1)))}</option>`).join('');
+ const tfo=v=>Object.entries(TF).map(([k,x])=>`<option value="${k}"${k===v?' selected':''}>${esc(x.o)}</option>`).join('');
+ $('ana').innerHTML=`<label>المحور الأفقي x<span class="pair"><select id="aX">${cols}</select><select id="aTX" aria-label="تحويل المحور الأفقي">${tfo(a.tx)}</select></span></label>
+ <label>المحور الرأسي y<span class="pair"><select id="aY">${cols}</select><select id="aTY" aria-label="تحويل المحور الرأسي">${tfo(a.ty)}</select></span></label>
+ <label>النموذج<select id="aM">${Object.entries(MOD).map(([k,x])=>`<option value="${k}"${k===a.m?' selected':''}>${esc(x.n)}</option>`).join('')}</select></label>
+ <label>حصر الملاءمة على x من … إلى …<span class="pair"><input id="aLo" inputmode="decimal" value="${esc(a.lo)}" placeholder="من" aria-label="من"><input id="aHi" inputmode="decimal" value="${esc(a.hi)}" placeholder="إلى" aria-label="إلى"></span></label>`;
+ $('aX').value=a.x;$('aY').value=a.y;
+ const up=()=>{a.x=+$('aX').value;a.y=+$('aY').value;a.tx=$('aTX').value;a.ty=$('aTY').value;a.m=$('aM').value;a.lo=$('aLo').value;a.hi=$('aHi').value;persist();analyse()};
+ ['aX','aY','aTX','aTY','aM'].forEach(id=>$(id).onchange=up);['aLo','aHi'].forEach(id=>$(id).oninput=up)}
+
+function resEd(){const s=cur;$('rs').innerHTML=s.an.res.map((r,i)=>`<div class="rr"><input data-k="n" data-i="${i}" value="${esc(r.n)}" placeholder="الاسم" aria-label="اسم النتيجة ${i+1}"><input class="e" data-k="e" data-i="${i}" value="${esc(r.e)}" placeholder="4*pi^2/b" aria-label="علاقة النتيجة ${i+1}"><input data-k="u" data-i="${i}" value="${esc(r.u)}" placeholder="الوحدة" aria-label="وحدة النتيجة ${i+1}"><button type="button" class="x" data-x="${i}" aria-label="احذف النتيجة">×</button><output id="ro${i}"></output></div>`).join('')||'<p class="sub">لا نتائج مشتقة بعد.</p>';
+ $('rs').querySelectorAll('input').forEach(inp=>inp.oninput=()=>{s.an.res[+inp.dataset.i][inp.dataset.k]=inp.value;persist();analyse()});
+ $('rs').querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{s.an.res.splice(+b.dataset.x,1);persist();resEd();analyse()})}
+
+/* ---------- التحليل ---------- */
+function points(s){const a=s.an,fx=TF[a.tx].f,fy=TF[a.ty].f,lo=toNum(a.lo),hi=toNum(a.hi),P=[];
+ s.rows.forEach((r,i)=>{const x=fx(r[a.x]),y=fy(r[a.y]);if(!ok(x)||!ok(y))return;const inR=(!ok(lo)||x>=lo)&&(!ok(hi)||x<=hi);P.push({x,y,on:!s.off[i]&&inR})});return P}
+function axisNames(s){const a=s.an,cx=s.cols[a.x]||{},cy=s.cols[a.y]||{},ux=TF[a.tx].u(cx.u||''),uy=TF[a.ty].u(cy.u||'');return{xl:TF[a.tx].l(cx.n||'x')+(ux?' ('+ux+')':''),yl:TF[a.ty].l(cy.n||'y')+(uy?' ('+uy+')':'')}}
+function compute(s){const P=points(s),on=P.filter(p=>p.on),M=MOD[s.an.m];let F=null,R=[];
+ if(s.an.m!=='none'&&on.length){F=fit(s.an.m,on.map(p=>p.x),on.map(p=>p.y));if(!F.err)R=s.an.res.map(r=>Object.assign({r},derived(r,F,M,s.consts)))}
+ else if(s.an.m!=='none')F={err:'لا توجد نقاط صالحة للملاءمة بعد. أدخل قراءاتك في الجدول.'};
+ return{P,on,F,R,M}}
+function analyse(){const s=cur;if(!s)return;const{P,on,F,R,M}=last=compute(s),{xl,yl}=axisNames(s);
+ plot($('cv'),P,F&&!F.err?F.f:null,{xl,yl,prop:s.an.m==='prop'});
+ resid($('cvr'),on,F&&!F.err?F:null);
+ let h='';
+ if(s.an.m==='none')h=`<p class="sub">بلا ملاءمة: اختر نموذجًا لترى المعادلة وثوابتها. عدد النقاط المرسومة ${B(P.length)}.</p>`;
+ else if(F.err)h=`<p class="warn">${esc(F.err)}</p>`;
+ else{h=`<div class="eq">${B(esc(M.eq))}</div><dl>${M.p.map((k,i)=>`<div><dt>الثابت ${k}</dt><dd>${B(pm(F.p[i],F.sig[i]))}</dd></div>`).join('')}<div><dt>معامل التحديد <bdi dir="ltr">R²</bdi></dt><dd>${B(fmt(F.R2,5))}</dd></div><div><dt>عدد النقاط</dt><dd>${B(F.n)}</dd></div></dl>`;
+  if(F.dof<2)h+='<p class="warn">النقاط قليلة جدًا، فتقدير عدم اليقين غير موثوق. أضف قراءات أكثر.</p>';
+  else if(F.R2<0.95&&s.an.m!=='prop')h+='<p class="warn">النقاط لا تنطبق جيدًا على هذا النموذج. انظر رسم البواقي: إذا كان له شكل منتظم (قوس مثلًا) فالنموذج أو التحويل غير مناسب، وإذا كان عشوائيًا فالقياسات مشتتة.</p>'}
+ $('fo').innerHTML=h;
+ s.an.res.forEach((r,i)=>{const o=$('ro'+i);if(!o)return;const x=R[i];o.innerHTML=!x?'':x.err?`<span class="sub">${esc(x.err)}</span>`:`${esc(r.n||'النتيجة')} = ${B(pm(x.v,x.s)+(r.u?' '+esc(r.u):''))}`});
+ $('thU').textContent=(s.an.res[0]&&s.an.res[0].u)||'';
+ $('cmp').innerHTML=cmpHtml(s,R)}
+function cmpHtml(s,R){const t=toNum(s.an.th),x=R[0];if(!ok(t))return'';if(!x||x.err||!ok(x.v))return '<p class="sub">أضف نتيجة مشتقة لتقارنها بالقيمة النظرية.</p>';
+ const d=Math.abs(x.v-t),pc=t!==0?100*d/Math.abs(t):NaN,z=ok(x.s)&&x.s>0?d/x.s:NaN;
+ const base=`الفرق عن القيمة النظرية ${B(fmt(d,3)+(s.an.res[0].u?' '+esc(s.an.res[0].u):''))}${ok(pc)?'، أي '+B(fmt(pc,2)+'%'):''}`;
+ if(ok(x.s)&&x.s<=Math.abs(x.v)*1e-9)return pc<1e-6?`<div class="cmp ok">نتيجتك تطابق القيمة النظرية تمامًا: بيانات المعمل المثالي بلا ضوضاء. جرّب «المعمل الحقيقي» لترى عدم اليقين.</div>`:`<div class="cmp mid">${base}. عدم اليقين صفر لأن البيانات مثالية بلا ضوضاء، فالفرق الباقي يأتي من النموذج نفسه لا من القياس. فكّر: أي تقريب في العلاقة يسببه؟</div>`;
+ if(!ok(z))return`<div class="cmp mid">${base}. عدم اليقين غير معروف، فلا نستطيع الحكم على الاتفاق.</div>`;
+ if(z<=1)return`<div class="cmp ok">${base}. الفرق أصغر من عدم اليقين نفسه: نتيجتك تتفق مع القيمة النظرية.</div>`;
+ if(z<=2)return`<div class="cmp ok">${base}. الفرق أقل من ضعفي عدم اليقين: نتيجتك تتفق مع القيمة النظرية ضمن الحدود المقبولة.</div>`;
+ if(z<=3)return`<div class="cmp mid">${base}. الفرق بين ضعفي وثلاثة أضعاف عدم اليقين: اتفاق ضعيف. راجع قراءاتك وابحث عن نقطة شاذة.</div>`;
+ return`<div class="cmp no">${base}. الفرق أكبر من ثلاثة أضعاف عدم اليقين: يوجد غالبًا خطأ منتظم (معايرة جهاز، طريقة قياس، أو تقريب في النموذج نفسه). اذكر سببه المحتمل في استنتاجك.</div>`}
+
+/* ---------- الرسم ---------- */
+function prep(cv,light,W0,H0){const d=W0?1:Math.min(2,devicePixelRatio||1),W=W0||cv.clientWidth,H=H0||cv.clientHeight;cv.width=Math.round(W*d);cv.height=Math.round(H*d);const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);c.fillStyle=light?'#FFFFFF':'#0B1736';c.fillRect(0,0,W,H);return{c,W,H}}
+function ticks(lo,hi,n){const raw=(hi-lo)/n,mg=10**Math.floor(Math.log10(raw)),nm=raw/mg,st=(nm<1.5?1:nm<3?2:nm<7?5:10)*mg,T=[];for(let v=Math.ceil(lo/st)*st;v<=hi+st*1e-9;v+=st)T.push(Math.abs(v)<st*1e-9?0:v);return T}
+function range(v,pad,zero){let lo=Math.min(...v),hi=Math.max(...v);if(zero){lo=Math.min(lo,0);hi=Math.max(hi,0)}if(!(hi>lo)){const d=Math.abs(lo)*0.1||1;lo-=d;hi+=d}const m=(hi-lo)*pad;return[lo-(zero&&lo===0?0:m),hi+(zero&&hi===0?0:m)]}
+const tl=v=>{const a=Math.abs(v);return a!==0&&(a>=1e4||a<1e-2)?v.toExponential(1).replace('e+','e'):String(+v.toPrecision(4))};
+function txt(c,s,x,y,o){c.save();c.font=`${o.w||''} ${o.s||11}px "IBM Plex Sans Arabic",sans-serif`;c.fillStyle=o.col;c.textAlign=o.a||'center';c.direction='ltr';c.fillText(s,x,y);c.restore()}
+function plot(cv,P,f,o,light,W0,H0){const{c,W,H}=prep(cv,light,W0,H0),K=light?{ax:'#444',gr:'#E3E6EE',pt:'#B07A10',off:'#999',fit:'#1565C0',lb:'#222'}:{ax:'#8FA0C8',gr:'#18294F',pt:'#F0C35A',off:'#5E6E98',fit:'#6FD6FF',lb:'#B5C2E2'};
+ if(!P.length){txt(c,'لا توجد بيانات للرسم بعد',W/2,H/2,{s:14,col:K.lb});return}
+ const xr=range(P.map(p=>p.x),0.06,o.prop),yr=range(P.map(p=>p.y),0.08,o.prop),x0=58,x1=W-14,y0=H-34,y1=14,X=x=>x0+(x1-x0)*(x-xr[0])/(xr[1]-xr[0]),Y=y=>y0-(y0-y1)*(y-yr[0])/(yr[1]-yr[0]);
+ c.lineWidth=1;ticks(xr[0],xr[1],6).forEach(t=>{c.strokeStyle=K.gr;c.beginPath();c.moveTo(X(t),y0);c.lineTo(X(t),y1);c.stroke();txt(c,tl(t),X(t),y0+15,{col:K.ax})});
+ ticks(yr[0],yr[1],5).forEach(t=>{c.strokeStyle=K.gr;c.beginPath();c.moveTo(x0,Y(t));c.lineTo(x1,Y(t));c.stroke();txt(c,tl(t),x0-5,Y(t)+4,{a:'right',col:K.ax})});
+ c.strokeStyle=K.ax;c.beginPath();c.moveTo(x0,y1);c.lineTo(x0,y0);c.lineTo(x1,y0);c.stroke();
+ txt(c,o.xl,x1,y0+29,{a:'right',s:12,col:K.lb,w:'600'});txt(c,o.yl,x0+6,y1+12,{a:'left',s:12,col:K.lb,w:'600'});
+ if(f){c.save();c.beginPath();c.rect(x0,y1,x1-x0,y0-y1);c.clip();c.strokeStyle=K.fit;c.lineWidth=2;c.beginPath();for(let i=0;i<=240;i++){const x=xr[0]+(xr[1]-xr[0])*i/240,y=f(x);if(!ok(y))continue;i?c.lineTo(X(x),Y(y)):c.moveTo(X(x),Y(y))}c.stroke();c.restore()}
+ const r=P.length>300?1.6:4;P.forEach(p=>{c.beginPath();c.arc(X(p.x),Y(p.y),r,0,7);if(p.on){c.fillStyle=K.pt;c.fill()}else{c.strokeStyle=K.off;c.lineWidth=1.2;c.stroke()}})}
+function resid(cv,on,F,light,W0,H0){const{c,W,H}=prep(cv,light,W0,H0),K=light?{ax:'#444',pt:'#B07A10',lb:'#222'}:{ax:'#8FA0C8',pt:'#F0C35A',lb:'#B5C2E2'};
+ if(!F){txt(c,'البواقي: الفرق بين كل نقطة وخط الملاءمة',W/2,H/2+4,{s:12,col:K.lb});return}
+ const xr=range(on.map(p=>p.x),0.06),m=Math.max(...F.res.map(Math.abs))*1.25||1,x0=58,x1=W-14,ym=H/2,X=x=>x0+(x1-x0)*(x-xr[0])/(xr[1]-xr[0]),Y=v=>ym-(H/2-12)*v/m;
+ c.strokeStyle=K.ax;c.setLineDash([4,4]);c.beginPath();c.moveTo(x0,ym);c.lineTo(x1,ym);c.stroke();c.setLineDash([]);
+ txt(c,'البواقي',x1,14,{a:'right',s:11,col:K.lb});txt(c,'+'+tl(m/1.25),x0-6,Y(m/1.25)+4,{a:'right',s:10,col:K.ax});txt(c,'−'+tl(m/1.25),x0-6,Y(-m/1.25)+4,{a:'right',s:10,col:K.ax});
+ c.fillStyle=K.pt;on.forEach((p,i)=>{const y=Y(F.res[i]);c.fillRect(X(p.x)-1,Math.min(ym,y),2,Math.abs(y-ym));c.beginPath();c.arc(X(p.x),y,on.length>300?1.4:3.2,0,7);c.fill()})}
+
+/* ---------- CSV ونسخ احتياطي ---------- */
+const fname=t=>(String(t||'data').replace(/[\\/:*?"<>|]+/g,' ').trim().slice(0,60)||'data');
+function csv(s){const q=v=>{v=String(v);return /[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};return'﻿'+[s.cols.map(c=>q(c.u?`${c.n} (${c.u})`:c.n)).join(',')].concat(s.rows.map(r=>r.map(v=>ok(v)?v:'').join(','))).join('\r\n')}
+function dl(name,text,type){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}catch(e){flash('تعذّر التنزيل في هذا المتصفح.')}}
+function parseCSV(text){text=text.replace(/^﻿/,'');const first=text.split(/\r?\n/)[0]||'',cnt=ch=>first.split(ch).length-1,del=cnt('\t')>0?'\t':cnt(';')>cnt(',')?';':',';
+ const R=[];let row=[],f='',q=false;for(let i=0;i<text.length;i++){const ch=text[i];if(q){if(ch==='"'){if(text[i+1]==='"'){f+='"';i++}else q=false}else f+=ch}else if(ch==='"')q=true;else if(ch===del){row.push(f);f=''}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&text[i+1]==='\n')i++;row.push(f);R.push(row);row=[];f=''}else f+=ch}
+ if(f!==''||row.length){row.push(f);R.push(row)}return R.filter(r=>r.some(v=>String(v).trim()!==''))}
+function importCSV(text,name){const R=parseCSV(text);if(!R.length)throw 0;const nc=Math.max(...R.map(r=>r.length));if(nc>30)throw 0;const head=R[0].some(v=>String(v).trim()!==''&&!ok(toNum(v)));
+ const H=head?R.shift():Array.from({length:nc},(_,j)=>'عمود '+(j+1)),cols=Array.from({length:nc},(_,j)=>{const h=String(H[j]||'عمود '+(j+1)).trim(),m=h.match(/^(.*?)\s*[\(\[]([^\)\]]*)[\)\]]\s*$/);return m?{n:m[1].trim(),u:m[2].trim()}:{n:h,u:''}});
+ const rows=R.slice(0,20000).map(r=>Array.from({length:nc},(_,j)=>toNum(r[j])));if(!rows.length)throw 0;
+ return{t:String(name||'بيانات مستوردة').replace(/\.[a-z]+$/i,''),src:'csv',cols,rows,an:normAn({x:0,y:Math.min(1,nc-1),m:nc>1?'lin':'none'},nc),note:''}}
+
+/* ---------- التقرير ---------- */
+function report(){const s=cur,{P,on,F,R,M}=compute(s),{xl,yl}=axisNames(s),c1=document.createElement('canvas'),c2=document.createElement('canvas');
+ plot(c1,P,F&&!F.err?F.f:null,{xl,yl,prop:s.an.m==='prop'},true,900,480);resid(c2,on,F&&!F.err?F:null,true,900,150);
+ const rows=s.rows.length>60?s.rows.slice(0,60):s.rows,me=(D.me&&D.me.name)||'';
+ let fitH='';if(s.an.m!=='none'&&F&&!F.err){fitH=`<p>النموذج: ${B(esc(M.eq))} (${esc(M.n)})، على المحورين ${B(esc(xl))} و${B(esc(yl))}.</p><table><tr>${M.p.map(k=>`<th>${k}</th>`).join('')}<th>R²</th><th>n</th></tr><tr>${M.p.map((k,i)=>`<td>${B(pm(F.p[i],F.sig[i]))}</td>`).join('')}<td>${B(fmt(F.R2,5))}</td><td>${F.n}</td></tr></table>`;
+  if(s.an.res.length)fitH+='<h2>النتائج</h2><ul>'+s.an.res.map((r,i)=>{const x=R[i];return`<li>${esc(r.n||'النتيجة')} = ${x&&!x.err?B(pm(x.v,x.s)+(r.u?' '+esc(r.u):'')):'—'} <span class="meta">(من العلاقة ${B(esc(r.e))})</span></li>`}).join('')+'</ul>';
+  const t=toNum(s.an.th);if(ok(t))fitH+=`<p>القيمة النظرية: ${B(fmt(t,5)+(s.an.res[0]&&s.an.res[0].u?' '+esc(s.an.res[0].u):''))}.</p>`+cmpHtml(s,R).replace(/<[^>]*class="cmp[^"]*"[^>]*>/,'<p>').replace(/<\/div>$/,'</p>')}
+ else if(F&&F.err)fitH=`<p>${esc(F.err)}</p>`;
+ $('report').innerHTML=`<h1>${esc(s.t||'تقرير تجربة')}</h1><p class="meta">${me?'الطالب: '+esc(me)+' · ':''}التاريخ: ${esc(dstr(new Date().toISOString()))} · مصدر البيانات: ${esc(srcName(s.src))}${s.demo?' (مثال)':''}</p>
+ <h2>البيانات</h2><table><tr><th>#</th>${s.cols.map(c=>`<th>${B(esc(c.n)+(c.u?' ('+esc(c.u)+')':''))}</th>`).join('')}</tr>${rows.map((r,i)=>`<tr${s.off[i]?' style="color:#999"':''}><td>${i+1}</td>${r.map(v=>`<td>${B(ok(v)?fmt(v,6):'')}</td>`).join('')}</tr>`).join('')}</table>${s.rows.length>60?`<p class="meta">عرضنا أول 60 صفًا من ${s.rows.length}.</p>`:''}${s.off.some(Boolean)?'<p class="meta">الصفوف الرمادية مستبعدة من الملاءمة.</p>':''}
+ <h2>الرسم البياني والملاءمة</h2><img alt="الرسم البياني" src="${c1.toDataURL('image/png')}">${F&&!F.err?`<img alt="البواقي" src="${c2.toDataURL('image/png')}">`:''}${fitH}
+ <h2>الملاحظات والاستنتاج</h2><p>${esc(s.note||'').replace(/\n/g,'<br>')||'—'}</p><footer>أُعدّ بدفتر المختبر في مرصد الفيزياء · marsad.najmalhosiny.com</footer>`;
+ setTimeout(()=>{try{window.print()}catch(e){flash('افتح قائمة المتصفح واختر «طباعة» لحفظ التقرير PDF.')}},60)}
+
+/* ---------- الشريط العلوي ---------- */
+$('tpl').innerHTML=TPL.map(T=>`<option value="${T.k}">${esc(T.t)}</option>`).join('');
+$('newB').onclick=()=>{const T=TPL.find(x=>x.k===$('tpl').value)||TPL[0],id=NB.add(fromTpl(T));D=NB.load();if(!id){flash('تعذّر الحفظ: ذاكرة المتصفح ممتلئة أو محظورة.');return}location.hash=id;setTimeout(()=>{const q=$('tbl')&&$('tbl').querySelector('input[data-r="0"]');q&&q.focus()},50)};
+$('csvIn').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{const s=importCSV(String(rd.result),f.name),id=NB.add(s);D=NB.load();if(id){flash('استوردنا '+s.rows.length+' صفًا من «'+f.name+'».');location.hash=id}else flash('الملف أكبر من سعة ذاكرة المتصفح.')}catch(err){flash('تعذّرت قراءة الملف. تأكد أنه ملف CSV: أعمدة أرقام، والصف الأول أسماء الأعمدة.')}e.target.value=''};rd.readAsText(f)};
+$('bkB').onclick=()=>{if(!D.sets.length){flash('الدفتر فارغ.');return}dl('دفتر-المختبر-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify({app:'marsad-notebook',v:1,saved:new Date().toISOString(),me:D.me,sets:D.sets}),'application/json')};
+$('bkIn').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{const j=JSON.parse(String(rd.result));if(!j||!Array.isArray(j.sets))throw 0;const have=new Set(D.sets.map(s=>s.id));let n=0;
+  j.sets.forEach(s=>{if(s&&Array.isArray(s.cols)&&Array.isArray(s.rows)&&!have.has(s.id)){s.id=s.id||NB.uid();s.rows=s.rows.map(r=>r.map(v=>v===null?NaN:v));D.sets.push(s);n++}});persist();flash(n?'استعدنا '+n+' مجموعة بيانات.':'كل ما في النسخة موجود في دفترك من قبل.');list();if(!cur&&D.sets[0])location.hash=D.sets[0].id}catch(err){flash('هذا الملف ليس نسخة احتياطية من دفتر المختبر.')}e.target.value=''};rd.readAsText(f)};
+D.me=D.me||{};$('me').value=D.me.name||'';$('me').oninput=e=>{D.me.name=e.target.value;persist()};
+
+/* JSON يحوّل NaN إلى null: نعيدها أرقامًا غير معرّفة */
+D.sets.forEach(s=>{s.rows=s.rows.map(r=>r.map(v=>v===null?NaN:v))});
+/* مثال أول زيارة: بندول بسبع أطوال */
+if(!D.sets.length){const L=[0.30,0.45,0.60,0.75,0.90,1.05,1.20],T=[1.104,1.341,1.559,1.731,1.909,2.051,2.203];
+ NB.add({t:'مثال: البندول البسيط وتسارع الجاذبية',src:'demo',demo:true,cols:[{n:'L',u:'m'},{n:'T',u:'s'}],rows:L.map((l,i)=>[l,T[i]]),an:normAn({x:0,y:1,ty:'sq',m:'prop',res:[{n:'g',e:'4*pi^2/b',u:'m/s²'}],th:'9.81'},2),note:'هذا مثال جاهز لتتعرف على الدفتر: غيّر قيمة، أو استبعد صفًا، أو جرّب نموذجًا آخر، وراقب الميل وعدم اليقين. احذفه متى شئت.'});D=NB.load();D.sets.forEach(s=>{s.rows=s.rows.map(r=>r.map(v=>v===null?NaN:v))})}
+const route=()=>{const h=decodeURIComponent(location.hash.slice(1));D=NB.load();D.me=D.me||{};D.sets.forEach(s=>{s.rows=s.rows.map(r=>r.map(v=>v===null?NaN:v))});const s=D.sets.find(x=>x.id===h)||(cur&&D.sets.find(x=>x.id===cur.id))||D.sets[0];openSet(s?s.id:null);if(h&&s&&s.id===h&&window._nbBoot)$('ed').scrollIntoView({behavior:'smooth',block:'start'})};
+addEventListener('hashchange',route);route();window._nbBoot=true;
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(analyse,150)});
+addEventListener('storage',e=>{if(e.key===NB.KEY)route()});
+window.MarsadNotebook={fit,compile,derived,pm,importCSV,csv,get cur(){return cur},get last(){return last}};
+}</script>
+</body>
+</html>

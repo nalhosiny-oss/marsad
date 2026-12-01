@@ -137,6 +137,7 @@ header.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}he
 .btn2{background:transparent;color:var(--gold);border:1px solid var(--gold);border-radius:10px;font:inherit;font-weight:600;padding:0 16px;min-height:44px;cursor:pointer}
 .btn:disabled,.btn2:disabled{opacity:.4;cursor:default}
 .btn2.demo{border-style:dashed}
+.nbm{margin:6px 0 0;font-size:14px;color:var(--gold2)}.nbm:empty{display:none}.nbm a{color:var(--gold)}
 .out{color:var(--soft);line-height:1.9;min-height:1.2em}.out b{color:var(--gold2)}
 .warn{background:rgba(255,159,90,.1);border-radius:10px;padding:8px 12px;color:#FFB88A}
 .demo-tag{display:inline-block;background:#13224A;border:1px dashed #4A5B8C;border-radius:999px;padding:0 10px;font-size:12px;color:var(--mute)}
@@ -192,7 +193,7 @@ header.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}he
 </a>
 <nav aria-label="أقسام المرصد" class="mnav" id="mnav">
 <a href="index.html">الرئيسية</a>
-<div class="dd"><button type="button" aria-expanded="false" aria-controls="dd-learn">تعلّم</button><div class="ddm" id="dd-learn"><a href="sec3.html">الثالث الثانوي<small>دروس فيزياء 3 بمعاملها</small></a><a href="index.html#courses">المعامل الجامعية<small><span data-stat="courses">32</span> مقررًا نظريًا</small></a><a href="index.html#practical">المعامل العملية<small><span data-stat="practical">48</span> تجربة</small></a><a href="trips.html">الرحلات العلمية<small><span data-stat="trips">15</span> رحلة بين المقررات</small></a><a href="sky.html">سماء المفاهيم<small>خريطة المفاهيم وروابطها</small></a><a href="learn.html">تعلّم بالتجربة<small>قبل المعمل، وتوقّع ثم جرّب، وبعده</small></a><a href="inquiry.html">المختبر الاستقصائي<small>توقّع، جرّب، تحقّق، فسّر، انقل</small></a></div></div>
+<div class="dd"><button type="button" aria-expanded="false" aria-controls="dd-learn">تعلّم</button><div class="ddm" id="dd-learn"><a href="sec3.html">الثالث الثانوي<small>دروس فيزياء 3 بمعاملها</small></a><a href="index.html#courses">المعامل الجامعية<small><span data-stat="courses">32</span> مقررًا نظريًا</small></a><a href="index.html#practical">المعامل العملية<small><span data-stat="practical">48</span> تجربة</small></a><a href="trips.html">الرحلات العلمية<small><span data-stat="trips">15</span> رحلة بين المقررات</small></a><a href="sky.html">سماء المفاهيم<small>خريطة المفاهيم وروابطها</small></a><a href="learn.html">تعلّم بالتجربة<small>قبل المعمل، وتوقّع ثم جرّب، وبعده</small></a><a href="inquiry.html">المختبر الاستقصائي<small>توقّع، جرّب، تحقّق، فسّر، انقل</small></a><a href="notebook.html">دفتر المختبر<small>سجّل، ارسم، طابق، قدّر الخطأ</small></a></div></div>
 <div class="dd cur"><button type="button" aria-expanded="false" aria-controls="dd-explore">استكشف</button><div class="ddm" id="dd-explore"><a href="public.html">الفيزياء للجميع<small>أسئلة «ليش؟» بمحاكيات</small></a><a href="phone.html" aria-current="page">معمل الجوال<small>جوالك جهاز قياس</small></a><a href="challenge.html">تحدي الأسبوع<small>لغز جديد كل أحد</small></a><a href="heritage.html">ابن الهيثم ورفاقه<small>محطات من تراثنا العلمي</small></a><a href="ksa.html">فيزياء من المملكة<small>ظواهر من بيئتنا</small></a></div></div>
 <div class="dd"><button type="button" aria-expanded="false" aria-controls="dd-afaq">آفاق</button><div class="ddm" id="dd-afaq"><a href="nobel.html">منصة نوبل<small>فائزو نوبل في الفيزياء</small></a><a href="huna.html">هنا وقف العلم<small>ألغاز تنتظر الإثبات</small></a><a href="news.html">أخبار الفيزياء<small>أحدث الاكتشافات كل شهر</small></a></div></div><a href="teacher.html">ركن المعلم</a>
 <a href="research.html" title="من المعمل إلى البحث">البحث</a>
@@ -418,6 +419,7 @@ header.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}he
 </section>
 </main>
 <footer><div class="wrap">مرصد الفيزياء · بُني بالذكاء الاصطناعي تحت إشراف أ.د. نجم الحصيني · استخدام تعليمي مجاني مع نسبة العمل إلى صاحبه</div></footer>
+<script src="nb-store.js"></script>
 <script>{
 const $=id=>document.getElementById(id);
 const nf=(v,d=2)=>Number(v).toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d});
@@ -741,6 +743,25 @@ document.querySelectorAll('button[data-x]').forEach(b=>b.onclick=()=>{const x=b.
  if(x==='noise'){nzP=[['غرفة النوم ليلًا',33],['المكتبة',41],['الفصل أثناء الدرس',57],['المطبخ وقت الطبخ',66],['الفصل في الاستراحة',74],['شارع مزدحم',79]].map(([n,L])=>({n,L:L+rn()}));nzList();const T=[];for(let s=0;s<20;s+=0.1)T.push([s,57+4*Math.sin(s*1.3)+3*rn()+(s>12&&s<13?14:0)]);plot($('noiseC'),{xr:[0,20],yr:[20,100],xl:'s',hl:[{y:85,col:'rgba(255,120,90,.6)'}],S:[{x:T.map(q=>q[0]),y:T.map(q=>q[1]),col:'#6FD6FF',lw:1.2}]});msg('noise','رتّبنا ستة أماكن من الأهدأ إلى الأعلى. لاحظ أن الفرق بين غرفة النوم والشارع نحو '+B('46 dB')+'، أي أن شدة الصوت في الشارع أكبر بعشرات آلاف المرات، مع أن الأذن تشعر به أعلى بنحو 25 مرة فقط: الأذن تسمع لوغاريتميًا.');tag('noiseR');return}
  if(x==='snd'){const{a,df}=D.snd();sndShow(a,df,peak(a,df,60,2000));msg('snd',$('sndR').innerHTML+' <span class="demo-tag">بيانات نموذجية</span>')}else{buf=D[x]();A[x](buf);$(x+'R').insertAdjacentHTML('beforeend',' <span class="demo-tag">بيانات نموذجية</span>')}}});
 ['pend','fall','spring','elev','incl','beat','angm','stat','kin','damp','walk','dopp','noise'].forEach(x=>plot($(x+'C'),{xr:[0,10],yr:x==='fall'?[0,25]:x==='incl'||x==='stat'?[0,45]:[-1,1],xl:'s'}));plot($('bigpC'),{xr:[0,80],yr:[1,2],xl:'θ₀ (°)'});drawStr();plot($('harmC'),{xr:[0,3000],yr:[-110,-20],xl:'Hz'});plot($('echoC'),{xr:[0,1300],yr:[0,1],xl:'ms'});drawInv(null);drawCirc([],null);plot($('sndC'),{xr:[0,2000],yr:[-110,-20],xl:'Hz'});
+/* ---------- دفتر المختبر: «أضف إلى دفتري» بعد كل تجربة ---------- */
+const LASTD={};Object.keys(A).forEach(k=>{const f=A[k];A[k]=d=>{LASTD[k]=d;return f(d)}});
+{const fb=anBeat;anBeat=d=>{LASTD.beat=d;return fb(d)}}{const fd=anDopp;anDopp=S=>{LASTD.dopp=S;return fd(S)}}
+const thin=(a,n=1500)=>{const s=Math.max(1,Math.ceil(a.length/n));return a.filter((_,i)=>i%s===0)};
+function nbData(x){const d=LASTD[x];
+ if(A[x]&&d&&d.length){const P=thin(d),t0=P[0].t,rot=P.some(p=>p.ra||p.rb||p.rg),r3=v=>+v.toFixed(3);
+  const cols=[{n:'t',u:'s'},{n:'ax',u:'m/s²'},{n:'ay',u:'m/s²'},{n:'az',u:'m/s²'},{n:'|a|',u:'m/s²'}].concat(rot?[{n:'ωα',u:'°/s'},{n:'ωβ',u:'°/s'},{n:'ωγ',u:'°/s'}]:[]);
+  return{cols,rows:P.map(p=>[r3(p.t-t0),r3(p.ax),r3(p.ay),r3(p.az),r3(Math.hypot(p.ax,p.ay,p.az))].concat(rot?[r3(p.ra),r3(p.rb),r3(p.rg)]:[])),an:{x:0,y:4,m:'none'}}}
+ if(x==='inv'&&ivP.length)return{cols:[{n:'r',u:'m'},{n:'L',u:'dB'}],rows:ivP.map(p=>p.slice()),an:{x:0,tx:'log',y:1,m:'lin',res:[{n:'الميل',e:'b',u:'dB'}],th:'-20'},note:'قانون التربيع العكسي يتنبأ بأن مستوى الصوت ينقص 20 dB كلما تضاعف البعد عشر مرات، أي أن ميل L مقابل log r يساوي −20.'};
+ if(x==='str'&&stP.length)return{cols:[{n:'1/L',u:'1/m'},{n:'f',u:'Hz'}],rows:stP.map(p=>p.slice()),an:{x:0,y:1,m:'prop',res:[{n:'v',e:'2*b',u:'m/s'}]},note:'f = v/(2L): ميل f مقابل 1/L هو v/2، فسرعة الموجة في الوتر v = 2b.'};
+ if(x==='beat'&&d&&d.length)return{cols:[{n:'t',u:'s'},{n:'الشدة',u:''}],rows:thin(d).map(p=>[+p.t.toFixed(3),+p.v.toFixed(4)]),an:{x:0,y:1,m:'none'}};
+ if(x==='dopp'&&d&&d.length)return{cols:[{n:'t',u:'s'},{n:'f',u:'Hz'}],rows:thin(d).map(p=>[+p.t.toFixed(3),+p.f.toFixed(2)]),an:{x:0,y:1,m:'none'}};
+ if(x==='noise'&&nzT.length)return{cols:[{n:'t',u:'s'},{n:'L',u:'dB'}],rows:thin(nzT).map(p=>[+p.t.toFixed(2),+p.L.toFixed(1)]),an:{x:0,y:1,m:'none'}};
+ return null}
+document.querySelectorAll('section.ex').forEach(sec=>{const x=sec.id,g=sec.querySelector('[data-a="go"]');if(!g)return;const b=document.createElement('button');b.type='button';b.className='btn2';b.textContent='أضف إلى دفتري';const m=document.createElement('p');m.className='nbm';m.setAttribute('aria-live','polite');
+ g.parentElement.appendChild(b);g.parentElement.after(m);
+ b.onclick=()=>{if(!window.MarsadNB)return;const res=($(x+'R')||{}).textContent||'',dd=nbData(x);if(!dd&&res.trim().length<12){m.textContent='شغّل التجربة أو «بيانات نموذجية» أولًا، ثم أضفها إلى دفترك.';return}
+  const v=dd||{cols:[{n:'القياس',u:''}],rows:[[NaN]],an:{x:0,y:0,m:'none'}};
+  const id=MarsadNB.add({t:sec.querySelector('h2').textContent.replace(/^\d+\.\s*/,''),src:'phone:'+x,cols:v.cols,rows:v.rows,an:v.an,note:'نتيجة التجربة في الجوال: '+res.trim()+(v.note?'\n'+v.note:'')+(dd?'':'\nاكتب قياساتك المتكررة في الجدول.')});MarsadNB.toast(m,id)}});
 }
 </script>
 </body>

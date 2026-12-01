@@ -259,7 +259,7 @@ canvas.small{width:100%;height:220px;display:block;border-radius:12px;margin-top
 </a>
 <nav aria-label="أقسام المرصد" class="mnav" id="mnav">
 <a href="index.html">الرئيسية</a>
-<div class="dd cur"><button type="button" aria-expanded="false" aria-controls="dd-learn">تعلّم</button><div class="ddm" id="dd-learn"><a href="sec3.html">الثالث الثانوي<small>دروس فيزياء 3 بمعاملها</small></a><a href="index.html#courses">المعامل الجامعية<small><span data-stat="courses">32</span> مقررًا نظريًا</small></a><a href="index.html#practical">المعامل العملية<small><span data-stat="practical">48</span> تجربة</small></a><a href="trips.html">الرحلات العلمية<small><span data-stat="trips">15</span> رحلة بين المقررات</small></a><a href="sky.html">سماء المفاهيم<small>خريطة المفاهيم وروابطها</small></a><a href="learn.html">تعلّم بالتجربة<small>قبل المعمل، وتوقّع ثم جرّب، وبعده</small></a><a href="inquiry.html" aria-current="page">المختبر الاستقصائي<small>توقّع، جرّب، تحقّق، فسّر، انقل</small></a></div></div>
+<div class="dd cur"><button type="button" aria-expanded="false" aria-controls="dd-learn">تعلّم</button><div class="ddm" id="dd-learn"><a href="sec3.html">الثالث الثانوي<small>دروس فيزياء 3 بمعاملها</small></a><a href="index.html#courses">المعامل الجامعية<small><span data-stat="courses">32</span> مقررًا نظريًا</small></a><a href="index.html#practical">المعامل العملية<small><span data-stat="practical">48</span> تجربة</small></a><a href="trips.html">الرحلات العلمية<small><span data-stat="trips">15</span> رحلة بين المقررات</small></a><a href="sky.html">سماء المفاهيم<small>خريطة المفاهيم وروابطها</small></a><a href="learn.html">تعلّم بالتجربة<small>قبل المعمل، وتوقّع ثم جرّب، وبعده</small></a><a href="inquiry.html" aria-current="page">المختبر الاستقصائي<small>توقّع، جرّب، تحقّق، فسّر، انقل</small></a><a href="notebook.html">دفتر المختبر<small>سجّل، ارسم، طابق، قدّر الخطأ</small></a></div></div>
 <div class="dd"><button type="button" aria-expanded="false" aria-controls="dd-explore">استكشف</button><div class="ddm" id="dd-explore"><a href="public.html">الفيزياء للجميع<small>أسئلة «ليش؟» بمحاكيات</small></a><a href="phone.html">معمل الجوال<small>جوالك جهاز قياس</small></a><a href="challenge.html">تحدي الأسبوع<small>لغز جديد كل أحد</small></a><a href="heritage.html">ابن الهيثم ورفاقه<small>محطات من تراثنا العلمي</small></a><a href="ksa.html">فيزياء من المملكة<small>ظواهر من بيئتنا</small></a></div></div>
 <div class="dd"><button type="button" aria-expanded="false" aria-controls="dd-afaq">آفاق</button><div class="ddm" id="dd-afaq"><a href="nobel.html">منصة نوبل<small>فائزو نوبل في الفيزياء</small></a><a href="huna.html">هنا وقف العلم<small>ألغاز تنتظر الإثبات</small></a><a href="news.html">أخبار الفيزياء<small>أحدث الاكتشافات كل شهر</small></a></div></div><a href="teacher.html">ركن المعلم</a>
 <a href="research.html" title="من المعمل إلى البحث">البحث</a>
@@ -306,6 +306,7 @@ canvas.small{width:100%;height:220px;display:block;border-radius:12px;margin-top
 
 
 <footer><div class="wrap">مرصد الفيزياء · بُني بالذكاء الاصطناعي تحت إشراف أ.د. نجم الحصيني · استخدام تعليمي مجاني مع نسبة العمل إلى صاحبه</div></footer>
+<script src="nb-store.js"></script>
 <script>{/* ================= أدوات مشتركة ================= */
 const $=id=>document.getElementById(id);
 const nf=(v,d=2)=>Number(v).toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d});
@@ -348,6 +349,8 @@ const LENS={id:'lens',
    if(isFinite(v)){const xi=X(v),m=-v/st.u;arrow(c,xi,ya,xi,ya-hO*m*sy,'rgba(123,228,149,.6)',2);txt(c,'صورة تقديرية (لا تظهر على الحاجز)',xi,ya-hO*m*sy-8,{s:11,dir:'rtl',col:'#7BE495'})}}
  },
  read(st,real){const r=x=>real?nf(roundTo(x,0.5),1):nf(x,1);return[['بعد الجسم u',B(r(st.u)+' cm')],['بعد الحاجز s',B(r(st.s)+' cm')]]},
+ rec:{cols:['u (cm)','s (cm)'],dp:[1,1],row(st,real){const r=x=>real?roundTo(x,0.5):+x.toFixed(1);return st.u<=st.f?'الجسم داخل البعد البؤري: لا تتكوّن صورة على الحاجز. أبعد الجسم أكثر من f.':[r(st.u),r(st.s)]},plot:{xl:'u (cm)',yl:'s (cm)'},
+  hint:()=>'لكل بعد جسم u، حرّك الحاجز حتى تصبح الصورة أوضح ما يمكن، ثم سجّل. خذ خمس قراءات أو أكثر.'},
  realNotes:['تُقرأ المسطرة لأقرب نصف سنتيمتر فقط.','العدسة الحقيقية سميكة ولها زيغ كروي، فيختلف موضع الصورة قليلًا عن العلاقة المثالية.','الحكم على «أوضح صورة» بالعين تقديري، فكرّر وخذ المتوسط.'],
  hidden:{k:'f',label:'عدسة مجهولة',make:()=>roundTo(rnd(7,20),0.5),unit:'cm',name:'البعد البؤري f',dp:1},
 };
@@ -398,6 +401,9 @@ const PEND={id:'pend',
   const nm={9.81:'الأرض',1.62:'القمر',3.71:'المريخ',24.79:'المشتري'}[st.g]||'كوكب س';txt(c,nm,14,H-12,{s:12,dir:'rtl',a:'left',col:'#8FA0C8'})},
  read(st,real){const r=[['طول الخيط L',B(real?nf(roundTo(st.L*100,0.5),1)+' cm':nf(st.L*100,1)+' cm')]];if(!real)r.push(['البوابة الضوئية: آخر دورة T',this.Tm?B(nf(this.Tm,3)+' s'):'…']);
   const t=this.sw.on?this.sw.acc+(performance.now()-this.sw.t0)/1000:this.sw.acc;r.push(['ساعة الإيقاف',B(nf(t,2)+' s')]);return r},
+ rec:{cols:['L (m)','T (s)'],dp:[3,3],row(st,real){const L=real?roundTo(st.L,0.005):st.L;if(real){const s=PEND.sw,t=s.on?s.acc+(performance.now()-s.t0)/1000:s.acc;if(s.on)return 'أوقف ساعة الإيقاف أولًا عند نهاية الذبذبة العاشرة.';if(t<0.5)return 'قِس زمن 10 ذبذبات بساعة الإيقاف أولًا.';return[+L.toFixed(3),+(t/10).toFixed(3)]}
+   return PEND.Tm?[+L.toFixed(3),+PEND.Tm.toFixed(3)]:'انتظر حتى تُكمل البوابة الضوئية دورة كاملة.'},plot:{xl:'L (m)',yl:'T (s)'},
+  hint:real=>real?'قِس زمن 10 ذبذبات بساعة الإيقاف ثم سجّل؛ نقسم الزمن على 10. غيّر الطول وصفّر الساعة وكرّر لخمسة أطوال أو أكثر.':'غيّر طول الخيط، وانتظر قراءة البوابة الضوئية، ثم سجّل. خذ خمسة أطوال أو أكثر، والسعة صغيرة.'},
  tools:[{id:'sw',l:'ابدأ/أوقف الساعة',f(){const s=PEND.sw;if(s.on){s.acc+=(performance.now()-s.t0)/1000;s.on=false}else{s.t0=performance.now();s.on=true}}},{id:'swr',l:'صفّر الساعة',f(){PEND.sw={on:false,t0:0,acc:0}}},{id:'rel',l:'أطلق البندول من جديد',f(st){PEND.reset(st)}}],
  realNotes:['لا توجد بوابة ضوئية: تقيس بساعة الإيقاف بيدك، وزمن رد فعلك نحو 0.1–0.2 s عند البدء والإيقاف. قِس زمن 10 ذبذبات لتقلل أثره.','مقاومة الهواء تُضعف التأرجح تدريجيًا.','يُقرأ طول الخيط لأقرب نصف سنتيمتر.'],
  hidden:{k:'g',label:'كوكب مجهول',make:()=>roundTo(rnd(2,26),0.01),unit:'m/s²',name:'تسارع الجاذبية g',dp:2},
@@ -420,6 +426,9 @@ const YOUNG={id:'young',
   this.X=X;this.span=span;this.W=W},
  click(st,ev,cv,real){const r=cv.getBoundingClientRect(),i=ev.clientX-r.left,y=(i-this.W/2)*(2*this.span)/(this.W-30);const v=real?roundTo(y,0.5):roundTo(y,0.01);if(this.pts.length>=2)this.pts=[];this.pts.push(v)},
  read(st,real){const r=[];if(this.pts.length===2)r.push(['المسافة بين أ وب',B(nf(Math.abs(this.pts[1]-this.pts[0]),real?1:2)+' mm')]);else r.push(['المسطرة','انقر على الشاشة عند هدبة (أ) ثم عند أخرى (ب)']);return r},
+ rec:{cols:['D (m)','d (mm)','AB (mm)'],dp:[2,2,2],row(st,real){if(YOUNG.pts.length!==2)return 'ضع النقطتين أ وب بالمسطرة أولًا، بينهما خمس هدب.';if(E.rows.length&&Math.abs(E.rows[0][1]-st.d)>1e-9)return `غيّرت المسافة بين الشقين d. أعدها إلى ${nf(E.rows[0][1],2)} mm أو امسح الجدول.`;
+   const ab=Math.abs(YOUNG.pts[1]-YOUNG.pts[0]);YOUNG.pts=[];return[+st.D.toFixed(2),+st.d.toFixed(2),+ab.toFixed(real?1:2)]},plot:{xl:'D (m)',yl:'AB (mm)',i:[0,2]},
+  hint:()=>'ثبّت d، ولكل بعد شاشة D ضع أ على مركز هدبة مضيئة وب على مركز الهدبة الخامسة بعدها، ثم سجّل. خذ خمس قيم لـ D أو أكثر.'},
  realNotes:['ضوء الغرفة يضيف خلفية تقلل وضوح الهدب، والبقع العشوائية (speckle) تجعل الحواف غير منتظمة.','تُقرأ المسطرة لأقرب نصف ملّيمتر، فقِس عبر عدة هدب واقسم على عددها.','للشقين عرض حقيقي، فتخفت الهدب البعيدة عن المركز.'],
  hidden:{k:'lam',label:'ليزر مجهول',make:()=>Math.round(rnd(420,690)),unit:'nm',name:'الطول الموجي λ',dp:0,mono:true},
 };
@@ -559,12 +568,27 @@ function controls(){const S=E.S,h=E.mode==='challenge'?S.hidden:null;
  $('tools').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.tools.find(t=>t.id===b.dataset.t).f(E.st)})}
 function reads(){$('reads').innerHTML=E.S.read(E.st,E.real).map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join('')}
 function rec(){const R=E.S.rec;if(!R){$('rec').innerHTML='';return}
- $('rec').innerHTML=`<div class="rech"><button type="button" class="btn" id="recAdd">سجّل القراءة</button><button type="button" class="tb" id="recClr">امسح الجدول</button><span class="sub">${E.rows.length} قراءة</span></div>${E.rows.length?`<div class="scroll"><table class="rt"><thead><tr><th>#</th>${R.cols.map(c=>`<th><bdi dir="ltr">${esc(c)}</bdi></th>`).join('')}</tr></thead><tbody>${E.rows.map((r,i)=>`<tr><td>${i+1}</td>${r.map(v=>`<td>${B(nf(v,2))}</td>`).join('')}</tr>`).join('')}</tbody></table></div><canvas id="rp" class="rp"></canvas>`:''}`;
- $('recAdd').onclick=()=>{E.rows.push(R.row(E.st,E.real));rec()};$('recClr').onclick=()=>{E.rows=[];rec()};
- if(E.rows.length){const{c,W,H}=prep($('rp')),xs=E.rows.map(r=>r[0]),ys=E.rows.map(r=>r[1]),xm=Math.max(...xs,1)*1.1,ym=Math.max(...ys,1)*1.15,x0=44,y0=H-28,X=x=>x0+(W-x0-12)*x/xm,Y=y=>y0-(y0-10)*y/ym;
+ const pi=R.plot.i||[0,1];
+ $('rec').innerHTML=`<div class="rech"><button type="button" class="btn" id="recAdd">سجّل القراءة</button><button type="button" class="tb" id="recClr">امسح الجدول</button>${E.rows.length?'<button type="button" class="tb" id="recNb">أرسل إلى دفتري</button>':''}<span class="sub">${E.rows.length} قراءة</span></div>${R.hint?`<p class="sub">${R.hint(E.real)}</p>`:''}<p class="sub" id="recMsg" aria-live="polite"></p>${E.rows.length?`<div class="scroll"><table class="rt"><thead><tr><th>#</th>${R.cols.map(c=>`<th><bdi dir="ltr">${esc(c)}</bdi></th>`).join('')}</tr></thead><tbody>${E.rows.map((r,i)=>`<tr><td>${i+1}</td>${r.map((v,j)=>`<td>${B(nf(v,(R.dp||[])[j]??2))}</td>`).join('')}</tr>`).join('')}</tbody></table></div><canvas id="rp" class="rp"></canvas>`:''}`;
+ $('recAdd').onclick=()=>{const r=R.row(E.st,E.real);if(typeof r==='string'){$('recMsg').textContent=r;return}E.rows.push(r);rec()};$('recClr').onclick=()=>{E.rows=[];rec()};
+ if($('recNb'))$('recNb').onclick=()=>toNotebook();
+ if(E.rows.length){const{c,W,H}=prep($('rp')),xs=E.rows.map(r=>r[pi[0]]),ys=E.rows.map(r=>r[pi[1]]),xm=Math.max(...xs,1)*1.1,ym=Math.max(...ys,1)*1.15,x0=44,y0=H-28,X=x=>x0+(W-x0-12)*x/xm,Y=y=>y0-(y0-10)*y/ym;
   line(c,x0,y0,W-8,y0,'#8FA0C8',1);line(c,x0,y0,x0,8,'#8FA0C8',1);for(let k=0;k<=4;k++){txt(c,nf(xm*k/4,1),X(xm*k/4),y0+14,{s:10,col:'#8FA0C8'});txt(c,nf(ym*k/4,1),x0-4,Y(ym*k/4)+3,{s:10,a:'right',col:'#8FA0C8'})}
   txt(c,R.plot.xl,W-10,y0-6,{s:11,a:'right',col:'#B5C2E2'});txt(c,R.plot.yl,x0+6,16,{s:11,a:'left',col:'#B5C2E2'});
-  c.fillStyle='#F0C35A';E.rows.forEach(r=>{c.beginPath();c.arc(X(r[0]),Y(r[1]),4,0,7);c.fill()})}}
+  c.fillStyle='#F0C35A';E.rows.forEach(r=>{c.beginPath();c.arc(X(r[pi[0]]),Y(r[pi[1]]),4,0,7);c.fill()})}}
+/* ---------- إرسال القراءات إلى دفتر المختبر ---------- */
+const NBX={
+ lens:{an:{x:0,tx:'inv',y:1,ty:'inv',m:'lin',res:[{n:'f',e:'1/a',u:'cm'}]},th:st=>st.f,note:'1/s = 1/f − 1/u: ارسم 1/s مقابل 1/u، فيكون الميل قريبًا من −1، والمقطع مع المحور الرأسي 1/f.'},
+ ohm:{an:{x:1,y:0,m:'lin',res:[{n:'R',e:'1000*b',u:'Ω'}]},th:st=>st.lamp?null:st.R,note:'ميل V مقابل I هو المقاومة. التيار بالملّي أمبير، لذلك نضرب الميل في 1000.'},
+ pend:{an:{x:0,y:1,ty:'sq',m:'prop',res:[{n:'g',e:'4*pi^2/b',u:'m/s²'}]},th:st=>st.g,note:'T² = (4π²/g)·L: ارسم T² مقابل L، فالميل 4π²/g.'},
+ young:{an:{x:0,y:2,m:'prop',res:[{n:'λ',e:'200*b*d',u:'nm'}]},consts:()=>({d:E.rows[0][1]}),th:st=>st.lam,note:'المسافة AB تغطي خمس هدب، فهي 5λD/d. ميل AB مقابل D هو 5λ/d، فنحسب λ من الميل وقيمة d.'},
+ laser:{an:{x:0,y:1,m:'lin',res:[{n:'I_th',e:'-a/b',u:'mA'},{n:'η',e:'b',u:'mW/mA'}]},th:st=>LASER.Ith(st),off:r=>r[1]<0.15,note:'استبعدنا القراءات تحت العتبة (القدرة شبه صفرية) من الملاءمة؛ يمكنك تغيير ذلك من عمود ✓. تيار العتبة هو تقاطع الخط مع محور التيار: I_th = −a/b، والميل b هو الكفاءة التفاضلية.'}};
+function toNotebook(){const R=E.S.rec,X=NBX[E.S.id],A=E.A;if(!R||!X||!window.MarsadNB||!E.rows.length)return;const ch=E.mode==='challenge',th=ch?null:X.th(E.st);
+ const cols=R.cols.map(c=>{const m=c.match(/^(.*?)\s*\(([^)]*)\)\s*$/);return m?{n:m[1],u:m[2]}:{n:c,u:''}});
+ const an=JSON.parse(JSON.stringify(X.an));an.th=th==null?'':String(+th.toPrecision(4));
+ const id=MarsadNB.add({t:A.t+(ch?' · تحدي الخبير':'')+(E.real?' · المعمل الحقيقي':''),src:'inquiry:'+A.id,cols,rows:E.rows.map(r=>r.slice()),off:X.off?E.rows.map(X.off):null,an,consts:X.consts?X.consts():undefined,
+  note:X.note+(ch?' (تحدي الخبير: القيمة الحقيقية مخفية، فلم نضع قيمة نظرية للمقارنة.)':'')});
+ MarsadNB.toast($('recMsg'),id)}
 function realNotes(){$('realN').hidden=!E.real;$('realN').innerHTML=`<b>مصادر الخطأ المضافة في «المعمل الحقيقي»:</b><ul>${E.S.realNotes.map(n=>`<li>${n}</li>`).join('')}</ul>`}
 /* ---------- اللوحة ---------- */
 function panel(){const A=E.A,P=$('panel');

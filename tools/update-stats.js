@@ -12,6 +12,9 @@ const uniq = (f, re) => new Set(read(f).match(re) || []).size;
 const idx = read('index.html');
 const i = idx.indexOf('const DATA=') + 11, j = idx.indexOf('</script>', i);
 const D = JSON.parse(idx.slice(i, j).trim().replace(/;\s*$/, ''));
+// صفحتا المعامل الجامعية والعملية تحملان نسخة من DATA نفسها: تُنسخ من index.html تلقائيًا
+['uni.html', 'practical.html'].forEach(f => { const t = read(f), a = t.indexOf('const DATA=') + 11, b = t.indexOf('</script>', a);
+  if (a > 10) fs.writeFileSync(P(f), t.slice(0, a) + idx.slice(i, j) + t.slice(b)); });
 global.window = {}; require(P('news-data.js'));
 const news = window.NEWS || [];
 require(P('learn-data.js'));
@@ -24,7 +27,7 @@ const S = {
   sec3: uniq('sec3.html', /'b?\d-\d{1,2}'/g),
   sec2: count('sec2.html', /'\d-\d':\{lab:/g),
   why: arr(P('public.html'), 'Q').length,
-  trips: arr(P('index.html'), 'TL').length,
+  trips: arr(P('trips.html'), 'TRIPS').length,
   phone: count('phone.html', /<section class="ex"/g),
   stations: count('heritage.html', /<section class="ex"/g) + count('ksa.html', /<section class="ex"/g),
   puzzles: arr(P('challenge.html'), 'CH').length,

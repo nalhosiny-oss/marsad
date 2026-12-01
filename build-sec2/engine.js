@@ -1,0 +1,86 @@
+<script>// ===== generic lab engine =====
+function bidiH(h){const C="A-Za-z0-9 .=×÷+\\-−²³⁻¹⁰⁴⁵⁶⁷⁸⁹√()πθλΔαβ/½≈°_'′₀₁₂ₛₚ·,%|",S="A-Za-z0-9π√½(λθΔαβ−+\\-|",E="A-Za-z0-9)²³⁻¹⁰⁴⁵⁶⁷⁸⁹°₀₁₂ₛₚ'′%";
+ const re=new RegExp(`(?:[${S}]|<b>)(?:[${C}]|</?b>)*(?:[${E}]|</b>)`,'g');
+ return h.split(/(<br>|<span[^>]*>[^<]*<\/span>)/).map((p,k)=>k%2?p:p.replace(re,m=>{const plain=m.replace(/<\/?b>/g,'');if(!/[A-Za-z=]/.test(plain)&&!/^[−\-]\s?\d/.test(plain))return m;let o=(m.match(/<b>/g)||[]).length,c=(m.match(/<\/b>/g)||[]).length;let x=m;while(c>o&&x.startsWith('</b>')){x=x.slice(4);c--}return (m.length>x.length?'</b>':'')+'<bdi dir="ltr">'+x+(o>c?'</b>':'')+'</bdi>'+(o>c?'<b>':'')})).join('')}
+function bidi(el){el.innerHTML=bidiH(el.innerHTML)}
+const GC=['#F0C35A','#6FD6FF','#FF7FA8','#7BE495','#D4A5FF'];
+function makeLab(root,spec,T,col,fx,meta){
+ const keys=Object.keys(spec),S={};
+ keys.forEach(k=>{const v={};(spec[k].ctl||[]).forEach(c=>v[c.id]=c.v);S[k]={v,rows:[],m:{}}});
+ let tab=keys[0],t0=performance.now(),stop=false,dirty=true;
+ root.innerHTML=`<div class="lab"><div class="ltabs" role="tablist">${keys.map(k=>`<button role="tab" type="button" data-t="${k}">${T[k].n}</button>`).join('')}</div>
+ <div class="lgrid"><div class="stage"><canvas class="cv" aria-label="رسم المعمل"></canvas><div class="watch" hidden></div></div>
+ <div class="side"><div class="ctl"></div><ol class="task"></ol></div></div>
+ <div class="lgrid2"><div class="tbl"></div><div class="gr"><canvas class="gv" aria-label="الرسم البياني"></canvas><p class="fit"></p></div></div></div>`;
+ const cv=root.querySelector('.cv'),gv=root.querySelector('.gv'),ctl=root.querySelector('.ctl'),g2=root.querySelector('.lgrid2');
+ const fit=c=>{const r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);c.width=Math.max(1,r.width*d);c.height=Math.max(1,r.height*d);return r.width?c.width/r.width:1};
+ const fmtV=(c,v)=>c.opt?'':(c.dec!=null?(+v).toFixed(c.dec):v)+(c.u?' '+c.u:'');
+ function controls(){
+  const sp=spec[tab],st=S[tab];
+  root.querySelectorAll('.ltabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tab));
+  root.querySelector('.task').innerHTML=T[tab].task.map(t=>`<li>${fx(t)}</li>`).join('');
+  ctl.innerHTML=(sp.ctl||[]).map(c=>c.opt?`<div class="sl"><span class="sll">${c.l}</span><div class="seg">${c.opt.map(o=>`<button type="button" data-c="${c.id}" data-v="${o[0]}" aria-pressed="${st.v[c.id]==o[0]}">${o[1]}</button>`).join('')}</div></div>`
+   :`<label>${c.l} <output data-o="${c.id}">${fmtV(c,st.v[c.id])}</output><input data-i="${c.id}" type="range" min="${c.min}" max="${c.max}" step="${c.step}" value="${st.v[c.id]}"></label>`).join('')
+   +`<p class="read"></p>`+(sp.rec?`<button class="btn rec" type="button">${sp.recL||'سجّل القراءة'}</button><button class="btn2 clr" type="button">امسح الجدول</button>`:'')+(sp.btn?`<button class="btn2 act" type="button">${sp.btn}</button>`:'')+(sp.nb&&window.MarsadNB?`<button class="btn2 nbb" type="button">أرسل إلى دفتر المختبر</button><p class="nbm" aria-live="polite"></p>`:'');
+  ctl.querySelectorAll('input[data-i]').forEach(e=>e.oninput=()=>{const c=sp.ctl.find(x=>x.id===e.dataset.i);st.v[c.id]=+e.value;ctl.querySelector(`[data-o="${c.id}"]`).textContent=fmtV(c,e.value);if(sp.onchange)sp.onchange(st);dirty=true});
+  ctl.querySelectorAll('button[data-c]').forEach(b=>b.onclick=()=>{const id=b.dataset.c,raw=b.dataset.v;st.v[id]=isNaN(+raw)?raw:+raw;ctl.querySelectorAll(`button[data-c="${id}"]`).forEach(x=>x.setAttribute('aria-pressed',x===b));if(sp.onchange)sp.onchange(st);dirty=true});
+  const r=ctl.querySelector('.rec');if(r)r.onclick=()=>{const row=sp.rec(st.v,st);if(row){st.rows.push(row);table()}else{const f=root.querySelector('.fit');f.innerHTML='⚠ '+(sp.recNo||'لا تُقبل هذه القراءة في هذه الحالة.');bidi(f)}};
+  const cl=ctl.querySelector('.clr');if(cl)cl.onclick=()=>{st.rows=[];table()};
+  const a=ctl.querySelector('.act');if(a)a.onclick=()=>{sp.act(st);dirty=true};
+  const nb=ctl.querySelector('.nbb');if(nb)nb.onclick=()=>{const m=ctl.querySelector('.nbm');if(!st.rows.length){m.textContent='سجّل قراءة واحدة على الأقل أولًا.';return}
+   const id=MarsadNB.add({t:(meta?meta.t+' · ':'')+T[tab].n,src:'sec2:'+(meta?meta.id:'')+':'+tab,cols:sp.nb.cols,rows:st.rows.map(sp.nb.row),an:JSON.parse(JSON.stringify(sp.nb.an)),note:sp.nb.note});MarsadNB.toast(m,id)};
+  g2.hidden=!sp.rec&&!sp.graph;
+  table();dirty=true;
+ }
+ function table(){
+  const sp=spec[tab],R=S[tab].rows,tb=root.querySelector('.tbl');
+  if(sp.cols)tb.innerHTML=R.length?`<table><thead><tr>${sp.cols.map(c=>`<th>${c[0]}</th>`).join('')}</tr></thead><tbody>${R.map(r=>`<tr>${sp.cols.map(c=>`<td>${c[1](r)}</td>`).join('')}</tr>`).join('')}</tbody></table>`:`<p class="empty">الجدول فارغ. سجّل قراءاتك لتظهر هنا وعلى الرسم البياني.</p>`;
+  else tb.innerHTML='';
+  plot();
+ }
+ function plot(){
+  const sp=spec[tab],st=S[tab],fitp=root.querySelector('.fit');if(!sp.rec&&!sp.graph){fitp.innerHTML='';return}
+  const d=fit(gv),c=gv.getContext('2d'),W=gv.width,H=gv.height;c.clearRect(0,0,W,H);
+  if(sp.graph){fitp.innerHTML=sp.graph(c,W,H,d,st)||'';bidi(fitp);return}
+  const pts=st.rows.map(r=>{const a=sp.xy(r);return{x:a[0],y:a[1],g:a[2]==null?0:a[2]}});
+  const l=52*d,r=W-14*d,t=14*d,b=H-38*d;
+  let xm=Math.max(sp.xmax||0,...pts.map(p=>p.x))*1.1||1,ym=Math.max(sp.ymax||0,...pts.map(p=>p.y))*1.1||1,y0=Math.min(0,...pts.map(p=>p.y))*1.1;
+  const X=x=>l+(r-l)*x/xm,Y=y=>b-(b-t)*(y-y0)/(ym-y0);
+  c.direction='ltr';c.strokeStyle='#2B3E70';c.lineWidth=d;c.font=`${11*d}px "IBM Plex Sans Arabic",sans-serif`;c.fillStyle='#9FB3E0';
+  const nf=(v,s)=>Math.abs(s)<0.01?v.toExponential(1):Math.abs(s)<1?v.toFixed(2):Math.abs(s)<10?v.toFixed(1):v.toFixed(0);
+  for(let k=0;k<=4;k++){const yy=t+(b-t)*k/4,yv=ym-(ym-y0)*k/4;c.beginPath();c.moveTo(l,yy);c.lineTo(r,yy);c.stroke();c.textAlign='right';c.fillText(nf(yv,ym-y0),l-6*d,yy+4*d);c.textAlign='center';c.fillText(nf(xm*k/4,xm),l+(r-l)*k/4,b+14*d)}
+  if(y0<0){c.strokeStyle='#5B6FA0';c.beginPath();c.moveTo(l,Y(0));c.lineTo(r,Y(0));c.stroke()}
+  c.fillStyle='#C9D5F2';const dir=s=>c.direction=/[؀-ۿ]/.test(s)?'rtl':'ltr';dir(sp.xl);c.fillText(sp.xl,(l+r)/2,H-6*d);c.save();c.translate(12*d,(t+b)/2);c.rotate(-Math.PI/2);dir(sp.yl);c.fillText(sp.yl,0,0);c.restore();c.direction='ltr';
+  const out=[],groups=[...new Set(pts.map(p=>p.g))];
+  groups.forEach((g,gi)=>{const P=pts.filter(p=>p.g===g),cc=GC[gi%GC.length];
+   P.forEach(p=>{c.fillStyle=cc;c.beginPath();c.arc(X(p.x),Y(p.y),4.5*d,0,7);c.fill()});
+   if(sp.fit&&P.length>=(sp.minPts||3)&&new Set(P.map(p=>+(+p.x).toPrecision(9))).size<2){out.push(`<span style="color:${cc}">●</span> ${g}: كل القراءات عند قيمة واحدة على المحور الأفقي (${sp.xl})؛ غيّرها لتحصل على خط.`)}
+   else if(sp.fit&&P.length>=(sp.minPts||3)){let m,bb=0;
+    if(sp.fit==='o'){let a=0,s=0;P.forEach(p=>{a+=p.x*p.y;s+=p.x*p.x});m=s?a/s:0}
+    else{const n=P.length,sx=P.reduce((a,p)=>a+p.x,0),sy=P.reduce((a,p)=>a+p.y,0),sxx=P.reduce((a,p)=>a+p.x*p.x,0),sxy=P.reduce((a,p)=>a+p.x*p.y,0);m=(n*sxy-sx*sy)/(n*sxx-sx*sx||1);bb=(sy-m*sx)/n}
+    c.strokeStyle=cc;c.setLineDash([6*d,5*d]);c.lineWidth=1.5*d;c.beginPath();const x0=sp.fit==='o'?0:Math.min(...P.map(p=>p.x)),x1=xm/1.1;c.moveTo(X(x0),Y(m*x0+bb));c.lineTo(X(x1),Y(m*x1+bb));c.stroke();c.setLineDash([]);
+    if(sp.fitTxt)out.push(`<span style="color:${cc}">●</span> `+sp.fitTxt(m,bb,g))}});
+  fitp.innerHTML=out.length?out.join('<br>'):(pts.length&&sp.fit?(sp.minPts===2?'سجّل قراءتين على الأقل':'سجّل ثلاث قراءات على الأقل')+' ليُرسم أفضل خط ويُحسب الميل.':'');bidi(fitp);
+ }
+ function frame(now){if(stop)return;const sp=spec[tab];if(S[tab].rows.length!==S[tab].n){S[tab].n=S[tab].rows.length;table()}
+  if(sp.anim||dirty){const d=fit(cv),c=cv.getContext('2d');c.clearRect(0,0,cv.width,cv.height);c.save();sp.draw(c,S[tab].v,cv.width,cv.height,d,(now-t0)/1000,col,S[tab]);c.restore();
+   const rd=ctl.querySelector('.read');if(rd&&sp.read){const h=sp.read(S[tab].v,S[tab]);if(h!==rd._h){rd._h=h;rd.innerHTML=bidiH(h)}}dirty=false}
+  requestAnimationFrame(frame)}
+ root.querySelectorAll('.ltabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;controls()});
+ controls();requestAnimationFrame(frame);
+ const rs=()=>{dirty=true;plot()};addEventListener('resize',rs);
+ return()=>{stop=true;removeEventListener('resize',rs)};
+}
+// ===== drawing helpers =====
+const DH={
+ txt(c,s,x,y,d,o={}){c.direction=/[\u0600-\u06FF]/.test(s)?'rtl':'ltr';let fs=(o.s||12)*d;const fnt=z=>`${o.b?'600 ':''}${z}px "IBM Plex Sans Arabic",sans-serif`;c.font=fnt(fs);c.fillStyle=o.c||'#C9D5F2';const al=o.a||'center';c.textAlign=al;
+  const T=c.getTransform();if(T.a===1&&T.b===0&&T.c===0&&T.d===1&&T.e===0&&T.f===0){const W=c.canvas.width,m=3*d;let w=c.measureText(s).width;if(w>W-2*m){fs=Math.max(7*d,fs*(W-2*m)/w);c.font=fnt(fs);w=c.measureText(s).width}let l=al==='center'?x-w/2:al==='right'?x-w:x;if(l<m)x+=m-l;else if(l+w>W-m)x-=l+w-(W-m)}
+  c.fillText(s,x,y)},
+ arrow(c,x1,y1,x2,y2,d,cc,w=2){c.strokeStyle=cc;c.fillStyle=cc;c.lineWidth=w*d;c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();const a=Math.atan2(y2-y1,x2-x1),h=8*d;c.beginPath();c.moveTo(x2,y2);c.lineTo(x2-h*Math.cos(a-.4),y2-h*Math.sin(a-.4));c.lineTo(x2-h*Math.cos(a+.4),y2-h*Math.sin(a+.4));c.fill()},
+ line(c,x1,y1,x2,y2,d,cc,w=1.5,dash){c.strokeStyle=cc;c.lineWidth=w*d;c.setLineDash(dash?dash.map(v=>v*d):[]);c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();c.setLineDash([])},
+ rect(c,x,y,w,h,cc,st){c.fillStyle=cc;c.fillRect(x,y,w,h);if(st){c.strokeStyle=st;c.strokeRect(x,y,w,h)}},
+ circ(c,x,y,r,cc,st,d){c.beginPath();c.arc(x,y,r,0,7);if(cc){c.fillStyle=cc;c.fill()}if(st){c.strokeStyle=st;c.lineWidth=(d||1)*1.5;c.stroke()}},
+ bar(c,x,y,w,h,frac,cc,d,lab){c.strokeStyle='#2B3E70';c.lineWidth=d;c.strokeRect(x,y,w,h);c.fillStyle=cc;const f=Math.max(0,Math.min(1,frac));c.fillRect(x,y+h*(1-f),w,h*f);if(lab)DH.txt(c,lab,x+w/2,y+h+14*d,d,{s:11})}
+};
+const f2=(v,n=2)=>(+v).toFixed(n);
+const R_GAS=8.31,G=9.8;

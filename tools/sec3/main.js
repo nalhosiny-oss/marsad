@@ -2,7 +2,7 @@
 {
 const BASE='https://vl.najmalhosiny.com/';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fx=s=>esc(s).replace(/[A-Za-z0-9π√½(lλθΔαβωτγμρφ−|][A-Za-z0-9 .=×÷+\-−²³⁻¹⁰⁴⁵⁶⁷⁸⁹√()πθλΔαβωτγμρφ/½≈°_'′₀₁₂ₛₚ·,%|]*[A-Za-z0-9)²³⁻¹⁰⁴⁵⁶⁷⁸⁹°₀₁₂ₛₚ'′%θωατγλρμβπφΔ|]|[A-Za-z0-9]/g,m=>'<bdi dir="ltr">'+m+'</bdi>');
+const fx=s=>esc(s).replace(/[+A-Za-z0-9π√½(lλθΔαβωτεγμρφ−|][A-Za-z0-9 .=×÷+\-−²³⁻¹⁰⁴⁵⁶⁷⁸⁹√()πθλΔαβωτεγμρφ/½≈°_'′₀₁₂ₛₚ·,%|]*[A-Za-z0-9)²³⁻¹⁰⁴⁵⁶⁷⁸⁹°₀₁₂ₛₚ'′%θωατγλρμβπφΔ|]|[A-Za-z0-9]/g,m=>'<bdi dir="ltr">'+m+'</bdi>');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let st={};try{st=JSON.parse(localStorage.getItem('marsad-sec3')||'{}')}catch(e){}
 const save=()=>{try{localStorage.setItem('marsad-sec3',JSON.stringify(st))}catch(e){}};
@@ -68,8 +68,8 @@ function lesson(id){
 function chal(L,p){const C=CHAL[L.chal.key],sel=document.getElementById('chC'),inp=document.getElementById('chV'),out=document.getElementById('chOut');p.chal=p.chal||{};p.tries=p.tries||{};
  document.getElementById('chH').onclick=e=>{document.getElementById('chHt').hidden=false;e.target.remove()};
  document.getElementById('chB').onclick=()=>{const k=+sel.value,x=parseFloat(String(inp.value).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace('٫','.').replace(',','.')),m=C.vals[k],tol=C.tol||0.03;
-  if(isFinite(x)&&/×10/.test(C.unit)&&Math.abs(x)<Math.abs(m)*1e-3){out.innerHTML='اكتب العدد الذي يُضرب في <bdi dir="ltr">'+esc(C.unit.split(' ')[0].replace('×',''))+'</bdi> فقط.';return}
-  if(!isFinite(x)||(x<=0&&!C.neg)){out.innerHTML='اكتب قيمة موجبة بالوحدة '+'<bdi dir="ltr">'+esc(C.unit)+'</bdi>.';return}
+  if(isFinite(x)&&/×10/.test(C.unit)&&(Math.abs(x)<Math.abs(m)*1e-3||Math.abs(x)>Math.abs(m)*1e3)){out.innerHTML='اكتب العدد الذي يُضرب في <bdi dir="ltr">'+esc(C.unit.split(' ')[0].replace('×',''))+'</bdi> فقط.';return}
+  if(!isFinite(x)||(x<=0&&!C.neg)){out.innerHTML='اكتب قيمة موجبة'+(C.unit?' بالوحدة <bdi dir="ltr">'+esc(C.unit)+'</bdi>':'')+'.';return}
   const e=(x-m)/m;p.tries[k]=(p.tries[k]||0)+1;
   if(Math.abs(e)<=tol){p.chal[k]=1;save();asgR();sel.options[k].text=C.opts[k]+' ✓';out.innerHTML=`<span class="okc">أحسنت! القيمة الحقيقية <bdi dir="ltr">${C.fmt?C.fmt(m):f2(m)} ${esc(C.unit)}</bdi>، وخطؤك <bdi dir="ltr">${f2(Math.abs(e)*100,1)}%</bdi>.</span> ${Object.keys(p.chal).length===C.opts.length?esc(C.done):'جرّب خيارًا آخر.'}`}
   else{save();out.innerHTML=`ليست ضمن <bdi dir="ltr">${Math.round(tol*100)}%</bdi>: تقديرك ${e>0?'أكبر':'أصغر'} من القيمة الحقيقية.${p.tries[k]>=3?' '+fx(C.tip||'راجع التلميح.'):''}`}}}

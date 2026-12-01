@@ -2,7 +2,7 @@
 const fs=require('fs'),path=require('path'),vm=require('vm');
 const D=__dirname,R=f=>fs.readFileSync(path.join(D,f),'utf8');
 const lessons=fs.readdirSync(path.join(D,'lessons')).sort().map(f=>R(path.join('lessons',f))).join('\n');
-const stub='const DH=new Proxy({},{get:()=>()=>{}});const G=9.8,R_GAS=8.31;const f2=(v,n=2)=>(+v).toFixed(n);const document={querySelector:()=>null};';
+const stub='const DH=new Proxy({},{get:()=>()=>{}});const G=9.8,R_GAS=8.31;const f2=(v,n=2)=>(+v).toFixed(n);const document={querySelector:()=>null};const CHAL={};const rnd=(a,b)=>a;const hid=(n,a)=>Array(n).fill(a);';
 const code=stub+R('data.js')+R('labs.js')+lessons+';this.OUT={S2,LABS};';
 const ctx={Math,JSON,console};vm.createContext(ctx);vm.runInContext(code,ctx);
 const {S2,LABS}=ctx.OUT,crs='فيزياء 2';

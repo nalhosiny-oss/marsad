@@ -4,6 +4,22 @@ function bidiH(h){const C="A-Za-z0-9 .=×÷+\\-−²³⁻¹⁰⁴⁵⁶⁷⁸⁹
  return h.split(/(<br>|<span[^>]*>[^<]*<\/span>)/).map((p,k)=>k%2?p:p.replace(re,m=>{const plain=m.replace(/<\/?b>/g,'');if(!/[A-Za-z=]/.test(plain)&&!/^[−\-]\s?\d/.test(plain))return m;let o=(m.match(/<b>/g)||[]).length,c=(m.match(/<\/b>/g)||[]).length;let x=m;while(c>o&&x.startsWith('</b>')){x=x.slice(4);c--}return (m.length>x.length?'</b>':'')+'<bdi dir="ltr">'+x+(o>c?'</b>':'')+'</bdi>'+(o>c?'<b>':'')})).join('')}
 function bidi(el){el.innerHTML=bidiH(el.innerHTML)}
 const GC=['#F0C35A','#6FD6FF','#FF7FA8','#7BE495','#D4A5FF'];
+// إرسال إلى دفتر المختبر: يُستعمل sp.nb إن وُجد، وإلا يُبنى تلقائيًا من أعمدة الجدول ومحوري الرسم
+const NB_SUP={'⁰':0,'¹':1,'²':2,'³':3,'⁴':4,'⁵':5,'⁶':6,'⁷':7,'⁸':8,'⁹':9};
+function nbNum(v){if(typeof v==='number')return v;const s=String(v).replace(/<[^>]*>/g,'').replace(/[−–]/g,'-').replace(/\s+/g,'').replace(/,/g,'');
+ const m=s.match(/^(-?[\d.]+)×10([⁻-]?)([⁰¹²³⁴⁵⁶⁷⁸⁹\d]+)$/);if(m){const e=+[...m[3]].map(c=>NB_SUP[c]!=null?NB_SUP[c]:c).join('');return +m[1]*Math.pow(10,m[2]?-e:e)}
+ const x=parseFloat(s);return isFinite(x)&&/^-?[\d.]+(e-?\d+)?$/i.test(s)?x:String(v).replace(/<[^>]*>/g,'')}
+function nbSplit(h){h=String(h).replace(/<[^>]*>/g,'');const m=h.match(/^(.*?)\s*\(([^()]*)\)\s*$/);return m?{n:m[1].trim(),u:m[2].trim()}:{n:h.trim(),u:''}}
+function nbOf(sp){if(sp.nb)return sp.nb;if(!sp.rec||!sp.cols||!sp.cols.length)return null;
+ const base=sp.cols.map(c=>nbSplit(c[0])),plot=!!(sp.xy&&sp.xl&&sp.yl);
+ return{make(R){let cols=base.slice(),rows=R.map(r=>sp.cols.map(c=>nbNum(c[1](r))));const tags=[];
+  // الأعمدة النصية (اسم الوسط أو النظير...) لا يحللها الدفتر: تُحذف وتُذكر في الملاحظة
+  for(let ci=cols.length-1;ci>=0;ci--)if(rows.some(r=>typeof r[ci]!=='number')){const vs=[...new Set(rows.map(r=>String(r[ci])))];tags.unshift(cols[ci].n+': '+vs.join('، '));cols.splice(ci,1);rows.forEach(r=>r.splice(ci,1))}
+  const tg=tags.length?' ('+tags.join('؛ ')+')':'';if(!cols.length)return{cols:[{n:'—',u:''}],rows:rows.map(()=>[0]),an:{x:0,y:0,m:'none',res:[]},note:tg};if(!plot)return{cols,rows,an:{x:0,y:Math.min(1,cols.length-1),m:'none',res:[]},note:tg.trim()};
+  const P=R.map(r=>sp.xy(r)),ax=[0,1].map(k=>{const v=P.map(q=>+q[k]);
+   const j=cols.findIndex((_,ci)=>rows.every((row,ri)=>typeof row[ci]==='number'&&Math.abs(row[ci]-v[ri])<=0.006*Math.max(Math.abs(v[ri]),1e-12)));
+   if(j>=0)return j;cols.push(nbSplit(k?sp.yl:sp.xl));rows.forEach((row,ri)=>row.push(+v[ri].toPrecision(6)));return cols.length-1});
+  return{cols,rows,an:{x:ax[0],y:ax[1],m:sp.fit==='o'?'prop':'lin',res:[]},note:'الرسم في المعمل: '+String(sp.yl).replace(/<[^>]*>/g,'')+' مقابل '+String(sp.xl).replace(/<[^>]*>/g,'')+'.'+tg}}}}
 function makeLab(root,spec,T,col,fx,meta){
  const keys=Object.keys(spec),S={};
  keys.forEach(k=>{const v={};(spec[k].ctl||[]).forEach(c=>v[c.id]=c.v);S[k]={v,rows:[],m:{}}});
@@ -21,14 +37,14 @@ function makeLab(root,spec,T,col,fx,meta){
   root.querySelector('.task').innerHTML=T[tab].task.map(t=>`<li>${fx(t)}</li>`).join('');
   ctl.innerHTML=(sp.ctl||[]).map(c=>c.opt?`<div class="sl"><span class="sll">${c.l}</span><div class="seg">${c.opt.map(o=>`<button type="button" data-c="${c.id}" data-v="${o[0]}" aria-pressed="${st.v[c.id]==o[0]}">${o[1]}</button>`).join('')}</div></div>`
    :`<label>${c.l} <output data-o="${c.id}">${fmtV(c,st.v[c.id])}</output><input data-i="${c.id}" type="range" min="${c.min}" max="${c.max}" step="${c.step}" value="${st.v[c.id]}"></label>`).join('')
-   +`<p class="read"></p>`+(sp.rec?`<button class="btn rec" type="button">${sp.recL||'سجّل القراءة'}</button><button class="btn2 clr" type="button">امسح الجدول</button>`:'')+(sp.btn?`<button class="btn2 act" type="button">${sp.btn}</button>`:'')+(sp.nb&&window.MarsadNB?`<button class="btn2 nbb" type="button">أرسل إلى دفتر المختبر</button><p class="nbm" aria-live="polite"></p>`:'');
+   +`<p class="read"></p>`+(sp.rec?`<button class="btn rec" type="button">${sp.recL||'سجّل القراءة'}</button><button class="btn2 clr" type="button">امسح الجدول</button>`:'')+(sp.btn?`<button class="btn2 act" type="button">${sp.btn}</button>`:'')+(nbOf(sp)&&window.MarsadNB?`<button class="btn2 nbb" type="button">أرسل إلى دفتر المختبر</button><p class="nbm" aria-live="polite"></p>`:'');
   ctl.querySelectorAll('input[data-i]').forEach(e=>e.oninput=()=>{const c=sp.ctl.find(x=>x.id===e.dataset.i);st.v[c.id]=+e.value;ctl.querySelector(`[data-o="${c.id}"]`).textContent=fmtV(c,e.value);if(sp.onchange)sp.onchange(st);dirty=true});
   ctl.querySelectorAll('button[data-c]').forEach(b=>b.onclick=()=>{const id=b.dataset.c,raw=b.dataset.v;st.v[id]=isNaN(+raw)?raw:+raw;ctl.querySelectorAll(`button[data-c="${id}"]`).forEach(x=>x.setAttribute('aria-pressed',x===b));if(sp.onchange)sp.onchange(st);dirty=true});
   const r=ctl.querySelector('.rec');if(r)r.onclick=()=>{const row=sp.rec(st.v,st);if(row){st.rows.push(row);table()}else{const f=root.querySelector('.fit');f.innerHTML='⚠ '+(sp.recNo||'لا تُقبل هذه القراءة في هذه الحالة.');bidi(f)}};
   const cl=ctl.querySelector('.clr');if(cl)cl.onclick=()=>{st.rows=[];table()};
   const a=ctl.querySelector('.act');if(a)a.onclick=()=>{sp.act(st);dirty=true};
   const nb=ctl.querySelector('.nbb');if(nb)nb.onclick=()=>{const m=ctl.querySelector('.nbm');if(!st.rows.length){m.textContent='سجّل قراءة واحدة على الأقل أولًا.';return}
-   const id=MarsadNB.add({t:(meta?meta.t+' · ':'')+T[tab].n,src:'sec2:'+(meta?meta.id:'')+':'+tab,cols:sp.nb.cols,rows:st.rows.map(sp.nb.row),an:JSON.parse(JSON.stringify(sp.nb.an)),note:sp.nb.note});MarsadNB.toast(m,id)};
+   const N=nbOf(sp),O=N.make?N.make(st.rows):{cols:N.cols,rows:st.rows.map(N.row),an:JSON.parse(JSON.stringify(N.an)),note:N.note},id=MarsadNB.add(Object.assign({t:(meta?meta.t+' · ':'')+T[tab].n,src:((meta&&meta.k)||'sec2')+':'+(meta?meta.id:'')+':'+tab},O));MarsadNB.toast(m,id)};
   g2.hidden=!sp.rec&&!sp.graph;
   table();dirty=true;
  }
@@ -84,3 +100,7 @@ const DH={
 };
 const f2=(v,n=2)=>(+v).toFixed(n);
 const R_GAS=8.31,G=9.8;
+// تحدي الخبير: سجل التحديات وقيم مخفية عشوائية
+const CHAL={};
+const rnd=(a,b,dp=2)=>Math.round((a+Math.random()*(b-a))*10**dp)/10**dp;
+const hid=(n,a,b,dp,gap)=>{const r=[];while(r.length<n){const x=rnd(a,b,dp);if(r.every(y=>Math.abs(y-x)>(gap||(b-a)/8)))r.push(x)}return r};

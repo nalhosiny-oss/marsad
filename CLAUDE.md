@@ -17,6 +17,15 @@
     python3 tools/build-learn-data.py <مسار نسخة مستودع vl>
     node tools/update-stats.js
 
+## الثاني والثالث الثانوي (sec2.html و sec3.html)
+الصفحتان مولّدتان؛ لا تعدّلهما مباشرة. الأجزاء المشتركة في `tools/shared/` (head.html والمحرك engine.js وextra.css)، وأجزاء كل صف في `tools/sec2/` و`tools/sec3/` (data.js وlabs.js وmain.js، وتحديات الخبير في lessons/ للثاني وchal/ للثالث). بعد أي تعديل:
+
+    python3 tools/sec2/build.py
+    python3 tools/sec3/build.py
+    node tools/update-stats.js
+
+يولّد البناء أيضًا `public/sec2-data.js` و`public/sec3-data.js` لركن المعلم.
+
 ## صفحات «أدوات»
 مصادرها في `tools/tools-src/` (unc، units، consts، plot + tools.css)، والدوال المشتركة في `public/tools.js`. بعد أي تعديل عليها أو على رأس الصفحات/التذييل في uni.html شغّل:
 

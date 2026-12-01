@@ -4,3 +4,6 @@
 .chal select,.chal input{background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;min-height:44px}
 .chal input{width:8em;text-align:center}.okc{color:#7BE495;font-weight:600}
 .nbm{font-size:14px;color:var(--soft);margin:6px 0 0}.nbm a{color:var(--gold)}
+.gv{align-items:start}
+a.btn2{text-decoration:none;display:inline-flex;align-items:center}
+.count span{display:block;font-size:13px;color:var(--soft);margin-top:2px}

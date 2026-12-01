@@ -42,10 +42,7 @@ const MOM={
   else if(st.m.done)DH.txt(c,'حدث التصادم. اقرأ القياسات ثم سجّل.',W/2,H-10*d,d,{s:11,c:'#7BE495'});
  }
 };
-const CHAL={};
 const GG=6.67e-11;
-const rnd=(a,b,dp=2)=>Math.round((a+Math.random()*(b-a))*10**dp)/10**dp;
-const hid=(n,a,b,dp,gap)=>{const r=[];while(r.length<n){const x=rnd(a,b,dp);if(r.every(y=>Math.abs(y-x)>(gap||(b-a)/8)))r.push(x)}return r};
 const MV=(x,n=3)=>(x<0?'−':'')+f2(Math.abs(x),n);
 LABS.momentum={
  stick:{anim:true,

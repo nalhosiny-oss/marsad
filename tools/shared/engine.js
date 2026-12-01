@@ -1,5 +1,5 @@
 <script>// ===== generic lab engine =====
-function bidiH(h){const C="A-Za-z0-9Ω .=×÷+\\-−²³⁻¹⁰⁴⁵⁶⁷⁸⁹√()πθλΔαβωτγρμε/½≈°_'′₀₁₂ₛₚ·,%|",S="A-Za-z0-9π√½(λθΔαβωτγρμε−+\\-|",E="A-Za-z0-9Ω)²³⁻¹⁰⁴⁵⁶⁷⁸⁹°₀₁₂ₛₚ'′%θωατγρμβπλΔε";
+function bidiH(h){const C="A-Za-z0-9Ω^∝ₑ .=×÷+\\-−²³⁻¹⁰⁴⁵⁶⁷⁸⁹√()πθλΔαβωτγρμε/½≈°_'′₀₁₂ₛₚ·,%|",S="A-Za-z0-9π√½(λθΔαβωτγρμε−+\\-|",E="A-Za-z0-9Ωₑ½)²³⁻¹⁰⁴⁵⁶⁷⁸⁹°₀₁₂ₛₚ'′%θωατγρμβπλΔε";
  const re=new RegExp(`(?:[${S}]|<b>)(?:[${C}]|</?b>)*(?:[${E}]|</b>)`,'g');
  return h.split(/(<br>|<span[^>]*>[^<]*<\/span>)/).map((p,k)=>k%2?p:p.replace(re,m=>{const plain=m.replace(/<\/?b>/g,'');if(!/[A-Za-z=]/.test(plain)&&!/^[−\-]\s?\d/.test(plain))return m;let o=(m.match(/<b>/g)||[]).length,c=(m.match(/<\/b>/g)||[]).length;let x=m;while(c>o&&x.startsWith('</b>')){x=x.slice(4);c--}return (m.length>x.length?'</b>':'')+'<bdi dir="ltr">'+x+(o>c?'</b>':'')+'</bdi>'+(o>c?'<b>':'')})).join('')}
 function bidi(el){el.innerHTML=bidiH(el.innerHTML)}
@@ -21,7 +21,7 @@ function nbOf(sp){if(sp.nb)return sp.nb;if(!sp.rec||!sp.cols||!sp.cols.length)re
   const P=R.map(r=>sp.xy(r)),ax=[0,1].map(k=>{const v=P.map(q=>+q[k]);
    const j=cols.findIndex((_,ci)=>rows.every((row,ri)=>typeof row[ci]==='number'&&Math.abs(row[ci]-v[ri])<=0.006*Math.max(Math.abs(v[ri]),1e-12)));
    if(j>=0)return j;cols.push(nbSplit(k?sp.yl:sp.xl));rows.forEach((row,ri)=>row.push(+v[ri].toPrecision(6)));return cols.length-1});
-  return{cols,rows,an:{x:ax[0],y:ax[1],m:sp.fit==='o'?'prop':'lin',res:[]},note:'الرسم في المعمل: '+String(sp.yl).replace(/<[^>]*>/g,'')+' مقابل '+String(sp.xl).replace(/<[^>]*>/g,'')+'.'+tg}}}}
+  return{cols,rows,an:{x:ax[0],y:ax[1],m:sp.fit==='o'?'prop':sp.fit?'lin':'none',res:[]},note:'الرسم في المعمل: '+String(sp.yl).replace(/<[^>]*>/g,'')+' مقابل '+String(sp.xl).replace(/<[^>]*>/g,'')+'.'+tg}}}}
 function makeLab(root,spec,T,col,fx,meta){
  const keys=Object.keys(spec),S={};
  keys.forEach(k=>{const v={};(spec[k].ctl||[]).forEach(c=>v[c.id]=c.v);S[k]={v,rows:[],m:{}}});

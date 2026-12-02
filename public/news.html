@@ -182,18 +182,20 @@ canvas.small{width:100%;height:220px;display:block;border-radius:12px;margin-top
 .meter .bar i{width:30px;height:10px;border-radius:5px;background:#1A2A57;display:block}
 .issues{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
 .issues button{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:8px 18px;font:inherit;font-weight:600;cursor:pointer;min-height:44px}
-.issues button[aria-selected=true]{background:var(--gold);color:#0A1430;border-color:var(--gold)}
+.issues button[aria-current=true]{background:var(--gold);color:#0A1430;border-color:var(--gold)}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
 .tags button{background:transparent;border:1px solid var(--line);color:var(--soft);border-radius:999px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer;min-height:38px}
 .tags button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
 .nw .top{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;color:var(--mute);font-size:13.5px}
 .nw .tag{background:#13224A;border:1px solid #2B3E70;border-radius:999px;padding:2px 10px;color:var(--gold2)}
-.nw h2{font-size:clamp(21px,2.4vw,26px);margin:8px 0 4px}
+.nw h3{font-size:clamp(21px,2.4vw,26px);margin:8px 0 4px}
 .nw .w{background:#13224A;border-radius:12px;padding:10px 14px;color:var(--soft)}
 .nw .w b{color:var(--gold2)}
 .nw .src{font-size:14px;color:var(--mute)}.nw .src a{color:var(--gold)}
 
-.lvl{border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.lvl{border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:600;white-space:nowrap;margin:0;font-family:inherit}
+.lvlkey .k{display:inline-flex;gap:6px;align-items:center}@media(max-width:640px){.lvlkey{flex-direction:column;align-items:flex-start}}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.issh{font-size:22px;margin:4px 0 2px}.pubd{color:var(--mute);font-size:13.5px;margin:0 0 6px}.src a.sd{color:var(--soft)}.lk a+a{margin-inline-start:8px}
 .lvl.prelim{background:#3A2A12;color:#F7C873;border:1px solid #8A6424}
 .lvl.peer{background:#10304A;color:#9FD3FF;border:1px solid #2F6A93}
 .lvl.confirmed{background:#123A2A;color:#8FE3B5;border:1px solid #2E7A55}
@@ -256,28 +258,32 @@ canvas.small{width:100%;height:220px;display:block;border-radius:12px;margin-top
 <p class="crumb"><a href="index.html">الرئيسية</a> › آفاق › أخبار الفيزياء</p>
 <h1>أخبار الفيزياء</h1>
 <p class="intro">ماذا اكتشف الفيزيائيون هذا الشهر؟ أهم الأخبار من مصادر موثوقة، بلغة بسيطة، في عدد جديد أول كل شهر.</p>
-<div class="mfx-read"><aside class="mfx-rail nwr" aria-label="الأعداد والمجالات"><div class="issues" role="tablist" aria-label="أعداد الأخبار" id="iss"></div><p class="rt">المجال</p><div class="tags" id="tg" aria-label="تصفية حسب المجال"></div></aside><div class="mfx-flow"><p class="sub" id="isi"></p>
-<div class="lvlkey" aria-label="درجات اليقين"><span class="lvl prelim">نتيجة أولية</span> لم تُحكَّم بعد، أو دليل دون عتبة الاكتشاف <span class="lvl peer">نتيجة محكّمة</span> منشورة في مجلة علمية محكّمة وتنتظر تأكيدًا مستقلًا <span class="lvl confirmed">نتيجة مؤكدة</span> أكدتها تجارب مستقلة أو حدث رسمي</div>
-<div id="nl" aria-live="polite"></div></div></div>
+<div class="mfx-read"><aside class="mfx-rail nwr" aria-label="الأعداد والمجالات"><div class="issues" role="group" aria-label="أعداد الأخبار" id="iss"></div><p class="rt">المجال</p><div class="tags" id="tg" role="group" aria-label="تصفية حسب المجال"></div></aside><div class="mfx-flow"><h2 class="issh" id="ist"></h2><p class="pubd" id="isp"></p><p class="sub" id="isi"></p>
+<div class="lvlkey" role="group" aria-label="درجات اليقين"><span class="k"><span class="lvl prelim">نتيجة أولية</span> لم تُحكَّم بعد، أو دليل دون عتبة الاكتشاف</span> <span class="k"><span class="lvl peer">نتيجة محكّمة</span> منشورة في مجلة علمية محكّمة وتنتظر تأكيدًا مستقلًا</span> <span class="k"><span class="lvl confirmed">نتيجة مؤكدة</span> أكدتها تجارب مستقلة أو حدث رسمي</span></div>
+<p id="cnt" class="vh" aria-live="polite"></p><div id="nl"></div></div></div>
 
 </main>
 
 <footer><div class="wrap">مرصد الفيزياء · بُني بالذكاء الاصطناعي تحت إشراف أ.د. نجم الحصيني · استخدام تعليمي مجاني مع نسبة العمل إلى صاحبه</div></footer>
 <script src="news-data.js"></script><script>{const $=id=>document.getElementById(id);const D=window.NEWS||[];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fxn=t=>esc(t).replace(/(\d+-\d+)/g,'<bdi dir="ltr">$1</bdi>');
 const LV={prelim:'نتيجة أولية',peer:'نتيجة محكّمة',confirmed:'نتيجة مؤكدة'};
 let cur=0,tag='';
-const pick=()=>{const h=location.hash.slice(1);const i=D.findIndex(x=>x.id===h);return i<0?0:i};
+const pick=()=>{const h=decodeURIComponent(location.hash.slice(1));const i=D.findIndex(x=>x.id===h||h.startsWith(x.id+'-'));return i<0?0:i};
 function render(){const is=D[cur];if(!is){$('nl').innerHTML='<p>لا توجد أعداد بعد.</p>';return}
- $('iss').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-selected',i===cur?'true':'false'));
- $('isi').textContent=is.intro||'';
+ $('iss').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-current',i===cur?'true':'false'));
+ $('ist').textContent='عدد '+is.title;$('isp').textContent=is.pub?'صدر في: '+is.pub:'';$('isi').textContent=is.intro||'';
  const tags=[...new Set(is.items.map(x=>x.tag))];if(tag&&!tags.includes(tag))tag='';
- $('tg').innerHTML=['',...tags].map(t=>`<button type="button" data-t="${esc(t)}" aria-pressed="${t===tag}">${t?esc(t):'كل المجالات'}</button>`).join('');
- $('tg').querySelectorAll('button').forEach(b=>b.onclick=()=>{tag=b.dataset.t;render()});
- $('nl').innerHTML=is.items.filter(x=>!tag||x.tag===tag).map(x=>`<article class="ex nw"><div class="top"><span class="tag">${esc(x.tag)}</span>${LV[x.lvl]?`<span class="lvl ${esc(x.lvl)}">${LV[x.lvl]}</span>`:''}${x.kind?`<span class="lvl kind">${esc(x.kind)}</span>`:''}<span>${esc(x.date)}</span></div><h2>${esc(x.t)}</h2><p>${x.b}</p><p class="w"><b>لماذا يهم؟</b> ${x.w}</p><p class="src">المصدر: <a href="${esc(x.url)}" rel="noopener">${esc(x.src)}</a></p>${x.lab?`<p class="lk"><a href="${esc(x.lab)}">${esc(x.labt||'معمل ذو صلة')}</a></p>`:''}</article>`).join('')}
-$('iss').innerHTML=D.map((x,i)=>`<button type="button" role="tab" data-i="${i}">${esc(x.title)}${i===0?' · العدد الحالي':''}</button>`).join('');
+ const sig=is.id+'|'+tags.join('|');
+ if($('tg').dataset.sig!==sig){$('tg').dataset.sig=sig;$('tg').innerHTML=['',...tags].map(t=>{const n=t?is.items.filter(x=>x.tag===t).length:is.items.length;return `<button type="button" data-t="${esc(t)}">${t?esc(t):'كل المجالات'} <small>(${n})</small></button>`}).join('');
+  $('tg').querySelectorAll('button').forEach(b=>b.onclick=()=>{tag=b.dataset.t;render();const L=is.items.filter(x=>!tag||x.tag===tag).length;$('cnt').textContent=`يُعرض ${L} من ${is.items.length} أخبار`+(tag?' · '+tag:'')})}
+ $('tg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.t===tag)));
+ const ext=u=>/^https?:/.test(u);
+ $('nl').innerHTML=is.items.map((x,i)=>[x,i]).filter(([x])=>!tag||x.tag===tag).map(([x,i])=>`<article class="ex nw" id="${esc(is.id)}-${i+1}"><div class="top"><span class="tag">${esc(x.tag)}</span>${LV[x.lvl]?`<span class="lvl ${esc(x.lvl)}">${LV[x.lvl]}</span>`:''}${x.kind?`<span class="lvl kind">${esc(x.kind)}</span>`:''}<span>${esc(x.date)}</span></div><h3>${esc(x.t)}</h3><p>${x.b}</p><p class="w"><b>لماذا يهم؟</b> ${x.w}</p><p class="src">المصدر: <a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.src)} ↗</a>${x.sd?` · <a class="sd" href="${esc(x.sd)}" target="_blank" rel="noopener">عرض مبسّط ↗</a>`:''}</p>${x.lab?`<p class="lk"><a href="${esc(x.lab)}"${ext(x.lab)?' target="_blank" rel="noopener"':''}>${fxn(x.labt||'معمل ذو صلة')}${ext(x.lab)?' ↗':''}</a>${x.lab2?`<a href="${esc(x.lab2)}"${ext(x.lab2)?' target="_blank" rel="noopener"':''}>${fxn(x.labt2||'معمل ذو صلة')}${ext(x.lab2)?' ↗':''}</a>`:''}</p>`:''}</article>`).join('')}
+$('iss').innerHTML=D.map((x,i)=>`<button type="button" data-i="${i}">${esc(x.title)}${i===0?' · العدد الحالي':''}</button>`).join('');
 $('iss').querySelectorAll('button').forEach(b=>b.onclick=()=>{cur=+b.dataset.i;tag='';history.replaceState(null,'','#'+D[cur].id);render()});
-cur=pick();render();addEventListener('hashchange',()=>{cur=pick();render()})}
+cur=pick();render();{const h=location.hash.slice(1),el=h&&document.getElementById(h);if(el&&el.tagName==='ARTICLE')el.scrollIntoView()}addEventListener('hashchange',()=>{cur=pick();render()})}
 </script>
 <!--MFX--><script src="marsad-fx.js?v=7774faae" defer></script></body>
 </html>

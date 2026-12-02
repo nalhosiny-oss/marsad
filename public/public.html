@@ -147,7 +147,7 @@ main{min-height:70vh}
 .sctl{display:flex;flex-direction:column;gap:12px}
 .lb{display:block;color:var(--soft);font-size:14px;margin-bottom:4px}
 .rng input{width:100%;accent-color:var(--gold);min-height:32px}
-.rng output{color:var(--gold);font-weight:600;unicode-bidi:plaintext}
+.rng output{color:var(--gold);font-weight:600;unicode-bidi:isolate}
 .seg{display:flex;flex-wrap:wrap;gap:6px}.seg .lb{width:100%}
 .seg button{flex:1 1 auto;background:#13224A;border:1px solid #2B3E70;color:var(--ink);border-radius:10px;font:inherit;font-size:14px;padding:6px 10px;min-height:44px;cursor:pointer}
 .seg button[aria-pressed=true]{border-color:var(--gold);color:var(--gold);font-weight:600}
@@ -160,6 +160,8 @@ main{min-height:70vh}
 .pn{display:flex;justify-content:space-between;gap:10px;margin-top:20px}.pn a{color:var(--gold);text-decoration:none;max-width:48%}
 .cta{margin-top:30px;background:#13224A;border:1px dashed #2B3E70;border-radius:16px;padding:18px;text-align:center;color:var(--soft)}
 @media(max-width:760px){.sim{grid-template-columns:1fr}.stage{height:300px}.today{grid-template-columns:1fr}}
+h1[tabindex="-1"]:focus{outline:none}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
 <!--MFX--><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0A1430"><link rel="apple-touch-icon" href="img/icon-192.png"><link rel="stylesheet" href="marsad-fx.css?v=c534fc48"></head>
 <body>
@@ -267,7 +269,7 @@ SIM.focus={ctl:[{id:'s',l:'المصدر (القدرة 1000 W في الحالتي
  draw(c,v,W,H0,d,t){const cx=W*.3,cy=H0*.42,P=1000;let I;if(v.s){const A=Math.PI*(v.r/20)**2;I=P/A;H.rect(c,cx-60*d,cy-14*d,60*d,28*d,'#3A4A78');H.txt(c,'ليزر',cx-30*d,cy+5*d,d,{s:11});c.fillStyle='rgba(255,60,60,.6)';c.beginPath();c.moveTo(cx,cy-10*d);c.lineTo(W*.72,cy-Math.max(1,v.r)*d);c.lineTo(W*.72,cy+Math.max(1,v.r)*d);c.lineTo(cx,cy+10*d);c.fill()}
   else{I=P/(4*Math.PI*10*10);H.circ(c,cx,cy,14*d,'#FFE08A');for(let k=0;k<24;k++){const a=k*Math.PI/12;H.line(c,cx+18*d*Math.cos(a),cy+18*d*Math.sin(a),cx+(60+20*Math.sin(t*3+k))*d*Math.cos(a),cy+(60+20*Math.sin(t*3+k))*d*Math.sin(a),d,'rgba(255,224,138,.35)',1.5)}}
   H.rect(c,W*.72,cy-H0*.25,14*d,H0*.5,'#9FB3E0');H.txt(c,'لوح حديد',W*.72+7*d,cy+H0*.25+16*d,d,{s:11});const ok=I>1e5;if(ok&&v.s){const g=c.createRadialGradient(W*.72,cy,1,W*.72,cy,22*d);g.addColorStop(0,'rgba(255,255,200,1)');g.addColorStop(1,'rgba(255,120,0,0)');c.fillStyle=g;c.fillRect(W*.72-22*d,cy-22*d,44*d,44*d)}
-  const lg=Math.log10(I),f=(lg+1)/9;H.bar(c,W*.9,H0*.12,14*d,H0*.6,f,ok?'#FF7FA8':'#6FD6FF',d,'الشدة');H.txt(c,'الشدة ≈ '+(I>=1000?I.toExponential(1).replace('e+',' × 10^'):H.f(I,1))+' W/cm²',W*.45,H0*.92,d,{s:13,b:1,c:'#F0C35A'})},
+  const lg=Math.log10(I),f=(lg+1)/9;H.bar(c,W*.9,H0*.12,14*d,H0*.6,f,ok?'#FF7FA8':'#6FD6FF',d,'الشدة');H.txt(c,'الشدة ≈ '+(I>=1000?(([m,e])=>m+' × 10'+[...e].map(ch=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[ch]).join(''))(I.toExponential(1).split('e+')):H.f(I,1))+' W/cm²',W*.45,H0*.92,d,{s:13,b:1,c:'#F0C35A'})},
  read:v=>v.s?(v.r<=1?'الليزر يركّز قدرته كلها في بقعة صغيرة جدًا، فتصير الشدة (القدرة على المساحة) هائلة، فينصهر الحديد ويتبخر في البقعة.':'كلما كبرت البقعة توزعت القدرة على مساحة أكبر فقلّت الشدة، ولهذا تُركّز أشعة الليزر بعدسة قبل القطع.'):'المصباح ينشر القدرة نفسها في كل الاتجاهات، فلا يصل إلى كل سنتيمتر مربع إلا جزء ضئيل منها.'};
 // ---- الانعكاس الكلي
 SIM.tir={ctl:[{id:'m',l:'المادة',opt:[[1.33,'ماء'],[1.5,'زجاج'],[2.42,'ألماس']],v:1.33},{id:'a',l:'زاوية سقوط الضوء على السطح من الداخل',min:0,max:85,step:1,v:55,u:'°'}],
@@ -282,8 +284,8 @@ SIM.drop={ctl:[{id:'b',l:'موضع دخول الشعاع في القطرة',min:
   const P=a=>[cx+R*Math.cos(a),cy-R*Math.sin(a)];
   [[656,1.331],[589,1.333],[530,1.335],[470,1.338],[410,1.343]].forEach(([l,n])=>{const i=Math.asin(v.b),r=Math.asin(v.b/n),col=H.wl(l,.85);const p1=P(Math.PI-i),p2=P(2*r-i),p3=P(4*r-i-Math.PI);
    H.line(c,p1[0],p1[1],p2[0],p2[1],d,col,1.4);H.line(c,p2[0],p2[1],p3[0],p3[1],d,col,1.4);const ang=4*r-2*i-Math.PI;H.arrow(c,p3[0],p3[1],p3[0]+Math.cos(ang)*R*1.2,p3[1]-Math.sin(ang)*R*1.2,d,col,2)});
-  const i=Math.asin(v.b),dev=(4*Math.asin(v.b/1.331)-2*i)*180/Math.PI;H.txt(c,'زاوية خروج الأحمر عن اتجاه الشمس ≈ '+H.f(dev,1)+'°',W/2,H0*.95,d,{s:13,b:1,c:'#F0C35A'})},
- read:v=>{const i=Math.asin(v.b),dev=(4*Math.asin(v.b/1.331)-2*i)*180/Math.PI;return `ينكسر ضوء الشمس عند دخوله القطرة، وينعكس عن جدارها الخلفي، ثم ينكسر عند خروجه. ولأن كل لون ينكسر بزاوية مختلفة قليلًا تنفصل الألوان. معظم الضوء يخرج قرب 42° للأحمر و40° للبنفسجي، ولهذا يظهر القوس بهذه الزاوية. (الآن: ${H.f(dev,1)}°)`}};
+  const i=Math.asin(v.b),dev=(4*Math.asin(v.b/1.331)-2*i)*180/Math.PI;H.txt(c,'زاوية الأحمر عن ظل رأسك ≈ '+H.f(dev,1)+'°',W/2,H0*.95,d,{s:13,b:1,c:'#F0C35A'})},
+ read:v=>{const i=Math.asin(v.b),dev=(4*Math.asin(v.b/1.331)-2*i)*180/Math.PI;return `ينكسر ضوء الشمس عند دخوله القطرة، وينعكس عن جدارها الخلفي، ثم ينكسر عند خروجه. ولأن كل لون ينكسر بزاوية مختلفة قليلًا تنفصل الألوان. معظم الضوء يخرج قرب 42° للأحمر و40° للبنفسجي، وتُقاس الزاوية من اتجاه أشعة الشمس الساقطة، أي من ظل رأسك، ولهذا يظهر القوس دائرة حول ظلك وظهرك للشمس. (الآن: ${H.f(dev,1)}°)`}};
 // ---- العاكس الركني
 SIM.retro={ctl:[{id:'k',l:'السطح العاكس',opt:[[1,'عاكس ركني (زاوية قائمة)'],[0,'مرآة مستوية']],v:1},{id:'a',l:'اتجاه الضوء الساقط',min:-35,max:35,step:1,v:15,u:'°'}],
  draw(c,v,W,H0,d){const cx=W*.5,cy=H0*.5,L=Math.min(H0*.36,W*.35),a=v.a*Math.PI/180;const Tp=[cx+L*.55,cy+L*.1],sx0=Tp[0]-Math.cos(a)*(Tp[0]-W*.08),sy0=Tp[1]-Math.sin(a)*(Tp[0]-W*.08);H.circ(c,sx0,sy0,10*d,'#FFE08A');H.txt(c,'المصباح وعينك',sx0,sy0+26*d,d,{s:11});
@@ -292,12 +294,12 @@ SIM.retro={ctl:[{id:'k',l:'السطح العاكس',opt:[[1,'عاكس ركني (
    pts.push([p[0]+dir[0]*W,p[1]+dir[1]*W]);c.strokeStyle='#FFE08A';c.lineWidth=2.5*d;c.beginPath();pts.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.stroke()}
   else{H.line(c,cx+L*.3,cy-L,cx+L*.3,cy+L,d,'#C9D5F2',4);const mx=cx+L*.3,dxm=mx-sx0,hit=[mx,sy0+Math.tan(a)*dxm];H.line(c,sx0,sy0,hit[0],hit[1],d,'#FFE08A',2.5);H.arrow(c,hit[0],hit[1],sx0,hit[1]+Math.tan(a)*dxm,d,'#FFE08A',2.5)}
   H.txt(c,v.k?'يعود الضوء إلى مصدره مهما كان اتجاهه':'المرآة المستوية تردّ الضوء إلى مصدره فقط إذا سقط عموديًا',W/2,H0*.95,d,{s:12,b:1,c:'#F0C35A'})},
- read:v=>v.k?'العاكس الركني يردّ الضوء في الاتجاه الذي جاء منه. في عين القطة تؤدي طبقة عاكسة خلف الشبكية دورًا مشابهًا، فيرتد ضوء الكشاف نحوك، وعلى سطح القمر عواكس ركنية تردّ نبضات الليزر إلى الأرض.':'المرآة المستوية تعكس الضوء بزاوية تساوي زاوية السقوط، فلا يعود إلى المصدر إلا إذا سقط عموديًا عليها.'};
+ read:v=>v.k?'العاكس الركني يردّ الضوء في الاتجاه الذي جاء منه. وفي عين القطة طبقة عاكسة خلف الشبكية، وعدسة العين تركّز الضوء عليها ثم تعيده في الاتجاه نفسه، فيرتد ضوء الكشاف نحوك، وعلى سطح القمر عواكس ركنية تردّ نبضات الليزر إلى الأرض.':'المرآة المستوية تعكس الضوء بزاوية تساوي زاوية السقوط، فلا يعود إلى المصدر إلا إذا سقط عموديًا عليها.'};
 // ---- قياس المسافة إلى القمر
 SIM.moon={ctl:[{id:'t',l:'زمن ذهاب نبضة الليزر وإيابها',min:2.40,max:2.72,step:0.01,v:2.56,u:'s',dec:2}],anim:1,
  draw(c,v,W,H0,d,t){const ex=W*.12,mx=W*.86,y=H0*.45;H.circ(c,ex,y,34*d,'#2E6FD8');H.circ(c,mx,y,14*d,'#C9D5F2');H.txt(c,'الأرض',ex,y+52*d,d,{s:11});H.txt(c,'القمر',mx,y+34*d,d,{s:11});const ph=(t/3)%1,px=ph<.5?ex+34*d+(mx-ex-48*d)*ph*2:mx-14*d-(mx-ex-48*d)*(ph-.5)*2;H.circ(c,px,y,5*d,'#FF4D4D');
   const D=3e5*v.t/2;H.txt(c,'المسافة = سرعة الضوء × الزمن ÷ 2 ≈ '+H.f(D,0)+' km',W/2,H0*.88,d,{s:13,b:1,c:'#F0C35A'})},
- read:v=>`تقطع النبضة المسافة مرتين (ذهابًا وإيابًا) بسرعة الضوء نحو 300 ألف كيلومتر في الثانية، فالمسافة ≈ ${H.f(3e5*v.t/2,0)} كيلومترًا. وتتغير المسافة الفعلية خلال الشهر بين نحو 363 و405 آلاف كيلومتر.`};
+ read:v=>`تقطع النبضة المسافة مرتين (ذهابًا وإيابًا) بسرعة الضوء نحو 300 ألف كيلومتر في الثانية، فالمسافة ≈ ${H.f(3e5*v.t/2,0)} كم. وتتغير المسافة الفعلية خلال الشهر بين نحو 363 و405 آلاف كيلومتر.`};
 // ---- رنين الصدفة
 SIM.reson={ctl:[{id:'s',l:'حجم التجويف',opt:[[1,'صغير (صدفة صغيرة)'],[2,'متوسط'],[3,'كبير (كوب)']],v:2},{id:'n',l:'الأصوات حولك',opt:[[1,'غرفة عادية'],[0.15,'غرفة هادئة جدًا']],v:1}],anim:1,
  draw(c,v,W,H0,d,t){const x0=W*.08,w=W*.84,y0=H0*.8,N=48,f0=[0,.7,.45,.28][v.s];for(let i=0;i<N;i++){const f=i/N,noise=.25+.2*Math.abs(Math.sin(t*9+i*1.7)),gain=1+3.2*Math.exp(-(((f-f0)/.07)**2)),h=noise*gain*v.n*H0*.16;H.rect(c,x0+w*i/N,y0-h,w/N-2*d,h,Math.exp(-(((f-f0)/.07)**2))>.4?'#F0C35A':'#3A4A78')}
@@ -309,15 +311,15 @@ SIM.lift={ctl:[{id:'v',l:'سرعة الطائرة على المدرج',min:0,max
   c.fillStyle='#E8ECF6';c.beginPath();c.ellipse(px,py,70*d,12*d,0,0,7);c.fill();c.beginPath();c.moveTo(px-10*d,py);c.lineTo(px+10*d,py);c.lineTo(px-20*d,py+18*d);c.fill();
   H.arrow(c,px,py,px,py-Math.min(H0*.35,L*60*d),d,'#7BE495',3);H.txt(c,'الرفع',px+16*d,py-Math.min(H0*.35,L*60*d),d,{s:11,c:'#7BE495',a:'left'});H.arrow(c,px-30*d,py,px-30*d,py+60*d,d,'#FF7FA8',3);H.txt(c,'الوزن',px-36*d,py+60*d,d,{s:11,c:'#FF7FA8',a:'right'});
   for(let k=0;k<4;k++){const x=px+70*d+k*16*d;H.arrow(c,x,py-6*d+k*4*d,x+20*d,py+8*d+k*7*d,d,'rgba(111,214,255,.6)',1.5)}H.txt(c,L>=1?'الرفع أكبر من الوزن: تقلع!':'الرفع أقل من الوزن: تبقى على المدرج',W/2,H0*.1,d,{s:13,b:1,c:L>=1?'#7BE495':'#F0C35A'})},
- read:v=>`الجناح يحرف الهواء إلى أسفل، فيدفع الهواءُ الجناحَ إلى أعلى (قانون نيوتن الثالث)، ويظهر ذلك فرقًا في الضغط بين أسفل الجناح وأعلاه. والرفع يزداد كثيرًا مع السرعة (مع مربعها تقريبًا)، فالرفع الآن ≈ ${H.f(100*v.a*(v.v/260)**2,0)}% من الوزن. (القيم توضيحية)`};
+ read:v=>`الجناح يحرف الهواء إلى أسفل، فيدفع الهواءُ الجناحَ إلى أعلى (قانون نيوتن الثالث)، ويصاحب ذلك فرقٌ في الضغط: أقل فوق الجناح وأعلى تحته. والرفع يزداد كثيرًا مع السرعة (مع مربعها تقريبًا)، فالرفع الآن ≈ ${H.f(100*v.a*(v.v/260)**2,0)}% من الوزن. (القيم توضيحية)`};
 // ---- الطفو
 SIM.float={ctl:[{id:'s',l:'الجسم',opt:[[0.917,'ثلج'],[0.6,'خشب'],[1.1,'بلاستيك كثيف']],v:0.917},{id:'w',l:'السائل',opt:[[1,'ماء عذب'],[1.025,'ماء بحر']],v:1}],anim:1,
  draw(c,v,W,H0,d,t){const wy=H0*.42,f=Math.min(1,v.s/v.w),sink=v.s>v.w,s=H0*.3,x=W*.5-s/2,y=sink?H0*.9-s:wy-s*(1-f)+2*d*Math.sin(t*2);H.rect(c,0,wy,W,H0-wy,'rgba(70,140,220,.35)');H.rect(c,x,y,s,s,v.s===0.917?'rgba(220,240,255,.85)':v.s===0.6?'#a0763b':'#9a6fd0','#fff',d);
   if(!sink){H.line(c,x+s+10*d,wy,x+s+10*d,y+s,d,'#F0C35A',2);H.txt(c,H.f(f*100,0)+'% تحت السطح',x+s+16*d,(wy+y+s)/2,d,{s:13,b:1,c:'#F0C35A',a:'left'})}else H.txt(c,'يغوص: أكثف من السائل',W/2,H0*.2,d,{s:13,b:1,c:'#FF7FA8'})},
- read:v=>v.s>v.w?'الجسم أكثف من السائل فيغوص.':`يطفو الجسم إذا كان أقل كثافة من السائل، ويغمر منه جزء نسبته كثافته إلى كثافة السائل: ${H.f(100*v.s/v.w,0)}%. والماء من المواد القليلة التي تقل كثافتها عند التجمد بنحو 9%، فيطفو الثلج ويبقى معظم الجبل الجليدي تحت الماء.`};
+ read:v=>v.s>v.w?'الجسم أكثف من السائل فيغوص.':`يطفو الجسم إذا كان أقل كثافة من السائل، ويغمر منه جزء نسبته كثافته إلى كثافة السائل: ${H.f(100*v.s/v.w,0)}%. والماء من المواد القليلة التي يزداد حجمها عند التجمد (بنحو 9%) فتقل كثافتها (بنحو 8%)، فيطفو الثلج ويبقى معظم الجبل الجليدي تحت الماء.`};
 // ---- الكهرباء الساكنة
 SIM.static={ctl:[{id:'n',l:'عدد خطواتك على السجاد',min:0,max:40,step:1,v:20},{id:'h',l:'الجو',opt:[[0.02,'جاف'],[0.2,'رطب']],v:0.02}],btn:'المس المقبض',act(st){st.m.z=1},anim:1,
- draw(c,v,W,H0,d,t,st){const V=12*v.n*(1-v.h*2)*Math.exp(-v.h*v.n*1.2);const kV=Math.max(0,V/1);const cx=W*.35,gy=H0*.85;H.circ(c,cx,gy-H0*.55,16*d,'#C9D5F2');H.line(c,cx,gy-H0*.5,cx,gy-H0*.2,d,'#C9D5F2',6);H.line(c,cx,gy-H0*.2,cx-14*d,gy,d,'#C9D5F2',5);H.line(c,cx,gy-H0*.2,cx+14*d,gy,d,'#C9D5F2',5);
+ draw(c,v,W,H0,d,t,st){const V=2*v.n*(1-v.h*2)*Math.exp(-v.h*v.n*1.2);const kV=Math.max(0,V/1);const cx=W*.35,gy=H0*.85;H.circ(c,cx,gy-H0*.55,16*d,'#C9D5F2');H.line(c,cx,gy-H0*.5,cx,gy-H0*.2,d,'#C9D5F2',6);H.line(c,cx,gy-H0*.2,cx-14*d,gy,d,'#C9D5F2',5);H.line(c,cx,gy-H0*.2,cx+14*d,gy,d,'#C9D5F2',5);
   const hx=st.m.z?W*.66:cx+50*d;H.line(c,cx,gy-H0*.42,hx,gy-H0*.42,d,'#C9D5F2',5);for(let i=0;i<Math.min(30,kV*1.5);i++)H.txt(c,'−',cx+(rnd(i)-.5)*30*d,gy-H0*(.25+rnd(i+7)*.3),d,{s:12,b:1,c:'#6FD6FF'});H.rect(c,W*.7,gy-H0*.5,10*d,H0*.18,'#F0C35A');H.txt(c,'مقبض',W*.71,gy-H0*.27,d,{s:10});H.rect(c,0,gy,W,H0-gy,'#5a2a3a');H.txt(c,'سجاد',W*.1,gy+14*d,d,{s:10});
   if(st.m.z&&kV>3){for(let k=0;k<3;k++){c.strokeStyle='#fff';c.lineWidth=2*d;c.beginPath();c.moveTo(hx,gy-H0*.42);c.lineTo(hx+(W*.7-hx)/2,gy-H0*.42+(rnd(t*30+k)-.5)*14*d);c.lineTo(W*.7,gy-H0*.42);c.stroke()}H.txt(c,'شرارة! وخزة سريعة',W*.68,gy-H0*.65,d,{s:13,b:1,c:'#FFE08A'})}
   if(st.m.z&&(t*60|0)%120===0)st.m.z=0;H.txt(c,'فرق الجهد ≈ '+H.f(kV,1)+' kV',W/2,H0*.1,d,{s:14,b:1,c:'#F0C35A'})},
@@ -347,19 +349,19 @@ SIM.bird={ctl:[{id:'k',l:'الطير يلمس',opt:[[0,'سلكًا واحدًا 
   if(v.k===0)H.txt(c,'تيار مهمل في جسمه',bx,by-28*d,d,{s:12,b:1,c:'#7BE495'});else{c.strokeStyle='#5b4632';c.lineWidth=4*d;c.beginPath();c.moveTo(bx-10*d,by);v.k===1?c.lineTo(bx-30*d,y2):c.lineTo(W*.62,by+4*d);c.stroke();if((t*6|0)%2)H.txt(c,'⚡ تيار خطير!',bx,by-28*d,d,{s:14,b:1,c:'#FF7FA8'})}},
  read:v=>v.k===0?'قدما الطير على السلك نفسه، وفرق الجهد بينهما صغير جدًا، فيمر في جسمه تيار مهمل ويكمل التيار طريقه في السلك.':'إذا لمس الطير سلكين بينهما فرق جهد، أو لمس السلك وجزءًا متصلًا بالأرض، صار جسمه طريقًا للتيار فقد يُصعق. ولهذا تتعرض الطيور الكبيرة ذات الأجنحة الطويلة للخطر. ولا تقترب أنت من الأسلاك أبدًا.'};
 // ---- لغز أولبرز
-SIM.olbers={ctl:[{id:'m',l:'نموذج الكون',opt:[[0,'كون لا نهائي وساكن وأزلي'],[1,'كون له بداية ويتمدد']],v:1},{id:'t',l:'إلى أي مدى يصل نظرك (ضوء لحق أن يصلنا)',min:1,max:100,step:1,v:30}],
+SIM.olbers={ctl:[{id:'m',l:'نموذج الكون',opt:[[0,'كون لا نهائي وساكن وأزلي'],[1,'كون له بداية ويتمدد']],v:1},{id:'t',l:'ننظر إلى ضوء انطلق قبل',min:1,max:100,step:1,v:30,fmt:x=>H.f(x,0)+' مليار سنة'}],
  draw(c,v,W,H0,d){const cx=W*.5,cy=H0*.48,Rmax=Math.min(W,H0)*.45,R=Rmax*(v.m?Math.min(v.t,14)/100:v.t/100);c.fillStyle='#05070f';c.fillRect(0,0,W,H0);const stars=[];for(let i=0;i<700;i++){const r=Rmax*Math.sqrt(rnd(i)),a=rnd(i+.5)*7;stars.push([cx+r*Math.cos(a),cy+r*Math.sin(a),r])}
-  let hit=0;const N=90;for(let k=0;k<N;k++){const a=k/N*Math.PI*2;let hitR=null;for(const s of stars){const dx=s[0]-cx,dy=s[1]-cy,proj=dx*Math.cos(a)+dy*Math.sin(a);if(proj<=0||proj>R)continue;const perp=Math.abs(-dx*Math.sin(a)+dy*Math.cos(a));if(perp<3*d&&(hitR===null||proj<hitR))hitR=proj}if(hitR!==null)hit++;H.line(c,cx,cy,cx+(hitR||R)*Math.cos(a),cy+(hitR||R)*Math.sin(a),d,hitR?'rgba(255,240,170,.5)':'rgba(80,100,150,.25)',1)}
+  let hit=0;const N=90;for(let k=0;k<N;k++){const a=k/N*Math.PI*2;let hitR=null;for(const s of stars){const dx=s[0]-cx,dy=s[1]-cy,proj=dx*Math.cos(a)+dy*Math.sin(a);if(proj<=0||proj>R)continue;const perp=Math.abs(-dx*Math.sin(a)+dy*Math.cos(a));if(perp<Rmax*.006&&(hitR===null||proj<hitR))hitR=proj}if(hitR!==null)hit++;H.line(c,cx,cy,cx+(hitR||R)*Math.cos(a),cy+(hitR||R)*Math.sin(a),d,hitR?'rgba(255,240,170,.5)':'rgba(80,100,150,.25)',1)}
   stars.forEach(s=>H.circ(c,s[0],s[1],1.6*d,s[2]<=R?'#FFE08A':'#3A4A78'));H.circ(c,cx,cy,R,null,'rgba(111,214,255,.5)',d,1.5);H.circ(c,cx,cy,5*d,'#6FD6FF');H.txt(c,'نسبة خطوط النظر التي تنتهي عند نجم: '+H.f(100*hit/N,0)+'%',W/2,H0*.96,d,{s:13,b:1,c:'#F0C35A'})},
- read:v=>v.m?'للكون بداية منذ نحو 13.8 مليار سنة، فلم يلحق ضوء النجوم البعيدة جدًا أن يصلنا، والتمدد يطوّل موجات الضوء القادم من بعيد، فتبقى معظم خطوط نظرك مظلمة: الليل أسود.':'لو كان الكون لا نهائيًا وساكنًا وأزليًا لانتهى كل خط نظر عند نجم، ولأضاءت السماء كلها. زد مدى النظر وراقب.'};
+ read:v=>v.m?'للكون بداية منذ نحو 13.8 مليار سنة، فلا يصلنا إلا ضوء انطلق بعد هذه البداية، ولم يتسنَّ لضوء النجوم البعيدة جدًا أن يصلنا بعد، والتمدد يطوّل موجات الضوء القادم من بعيد، فتبقى معظم خطوط نظرك مظلمة: الليل أسود.':'لو كان الكون لا نهائيًا وساكنًا وأزليًا لانتهى كل خط نظر عند نجم، ولأضاءت السماء كلها. زد مدى النظر وراقب.'};
 // ---- سرعة دوران الأرض
-SIM.spin={ctl:[{id:'l',l:'خط العرض الذي تقف عنده',min:0,max:90,step:1,v:24,u:'°'}],anim:1,
+SIM.spin={ctl:[{id:'l',l:'خط العرض الذي تقف عنده',min:0,max:90,step:1,v:21,u:'°'}],anim:1,
  draw(c,v,W,H0,d,t){const cx=W*.35,cy=H0*.5,R=Math.min(W*.28,H0*.4);H.circ(c,cx,cy,R,'#1E4F9C','#6FD6FF',d);for(let k=-2;k<=2;k++){c.strokeStyle='rgba(255,255,255,.2)';c.beginPath();c.ellipse(cx,cy+k*R*.35,R*Math.sqrt(1-(k*.35)**2),R*.08,0,0,7);c.stroke()}
   const la=v.l*Math.PI/180,px=cx+R*Math.cos(la)*Math.cos(t),py=cy-R*Math.sin(la);H.circ(c,px,py,6*d,Math.cos(t)>0?'#F0C35A':'rgba(240,195,90,.4)');H.line(c,cx,cy-R*1.15,cx,cy+R*1.15,d,'#9FB3E0',1,[4,4]);
   const s=1670*Math.cos(la);H.txt(c,H.f(s,0)+' km/h',W*.78,H0*.42,d,{s:22,b:1,c:'#F0C35A'});H.txt(c,'سرعتك مع دوران الأرض',W*.78,H0*.52,d,{s:12})},
  read:v=>`عند خط العرض ${v.l}° تتحرك مع دوران الأرض بنحو ${H.f(1670*Math.cos(v.l*Math.PI/180),0)} كيلومترًا في الساعة. لكن جسمك لا يحس بالسرعة نفسها بل بتغيّرها، وتغيّر اتجاه حركتنا مع الدوران تدريجي وأثره صغير مقارنة بالجاذبية، والهواء يدور معنا.`};
 // ---- مدفع نيوتن
-SIM.orbit={ctl:[{id:'v',l:'سرعة القذيفة أفقيًا',min:1,max:9,step:0.1,v:7.8,u:'km/s',dec:1}],btn:'أطلق',act(st){st.m.p=null},anim:1,
+SIM.orbit={ctl:[{id:'v',l:'سرعة القذيفة أفقيًا',min:1,max:8.5,step:0.1,v:7.8,u:'km/s',dec:1}],btn:'أطلق',act(st){st.m.p=null},anim:1,
  draw(c,v,W,H0,d,t,st){const cx=W*.5,cy=H0*.55,R=Math.min(W,H0)*.3,s=R/6371;H.circ(c,cx,cy,R,'#1E4F9C','#6FD6FF',d);if(!st.m.p){st.m.p={x:0,y:6371+400,vx:v.v,vy:0,tr:[],done:0}}const p=st.m.p;
   for(let k=0;k<40&&!p.done;k++){const r=Math.hypot(p.x,p.y),g=398600/(r*r);const dt=4;p.vx+=-g*p.x/r*dt;p.vy+=-g*p.y/r*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;if(r<6371)p.done=1;if(p.tr.length<4000&&k%4===0)p.tr.push([p.x,p.y])}
   c.strokeStyle='#F0C35A';c.lineWidth=2*d;c.beginPath();p.tr.forEach((q,i)=>{const X=cx+q[0]*s,Y=cy-q[1]*s;i?c.lineTo(X,Y):c.moveTo(X,Y)});c.stroke();H.circ(c,cx+p.x*s,cy-p.y*s,4*d,'#FF7FA8');
@@ -376,14 +378,14 @@ SIM.polar={ctl:[{id:'a',l:'تدوير النظارة المستقطبة',min:0,m
  draw(c,v,W,H0,d,t){const g=Math.cos((90-v.a)*Math.PI/180)**2;const wy=H0*.45;const sky=c.createLinearGradient(0,0,0,wy);sky.addColorStop(0,'#3d78c6');sky.addColorStop(1,'#a8c8ea');c.fillStyle=sky;c.fillRect(0,0,W,wy);H.rect(c,0,wy,W,H0-wy,'#1d5a7a');
   c.globalAlpha=.6*(1-g);c.fillStyle='#ff9a3c';c.beginPath();c.ellipse(W*.6,H0*.72,24*d,10*d,0,0,7);c.fill();c.globalAlpha=1;for(let i=0;i<40;i++){c.fillStyle=`rgba(255,255,255,${.85*g*rnd(i)})`;c.fillRect(W*(.2+.6*rnd(i+1)),wy+H0*.05+H0*.3*rnd(i+2),30*d*rnd(i+3)+6*d,2*d)}
   const cx=W*.5;c.strokeStyle='#0A1430';c.lineWidth=6*d;c.strokeRect(cx-W*.4,H0*.06,W*.8,H0*.86);c.save();c.translate(W*.88,H0*.18);c.rotate(-v.a*Math.PI/180);for(let k=-2;k<=2;k++)H.line(c,k*5*d,-18*d,k*5*d,18*d,d,'#F0C35A',1.5);c.restore();H.txt(c,'محور النظارة',W*.88,H0*.33,d,{s:10,c:'#F0C35A'});H.txt(c,'اللمعة: '+H.f(g*100,0)+'%',W*.2,H0*.18,d,{s:14,b:1,c:'#fff'})},
- read:v=>v.a>45?'الضوء المنعكس عن الماء يهتز في معظمه أفقيًا، والنظارة المستقطبة في وضعها الطبيعي تمرّر الاهتزاز الرأسي وتصدّ الأفقي، فتخف اللمعة وترى ما تحت الماء.':'إذا أدرت النظارة حتى يصبح محورها أفقيًا، مرّ الضوء المنعكس الأفقي وعادت اللمعة. أدرها وراقب.'};
+ read:v=>v.a<45?'الضوء المنعكس عن الماء يهتز في معظمه أفقيًا، والنظارة المستقطبة في وضعها الطبيعي تمرّر الاهتزاز الرأسي وتصدّ الأفقي، فتخف اللمعة وترى ما تحت الماء.':'إذا أدرت النظارة حتى يصبح محورها أفقيًا، مرّ الضوء المنعكس الأفقي وعادت اللمعة. أدرها وراقب.'};
 // ---- البيضة والقبة
 SIM.arch={ctl:[{id:'k',l:'طريقة الضغط',opt:[[0,'بكفّك على الطرفين'],[1,'ضربة على حافة صحن'],[2,'قشرة فيها شق صغير']],v:0},{id:'F',l:'مقدار القوة',min:0,max:10,step:1,v:6}],
  draw(c,v,W,H0,d){const cx=W*.42,cy=H0*.48,a=W*.16,b=H0*.32;const lim=[9.5,2,3][v.k],broken=v.F>lim;c.fillStyle='#f3e3c3';c.beginPath();c.ellipse(cx,cy,a,b,Math.PI/2,0,7);c.fill();
   const n=v.k===0?14:1;for(let i=0;i<n;i++){const ang=Math.PI*(i/(n-1||1))-Math.PI/2,x=cx+(v.k===0?Math.sin(ang)*b*.6:0),y=cy+(v.k===0?-Math.cos(ang)*a:-a*.98);H.arrow(c,x,y-(18+v.F*2)*d,x,y-3*d,d,v.k===0?'rgba(255,127,168,.7)':'#FF7FA8',v.k===0?1.5:3)}
   if(broken){c.strokeStyle='#3a2a1a';c.lineWidth=2*d;c.beginPath();c.moveTo(cx-10*d,cy-a);c.lineTo(cx+5*d,cy-a*.5);c.lineTo(cx-8*d,cy);c.lineTo(cx+6*d,cy+a*.4);c.stroke()}if(v.k===2&&!broken){H.line(c,cx-6*d,cy-a*.8,cx+4*d,cy-a*.6,d,'#3a2a1a',1.5)}
   H.bar(c,W*.82,H0*.12,18*d,H0*.6,v.F/lim,broken?'#FF7FA8':'#7BE495',d,'الإجهاد');H.txt(c,broken?'انكسرت!':'صمدت',W*.42,H0*.95,d,{s:14,b:1,c:broken?'#FF7FA8':'#7BE495'})},
- read:v=>v.k===0?'شكل البيضة قبة: انحناؤها يوزّع القوة على القشرة كلها، وأجزاء القشرة تنضغط على بعضها كحجارة القوس، والقشرة قوية في الانضغاط، فتتحمل أكثر مما تتوقع. (جرّبها فوق المغسلة!)':'عندما تتركز القوة في نقطة، كضربة على حافة الصحن أو عند شق صغير، تنكسر القشرة بسهولة. (القيم توضيحية)'};
+ read:v=>v.k===0?'شكل البيضة قبة: انحناؤها يوزّع القوة على القشرة كلها، وأجزاء القشرة تنضغط على بعضها كحجارة القوس، والقشرة قوية في الانضغاط، فتتحمل أكثر مما تتوقع. (إن جرّبتها: فوق المغسلة، واضغط بالتساوي على الطرفين فقط براحتي يديك، واخلع الخاتم، واغسل يديك بعدها.)':'عندما تتركز القوة في نقطة، كضربة على حافة الصحن أو عند شق صغير، تنكسر القشرة بسهولة. (القيم توضيحية)'};
 // ---- تعرّق الكوب
 SIM.dew={ctl:[{id:'g',l:'حرارة سطح الكوب',min:0,max:35,step:1,v:6,u:'°C'},{id:'p',l:'نقطة الندى للهواء',opt:[[24,'رطب (يوم ساحلي): 24°'],[12,'متوسط: 12°'],[2,'جاف (يوم في الرياض): 2°']],v:24}],anim:1,
  draw(c,v,W,H0,d,t){const cx=W*.4,top=H0*.15,bot=H0*.85,w=W*.18;c.fillStyle='rgba(180,220,255,.15)';c.fillRect(cx-w/2,top,w,bot-top);c.strokeStyle='#C9D5F2';c.lineWidth=2*d;c.strokeRect(cx-w/2,top,w,bot-top);H.rect(c,cx-w/2,top+H0*.15,w,bot-top-H0*.15,'rgba(111,214,255,.35)');
@@ -391,13 +393,15 @@ SIM.dew={ctl:[{id:'g',l:'حرارة سطح الكوب',min:0,max:35,step:1,v:6,u
   for(let i=0;i<20;i++){const x=((rnd(i)*W+t*20*(rnd(i+2)+.2)*d)%W),y=H0*(.1+.8*rnd(i+3));H.circ(c,x,y,2.5*d,'rgba(111,214,255,.5)')}H.txt(c,wet?'يتكاثف بخار الماء على الكوب':'لا تكاثف',W*.4,H0*.95,d,{s:13,b:1,c:wet?'#6FD6FF':'#9FB3E0'});H.txt(c,'الكوب '+v.g+'°  ·  نقطة الندى '+v.p+'°',W*.78,H0*.2,d,{s:12})},
  read:v=>v.g<v.p?'سطح الكوب أبرد من نقطة الندى للهواء حوله، فيتكاثف بخار الماء الموجود في الهواء على الكوب قطرات. الماء لم يتسرب من الزجاج، بل جاء من الهواء.':'سطح الكوب أدفأ من نقطة الندى، فلا يتكاثف البخار. وفي الجو الجاف تكون نقطة الندى منخفضة، فيبقى الكوب جافًا غالبًا.'};
 // ---- الـGPS
+const dW=n=>n===0.5?'نصف يوم':n===1?'يوم واحد':n===1.5?'يوم ونصف':n===2?'يومين':n%1?H.f(n,1)+' يوم':n+' أيام';
 SIM.gps={ctl:[{id:'n',l:'عدد الأيام دون تصحيح',min:0,max:7,step:0.5,v:1,dec:1}],anim:1,
  draw(c,v,W,H0,d,t){const us=38*v.n,km=us*0.3;[[W*.25,'على الأرض',1],[W*.65,'في القمر الصناعي',1+0.6]].forEach(([x,l,s],i)=>{H.circ(c,x,H0*.38,H0*.18,'#13224A','#C9D5F2',d);const a=t*s*1.2+(i?us/40:0);H.line(c,x,H0*.38,x+H0*.15*Math.sin(a),H0*.38-H0*.15*Math.cos(a),d,i?'#F0C35A':'#6FD6FF',3);H.txt(c,l,x,H0*.64,d,{s:12})});
   H.txt(c,'فرق الساعتين ≈ '+H.f(us,0)+' ميكروثانية',W/2,H0*.78,d,{s:13,b:1,c:'#F0C35A'});H.txt(c,'الخطأ في مسافة الإشارة ≈ '+H.f(km,1)+' km',W/2,H0*.9,d,{s:14,b:1,c:'#FF7FA8'})},
- read:v=>`ساعة القمر تتأخر نحو 7 ميكروثانية يوميًا بسبب سرعته، وتتقدم نحو 45 ميكروثانية لأن الجاذبية هناك أضعف، فالمحصلة +38 ميكروثانية يوميًا. وكل ميكروثانية خطأ تعادل 300 متر في مسافة الإشارة، فبعد ${H.f(v.n,1)} يوم يكون الخطأ ≈ ${H.f(11.4*v.n,1)} كم. لذلك تُضبط ساعات الأقمار مسبقًا وفق نظرية آينشتاين.`};
+ read:v=>`ساعة القمر الصناعي تتأخر نحو 7 ميكروثوانٍ يوميًا بسبب سرعته، وتتقدم نحو 45 ميكروثانية لأن الجاذبية هناك أضعف، فالمحصلة +38 ميكروثانية يوميًا. وكل ميكروثانية خطأ تعادل 300 متر في مسافة الإشارة، فلو لم تُصحَّح لبلغ الخطأ ${v.n?'بعد '+dW(v.n):'في البداية'} نحو ${H.f(11.4*v.n,1)} كم. لذلك تُضبط ساعات الأقمار الصناعية مسبقًا وفق نظرية آينشتاين.`};
 // ---- سرعة الإفلات
-SIM.escape={ctl:[{id:'r',l:'نصف قطر كرة فيها كتلة الأرض كلها',min:0,max:100,step:1,v:0}],
- draw(c,v,W,H0,d){const r=6.371e6*Math.pow(10,-v.r*0.09),ve=Math.sqrt(2*3.986e14/r),c0=3e8;const R=Math.max(3*d,Math.min(W,H0)*.3*Math.pow(r/6.371e6,0.15));const cx=W*.35,cy=H0*.48,bh=ve>=c0;H.circ(c,cx,cy,R,bh?'#000':'#1E4F9C',bh?'#F0C35A':'#6FD6FF',d);if(bh)H.circ(c,cx,cy,R*1.3,null,'rgba(240,195,90,.5)',d,3);
+const escR=x=>6.371e6*Math.pow(10,-x*0.09);
+SIM.escape={ctl:[{id:'r',l:'اضغط كتلة الأرض كلها في كرة نصف قطرها',min:0,max:100,step:1,v:0,fmt:x=>{const r=escR(x);return r>1000?H.f(r/1000,0)+' km':r>1?H.f(r,1)+' m':H.f(r*1000,1)+' mm'}}],
+ draw(c,v,W,H0,d){const r=escR(v.r),ve=Math.sqrt(2*3.986e14/r),c0=3e8;const R=Math.max(3*d,Math.min(W,H0)*.3*Math.pow(r/6.371e6,0.15));const cx=W*.35,cy=H0*.48,bh=ve>=c0;H.circ(c,cx,cy,R,bh?'#000':'#1E4F9C',bh?'#F0C35A':'#6FD6FF',d);if(bh)H.circ(c,cx,cy,R*1.3,null,'rgba(240,195,90,.5)',d,3);
   H.bar(c,W*.78,H0*.12,18*d,H0*.6,Math.min(1,Math.log10(ve)/Math.log10(c0)),bh?'#FF7FA8':'#7BE495',d,'سرعة الإفلات');H.txt(c,'نصف القطر: '+(r>1000?H.f(r/1000,0)+' km':r>1?H.f(r,1)+' m':H.f(r*1000,1)+' mm'),W*.35,H0*.88,d,{s:13,b:1});H.txt(c,bh?'أفق حدث: حتى الضوء لا يفلت':'سرعة الإفلات ≈ '+(ve<1e5?H.f(ve/1000,1)+' km/s':H.f(ve/c0,3)+' من سرعة الضوء'),W*.35,H0*.96,d,{s:13,b:1,c:'#F0C35A'})},
  read:v=>'كلما كان الجسم أثقل وأصغر احتجت سرعة أكبر لتفلت منه. سرعة الإفلات من الأرض نحو 11 كم/ث. ولو ضُغطت كتلة الأرض كلها في كرة قطرها نحو 2 سم لتكوّن حولها أفق حدث، وداخل الأفق تتجه كل مسارات الضوء إلى الداخل فلا يخرج شيء.'};
 // ---- غليان الماء المالح
@@ -420,64 +424,67 @@ SIM.domain={ctl:[{id:'m',l:'المادة',opt:[['fe','حديد'],['al','ألوم
 SIM.smoke={ctl:[{id:'v',l:'سرعة صعود الدخان',min:1,max:10,step:1,v:5}],anim:1,
  draw(c,v,W,H0,d,t,st){st.p=st.p||[];const bx=W*.5,by=H0*.9,tr=H0*.9-H0*.75*(1-v.v/12);if(st.p.length<500)for(let k=0;k<4;k++)st.p.push({x:bx+(Math.random()-.5)*2*d,y:by,a:0});st.p.forEach(p=>{p.y-=v.v*.35*d;if(p.y<tr){p.a+=0.15;p.x+=Math.sin(p.a+p.y*.03)*v.v*.25*d+(Math.random()-.5)*v.v*.4*d}});st.p=st.p.filter(p=>p.y>0);
   H.rect(c,bx-20*d,by,40*d,H0*.1,'#7a5a3a');st.p.forEach(p=>H.circ(c,p.x,p.y,1.8*d,'rgba(220,220,230,.45)'));H.line(c,W*.15,tr,W*.85,tr,d,'rgba(240,195,90,.6)',1,[4,4]);H.txt(c,'بداية الاضطراب',W*.85,tr-6*d,d,{s:10,a:'right',c:'#F0C35A'});H.txt(c,'جريان صفائحي',W*.2,(tr+by)/2,d,{s:11,c:'#7BE495'})},
- read:v=>'يصعد الهواء الحار الحامل للدخان لأنه أقل كثافة. في البداية يجري خيطًا ناعمًا (جريان صفائحي)، ومع ارتفاعه يتّسع وتكبر الاضطرابات الصغيرة فتظهر دوامات، ثم يصير الجريان مضطربًا. وكلما زادت السرعة بدأ الاضطراب أبكر، كما في ماء الحنفية عندما تفتحها أكثر.'};
+ read:v=>'يصعد الهواء الحار الحامل للدخان لأنه أقل كثافة. في البداية يجري خيطًا ناعمًا (جريان صفائحي)، ومع ارتفاعه تنمو تموجات صغيرة فتتحول إلى دوامات: صار الجريان مضطربًا. وكلما زادت السرعة بدأ الاضطراب أبكر، كما في ماء الحنفية عندما تفتحها أكثر.'};
 // ===== mini engine =====
+const fxs=s=>String(s).replace(/[A-Za-z0-9][A-Za-z0-9 .,\-]*[A-Za-z0-9]|[A-Za-z0-9]/g,m=>'<bdi dir="ltr">'+m+'</bdi>');
 function runSim(root,sp,esc){let st={m:{}},v={};sp.ctl.forEach(k=>v[k.id]=k.v);
- root.innerHTML=`<div class="sim"><div class="stage"><canvas></canvas></div><div class="sctl">${sp.ctl.map(k=>k.opt?`<div class="seg" role="group" aria-label="${esc(k.l)}"><span class="lb">${esc(k.l)}</span>${k.opt.map(o=>`<button type="button" data-c="${k.id}" data-v="${o[0]}" aria-pressed="${o[0]===k.v}">${esc(o[1])}</button>`).join('')}</div>`:`<label class="rng"><span class="lb">${esc(k.l)}: <output id="o-${k.id}"></output></span><input type="range" data-c="${k.id}" min="${k.min}" max="${k.max}" step="${k.step}" value="${k.v}"></label>`).join('')}${sp.btn?`<button type="button" class="btn sbtn">${esc(sp.btn)}</button>`:''}<p class="sread" aria-live="polite"></p></div></div>`;
- const cv=root.querySelector('canvas'),c=cv.getContext('2d'),rd=root.querySelector('.sread');
- const out=()=>{sp.ctl.forEach(k=>{if(!k.opt){const o=root.querySelector('#o-'+k.id);o.textContent=H.f(v[k.id],k.dec||0)+(k.u?' '+k.u:'')}});rd.innerHTML=sp.read(v)};
- root.querySelectorAll('input[type=range]').forEach(i=>i.oninput=()=>{v[i.dataset.c]=+i.value;out();if(sp.onchange)sp.onchange(st)});
- root.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{const k=sp.ctl.find(x=>x.id===b.dataset.c);const o=k.opt.find(o=>String(o[0])===b.dataset.v);v[k.id]=o[0];root.querySelectorAll(`.seg button[data-c="${k.id}"]`).forEach(x=>x.setAttribute('aria-pressed',x===b));st={m:{}};out()});
- const sb=root.querySelector('.sbtn');if(sb)sb.onclick=()=>sp.act(st);out();
+ root.innerHTML=`<div class="sim"><div class="stage"><canvas role="img"></canvas></div><div class="sctl">${sp.ctl.map(k=>k.opt?`<div class="seg" role="group" aria-label="${esc(k.l)}"><span class="lb">${esc(k.l)}</span>${k.opt.map(o=>`<button type="button" data-c="${k.id}" data-v="${o[0]}" aria-pressed="${o[0]===k.v}">${esc(o[1])}</button>`).join('')}</div>`:`<label class="rng"><span class="lb">${esc(k.l)}: <output id="o-${k.id}"${k.fmt?'':' dir="ltr"'}></output></span><input type="range" data-c="${k.id}" min="${k.min}" max="${k.max}" step="${k.step}" value="${k.v}"></label>`).join('')}${sp.btn?`<button type="button" class="btn sbtn">${esc(sp.btn)}</button>`:''}<p class="sread"></p><p class="vh" aria-live="polite"></p></div></div>`;
+ const cv=root.querySelector('canvas'),c=cv.getContext('2d'),rd=root.querySelector('.sread'),lv=root.querySelector('.vh');let dirty=1;const say=()=>{lv.textContent=rd.textContent};
+ const out=()=>{sp.ctl.forEach(k=>{if(!k.opt){const o=root.querySelector('#o-'+k.id);o.innerHTML=k.fmt?fxs(k.fmt(v[k.id])):H.f(v[k.id],k.dec||0)+(k.u?(k.u==='°'?'':' ')+k.u:'')}});rd.innerHTML=sp.read(v);cv.setAttribute('aria-label',rd.textContent);dirty=1};
+ root.querySelectorAll('input[type=range]').forEach(i=>{i.oninput=()=>{v[i.dataset.c]=+i.value;out();if(sp.onchange)sp.onchange(st)};i.onchange=say});
+ root.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{const k=sp.ctl.find(x=>x.id===b.dataset.c);const o=k.opt.find(o=>String(o[0])===b.dataset.v);v[k.id]=o[0];root.querySelectorAll(`.seg button[data-c="${k.id}"]`).forEach(x=>x.setAttribute('aria-pressed',x===b));st={m:{}};out();say()});
+ const sb=root.querySelector('.sbtn');if(sb)sb.onclick=()=>{sp.act(st);dirty=1};out();
  let stop=0,t0=performance.now();const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
- function fr(now){if(stop)return;const d=Math.min(2,devicePixelRatio||1),W=Math.round(cv.clientWidth*d),Hh=Math.round(cv.clientHeight*d);if(cv.width!==W||cv.height!==Hh){cv.width=W;cv.height=Hh}c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,W,Hh);c.fillStyle='#0B1736';c.fillRect(0,0,W,Hh);
-  try{sp.draw(c,v,W,Hh,d,(now-t0)/1000,st)}catch(e){console.error(e)}if(sp.anim&&!RM||sp.btn)requestAnimationFrame(fr);else setTimeout(()=>requestAnimationFrame(fr),250)}
+ const live=sp.anim&&!RM||sp.btn;
+ function fr(now){if(stop)return;const d=Math.min(2,devicePixelRatio||1),W=Math.round(cv.clientWidth*d),Hh=Math.round(cv.clientHeight*d);if(cv.width!==W||cv.height!==Hh){cv.width=W;cv.height=Hh;dirty=1}
+  /* المحاكيات الساكنة تُرسم فقط عند تغيّر المدخلات أو الحجم */if(!live&&!sp.anim&&!dirty){setTimeout(()=>requestAnimationFrame(fr),250);return}dirty=0;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,W,Hh);c.fillStyle='#0B1736';c.fillRect(0,0,W,Hh);
+  try{sp.draw(c,v,W,Hh,d,(now-t0)/1000,st)}catch(e){console.error(e)}if(live)requestAnimationFrame(fr);else setTimeout(()=>requestAnimationFrame(fr),250)}
  requestAnimationFrame(fr);return()=>{stop=1}}
 
 const TIKTOK='https://www.tiktok.com/@laish_physics';
 const CATS=[['light','ضوء وألوان'],['laser','الليزر'],['sound','صوت'],['heat','حرارة ومادة'],['em','كهرباء ومغناطيسية'],['motion','حركة وقوى'],['space','فلك وفضاء']];
 const Q=[
-{n:1,q:'ليش السماء زرقاء؟',cat:'light',sim:'sky',pre:{h:60},a:'لأن الهواء يشتّت الضوء الأزرق أكثر من الأحمر في كل الاتجاهات.',try:'حرّك ارتفاع الشمس، وراقب لون السماء.',deep:['الحيود وتشتّت الضوء · الثالث الثانوي','sec3.html#l7-2']},
-{n:2,q:'ليش الغروب أحمر؟',cat:'light',sim:'sky',pre:{h:3},a:'لأن ضوء الشمس عند الغروب يقطع مسافة طويلة في الهواء، فيتشتّت معظم الأزرق قبل أن يصلك.',try:'اخفض الشمس إلى الأفق، وقارن لونها بلونها عند الظهيرة.',deep:['الحيود وتشتّت الضوء · الثالث الثانوي','sec3.html#l7-2']},
+{n:1,q:'ليش السماء زرقاء؟',cat:'light',sim:'sky',pre:{h:60},a:'لأن الهواء يشتّت الضوء الأزرق أكثر من الأحمر في كل الاتجاهات. ولا تبدو بنفسجية مع أن البنفسجي يتشتّت أكثر، لأن ضوء الشمس فيه بنفسجي أقل، وأعيننا أقل حساسية له.',try:'حرّك ارتفاع الشمس، وراقب لون السماء. وفي الواقع: لا تنظر إلى الشمس مباشرة أبدًا، ولو عند الغروب.',deep:null},
+{n:2,q:'ليش الغروب أحمر؟',cat:'light',sim:'sky',pre:{h:3},a:'لأن ضوء الشمس عند الغروب يقطع مسافة طويلة في الهواء، فيتشتّت معظم الأزرق قبل أن يصلك.',try:'اخفض الشمس إلى الأفق، وقارن لونها بلونها عند الظهيرة. وفي الواقع: لا تنظر إلى الشمس مباشرة أبدًا، ولو عند الغروب.',deep:null},
 {n:3,q:'ليش نشوف ماء على الطريق في الصيف؟',cat:'light',sim:'bend',pre:{w:'l',g:1},a:'هو سراب: الضوء ينحني فوق الطريق الساخن، فترى صورة السماء على الأرض.',try:'بدّل حرارة الهواء قرب الأرض، وراقب مسار الأشعة.',deep:['انكسار الضوء · الثالث الثانوي','sec3.html#l6-1']},
 {n:4,q:'ليش فقاعة الصابون ملوّنة؟',cat:'light',sim:'film',pre:{},a:'لأن الضوء المنعكس عن سطحي الغشاء الرقيق يتداخل، فتتقوى ألوان وتضعف أخرى حسب السمك.',try:'غيّر سمك جدار الفقاعة، وراقب لون الانعكاس.',deep:['التداخل · الثالث الثانوي','sec3.html#l7-1']},
-{n:5,q:'ليش الليزر يقطع الحديد والمصباح لا؟',cat:'laser',sim:'focus',pre:{},a:'لأن الليزر يركّز قدرته في بقعة صغيرة جدًا، فتصير شدته هائلة.',try:'قارن الليزر بالمصباح بالقدرة نفسها، ثم كبّر بقعة الليزر.',deep:['الليزر · الثالث الثانوي','sec3.html#lb7-2']},
-{n:6,q:'ليش الضوء يمشي داخل خيط الماء؟',cat:'light',sim:'tir',pre:{m:1.33,a:55},a:'بسبب الانعكاس الكلي: الضوء يرتد داخل الماء ولا يخرج إذا سقط بزاوية كبيرة.',try:'غيّر زاوية السقوط حتى يتوقف خروج الضوء.',deep:['انكسار الضوء والانعكاس الكلي · الثالث الثانوي','sec3.html#l6-1']},
-{n:7,q:'ليش الألماس يلمع؟',cat:'light',sim:'tir',pre:{m:2.42,a:30},a:'لأن زاويته الحرجة صغيرة جدًا، فيحتجز الضوء بالانعكاس الكلي ثم يخرجه من أعلاه.',try:'قارن الزاوية الحرجة للألماس بالماء والزجاج.',deep:['انكسار الضوء · الثالث الثانوي','sec3.html#l6-1']},
+{n:5,q:'ليش الليزر يقطع الحديد والمصباح لا؟',cat:'laser',sim:'focus',pre:{},a:'لأن ضوء الليزر متوازٍ ومترابط، فيمكن تركيزه في بقعة صغيرة جدًا فتصير شدته هائلة، أما ضوء المصباح فينتشر في كل اتجاه ولا يُركَّز بهذه الدقة مهما استعملنا العدسات.',try:'قارن الليزر بالمصباح بالقدرة نفسها، ثم كبّر بقعة الليزر. ولا توجّه مؤشر الليزر أبدًا إلى عين أحد أو إلى الطائرات.',deep:['الليزر · الثالث الثانوي','sec3.html#lb7-2']},
+{n:6,q:'ليش الضوء يمشي داخل خيط الماء؟',cat:'light',sim:'tir',pre:{m:1.33,a:55},a:'بسبب الانعكاس الكلي: الضوء يرتد داخل الماء ولا يخرج إذا سقط على سطحه بزاوية أكبر من الزاوية الحرجة (نحو 49° للماء).',try:'غيّر زاوية السقوط حتى يتوقف خروج الضوء.',deep:['انكسار الضوء والانعكاس الكلي · الثالث الثانوي','sec3.html#l6-1']},
+{n:7,q:'ليش الألماس يلمع؟',cat:'light',sim:'tir',pre:{m:2.42,a:30},a:'لأن زاويته الحرجة صغيرة جدًا، فيحتجز الضوء بالانعكاس الكلي ثم يخرجه من أعلاه، ويفرّق ألوانه بقوة، فتتلألأ منه ألوان مختلفة. وتُقطع أوجهه بزوايا محسوبة لهذا الغرض.',try:'قارن الزاوية الحرجة للألماس بالماء والزجاج.',deep:['انكسار الضوء · الثالث الثانوي','sec3.html#l6-1']},
 {n:8,q:'ليش يطلع قوس قزح بعد المطر؟',cat:'light',sim:'drop',pre:{},a:'كل قطرة مطر تكسر ضوء الشمس وتعكسه، وكل لون ينكسر بزاوية مختلفة قليلًا.',try:'غيّر موضع دخول الشعاع، وراقب انفصال الألوان.',deep:['التفريق اللوني · الثالث الثانوي','sec3.html#l6-1']},
 {n:9,q:'ليش عيون القطط تلمع بالليل؟',cat:'light',sim:'retro',pre:{k:1},a:'القطة لا تُطلق ضوءًا، بل تردّ ضوءك أنت في الاتجاه الذي جاء منه.',try:'غيّر اتجاه الضوء، وقارن العاكس الركني بالمرآة المستوية.',deep:['الانعكاس عن المرايا المستوية · الثالث الثانوي','sec3.html#l5-1']},
-{n:10,q:'كيف نقيس المسافة للقمر بالليزر؟',cat:'laser',sim:'moon',pre:{},a:'نرسل نبضة ليزر إلى عواكس على القمر، ونقيس زمن عودتها.',try:'غيّر زمن الذهاب والإياب، واحسب المسافة.',deep:['الليزر · الثالث الثانوي','sec3.html#lb7-2']},
+{n:10,q:'كيف نقيس المسافة للقمر بالليزر؟',cat:'laser',sim:'moon',pre:{},a:'نرسل نبضة ليزر إلى عواكس على القمر، ونقيس زمن عودتها.',try:'غيّر زمن الذهاب والإياب، واحسب المسافة. ولا توجّه مؤشر الليزر أبدًا إلى عين أحد أو إلى الطائرات.',deep:['الليزر · الثالث الثانوي','sec3.html#lb7-2']},
 {n:11,q:'ليش نسمع صوت البحر في الصدفة؟',cat:'sound',sim:'reson',pre:{},a:'ليس صوت البحر: الصدفة تقوّي بالرنين مجموعة ترددات من الأصوات الخفيفة حولك.',try:'غيّر حجم التجويف، ثم اجعل الغرفة هادئة.',deep:['الرنين · الثالث الثانوي','sec3.html#l3-2']},
 {n:12,q:'ليش الطيارة ما تطيح؟',cat:'motion',sim:'lift',pre:{},a:'الجناح يحرف الهواء إلى أسفل، فيدفع الهواء الجناح إلى أعلى.',try:'زد سرعة الطائرة حتى تقلع، ثم غيّر زاوية الجناح.',deep:['الموائع المتحركة (برنولي) · الثالث الثانوي','sec3.html#l1-3']},
-{n:13,q:'ليش الثلج يطفو على الماء؟',cat:'heat',sim:'float',pre:{},a:'لأن الماء يتمدد عندما يتجمد، فتقل كثافة الثلج بنحو 9%.',try:'جرّب أجسامًا مختلفة، وقارن الماء العذب بماء البحر.',deep:['الطفو · الثالث الثانوي','sec3.html#l1-3']},
+{n:13,q:'ليش الثلج يطفو على الماء؟',cat:'heat',sim:'float',pre:{},a:'لأن الماء يزداد حجمه نحو 9% عندما يتجمد، فتقل كثافته بنحو 8%، فيصير الثلج أخف من الماء.',try:'جرّب أجسامًا مختلفة، وقارن الماء العذب بماء البحر.',deep:['الطفو · الثالث الثانوي','sec3.html#l1-3']},
 {n:14,q:'ليش يكهربك مقبض الباب أحيانًا؟',cat:'em',sim:'static',pre:{},a:'تتراكم عليك شحنة وأنت تمشي، فتقفز شرارة صغيرة عندما تقترب من المقبض.',try:'زد عدد الخطوات، ثم المس المقبض في جو جاف ورطب.',deep:['الشحنة الكهربائية · الثالث الثانوي','sec3.html#l8-1']},
-{n:15,q:'ليش نشوف البرق قبل ما نسمع الرعد؟',cat:'sound',sim:'thunder',pre:{},a:'لأن الضوء أسرع من الصوت قرابة مليون مرة.',try:'غيّر عدد الثواني، واقسمها على 3.',deep:['سرعة الصوت · الثالث الثانوي','sec3.html#l3-1']},
-{n:16,q:'ليش نشوف الشمس صفراء وهي في الحقيقة بيضاء؟',cat:'light',sim:'sky',pre:{h:45},a:'الهواء يشتّت جزءًا من أزرقها، فيصلنا ضوؤها مائلًا إلى الأصفر، ومن الفضاء تبدو بيضاء.',try:'انتقل إلى الفضاء، ثم ارجع وغيّر ارتفاع الشمس.',deep:['الحيود وتشتّت الضوء · الثالث الثانوي','sec3.html#l7-2']},
+{n:15,q:'ليش نشوف البرق قبل ما نسمع الرعد؟',cat:'sound',sim:'thunder',pre:{},a:'لأن الضوء أسرع من الصوت بنحو 900 ألف مرة.',try:'غيّر عدد الثواني، واقسمها على 3.',deep:['سرعة الصوت · الثالث الثانوي','sec3.html#l3-1']},
+{n:16,q:'ليش نشوف الشمس صفراء وهي في الحقيقة بيضاء؟',cat:'light',sim:'sky',pre:{h:45},a:'الهواء يشتّت جزءًا من أزرقها، فيصلنا ضوؤها مائلًا إلى الأصفر، ومن الفضاء تبدو بيضاء.',try:'انتقل إلى الفضاء، ثم ارجع وغيّر ارتفاع الشمس. وفي الواقع: لا تنظر إلى الشمس مباشرة أبدًا، ولو عند الغروب.',deep:null},
 {n:17,q:'ليش الحديد يحسّ أبرد من الخشب وهم بنفس الحرارة؟',cat:'heat',sim:'touch',pre:{},a:'الحديد ينقل الحرارة أسرع كثيرًا، فيسحبها من جلدك بسرعة.',try:'جرّب مواد مختلفة، ثم ارفع حرارة الغرفة فوق 33°.',deep:null},
 {n:18,q:'ليش صوتك يطلع غريب لما تسمع تسجيله؟',cat:'sound',sim:'voice',pre:{},a:'لأنك تسمع نفسك عادة عبر الهواء وعظام الجمجمة معًا، والتسجيل يلتقط الهواء فقط.',try:'بدّل بين ما تسمعه أنت وما يلتقطه التسجيل.',deep:['خصائص الصوت · الثالث الثانوي','sec3.html#l3-1']},
 {n:19,q:'ليش الطيور على أسلاك الكهرباء ما تنصعق؟',cat:'em',sim:'bird',pre:{},a:'لأن فرق الجهد بين قدميها على السلك نفسه صغير جدًا.',try:'اجعل الطير يلمس سلكين، أو السلك والعمود.',deep:['التيار الكهربائي وفرق الجهد · الثالث الثانوي','sec3.html#lb1-1']},
-{n:20,q:'ليش السماء سوداء بالليل والنجوم بالمليارات؟',cat:'space',sim:'olbers',pre:{},a:'لأن للكون بداية، فلم يلحق ضوء النجوم البعيدة جدًا أن يصلنا.',try:'قارن الكون الساكن الأزلي بالكون الذي له بداية.',deep:null},
+{n:20,q:'ليش السماء سوداء بالليل والنجوم بالمليارات؟',cat:'space',sim:'olbers',pre:{},a:'لأن للكون بداية، فلم يتسنَّ لضوء النجوم البعيدة جدًا أن يصلنا بعد.',try:'قارن الكون الساكن الأزلي بالكون الذي له بداية.',deep:null},
 {n:21,q:'ليش النجوم ترمش والكواكب لا؟',cat:'space',sim:'twinkle',pre:{},a:'الهواء المتحرك يغيّر ما يصلنا من ضوء النجمة النقطية، والكوكب قرص تتوسّط تقلباته.',try:'زد اضطراب الهواء، وقارن منحنيي السطوع.',deep:['انكسار الضوء · الثالث الثانوي','sec3.html#l6-1']},
-{n:22,q:'الأرض تدور بسرعة 1500 كم بالساعة… ليش ما نحس فيها؟',cat:'motion',sim:'spin',pre:{},a:'جسمك يحس بتغيّر السرعة لا بالسرعة نفسها، وتغيّر حركتنا مع الدوران تدريجي.',try:'غيّر خط العرض، وراقب سرعتك.',deep:null},
-{n:23,q:'ليش رواد الفضاء يطفون والجاذبية هناك قوية؟',cat:'space',sim:'orbit',pre:{},a:'لأنهم يسقطون سقوطًا حرًا مع المحطة طوال الوقت، لكنهم يدورون حول الأرض.',try:'أطلق القذيفة بسرعات مختلفة حتى تدور حول الأرض.',deep:null},
+{n:22,q:'الأرض تدور بنا بنحو 1600 كم بالساعة… ليش ما نحس فيها؟',cat:'motion',sim:'spin',pre:{},a:'جسمك يحس بتغيّر السرعة لا بالسرعة نفسها، وتغيّر حركتنا مع الدوران تدريجي.',try:'غيّر خط العرض، وراقب سرعتك.',deep:null},
+{n:23,q:'ليش رواد الفضاء يطفون والجاذبية هناك قوية؟',cat:'space',sim:'orbit',pre:{},a:'لأنهم يسقطون سقوطًا حرًا مع المحطة طوال الوقت، ولأن سرعتهم الأفقية كبيرة جدًا تنحني الأرض تحتهم فلا يرتطمون بها.',try:'أطلق القذيفة بسرعات مختلفة حتى تدور حول الأرض.',deep:null},
 {n:24,q:'ليش المايكرويف يسخّن الأكل بدون نار؟',cat:'em',sim:'micro',pre:{},a:'مجاله الكهربائي يتذبذب مليارات المرات في الثانية، فتستجيب جزيئات الماء ويمتص الطعام الطاقة.',try:'ضع كوب ماء، وشغّل المايكرويف وأطفئه.',deep:['الموجات الكهرومغناطيسية · الثالث الثانوي','sec3.html#lb5-2']},
-{n:25,q:'ليش النظارة الشمسية المستقطبة تخفي لمعة الماء؟',cat:'light',sim:'polar',pre:{a:90},a:'لأن الضوء المنعكس عن الماء يهتز في معظمه أفقيًا، والنظارة تصدّ الاهتزاز الأفقي.',try:'أدر النظارة، وراقب اللمعة.',deep:['استقطاب الضوء · الثالث الثانوي','sec3.html#l4-2']},
+{n:25,q:'ليش النظارة الشمسية المستقطبة تخفي لمعة الماء؟',cat:'light',sim:'polar',pre:{a:0},a:'لأن الضوء المنعكس عن الماء يهتز في معظمه أفقيًا، والنظارة تصدّ الاهتزاز الأفقي.',try:'أدر النظارة، وراقب اللمعة.',deep:['استقطاب الضوء · الثالث الثانوي','sec3.html#l4-2']},
 {n:26,q:'ليش البيضة ما تنكسر لما تضغطها من طرفيها؟',cat:'motion',sim:'arch',pre:{},a:'شكلها قبة توزّع القوة على القشرة كلها، كما في قباب المساجد والجسور المقوّسة.',try:'قارن الضغط بالكفين بضربة على حافة الصحن.',deep:null},
 {n:27,q:'ليش الصوت يوصل أبعد بالليل؟',cat:'sound',sim:'bend',pre:{w:'s',g:-1},a:'في بعض الليالي يبرد الهواء قرب الأرض، فينحني الصوت إلى أسفل نحوك.',try:'قارن الليل بالنهار، وراقب مؤشر الشدة.',deep:['سرعة الصوت · الثالث الثانوي','sec3.html#l3-1']},
 {n:28,q:'ليش كاسة الماء البارد تعرق في الصيف؟',cat:'heat',sim:'dew',pre:{},a:'بخار الماء في الهواء يتكاثف على سطح الكوب إذا كان أبرد من نقطة الندى.',try:'غيّر حرارة الكوب، وقارن الجو الرطب بالجاف.',deep:['التبخر والتكاثف · الثالث الثانوي','sec3.html#l1-2']},
-{n:29,q:'ليش الـGPS في جوالك يحتاج آينشتاين؟',cat:'space',sim:'gps',pre:{},a:'لأن ساعات الأقمار تتقدم 38 ميكروثانية يوميًا بسبب السرعة والجاذبية، فيلزم تصحيحها.',try:'زد عدد الأيام دون تصحيح، وراقب الخطأ.',deep:null},
+{n:29,q:'ليش الـGPS في جوالك يحتاج آينشتاين؟',cat:'space',sim:'gps',pre:{},a:'لأن ساعات الأقمار الصناعية تتقدم 38 ميكروثانية يوميًا بسبب السرعة والجاذبية، ولو لم تُصحَّح لأخطأ موقعك نحو 10 كم كل يوم.',try:'زد عدد الأيام دون تصحيح، وراقب الخطأ.',deep:null},
 {n:30,q:'ليش ما يطلع حتى الضوء من الثقب الأسود؟',cat:'space',sim:'escape',pre:{},a:'لأن داخل أفق الحدث تتجه كل مسارات الضوء إلى الداخل.',try:'اضغط كتلة الأرض في كرة أصغر فأصغر.',deep:null},
 {n:31,q:'ليش الماء المالح يغلي بحرارة أعلى؟',cat:'heat',sim:'boil',pre:{},a:'الملح الذائب يقلل ضغط بخار الماء، فيحتاج حرارة أعلى قليلًا ليغلي.',try:'غيّر كمية الملح، وراقب درجة الغليان.',deep:null},
 {n:32,q:'كيف جوالك يعرف إنك قلبته؟',cat:'em',sim:'accel',pre:{},a:'فيه مقياس تسارع: كتلة صغيرة على نوابض تنزاح مع الميل فتتغير سعة كهربائية.',try:'أمِل الجوال، وراقب انزياح الكتلة.',deep:null},
-{n:33,q:'ليش المغناطيس يجذب الحديد وما يجذب الألمنيوم؟',cat:'em',sim:'domain',pre:{},a:'في الحديد مناطق مغناطيسية تتفق مع مجال المغناطيس، والألومنيوم ليس فيه مثلها.',try:'قرّب المغناطيس من الحديد ثم من الألومنيوم.',deep:['المغانط · الثالث الثانوي','sec3.html#lb3-1']},
-{n:34,q:'ليش دخان البخور يطلع مستقيم وبعدين يتلوّى؟',cat:'heat',sim:'smoke',pre:{},a:'يبدأ جريانًا صفائحيًا ناعمًا، ثم تكبر الاضطرابات فيصير مضطربًا.',try:'زد سرعة صعود الدخان، وراقب بداية الاضطراب.',deep:null}
+{n:33,q:'ليش المغناطيس يجذب الحديد وما يجذب الألومنيوم؟',cat:'em',sim:'domain',pre:{},a:'في الحديد مناطق مغناطيسية تتفق مع مجال المغناطيس، والألومنيوم ليس فيه مثلها.',try:'قرّب المغناطيس من الحديد ثم من الألومنيوم.',deep:['المغانط · الثالث الثانوي','sec3.html#lb3-1']},
+{n:34,q:'ليش دخان البخور يطلع مستقيم وبعدين يتلوّى؟',cat:'heat',sim:'smoke',pre:{},a:'يبدأ جريانًا صفائحيًا ناعمًا، ثم تنمو فيه تموجات صغيرة فتتحول إلى دوامات.',try:'زد سرعة صعود الدخان، وراقب بداية الاضطراب.',deep:null}
 ];
 </script>
 <script>
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fx=s=>esc(s).replace(/[A-Za-z0-9][A-Za-z0-9 .\-−+×/%°²]*[A-Za-z0-9%°²]|[A-Za-z0-9]/g,m=>'<bdi dir="ltr">'+m+'</bdi>');
-const app=document.getElementById('app');const CN=Object.fromEntries(CATS);let stop=null,cat='all';
+const app=document.getElementById('app');const CN=Object.fromEntries(CATS);let stop=null,cat='all',lastN=null,first=true;
 const dayIdx=()=>{const t=new Date(),s=new Date(t.getFullYear(),0,1);return Math.floor((t-s)/864e5)%Q.length};
 const card=x=>`<a class="qc" href="#q-${x.n}"><small>الحلقة ${x.n}</small><b>${fx(x.q)}</b><span class="tg">${CN[x.cat]}</span></a>`;
 function home(){const td=Q[dayIdx()];
@@ -486,19 +493,21 @@ function home(){const td=Q[dayIdx()];
  <section class="today" aria-labelledby="tdh"><div><small>تجربة اليوم</small><h2 id="tdh">${fx(td.q)}</h2><p>${fx(td.a)}</p></div><a class="btn" href="#q-${td.n}">جرّبها الآن</a></section>
  <h2>كل الأسئلة</h2><div class="flt" role="group" aria-label="تصنيف الأسئلة">${[['all','الكل'],...CATS].map(([k,t])=>`<button data-k="${k}" aria-pressed="${cat===k}">${t}</button>`).join('')}</div>
  <div class="qgrid" id="grid"></div>
- <div class="cta">عندك سؤال «ليش»؟ اكتبه في تعليقات الحساب على تيك توك، وقد يصير حلقة قادمة وتجربة جديدة هنا.<br><a class="btn" style="margin-top:10px" href="${TIKTOK}" target="_blank" rel="noopener">@laish_physics على تيك توك</a></div></div>`;
+ <div class="cta">عندك سؤال «ليش»؟ اكتبه في تعليقات الحساب على تيك توك، وقد يصير حلقة قادمة وتجربة جديدة هنا.<br><a class="btn" style="margin-top:10px" href="${TIKTOK}" target="_blank" rel="noopener"><bdi dir="ltr">@laish_physics</bdi> على تيك توك</a></div></div>`;
  const draw=()=>{document.getElementById('grid').innerHTML=Q.filter(x=>cat==='all'||x.cat===cat).map(card).join('')};draw();
- app.querySelectorAll('.flt button').forEach(b=>b.onclick=()=>{cat=b.dataset.k;app.querySelectorAll('.flt button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()})}
+ app.querySelectorAll('.flt button').forEach(b=>b.onclick=()=>{cat=b.dataset.k;app.querySelectorAll('.flt button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw();history.replaceState(null,'',cat==='all'?location.pathname:'#cat-'+cat)})}
 function qpage(n){const i=Q.findIndex(x=>x.n===n);if(i<0)return home();const x=Q[i],sp=Object.assign({},SIM[x.sim]);sp.ctl=sp.ctl.map(k=>Object.assign({},k,x.pre&&x.pre[k.id]!==undefined?{v:x.pre[k.id]}:{}));
  const pv=Q[i-1],nx=Q[i+1];
- app.innerHTML=`<div class="wrap tw"><p class="crumb"><a href="index.html">الرئيسية</a> › <a href="#">الفيزياء للجميع</a> › ${CN[x.cat]}</p>
+ app.innerHTML=`<div class="wrap tw"><p class="crumb"><a href="index.html">الرئيسية</a> › <a href="#${cat==='all'?'':'cat-'+cat}">الفيزياء للجميع</a> › ${CN[x.cat]}</p>
  <div class="qhead"><small>الحلقة ${x.n} · ${CN[x.cat]}</small><h1>${fx(x.q)}</h1></div>
  <p class="ans">${fx(x.a)}</p>
  <h2 style="margin-top:0">جرّب بنفسك</h2><div id="sim"></div><p class="task"><b>مهمتك:</b> ${fx(x.try)}</p>
- <div class="links"><a class="lk" href="${TIKTOK}" target="_blank" rel="noopener"><small>شاهد الحلقة ${x.n} على تيك توك</small><b>«ليش .. ؟ الفيزياء تجيب» · @laish_physics</b></a>${x.deep?`<a class="lk" href="${esc(x.deep[1])}"><small>تعمّق في المرصد</small><b>${fx(x.deep[0])}</b></a>`:''}</div>
+ <div class="links"><a class="lk" href="${TIKTOK}" target="_blank" rel="noopener"><small>شاهد حلقات السلسلة على تيك توك</small><b>«ليش .. ؟ الفيزياء تجيب» · <bdi dir="ltr">@laish_physics</bdi></b></a>${x.deep?`<a class="lk" href="${esc(x.deep[1])}"><small>تعمّق في المرصد</small><b>${fx(x.deep[0])}</b></a>`:''}</div>
  <nav class="pn" aria-label="التنقل بين الأسئلة">${pv?`<a href="#q-${pv.n}">→ ${fx(pv.q)}</a>`:'<span></span>'}${nx?`<a href="#q-${nx.n}">${fx(nx.q)} ←</a>`:'<span></span>'}</nav></div>`;
  stop=runSim(document.getElementById('sim'),sp,esc)}
-function route(){if(stop){stop();stop=null}const h=location.hash.slice(1);if(h.startsWith('q-'))qpage(+h.slice(2));else home();window.scrollTo(0,0);const t=app.querySelector('h1');document.title=(t&&t.textContent!=='الفيزياء للجميع'?t.textContent+' · ':'')+'الفيزياء للجميع · مرصد الفيزياء'}
+function route(){if(stop){stop();stop=null}const h=location.hash.slice(1);let back=null;
+ if(h.startsWith('q-')){qpage(+h.slice(2));lastN=+h.slice(2)}else{if(h.startsWith('cat-')&&CN[h.slice(4)])cat=h.slice(4);home();if(lastN)back=app.querySelector(`a.qc[href="#q-${lastN}"]`);lastN=null}
+ const t=app.querySelector('h1');if(back){back.scrollIntoView({block:'center'});back.focus({preventScroll:true})}else{window.scrollTo(0,0);if(!first&&t){t.tabIndex=-1;t.focus({preventScroll:true})}}first=false;document.title=(t&&t.textContent!=='الفيزياء للجميع'?t.textContent+' · ':'')+'الفيزياء للجميع · مرصد الفيزياء'}
 addEventListener('hashchange',route);route();
 }
 </script>

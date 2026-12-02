@@ -53,6 +53,7 @@ body{background:transparent!important}
 /* ===== إطار موحّد لكل الصفحات: المحتوى بعرض الشريط العلوي، والنص المقروء بطول سطر مريح ===== */
 .wrap.cw,.wrap.pw,.wrap.tool{max-width:1560px}
 main p,main li,main dd,.wrap.tool p{max-width:78ch}
+:is(.ex,.card,.tcard,.chc,.mfx-flow,.tool .tcard) :is(p,li,dd){max-width:none}
 main p.intro,main p.lead,p.lead2{max-width:78ch;font-size:clamp(15.5px,1.15vw,17.5px)}
 main>h1:not(#_),main>:not(.hero) h1:not(#_){font-size:clamp(30px,3vw,46px);line-height:1.25}
 

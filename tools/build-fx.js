@@ -59,12 +59,13 @@ module.exports = function buildFx(D) {
   fs.writeFileSync(P('daily-data.js'), '/* يُولَّد تلقائيًا من tools/build-fx.js — لا تعدّله يدويًا */\nwindow.MDAILY=' + JSON.stringify(Q) + ';\n');
 
   // ربط الواجهة الحيّة بكل صفحة (مرة واحدة فقط)
-  const HEAD = '<!--MFX--><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0A1430"><link rel="apple-touch-icon" href="img/icon-192.png"><link rel="stylesheet" href="marsad-fx.css">';
-  const FOOT = '<!--MFX--><script src="marsad-fx.js" defer></script>';
+  const hv = f => require('crypto').createHash('md5').update(fs.readFileSync(P(f))).digest('hex').slice(0, 8);
+  const HEAD = '<!--MFX--><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0A1430"><link rel="apple-touch-icon" href="img/icon-192.png"><link rel="stylesheet" href="marsad-fx.css?v=' + hv('marsad-fx.css') + '">';
+  const FOOT = '<!--MFX--><script src="marsad-fx.js?v=' + hv('marsad-fx.js') + '" defer></script>';
   let linked = 0;
   for (const f of fs.readdirSync(ROOT).filter(x => x.endsWith('.html'))) {
     let t = read(f); const t0 = t;
-    t = t.replace(/<!--MFX-->[^\n]*?marsad-fx\.css">/, '').replace(/<!--MFX--><script src="marsad-fx\.js" defer><\/script>/, '');
+    t = t.replace(/<!--MFX-->[^\n]*?marsad-fx\.css(\?v=\w+)?">/, '').replace(/<!--MFX--><script src="marsad-fx\.js(\?v=\w+)?" defer><\/script>/, '');
     t = t.replace('</head>', HEAD + '</head>').replace(/<\/body>(?![\s\S]*<\/body>)/, FOOT + '</body>');
     if (t !== t0) fs.writeFileSync(P(f), t);
     linked++;

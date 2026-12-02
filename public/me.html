@@ -300,7 +300,7 @@ function go(){var F=window.MarsadFX;if(!F){return setTimeout(go,60)}
  var g=function(k){try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return{}}};
  var cnt=function(key){var o=g(key),d=0;Object.keys(o).forEach(function(i){if(o[i]&&o[i].quiz)d++});return d};
  var txt=['أنهيت '+cnt('marsad-sec3')+' درسًا من '+(window.MARSAD_STATS?MARSAD_STATS.sec3:''),'أنهيت '+cnt('marsad-sec2')+' درسًا من '+(window.MARSAD_STATS?MARSAD_STATS.sec2:''),
-  'أنهيت '+s.inqDone+' نشاطًا من '+(window.MARSAD_STATS?MARSAD_STATS.inquiry:''),'قطعت '+s.stations+' محطة، وأتممت '+s.tripsDone+' رحلة','حللت '+s.weekly+' لغزًا أسبوعيًا','أرسلت '+s.nb+' مجموعة قراءات'];
+  'أنهيت '+s.inqDone+' نشاطًا من '+(window.MARSAD_STATS?MARSAD_STATS.inquiry:''),'قطعت '+s.stations+' محطة، وأتممت '+s.tripsDone+' رحلة','أجبت عن '+s.weekly+' لغزًا أسبوعيًا، وأصبت في '+(s.weeklyOk||0),'أرسلت '+s.nb+' مجموعة قراءات'];
  document.getElementById('meProg').innerHTML=P.map(function(p,i){return '<a href="'+p[0]+'"><b>'+p[1]+'</b><br><small>'+txt[i]+'</small></a>'}).join('');
  document.getElementById('meLadder').textContent=F.ranks.map(function(q){return q[1]+' ('+q[0]+')'}).join(' ← ');
  var l=F.last(),c=document.getElementById('meCont');if(l&&l.u){c.hidden=false;c.innerHTML='<h2>تابع من حيث توقفت</h2><p style="margin:0 0 10px;color:var(--soft)">'+l.t.replace(/</g,'&lt;')+'</p><a class="tbtn2" style="display:inline-block;text-decoration:none" href="'+l.u.replace(/"/g,'&quot;')+'">تابع</a>'}
@@ -324,5 +324,5 @@ document.getElementById('meDel').onclick=function(){if(!confirm('سيُحذف ك
 go()})();
 </script>
 
-<!--MFX--><script src="marsad-fx.js?v=fb71aa7f" defer></script></body>
+<!--MFX--><script src="marsad-fx.js?v=7774faae" defer></script></body>
 </html>

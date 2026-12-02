@@ -185,6 +185,8 @@ function readLayout(){if(READ.indexOf(PAGE)<0)return;var toc=D.querySelector('ma
  host.insertBefore(grid,toc);rail.appendChild(toc);
  var top=D.createElement('a');top.href='#';top.className='mfx-top';top.textContent='↑ أعلى الصفحة';top.onclick=function(e){e.preventDefault();scrollTo({top:0,behavior:RM?'auto':'smooth'})};rail.appendChild(top);
  move.forEach(function(m){flow.appendChild(m)});grid.appendChild(rail);grid.appendChild(flow);
+ /* العمودان يغيّران عرض الرسوم بعد رسمها أول مرة: نُبلغ الصفحة لتعيد الرسم كلما تغيّر حجم أي لوحة */
+ if('ResizeObserver' in W){var rt,ro=new ResizeObserver(function(){clearTimeout(rt);rt=setTimeout(function(){W.dispatchEvent(new Event('resize'))},120)});[].slice.call(flow.querySelectorAll('canvas')).forEach(function(c){ro.observe(c)})}
  /* إبراز القسم الظاهر في القائمة */
  var links=[].slice.call(toc.querySelectorAll('a[href^="#"]')),map={};links.forEach(function(a){var t=D.getElementById(a.getAttribute('href').slice(1));if(t)map[t.id]=a});
  if('IntersectionObserver' in W){var vis={};var io=new IntersectionObserver(function(es){es.forEach(function(e){vis[e.target.id]=e.isIntersecting?e.boundingClientRect.top:null});

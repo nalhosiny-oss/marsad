@@ -49,3 +49,9 @@ body{background:transparent!important}
 .mfx-cont{margin:10px 0 0}.mfx-cont .mfx-btn{white-space:normal;text-align:start}
 .dqband{padding-block:clamp(8px,2vw,20px) 0}
 .dqband #mfxDaily{max-width:860px;margin-inline:auto}
+
+/* ===== إطار موحّد لكل الصفحات: المحتوى بعرض الشريط العلوي، والنص المقروء بطول سطر مريح ===== */
+.wrap.cw,.wrap.pw,.wrap.tool{max-width:1560px}
+main p,main li,main dd,.wrap.tool p{max-width:78ch}
+main p.intro,main p.lead,p.lead2{max-width:78ch;font-size:clamp(15.5px,1.15vw,17.5px)}
+main>h1:not(#_),main>:not(.hero) h1:not(#_){font-size:clamp(30px,3vw,46px);line-height:1.25}

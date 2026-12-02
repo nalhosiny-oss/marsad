@@ -383,7 +383,7 @@ const AB=['أ','ب','ج','د'];
 function impactList(){
  app.innerHTML=`<div class="wrap tw">${crumb('دراسة الأثر')}
  <h1>دراسة الأثر: هل تعلّم طلابك أكثر؟</h1>
- <p class="intro">حزم جاهزة لقياس أثر المعامل الافتراضية في مقررك بطريقة منهجية: اختبار قبلي وبعدي من ثمانية أسئلة مفاهيمية لكل موضوع، مبني على أشهر أخطاء الفهم فيه، مع ملف جاهز للرفع إلى Blackboard، وحاسبة للكسب المعياري.</p>
+ <p class="intro">هل يتعلم طلابك أكثر بالمعامل الافتراضية؟ قِس ذلك باختبار قبلي وبعدي جاهز.</p>
  <div class="list">${IMP.map(p=>`<a class="item" href="#i-${p.id}"><span>${esc(p.t)}<small>${esc(p.c)} · ${p.Q.length} أسئلة</small></span><span class="go">←</span></a>`).join('')}</div>
  <h2>تصميم الدراسة</h2>
  <ol class="steps">

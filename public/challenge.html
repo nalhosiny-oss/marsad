@@ -274,7 +274,7 @@ function draw(){
  const prev=w>0?pz(w-1):null,pm=w>0?ld('marsad-ch-'+(w-1)):null,PL=prev?lab(prev):null;
  app.innerHTML=`<p class="crumb"><a href="index.html">الرئيسية</a> › تحدي الأسبوع</p>
  <h1>تحدي الأسبوع</h1>
- <p class="intro">لغز فيزيائي جديد كل يوم أحد. اختر إجابتك، وتحقق منها بنفسك في المعمل المرتبط باللغز، ثم ارجع الأحد القادم لترى الحل وهل أصبت.</p>
+ <p class="intro">هل تعرف الإجابة قبل أن تجرّب؟ لغز جديد كل أحد، تتحقق منه في المعمل، وتعرف الحل في الأحد الذي يليه.</p>
  <section class="chc" aria-labelledby="cq"><div class="chh"><span class="tag">الأسبوع ${w+1}</span><span class="cnt">اللغز التالي بعد ${left()}</span></div>
   <h2 id="cq">${fx(p.q)}</h2>
   <div class="opts" role="radiogroup" aria-label="الخيارات">${ord(w).map((i,j)=>`<button type="button" role="radio" aria-checked="${mine===i}" data-i="${i}"><b>${AR[j]}</b><span>${fx(p.o[i])}</span></button>`).join('')}</div>

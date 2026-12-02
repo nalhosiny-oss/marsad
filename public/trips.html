@@ -442,7 +442,7 @@ function scene(cv,kind,col){
 // ---------- home: pick a journey ----------
 function home(){
  stopAll();
- app.innerHTML=`<section class="wrap intro"><h1>الرحلات العلمية</h1><p class="lead">خمس عشرة مغامرة في قلب الفيزياء. في كل رحلة لغز كبير، ومحطات تُفتح واحدة بعد الأخرى. تنفّذ في كل محطة مهمة داخل معمل حقيقي، وتجيب عن سؤال يفتح لك الطريق، حتى تصل إلى حل اللغز وتنال وسام الرحلة.</p></section>
+ app.innerHTML=`<section class="wrap intro"><h1>الرحلات العلمية</h1><p class="lead">لماذا لا يسقط القمر على الأرض؟ ومن أين تأتي طاقة الشمس؟ كل رحلة لغز كبير تحله محطةً بعد محطة.</p></section>
  <section class="wrap cards">${TRIPS.map(t=>{const p=prog(t.id);const n=t.s.length;const pc=Math.round(100*Math.min(p.done,n)/n);
   return `<a class="tcard" href="#${t.id}" style="--c:${t.col}"><canvas class="tcv" data-k="${t.id}" aria-hidden="true"></canvas><div class="tci"><p class="tag">${n} محطات · ${pc===100?'أُنجزت ✓':pc?`أنجزت ${pc}%`:'لم تبدأ بعد'}</p><h2>${esc(t.n)}</h2><p class="hook">${esc(t.q)}</p><span class="go">${p.done?'تابع الرحلة':'ابدأ الرحلة'} ←</span></div></a>`}).join('')}</section>`;
  app.querySelectorAll('.tcv').forEach(c=>{const t=TRIPS.find(x=>x.id===c.dataset.k);scene(c,t.id,t.col)});

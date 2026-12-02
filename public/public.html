@@ -481,7 +481,7 @@ const dayIdx=()=>{const t=new Date(),s=new Date(t.getFullYear(),0,1);return Math
 const card=x=>`<a class="qc" href="#q-${x.n}"><small>الحلقة ${x.n}</small><b>${fx(x.q)}</b><span class="tg">${CN[x.cat]}</span></a>`;
 function home(){const td=Q[dayIdx()];
  app.innerHTML=`<div class="wrap tw"><p class="crumb"><a href="index.html">الرئيسية</a> › الفيزياء للجميع</p>
- <h1>الفيزياء للجميع</h1><p class="intro">أسئلة «ليش..؟» من حياتنا اليومية، لكل سؤال جواب قصير وتجربة صغيرة تحرّكها بنفسك، بلا معادلات. والأسئلة من حلقات «ليش .. ؟ الفيزياء تجيب» على تيك توك.</p>
+ <h1>الفيزياء للجميع</h1><p class="intro">ليش السماء زرقاء؟ وليش الثلج يطفو على الماء؟ جواب قصير، وتجربة صغيرة تحرّكها بنفسك، بلا معادلات.</p>
  <section class="today" aria-labelledby="tdh"><div><small>تجربة اليوم</small><h2 id="tdh">${fx(td.q)}</h2><p>${fx(td.a)}</p></div><a class="btn" href="#q-${td.n}">جرّبها الآن</a></section>
  <h2>كل الأسئلة</h2><div class="flt" role="group" aria-label="تصنيف الأسئلة">${[['all','الكل'],...CATS].map(([k,t])=>`<button data-k="${k}" aria-pressed="${cat===k}">${t}</button>`).join('')}</div>
  <div class="qgrid" id="grid"></div>

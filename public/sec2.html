@@ -1401,7 +1401,7 @@ const allL=[];S2.ch.forEach(c=>c.l.forEach(l=>allL.push({id:l[0],t:l[1],c})));
 
 function home(){const total=allL.length,ready=allL.filter(x=>S2.L[x.id]).length;
  app.innerHTML=`<section class="wrap s3intro"><p class="eyebrow">الصف الثاني الثانوي · نظام المسارات</p><h1>الثاني الثانوي</h1>
- <p class="lead">دروس كتاب ${CRS.t}، الذي يدرسه طلاب المسار العام ومسار علوم الحاسب والهندسة ومسار الصحة والحياة. لكل درس صفحة فيها: سؤال تتوقع إجابته، ومعمل تفاعلي تقيس فيه بنفسك وترسل قراءاته إلى دفتر المختبر، والفيزياء من حولك، وأسئلة بنمط اختبار التحصيلي بتلميحات وحلول، وتحدي الخبير، وجسر يريك أين يقودك الدرس في الجامعة.</p>
+ <p class="lead">كيف يبقى القمر الصناعي في مداره؟ ولماذا يدور المتزلج أسرع حين يضم ذراعيه؟ دروس فيزياء 2 تجيبك بالقياس.</p>
  <p class="count">أنهيت <b>${allL.filter(x=>S2.L[x.id]&&st[x.id]&&st[x.id].quiz).length}</b> من ${ready} درسًا. <span>يُحسب الدرس حين تجيب عن كل أسئلة «تحقّق من فهمك».</span></p></section>
  <section class="wrap chmap">${S2.ch.map(c=>`<article class="chap" style="--cc:${c.col}"><p class="cn">الفصل ${AR[c.n-1]}</p><h2>${esc(c.t)}</h2><ol>${c.l.map(([id,t])=>{const ok=S2.L[id],done=st[id]&&st[id].quiz;return ok?`<li><a href="#l${id}"><span class="no">${id}</span><span>${esc(t)}</span>${done?'<span class="ck" aria-label="أنهيته">✓</span>':'<span class="go">ابدأ ←</span>'}</a></li>`:`<li class="off"><span class="no">${id}</span><span>${esc(t)}</span><span class="sn">قريبًا</span></li>`}).join('')}</ol></article>`).join('')}</section>`;
 }

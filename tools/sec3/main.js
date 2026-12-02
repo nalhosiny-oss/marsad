@@ -16,7 +16,7 @@ const dn=id=>id.replace(/^b/,'');let LMETA=null;
 
 function home(k){k=k||1;const C=CRS[k],mine=allL.filter(x=>x.k===k&&S3.L[x.id]),done=mine.filter(x=>st[x.id]&&st[x.id].quiz).length;
  app.innerHTML=`<section class="wrap s3intro"><p class="eyebrow">الصف الثالث الثانوي · نظام المسارات</p><h1>الثالث الثانوي</h1>
- <p class="lead">لكل درس من دروس الكتاب صفحة فيها: سؤال تتوقع إجابته، ومعمل تفاعلي تقيس فيه بنفسك وترسل قراءاته إلى دفتر المختبر، والفيزياء من حولك، وأسئلة بنمط اختبار التحصيلي بتلميحات وحلول، وجسر يريك أين يقودك الدرس في الجامعة.</p>
+ <p class="lead">لماذا تتلوّن فقاعة الصابون؟ ولماذا تطفو السفينة الحديدية؟ أسئلة كتابك، تقيس إجاباتها بنفسك.</p>
  <nav class="crs" aria-label="المقرر">${[1,2].map(n=>`<a href="#c${n}" ${n===k?'aria-current="page"':''}><b>${CRS[n].t}</b><span>${CRS[n].s}</span></a>`).join('')}</nav>
  <p class="count">أنهيت <b>${done}</b> من ${mine.length} درسًا. <span>يُحسب الدرس حين تجيب عن كل أسئلة «تحقّق من فهمك».</span></p></section>
  <section class="wrap chmap">${C.ch.map(c=>`<article class="chap" style="--cc:${c.col}"><p class="cn">الفصل ${AR[c.n-1]}</p><h2>${esc(c.t)}</h2><ol>${c.l.map(([id,t])=>{const ok=S3.L[id],dn1=st[id]&&st[id].quiz;return ok?`<li><a href="#l${id}"><span class="no">${dn(id)}</span><span>${esc(t)}</span>${dn1?'<span class="ck" aria-label="أنهيته">✓</span>':'<span class="go">ابدأ ←</span>'}</a></li>`:`<li class="off"><span class="no">${dn(id)}</span><span>${esc(t)}</span><span class="sn">قريبًا</span></li>`}).join('')}</ol></article>`).join('')}</section>`;

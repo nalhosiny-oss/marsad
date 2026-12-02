@@ -199,7 +199,11 @@ main{min-height:70vh}
 @media print{
  :root{color-scheme:light}
  body{background:#fff!important;color:#000!important;font-size:12pt}
- header,footer,nav,.crumb,.tools,.noprint,.pres{display:none!important}
+ header,footer,nav,.bc,.tools,.noprint,.pres,.mfx-sky,#mfx-sky,canvas.mfx-sky{display:none!important}
+ .crumb{color:#333!important}
+ .tag{background:none!important;color:#000!important;border:1px solid #000}
+ .pk h3{break-after:avoid}.wsht .endc{break-inside:avoid}
+ .pkhead small{display:block;max-width:120px;white-space:normal}
  .tw{padding:0}
  .pk{background:#fff;border:0;padding:0;margin:0}
  .tw h1,.tw h2,.tw h3,.pk *{color:#000!important}
@@ -214,6 +218,13 @@ main{min-height:70vh}
 }
 .steps{padding-inline-start:22px}.steps li{margin:6px 0}
 .note2{background:#13224A;border:1px solid #2B3E70;border-radius:12px;padding:10px 14px;color:var(--soft);font-size:15px}
+.howit{margin-top:26px}.howit h2{margin:0 0 6px}
+.hsteps{list-style:none;counter-reset:st;padding:0;margin:12px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
+.hsteps li{counter-increment:st;position:relative;background:linear-gradient(180deg,#1B2C5C,#111E42);border:1px solid var(--line);border-radius:14px;padding:46px 14px 14px;line-height:1.75;font-size:15.5px}
+.hsteps li::before{content:counter(st);position:absolute;top:12px;right:14px;width:28px;height:28px;border-radius:50%;background:var(--gold,#F0C35A);color:#0A1430;font-weight:700;display:grid;place-items:center;font-size:15px}
+.hsteps .si{position:absolute;top:8px;left:12px;font-size:26px}
+.hsteps b{display:block;color:var(--gold2,#FFE7A3);font-size:16.5px;margin-bottom:2px}
+@media (min-width:1100px){.hsteps{grid-template-columns:repeat(5,1fr)}.hsteps li:not(:last-child)::after{content:"←";position:absolute;left:-12px;top:22px;color:var(--gold,#F0C35A);font-size:18px}}
 .gcalc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
 .gcalc fieldset{border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:grid;gap:8px;min-width:0}
 .gcalc legend{color:var(--gold2);font-weight:600;padding:0 6px}
@@ -316,15 +327,17 @@ const app=document.getElementById('app');
 const lessonPage=id=>id[0]==='m'?'sec2.html#l'+id.slice(1):'sec3.html#l'+id;
 const lessonUrl=id=>MB+lessonPage(id);
 const LS=TD.L,byId={};LS.forEach(l=>byId[l.id]=l);
-const crumb=a=>`<p class="crumb"><a href="index.html">الرئيسية</a> › ${a?`<a href="#">ركن المعلم</a> › ${a}`:'ركن المعلم'}</p>`;
+const crumb=a=>`<p class="crumb bc"><a href="index.html">الرئيسية</a> › ${a?`<a href="#">ركن المعلم</a> › ${a}`:'ركن المعلم'}</p>`;
 
 /* ---------- presentation ---------- */
 const pres=document.getElementById('pres');let lastFocus=null;
-function present(t,cat,u){lastFocus=document.activeElement;document.getElementById('ptit').textContent=t;document.getElementById('pcat').textContent=cat;document.getElementById('pqr').innerHTML=qrSvg(u);document.getElementById('purl').textContent=u;const o=document.getElementById('popen');o.href=u;pres.hidden=false;document.getElementById('px').focus()}
-function closePres(){pres.hidden=true;if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});if(lastFocus)lastFocus.focus()}
+function present(t,cat,u,kind){lastFocus=document.activeElement;['header','main','footer'].forEach(q=>{const e=document.querySelector(q);if(e)e.inert=true});document.getElementById('ptit').textContent=t;document.getElementById('pcat').textContent=cat;document.getElementById('pqr').innerHTML=qrSvg(u);document.getElementById('purl').textContent=u;const o=document.getElementById('popen');o.href=u;o.textContent=kind==='sec'?'افتح الدرس':kind==='crs'?'افتح المقرر':'افتح المعمل';pres.hidden=false;document.getElementById('px').focus()}
+function closePres(){pres.hidden=true;['header','main','footer'].forEach(q=>{const e=document.querySelector(q);if(e)e.inert=false});if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});if(lastFocus)lastFocus.focus()}
 document.getElementById('px').onclick=closePres;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pres.hidden)closePres()});
-document.getElementById('pfs').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});else if(pres.requestFullscreen)pres.requestFullscreen().catch(()=>{})};
+const pfs=document.getElementById('pfs');pfs.onclick=()=>{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});else if(pres.requestFullscreen)pres.requestFullscreen().catch(()=>{})};
+document.addEventListener('fullscreenchange',()=>{const on=!!document.fullscreenElement;pfs.textContent=on?'خروج من ملء الشاشة':'ملء الشاشة';pfs.setAttribute('aria-pressed',String(on))});
+pres.addEventListener('keydown',e=>{if(e.key==='Tab'){const f=[...pres.querySelectorAll('button,a[href]')];const i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}else if((e.key==='f'||e.key==='F'||e.key==='ب')&&!e.ctrlKey&&!e.metaKey){pfs.click()}});
 
 /* ---------- دراسة الأثر: اختبارات قبلية وبعدية ---------- */
 const L_=s=>'<bdi dir="ltr">'+s+'</bdi>';
@@ -332,7 +345,7 @@ const IMP=[
 {id:'pend',t:'البندول البسيط',c:'الفيزياء العامة (2) · الفصل 9',u:'gp2/9.html',Q:[
  {q:'بندول بسيط يهتز بسعة صغيرة. إذا ضاعفنا كتلة الثقل مع بقاء طول الخيط، فإن زمنه الدوري:',o:['يتضاعف','يقل إلى النصف','لا يتغير','يزداد بنسبة √2'],a:2,w:'الكتلة لا تظهر في '+L_('T = 2π√(L/g)')+'. خطأ شائع: الظن أن الأثقل يتأرجح أبطأ أو أسرع.'},
  {q:'إذا أصبح طول خيط البندول أربعة أمثال ما كان، فإن زمنه الدوري:',o:['يتضاعف','يصبح أربعة أمثاله','يقل إلى النصف','لا يتغير'],a:0,w:L_('T ∝ √L')+'، فمضاعفة الطول أربع مرات تضاعف الزمن الدوري. خطأ شائع: التناسب الطردي المباشر.'},
- {q:'نُقل بندول إلى القمر حيث الجاذبية نحو سدس جاذبية الأرض. زمنه الدوري هناك:',o:['أقصر بنحو 6 مرات','لا يتغير','أطول بنحو 2.4 مرة','أطول بنحو 6 مرات'],a:2,w:L_('T ∝ 1/√g')+'، و'+L_('√6 ≈ 2.4')+'.'},
+ {q:'نُقل بندول إلى القمر حيث الجاذبية نحو سدس جاذبية الأرض. زمنه الدوري هناك:',o:['أقصر بنحو 6 مرات','لا يتغير','أطول بنحو 2.45 مرة','أطول بنحو 6 مرات'],a:2,w:L_('T ∝ 1/√g')+'، و'+L_('√6 ≈ 2.45')+'.'},
  {q:'أين تكون سرعة البندول أكبر ما يمكن؟',o:['عند أعلى نقطة في الجانبين','عند أدنى نقطة في المسار','في منتصف المسافة بين أدنى نقطة وأعلاها','السرعة ثابتة في كل المسار'],a:1,w:'تتحول طاقة الوضع كلها إلى طاقة حركية عند أدنى نقطة.'},
  {q:'عند أعلى نقطة في التأرجح تكون سرعة البندول صفرًا. تسارعه عند تلك النقطة:',o:['صفر أيضًا','لا يساوي صفرًا، واتجاهه نحو موضع الاتزان','لا يساوي صفرًا، واتجاهه إلى أعلى','غير معرّف'],a:1,w:'السرعة اللحظية صفر، لكن مركّبة الجاذبية المماسية تسرّعه نحو موضع الاتزان. خطأ شائع: ربط التسارع الصفري بالسرعة الصفرية.'},
  {q:'عند أدنى نقطة في المسار، تسارع الثقل:',o:['صفر لأن السرعة أكبر ما يمكن','متجه إلى أسفل','متجه إلى أعلى نحو نقطة التعليق','أفقي في اتجاه الحركة'],a:2,w:'التسارع المماسي صفر هناك، لكن الثقل يتحرك على قوس دائري، فله تسارع مركزي '+L_('v²/L')+' نحو نقطة التعليق.'},
@@ -343,16 +356,16 @@ const IMP=[
  {q:'يمر تيار في مقاومة. التيار الخارج منها مقارنة بالتيار الداخل إليها:',o:['أقل، لأن المقاومة تستهلك جزءًا منه','أكبر','مساوٍ له تمامًا','يعتمد على قيمة المقاومة'],a:2,w:'الشحنة محفوظة، فالتيار لا يُستهلك. ما يتحول إلى حرارة هو طاقة الشحنات. هذا من أشهر المفاهيم الخاطئة في الكهرباء.'},
  {q:'منحنى التيار مع الجهد لمصباح متوهج (فتيلة) ليس خطًا مستقيمًا، لأن:',o:['المصباح لا يخضع لحفظ الشحنة','مقاومة الفتيلة تزداد بارتفاع درجة حرارتها','الجهد يتغير بتغير التيار','المصباح يولّد تيارًا إضافيًا'],a:1,w:'المقاومة ليست ثابتة، فقانون أوم بمعنى التناسب لا ينطبق على الفتيلة.'},
  {q:'سلك فلزي، ضاعفنا طوله وضاعفنا مساحة مقطعه معًا. مقاومته الجديدة:',o:['تتضاعف','تصبح أربعة أمثالها','تقل إلى النصف','لا تتغير'],a:3,w:L_('R = ρL/A')+': مضاعفة البسط والمقام معًا لا تغيّر النسبة.'},
- {q:'لقياس التيار في مقاومة، نصل الأميتر:',o:['على التوالي معها، ومقاومته صغيرة جدًا','على التوازي معها، ومقاومته صغيرة جدًا','على التوالي معها، ومقاومته كبيرة جدًا','على التوازي معها، ومقاومته كبيرة جدًا'],a:0,w:'الأميتر يجب أن يمر فيه التيار نفسه دون أن يغيّره. أما الفولتميتر فيوصل على التوازي ومقاومته كبيرة.'},
+ {q:'لقياس التيار في مقاومة، نصل الأميتر:',o:['على التوالي معها، ومقاومته صغيرة جدًا','على التوازي معها، ومقاومته صغيرة جدًا','على التوالي معها، ومقاومته كبيرة جدًا','على التوازي معها، ومقاومته كبيرة جدًا'],a:0,w:'الأميتر يجب أن يمر فيه التيار نفسه دون أن يغيّره. أما الفولتمتر فيوصل على التوازي ومقاومته كبيرة.'},
  {q:'رسم طالب فرق الجهد V (المحور الرأسي) مقابل التيار I (المحور الأفقي) لمقاومة أومية. ميل الخط يساوي:',o:['المقاومة R','مقلوب المقاومة '+L_('1/R'),'القدرة P','الشحنة Q'],a:0,w:L_('V = IR')+'، فميل V مقابل I هو R. ولو رُسم I مقابل V لكان الميل '+L_('1/R')+'.'},
  {q:'مقاومة موصولة ببطارية جهدها ثابت. إذا استبدلناها بأخرى مقاومتها النصف، فإن القدرة المستهلكة:',o:['تقل إلى النصف','لا تتغير','تتضاعف','تصبح أربعة أمثالها'],a:2,w:L_('P = V²/R')+' والجهد ثابت.'},
  {q:'مقاومتان متماثلتان موصولتان على التوازي ببطارية. التيار الكلي من البطارية مقارنة بتيارها مع مقاومة واحدة فقط:',o:['نصفه','مساوٍ له','ضعفه','أربعة أمثاله'],a:2,w:'المقاومة المكافئة نصف المقاومة الواحدة، والجهد ثابت، فيتضاعف التيار. خطأ شائع: الظن أن البطارية تعطي تيارًا ثابتًا.'}]},
 {id:'snell',t:'الانكسار وقانون سنل',c:'فيزياء عامة 1 · الفصل 9',u:'gp1/9.html',Q:[
- {q:'شعاع ضوء ينتقل من الهواء إلى الزجاج بزاوية سقوط مائلة. الشعاع المنكسر:',o:['ينحرف مبتعدًا عن العمود المقام','ينحرف مقتربًا من العمود المقام','لا ينحرف','ينعكس كليًا'],a:1,w:'الزجاج أكبر معامل انكسار، فتقل زاوية الانكسار عن زاوية السقوط.'},
+ {q:'شعاع ضوء ينتقل من الهواء إلى الزجاج بزاوية سقوط مائلة. الشعاع المنكسر:',o:['ينحرف مبتعدًا عن العمود المقام','ينحرف مقتربًا من العمود المقام','لا ينحرف','ينعكس كليًا'],a:1,w:'معامل انكسار الزجاج أكبر من معامل انكسار الهواء، فتقل زاوية الانكسار عن زاوية السقوط.'},
  {q:'معامل انكسار زجاج '+L_('n = 1.5')+'. سرعة الضوء فيه تقريبًا:',o:[L_('4.5 × 10⁸ m/s'),L_('3 × 10⁸ m/s'),L_('2 × 10⁸ m/s'),L_('1.5 × 10⁸ m/s')],a:2,w:L_('v = c/n = 3×10⁸/1.5')+'.'},
  {q:'عندما ينتقل الضوء من الهواء إلى الماء:',o:['يتغير تردده ويبقى طوله الموجي','يبقى تردده ويقصر طوله الموجي','يتغير تردده وطوله الموجي معًا','يبقى تردده وطوله الموجي'],a:1,w:'التردد يحدده المصدر فلا يتغير، والسرعة تقل، فيقصر الطول الموجي '+L_('λ = v/f')+'.'},
  {q:'يمكن أن يحدث الانعكاس الكلي الداخلي عندما ينتقل الضوء:',o:['من الهواء إلى الزجاج','من الزجاج إلى الهواء','في الحالتين','في أي منهما بشرط سقوط عمودي'],a:1,w:'يلزم أن ينتقل الضوء إلى وسط أقل معامل انكسار، وبزاوية أكبر من الزاوية الحرجة.'},
- {q:'شعاع يسقط من الهواء على زجاج '+L_('n = 1.5')+' بزاوية سقوط '+L_('30°')+'. زاوية الانكسار تقريبًا:',o:[L_('45°'),L_('30°'),L_('19.5°'),L_('20° × 1.5')],a:2,w:L_('sin θ₂ = sin30°/1.5 = 0.333')+'، فالزاوية نحو '+L_('19.5°')+'.'},
+ {q:'شعاع يسقط من الهواء على زجاج '+L_('n = 1.5')+' بزاوية سقوط '+L_('30°')+'. زاوية الانكسار تقريبًا:',o:[L_('45°'),L_('30°'),L_('19.5°'),L_('60°')],a:2,w:L_('sin θ₂ = sin30°/1.5 = 0.333')+'، فالزاوية نحو '+L_('19.5°')+'.'},
  {q:'تنظر إلى قاع بركة ماء من فوقها مباشرة. يبدو القاع:',o:['أعمق من حقيقته','أقرب (أقل عمقًا) من حقيقته','على عمقه الحقيقي','يتغير بحسب لون الضوء فقط'],a:1,w:'الأشعة تنكسر مبتعدة عن العمود عند خروجها إلى الهواء، فيبدو القاع أقرب، والعمق الظاهري نحو '+L_('h/n')+'.'},
  {q:'شعاع يسقط عموديًا على سطح لوح زجاجي (زاوية السقوط صفر). الشعاع داخل الزجاج:',o:['ينحرف نحو العمود','ينحرف بعيدًا عن العمود','يستمر دون انحراف، لكن سرعته تقل','ينعكس كله'],a:2,w:L_('sin0 = 0')+'، فلا انحراف، مع أن السرعة تتغير. خطأ شائع: ربط الانكسار بالانحراف وحده.'},
  {q:'رسم طالب '+L_('sin θ₁')+' (في الهواء) على المحور الرأسي مقابل '+L_('sin θ₂')+' (في الزجاج) على المحور الأفقي. ميل الخط يساوي:',o:['معامل انكسار الزجاج n','مقلوب معامل الانكسار '+L_('1/n'),'الزاوية الحرجة','سرعة الضوء في الزجاج'],a:0,w:L_('sin θ₁ = n sin θ₂')+'.'}]},
@@ -366,7 +379,7 @@ const IMP=[
  {q:'نُقل جهاز التجربة كله إلى داخل ماء '+L_('(n = 1.33)')+'. المسافة بين الهدب:',o:['تزداد 1.33 مرة','تقل 1.33 مرة','لا تتغير','تختفي الهدب'],a:1,w:'الطول الموجي في الماء '+L_('λ/n')+'، فتتقارب الهدب.'},
  {q:'ضوء طوله الموجي '+L_('600 nm')+'، والمسافة بين الشقين '+L_('0.3 mm')+'، والشاشة على بعد '+L_('1.5 m')+'. المسافة بين هدبتين مضيئتين متتاليتين:',o:[L_('0.3 mm'),L_('3 mm'),L_('30 mm'),L_('0.03 mm')],a:1,w:L_('Δy = (600×10⁻⁹ × 1.5)/(0.3×10⁻³) = 3×10⁻³ m')+'.'}]},
 {id:'photo',t:'الظاهرة الكهروضوئية',c:'الفيزياء الحديثة · الوحدة 2',u:'mod/2.html',Q:[
- {q:'ضوء تردده أكبر من تردد العتبة يسقط على فلز. إذا زدنا شدة الضوء مع بقاء تردده، فإن:',o:['الطاقة الحركية القصوى للإلكترونات تزداد','عدد الإلكترونات المنبعثة يزداد، والطاقة الحركية القصوى لا تتغير','لا يتغير شيء','عدد الإلكترونات يقل'],a:1,w:'الشدة تعني عدد الفوتونات، وطاقة كل فوتون '+L_('hf')+' لا تتغير. هذا ما عجزت عنه النظرية الموجية.'},
+ {q:'ضوء تردده أكبر من تردد العتبة يسقط على فلز. إذا زدنا شدة الضوء مع بقاء تردده، فإن:',o:['الطاقة الحركية القصوى للإلكترونات تزداد','عدد الإلكترونات المنبعثة يزداد، والطاقة الحركية القصوى لا تتغير','لا يتغير شيء','عدد الإلكترونات يقل'],a:1,w:'عند تردد ثابت تتناسب الشدة مع عدد الفوتونات، وطاقة كل فوتون '+L_('hf')+' لا تتغير. هذا ما عجزت عنه النظرية الموجية.'},
  {q:'إذا زدنا تردد الضوء الساقط (فوق تردد العتبة)، فإن الطاقة الحركية القصوى للإلكترونات:',o:['تزداد خطيًا مع التردد','لا تتغير','تقل','تزداد مع مربع التردد'],a:0,w:L_('K_max = hf − φ')+'.'},
  {q:'ضوء تردده أقل من تردد العتبة لفلز، لكن شدته عالية جدًا. ماذا يحدث؟',o:['تنبعث إلكترونات بعد تأخير زمني','تنبعث إلكترونات بطاقة صغيرة','لا تنبعث إلكترونات مهما زادت الشدة','تنبعث إلكترونات إذا طال زمن الإضاءة'],a:2,w:'كل فوتون وحده لا يملك طاقة كافية لانتزاع إلكترون. خطأ شائع: الظن أن الطاقة تتراكم مع الزمن.'},
  {q:'جهد الإيقاف في الخلية الكهروضوئية يعتمد على:',o:['شدة الضوء فقط','تردد الضوء ونوع الفلز','زمن الإضاءة','مساحة سطح الفلز'],a:1,w:L_('eV₀ = hf − φ')+'.'},
@@ -399,22 +412,24 @@ function impactList(){
  <h2>حاسبة الكسب المعياري</h2>
  <p class="crumb">الكسب المعياري (Hake, 1998): نسبة ما اكتسبته الشعبة من المساحة المتاحة للتحسن، <bdi dir="ltr">g = (post − pre)/(100 − pre)</bdi>. منخفض تحت <bdi dir="ltr">0.3</bdi>، ومتوسط حتى <bdi dir="ltr">0.7</bdi>، ومرتفع فوقها.</p>
  <div class="gcalc">
-  <fieldset><legend>الشعبة التجريبية</legend><label>متوسط القبلي % <input type="number" id="ge1" value="35" min="0" max="99" step="0.1"></label><label>متوسط البعدي % <input type="number" id="ge2" value="68" min="0" max="100" step="0.1"></label></fieldset>
-  <fieldset><legend>الشعبة الضابطة</legend><label>متوسط القبلي % <input type="number" id="gc1" value="37" min="0" max="99" step="0.1"></label><label>متوسط البعدي % <input type="number" id="gc2" value="55" min="0" max="100" step="0.1"></label></fieldset>
+  <fieldset><legend>الشعبة التجريبية</legend><label>متوسط القبلي % <input type="number" id="ge1" value="35" min="0" max="99" step="0.1"></label><label>متوسط البعدي % <input type="number" id="ge2" value="68" min="0" max="100" step="0.1"></label><label>عدد الطلاب <input type="number" id="gne" value="28" min="1" step="1"></label></fieldset>
+  <fieldset><legend>الشعبة الضابطة</legend><label>متوسط القبلي % <input type="number" id="gc1" value="37" min="0" max="99" step="0.1"></label><label>متوسط البعدي % <input type="number" id="gc2" value="55" min="0" max="100" step="0.1"></label><label>عدد الطلاب <input type="number" id="gnc" value="27" min="1" step="1"></label></fieldset>
  </div>
  <p class="gout" id="gout" aria-live="polite"></p>
  <p class="crumb">القيم المكتوبة مثال توضيحي فقط؛ اكتب متوسطات شعبتيك.</p></div>`;
- const gv=(a,b)=>(b-a)/(100-a),lvl=g=>g<0.3?'منخفض':g<0.7?'متوسط':'مرتفع';
- const up=()=>{const e1=+document.getElementById('ge1').value,e2=+document.getElementById('ge2').value,c1=+document.getElementById('gc1').value,c2=+document.getElementById('gc2').value;
-  if([e1,e2,c1,c2].some(v=>!isFinite(v))||e1>=100||c1>=100){document.getElementById('gout').textContent='أدخل متوسطات بين 0 و100.';return}
+ const gv=(a,b)=>(b-a)/(100-a),lvl=g=>g<0?'سالب: تراجع في الأداء':g<0.3?'منخفض':g<0.7?'متوسط':'مرتفع',rd=id=>{const v=document.getElementById(id).value.trim();return v===''?NaN:+v.replace(/[٫,]/g,'.')};
+ const up=()=>{const e1=rd('ge1'),e2=rd('ge2'),c1=rd('gc1'),c2=rd('gc2'),ne=rd('gne'),nc=rd('gnc');
+  if([e1,e2,c1,c2].some(v=>!isFinite(v)||v<0||v>100)){document.getElementById('gout').textContent='أدخل المتوسطات الأربعة كلها، وكل منها بين 0 و100.';return}
+  if(e1>=100||c1>=100){document.getElementById('gout').textContent='القبلي 100% لا يترك مجالًا للتحسن، فلا يُحسب الكسب المعياري.';return}
   const ge=gv(e1,e2),gc=gv(c1,c2);
-  document.getElementById('gout').innerHTML=`الشعبة التجريبية: <b><bdi dir="ltr">g = ${ge.toFixed(2)}</bdi></b> (${lvl(ge)}). الضابطة: <b><bdi dir="ltr">g = ${gc.toFixed(2)}</bdi></b> (${lvl(gc)}). الفرق <bdi dir="ltr">${(ge-gc).toFixed(2)}</bdi>${ge>gc?'، لصالح الشعبة التجريبية':ge<gc?'، لصالح الشعبة الضابطة':''}. لإثبات أن الفرق دال إحصائيًا، قارن كسب الطلاب فردًا فردًا بين الشعبتين باختبار t للعينات المستقلة، وأرفق حجم الأثر.`};
+  document.getElementById('gout').innerHTML=`الشعبة التجريبية: <b><bdi dir="ltr">g = ${ge.toFixed(2)}</bdi></b> (${lvl(ge)}). الضابطة: <b><bdi dir="ltr">g = ${gc.toFixed(2)}</bdi></b> (${lvl(gc)}). الفرق <bdi dir="ltr">${(ge-gc).toFixed(2)}</bdi>${ge>gc?'، لصالح الشعبة التجريبية':ge<gc?'، لصالح الشعبة الضابطة':''}.${(e1>85||c1>85)?' <b>تنبيه:</b> القبلي مرتفع (فوق 85%)، فالكسب المعياري غير مستقر هنا (أثر السقف)؛ اعتمد على الفرق بين البعدي والقبلي أيضًا.':''}${Math.abs(e1-c1)>10?' <b>تنبيه:</b> القبليان مختلفان بأكثر من 10 نقاط، فالشعبتان غير متكافئتين في البداية؛ فسّر الفرق بحذر.':''}${(isFinite(ne)&&ne<20)||(isFinite(nc)&&nc<20)?' <b>تنبيه:</b> عدد الطلاب أقل من 20 في شعبة، فالنتيجة حساسة لطالب أو اثنين.':''} لاختبار هل الفرق دال إحصائيًا، استعمل تحليل التباين المصاحب (ANCOVA) على البعدي مع القبلي متغيرًا مصاحبًا، أو اختبار Welch t على كسب الطلاب (البعدي − القبلي) فردًا فردًا، وأرفق حجم الأثر (Cohen's d) وفترة ثقته. ولأن الشعب جاهزة لا موزعة عشوائيًا، فالدراسة شبه تجريبية: انسب الأثر إلى المعمل بحذر، وتذكّر أثر المعلم وأثر الجِدّة.`};
  app.querySelectorAll('.gcalc input').forEach(i=>i.oninput=up);up()}
 function impactPack(id){const P=IMP.find(p=>p.id===id);if(!P)return impactList();const lab=VB+P.u;
  app.innerHTML=`<div class="wrap tw">${crumb(`<a href="#impact">دراسة الأثر</a> › ${esc(P.t)}`)}
  <div class="tools noprint"><button class="btn" id="prn">اطبع</button>
   <label><input type="checkbox" data-s="k" checked> دليل المعلم ومفتاح الإجابة</label>
   <label><input type="checkbox" data-s="s" checked> ورقة الاختبار للطالب</label>
+  <label><input type="checkbox" id="post"> نسخة بعدية بترتيب خيارات مختلف</label>
   <button class="btn2" id="bb">نزّل ملف Blackboard</button>
   <a class="btn2" href="${esc(lab)}">افتح المعمل ↗</a></div>
  <article class="pk">
@@ -429,11 +444,15 @@ function impactPack(id){const P=IMP.find(p=>p.id===id);if(!P)return impactList()
   <p class="crumb">مرصد الفيزياء · ${esc(P.c)}</p><h2>اختبار: ${esc(P.t)}</h2>
   <p>الاسم: ............................ الشعبة: ........ <span class="noprint"> </span>القبلي ☐ البعدي ☐</p>
   <p class="crumb">اختر إجابة واحدة لكل سؤال. هذا الاختبار لقياس الفهم ولا يدخل في الدرجات.</p>
-  <ol class="itest">${P.Q.map(x=>`<li><p>${x.q}</p><ol class="iopt">${x.o.map((o,j)=>`<li><span>${AB[j]})</span> ${o}</li>`).join('')}</ol></li>`).join('')}</ol>
+  <ol class="itest" id="itest"></ol>
  </div></article></div>`;
+ const testHtml=post=>P.Q.map((x,qi)=>{const ord=post?x.o.map((_,j)=>j).reverse():x.o.map((_,j)=>j);return `<li><p>${x.q}</p><ol class="iopt">${ord.map((j,pos)=>`<li><span>${AB[pos]})</span> ${x.o[j]}</li>`).join('')}</ol></li>`}).join('');
+ const keyPost=()=>P.Q.map((x,i)=>`${i+1}: ${AB[x.o.length-1-x.a]}`).join(' · ');
+ const tst=()=>{const post=document.getElementById('post').checked;document.getElementById('itest').innerHTML=testHtml(post);let kp=document.getElementById('kpost');if(post){if(!kp){kp=document.createElement('p');kp.id='kpost';kp.className='crumb';app.querySelector('.ikey').after(kp)}kp.innerHTML='<b>مفتاح النسخة البعدية (الخيارات بترتيب معكوس):</b> '+keyPost()}else if(kp)kp.remove()};
+ document.getElementById('post').onchange=tst;tst();
  document.getElementById('prn').onclick=()=>window.print();
  document.getElementById('bb').onclick=()=>dl('marsad-'+P.id+'-prepost.txt',bbFile(P));
- app.querySelectorAll('.tools input').forEach(c=>c.onchange=()=>{app.querySelectorAll('.sheet[data-s="'+c.dataset.s+'"]').forEach(s=>s.hidden=!c.checked);const first=app.querySelector('.sheet:not([hidden])');app.querySelectorAll('.sheet').forEach(s=>s.style.breakBefore=s===first?'auto':'')})}
+ app.querySelectorAll('.tools input[data-s]').forEach(c=>c.onchange=()=>{app.querySelectorAll('.sheet[data-s="'+c.dataset.s+'"]').forEach(s=>s.hidden=!c.checked);const first=app.querySelector('.sheet:not([hidden])');app.querySelectorAll('.sheet').forEach(s=>s.style.breakBefore=s===first?'auto':'')})}
 
 /* ---------- استوديو المعلم ---------- */
 const INQ=[{"id":"lens","t":"العدسة المحدبة","q":"كيف تصنع عدسة الكاميرا صورة مكبرة لجسم صغير؟","u":"×","p":"عدسة محدبة بعدها البؤري 10 cm. أين تضع جسمًا لتتكون له صورة حقيقية مكبرة مرتين على حاجز؟","v":"أعد الجسم إلى u = 15 cm وابحث عن أوضح صورة. ثم احسب التكبير من قياسك: بُعد الحاجز s مقسومًا على بُعد الجسم u.","tr":"لتصوير جسم قريب جدًا من الكاميرا بوضوح، يجب أن تكون المسافة بين العدسة والحساس:","ch":"أمامك عدسة محدبة مجهولة البعد البؤري. استخدم الجسم والحاجز لتحديد f.","cols":["u (cm)","s (cm)"]},{"id":"ohm","t":"قانون أوم والدوائر","q":"هل «يستهلك» المصباح التيار الكهربائي؟","u":"Ω","p":"في دائرة توالٍ، أميتر A₁ قبل المقاومة وأميتر A₂ بعدها. كيف تقارن قراءتيهما؟","v":"من قراءاتك المسجلة، احسب المقاومة R من ميل خط V مقابل I. انتبه: التيار معروض بالملّي أمبير.","tr":"ثنائي ضوئي (LED) يحتاج 2 V وتيارًا قدره 20 mA، وتريد تشغيله ببطارية 9 V. ما المقاومة التي توصلها معه على التوالي؟","ch":"في الدائرة مقاومة مجهولة. حدد قيمتها بأدق ما تستطيع.","cols":["V (V)","I (mA)"]},{"id":"pend","t":"البندول البسيط","q":"لماذا تتأخر ساعة البندول في الصيف؟","u":"m/s²","p":"ضاعفنا كتلة ثقل البندول مع بقاء الطول والسعة. زمنه الدوري:","v":"اختر طولًا واجعل السعة صغيرة. قِس زمن 10 ذبذبات بساعة الإيقاف (أو اقرأ T من البوابة الضوئية)، ثم احسب تسارع الجاذبية g.","tr":"ساعة بندول جدارية قضيبها فلزي، وفي الصيف يتمدد القضيب بالحرارة. ماذا يحدث للساعة، وكيف تصلحها؟","ch":"نُقل البندول إلى كوكب مجهول. حدد تسارع الجاذبية g على سطحه.","cols":["L (m)","T (s)"]},{"id":"young","t":"تداخل الشق المزدوج","q":"كيف نقيس طول موجة الضوء بمسطرة؟","u":"nm","p":"في تجربة يونغ، إذا زدنا المسافة بين الشقين d، فإن الهدب على الشاشة:","v":"اضبط d = 0.30 mm وD = 1.50 m. انقر على مركز هدبة مضيئة ثم على مركز هدبة تبعد عنها خمس هدب، واقسم المسافة على 5 لتحصل على Δy، ثم احسب الطول الموجي λ بالنانومتر.","tr":"سقط ضوء أبيض على شقين متقاربين. أي الألوان تتباعد هدبه أكثر؟","ch":"أمامك ليزر مجهول اللون (الشاشة تعرض الشدة فقط). حدد طوله الموجي.","cols":["D (m)","d (mm)","AB (mm)"]},{"id":"laser","t":"ليزر شبه موصل","q":"لماذا لا يُطلق الليزر شعاعه حتى يتجاوز التيار عتبة معينة؟","u":"mA","p":"نزيد تيار الحقن في ليزر شبه موصل تدريجيًا من الصفر. القدرة الضوئية الخارجة:","v":"من قراءاتك فوق العتبة، مدّ الخط المستقيم حتى تصبح القدرة صفرًا: عند أي تيار يقطع محور التيار؟ هذا هو تيار العتبة I_th.","tr":"مؤشر ليزر يعمل بالتيار نفسه، لكن ضوءه أضعف بوضوح في يوم حار. لماذا؟","ch":"أمامك رقاقة ليزر مجهولة عند 25 °C. حدد تيار العتبة I_th.","cols":["I (mA)","P (mW)"]}];
@@ -446,10 +465,11 @@ const taskUnit=t=>t.k==='s'||t.k==='t'?'':t.k==='i'?((INQ.find(x=>x.id===t.a)||{
 const FL=f=>{const M=MarsadAsg.F,o=[];if(f&M.REAL)o.push('المعمل الحقيقي');if(f&M.DEMO)o.push('بيانات نموذجية');if(f&M.METHOD)o.push('اطّلع على طريقة الحل');return o.join('، ')};
 const fdate=d=>{try{return d.toLocaleDateString('ar-SA-u-ca-gregory-nu-latn',{day:'numeric',month:'short'})}catch(e){return d.toISOString().slice(0,10)}};
 const lines=n=>Array.from({length:n},()=>'<div class="line"></div>').join('');
+const blankDef=['ما غيّرته','ما قسته','ملاحظة'];
 const blank=(cols,n)=>`<table class="tbl"><tr><th>#</th>${cols.map(c=>`<th>${fx(c)}</th>`).join('')}</tr>${Array.from({length:n},(_,i)=>`<tr><td>${i+1}</td>${cols.map(()=>'<td>&nbsp;</td>').join('')}</tr>`).join('')}</table>`;
 function sheetHtml(t,url){const I=t.k==='i'?INQ.find(x=>x.id===t.a):null,P=t.k==='p'?PH.find(x=>x[0]===t.a):null,u=taskUnit(t);
  let b='';const SL=t.k==='s'?byId['m'+t.a]:t.k==='t'?byId[t.a]:null;
- if(SL)b=`<h3>1. أتوقّع</h3><p>${fx(SL.pred.q)}</p><p>توقعي: ..........................................................</p><h3>2. أجرّب وأسجّل</h3>${SL.tabs.filter(x=>x.cols&&x.cols.length).slice(0,1).map(x=>`<p>${esc(x.n)}</p>${blank(x.cols,5)}`).join('')}${t.m!=='q'&&SL.chal?`<h3>3. تحدي الخبير</h3><p>${fx(SL.chal.p)}</p><p>تقديري: .....................</p>`:''}<h3>${t.m!=='q'&&SL.chal?'4':'3'}. أجيب عن أسئلة التحصيلي في صفحة الدرس</h3>${lines(2)}`;
+ if(SL)b=`<h3>1. أتوقّع</h3><p>${fx(SL.pred.q)}</p><p>توقعي: ..........................................................</p><h3>2. أجرّب وأسجّل</h3>${(SL.tabs.filter(x=>x.cols&&x.cols.length).slice(0,1).concat(SL.tabs.some(x=>x.cols&&x.cols.length)?[]:[{n:SL.tabs[0]?SL.tabs[0].n:'',cols:blankDef}])).map(x=>`<p>${esc(x.n)}</p>${blank(x.cols,5)}`).join('')}${t.m!=='q'&&SL.chal?`<h3>3. تحدي الخبير</h3><p>${fx(SL.chal.p)}</p><p>تقديري: .....................</p>`:''}<h3>${t.m!=='q'&&SL.chal?'4':'3'}. أجيب عن أسئلة التحصيلي في صفحة الدرس</h3>${lines(2)}`;
  else if(I&&t.m!=='c')b=`<h3>1. أتوقّع</h3><p>${fx(I.p)}</p><p>توقعي: ..........................................................</p>
   <h3>2. أجرّب وأسجّل</h3>${blank(I.cols,6)}<h3>3. أتحقق</h3><p>${fx(I.v)}</p><p>نتيجتي: ..................... ${fx(u)}</p>
   <h3>4. أفسّر بكلماتي</h3>${lines(3)}<h3>5. أنقل ما تعلمته</h3><p>${fx(I.tr)}</p>${lines(2)}`;
@@ -458,7 +478,7 @@ function sheetHtml(t,url){const I=t.k==='i'?INQ.find(x=>x.id===t.a):null,P=t.k==
  return`<article class="pk"><div class="sheet wsht"><div class="pkhead"><div><p class="crumb" style="margin:0">مرصد الفيزياء · ورقة عمل</p><h2 style="margin:4px 0">${esc(taskTitle(t))}</h2>
   <p class="crumb">${t.n?'المعلم: '+esc(t.n)+' · ':''}${t.c?'الشعبة: '+esc(t.c)+' · ':''}${t.d?'التسليم: '+esc(t.d):''}</p></div><div><div class="qr">${qrSvg(url)}</div><small>امسح لتفتح المهمة</small></div></div>
   <p>الاسم: ............................................ الرقم: ....................</p>${t.x?`<p><b>تعليمات المعلم:</b> ${esc(t.x)}</p>`:''}${b}
-  <h3>رمز الإنجاز</h3><p class="crumb">في نهاية النشاط اكتب اسمك، واضغط «أنشئ رمز الإنجاز»، وانسخ الرمز هنا أو أرسله لمعلمك.</p><div class="line" style="height:34px"></div></div></article>`}
+  <div class="endc"><h3>رمز الإنجاز</h3><p class="crumb">في نهاية النشاط اكتب اسمك، واضغط «أنشئ رمز الإنجاز»، وانسخ الرمز هنا أو أرسله لمعلمك.</p><div class="line" style="height:34px"></div></div></div></article>`}
 function studio(focus){const S=sGet();
  const opts=`<optgroup label="المختبر الاستقصائي">${INQ.map(x=>`<option value="i:${x.id}">${esc(x.t)}</option>`).join('')}</optgroup><optgroup label="دروس الثالث الثانوي">${LS.filter(l=>l.id[0]!=='m').map(l=>`<option value="t:${l.id}">${esc(l.crs)} · الدرس ${l.id.replace(/^b/,'')}: ${esc(l.t)}</option>`).join('')}</optgroup><optgroup label="دروس الثاني الثانوي">${LS.filter(l=>l.id[0]==='m').map(l=>`<option value="s:${l.id.slice(1)}">الدرس ${l.id.slice(1)}: ${esc(l.t)}</option>`).join('')}</optgroup><optgroup label="تجارب الجوال">${PH.map(x=>`<option value="p:${x[0]}">${esc(x[1])}</option>`).join('')}</optgroup>`;
  app.innerHTML=`<div class="wrap tw">${crumb('استوديو المعلم')}<div class="noprint">
@@ -484,43 +504,47 @@ function studio(focus){const S=sGet();
  <div class="noprint"><h2>2. مهامي</h2><div id="sList"></div>
  <h2 id="verify">3. صحّح رموز الطلاب</h2>
  <div class="sform"><label class="w2">المهمة<select id="vT"></select></label><label class="w2">أو الصق رابط المهمة إن أنشأتها على جهاز آخر<input id="vL" dir="ltr" placeholder="https://marsad.najmalhosiny.com/…?t=…"></label>
+ <label>القيمة المتوقعة لتجارب الجوال (اختياري)<input id="vE" inputmode="decimal" dir="ltr"></label>
  <label class="w2">أسطر الطلاب: كل سطر «الاسم — الرمز»، كما نسخه الطالب من صفحته<textarea id="vIn" rows="7" dir="rtl"></textarea></label></div>
  <p class="tools"><button class="btn" id="vGo">تحقّق واحسب الدرجات</button></p><div id="vOut" aria-live="polite"></div>
- <p class="note2">كيف يعمل الرمز: يُحسب على جهاز الطالب من عمله في النشاط، ويحمل درجته ونتيجته وتاريخ إنشائه، مع بصمة مرتبطة بهذه المهمة وباسمه. فلا يصلح رمز طالب لطالب آخر، ولا لمهمة أخرى، ويُكشف أي تعديل يدوي فيه. لكنه رادع للنسخ والتعديل العابر، لا نظام امتحانات: طالب خبير بالبرمجة قد يتحايل عليه، فاستعمله للواجبات والأنشطة لا للاختبارات النهائية. مهامك محفوظة في هذا المتصفح فقط، ورابط المهمة نفسه يكفي لتصحيحها من أي جهاز.</p></div></div>`;
+ <p class="note2">كيف يعمل الرمز: يُحسب على جهاز الطالب من عمله في النشاط، ويحمل درجته ونتيجته وتاريخ إنشائه، مع بصمة مرتبطة بهذه المهمة وباسمه. فلا يصلح رمز طالب لطالب آخر، ولا لمهمة أخرى، ويكشف التعديل اليدوي فقط. لكنه رادع للنسخ والتعديل العابر، لا نظام امتحانات: طالب خبير بالبرمجة يستطيع أن يزوّره، فاستعمله للواجبات والأنشطة لا للاختبارات النهائية. مهامك محفوظة في هذا المتصفح فقط، ورابط المهمة نفسه يكفي لتصحيحها من أي جهاز (اكتب القيمة المتوقعة يدويًا إن كانت لتجربة جوال).</p></div></div>`;
  const $$=id=>document.getElementById(id);
  const kind=()=>$$('sA').value.split(':');
  const sync=()=>{const[k,a]=kind();app.querySelectorAll('.sform [data-k]').forEach(l=>l.hidden=!l.dataset.k.split(' ').includes(k));
   if(k==='s'||k==='t'){const L0=byId[(k==='s'?'m':'')+a],hc=!!(L0&&L0.chal);[...$$('sS').options].forEach(o=>o.disabled=!hc&&o.value!=='q');if(!hc)$$('sS').value='q'}
   if(k==='p'){const P=PH.find(x=>x[0]===a);$$('sQ').value=P[2];$$('sU').value=P[3];$$('sE').value=P[4]}
-  $$('sHelp').textContent=k==='s'||k==='t'?'يفتح الطالب الدرس ويحل أسئلته بنمط التحصيلي (الدرجة نسبة الإجابات الصحيحة)، و/أو تحدي الخبير (لكل طالب قيم مخفية عشوائية، والدرجة بعدد الحالات التي حلّها من ثلاث).':k==='i'?($$('sM').value==='c'?'في «تحدي الخبير» يحصل كل طالب على قيمة مخفية عشوائية مختلفة، وتُحسب درجته من دقة تقديره.':'في التعلّم الموجّه تُحسب الدرجة من 100: التوقع 10، والتحقق بالقياس 40 (تنقص مع التلميحات)، والتفسير 20، ونقل المعرفة 30.'):'يكتب الطالب نتيجته النهائية بعد التجربة. إذا كتبت قيمة متوقعة، تُحسب الدرجة أيضًا من قربه منها، ويظهر لك إن استعمل البيانات النموذجية بدل جواله.'};
+  $$('sHelp').textContent=k==='s'||k==='t'?'يفتح الطالب الدرس ويحل أسئلته بنمط التحصيلي (الدرجة نسبة الإجابات الصحيحة)، و/أو تحدي الخبير (لكل طالب قيم مخفية عشوائية، والدرجة بعدد الحالات التي حلّها من ثلاث).':k==='i'?($$('sM').value==='c'?'في «تحدي الخبير» يحصل كل طالب على قيمة مخفية عشوائية مختلفة، وتُحسب درجته من دقة تقديره.':'في التعلّم الموجّه تُحسب الدرجة من 100: التوقع 10، والتحقق بالقياس 40 (تنقص مع التلميحات)، والتفسير 20، ونقل المعرفة 30.'):'يكتب الطالب نتيجته النهائية بعد التجربة. إذا كتبت قيمة متوقعة، تبقى عندك ولا تظهر في رابط الطالب، وتُحسب الدرجة من قرب نتيجته منها عند التصحيح هنا. ويظهر لك إن استعمل البيانات النموذجية بدل جواله.'};
  $$('sA').onchange=sync;$$('sM').onchange=sync;$$('sS').onchange=sync;sync();
  $$('sGo').onclick=()=>{const[k,a]=kind(),t={k,a,n:$$('sN').value.trim(),c:$$('sC').value.trim(),d:$$('sD').value.trim(),x:$$('sX').value.trim().slice(0,240)};
-  if(k==='s'||k==='t'){t.m=$$('sS').value}else if(k==='i'){t.m=$$('sM').value;t.r=+$$('sR').value}else{t.q=$$('sQ').value.trim();t.u=$$('sU').value.trim();const e=$$('sE').value.trim();if(e!=='')t.e=e.replace(/[٫,]/g,'.')}
-  const tok=MarsadAsg.makeTask(t),S2=sGet();S2.me=t.n;S2.tasks.unshift({tok,made:new Date().toISOString()});sSet(S2);showOut(tok);list();$$('sOut').scrollIntoView({behavior:'smooth'})};
+  if(k==='s'||k==='t'){t.m=$$('sS').value}else if(k==='i'){t.m=$$('sM').value;t.r=+$$('sR').value}else{t.q=$$('sQ').value.trim();t.u=$$('sU').value.trim();}
+  const ev=k==='p'?$$('sE').value.trim().replace(/[٫,]/g,'.'):'';
+  const tok=MarsadAsg.makeTask(t),S2=sGet();if(ev!==''){S2.exp=S2.exp||{};S2.exp[t.id]=ev}S2.me=t.n;S2.tasks.unshift({tok,made:new Date().toISOString()});sSet(S2);showOut(tok);list();$$('sOut').scrollIntoView({behavior:'smooth'})};
  function showOut(tok){const t=MarsadAsg.readTask(tok),url=taskUrl(t,tok);
   $$('sOut').innerHTML=`<div class="scard noprint"><h2 style="margin-top:0">المهمة جاهزة: ${esc(taskTitle(t))}</h2><div class="sgrid"><div class="qr qrb">${qrSvg(url)}</div><div>
    <label class="lk">رابط المهمة<input id="oL" readonly dir="ltr" value="${esc(url)}"></label>
    <p class="tools"><button class="btn" id="oC">انسخ الرابط</button><button class="btn2" id="oP">اطبع ورقة العمل</button><a class="btn2" href="${esc(url)}" target="_blank" rel="noopener">جرّبها كطالب ↗</a><button class="btn2" id="oV">صحّح رموزها</button></p><p class="crumb" id="oM" aria-live="polite">${t.c?esc(t.c)+' · ':''}${t.d?'التسليم: '+esc(t.d):''}</p>
    <p class="crumb">انشر الرابط في Blackboard أو مجموعة الشعبة، أو اعرض رمز QR في القاعة. ورقة العمل أدناه تُطبع بالرمز نفسه.</p></div></div></div>${sheetHtml(t,url)}`;
   $$('oC').onclick=()=>{const m=$$('oM');try{navigator.clipboard.writeText(url).then(()=>m.textContent='نُسخ الرابط.',()=>{$$('oL').select();m.textContent='حدّد الرابط وانسخه.'})}catch(e){$$('oL').select()}};
-  $$('oP').onclick=()=>window.print();$$('oV').onclick=()=>{$$('vT').value=tok;$$('verify').scrollIntoView({behavior:'smooth'});$$('vIn').focus()}}
+  $$('oP').onclick=()=>window.print();$$('oV').onclick=()=>{$$('vT').value=tok;if(typeof fillE==='function')fillE();$$('verify').scrollIntoView({behavior:'smooth'});$$('vIn').focus()}}
  function list(){const S2=sGet();$$('sList').innerHTML=S2.tasks.length?`<div class="slist">${S2.tasks.map((x,i)=>{const t=MarsadAsg.readTask(x.tok);return t?`<div class="sitem"><div><b>${esc(taskTitle(t))}</b><small>${t.c?esc(t.c)+' · ':''}${t.d?'التسليم: '+esc(t.d)+' · ':''}أُنشئت ${esc(fdate(new Date(x.made)))}</small></div><div class="tools" style="margin:0"><button class="btn2" data-o="${i}">افتح</button><button class="btn2" data-v="${i}">صحّح</button><button class="btn2 sdel" data-d="${i}">احذف</button></div></div>`:''}).join('')}</div>`:'<p class="crumb">لم تنشئ مهام بعد على هذا المتصفح.</p>';
   $$('vT').innerHTML=S2.tasks.map(x=>{const t=MarsadAsg.readTask(x.tok);return t?`<option value="${esc(x.tok)}">${esc(taskTitle(t))}${t.c?' · '+esc(t.c):''}</option>`:''}).join('')||'<option value="">— لا مهام محفوظة —</option>';
   app.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{showOut(sGet().tasks[+b.dataset.o].tok);$$('sOut').scrollIntoView({behavior:'smooth'})});
-  app.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{$$('vT').value=sGet().tasks[+b.dataset.v].tok;$$('verify').scrollIntoView({behavior:'smooth'});$$('vIn').focus()});
+  app.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{$$('vT').value=sGet().tasks[+b.dataset.v].tok;if(typeof fillE==='function')fillE();$$('verify').scrollIntoView({behavior:'smooth'});$$('vIn').focus()});
   app.querySelectorAll('[data-d]').forEach(b=>{let arm=0;b.onclick=()=>{if(!arm){arm=1;b.textContent='اضغط للتأكيد';setTimeout(()=>{arm=0;b.textContent='احذف'},4000);return}const S3=sGet();S3.tasks.splice(+b.dataset.d,1);sSet(S3);list()}})}
  list();
+ const fillE=()=>{const t=MarsadAsg.readTask($$('vT').value);const ex=(sGet().exp||{});$$('vE').value=t&&ex[t.id]!=null?ex[t.id]:(t&&t.e?t.e:'')};$$('vT').onchange=fillE;fillE();
  $$('vGo').onclick=()=>{let tok=$$('vT').value;const L=$$('vL').value.trim();if(L){const m=L.match(/[?&]t=([A-Za-z0-9_-]+)/);tok=m?m[1]:''}const t=MarsadAsg.readTask(tok),O=$$('vOut');
   if(!t){O.innerHTML='<p class="gout">اختر مهمة من القائمة أو الصق رابطها الصحيح.</p>';return}
-  const R=[];$$('vIn').value.split(/\r?\n/).forEach(line=>{line=line.trim();if(!line)return;const m=line.match(/^(.*?)[\s—–:|,\t-]*([0-9A-Za-z]{4}(?:-[0-9A-Za-z]{1,4}){2,})\s*$/);
+  const R=[];$$('vIn').value.split(/\r?\n/).forEach(line=>{line=line.trim();if(!line)return;const m=line.match(/^(.*?)[\s—–:|,\t-]*([0-9A-Za-z][0-9A-Za-z-]{12,})\s*$/);
    if(!m){R.push({name:line,ok:false,why:'لا يوجد رمز في السطر'});return}const name=m[1].replace(/[\s—–:|,\t-]+$/,'').trim(),r=MarsadAsg.readCode(tok,name,m[2]);R.push(Object.assign({name},r))});
   if(!R.length){O.innerHTML='<p class="gout">الصق أسطر الطلاب أولًا.</p>';return}
   const last={};R.forEach((r,i)=>{if(!r.ok)return;const k=MarsadAsg.norm(r.name);if(last[k]!==undefined){const j=last[k];if(r.date>=R[j].date){R[j].dup=1;last[k]=i}else r.dup=1}else last[k]=i});
+  const Ev=+String($$('vE').value||'').replace(/[٫,]/g,'.');if(t.k==='p'&&$$('vE').value.trim()!==''&&isFinite(Ev)&&Ev!==0&&!t.e){R.forEach(r=>{if(!r.ok||!isFinite(r.x))return;const er=Math.abs(r.x-Ev)/Math.abs(Ev)*100;r.er=er;r.s=((r.f&MarsadAsg.F.DEMO)?20:70)+(er<=5?30:er<=10?20:er<=20?10:0)})}
   const V=R.filter(r=>r.ok&&!r.dup),u=taskUnit(t),avg=V.length?V.reduce((s,r)=>s+r.s,0)/V.length:NaN;
   O.innerHTML=`<p class="gout">رموز صالحة: <b>${V.length}</b>${R.length-V.length?` · غير صالحة أو مكررة: <b>${R.length-V.length}</b>`:''}${V.length?` · متوسط الدرجات: <b><bdi dir="ltr">${avg.toFixed(1)}</bdi></b> من 100`:''}</p>
-  <div class="tscroll"><table class="tbl vt"><tr><th>#</th><th>الاسم</th><th>الحالة</th><th>الدرجة</th><th>النتيجة</th><th>ملاحظات</th><th>التاريخ</th></tr>${R.map((r,i)=>`<tr class="${r.ok&&!r.dup?'':'bad'}"><td>${i+1}</td><td>${esc(r.name)}</td><td>${r.ok?(r.dup?'مكرر: اعتُمد رمزه الأحدث':'صالح ✓'):'غير صالح: '+esc(r.why||'')}</td><td>${r.ok?r.s:''}</td><td>${r.ok&&isFinite(r.x)?`<bdi dir="ltr">${r.x} ${esc(u)}</bdi>`:''}</td><td>${r.ok?esc(FL(r.f)):''}</td><td>${r.ok?esc(fdate(r.date)):''}</td></tr>`).join('')}</table></div>
+  <div class="tscroll"><table class="tbl vt"><tr><th>#</th><th>الاسم</th><th>الحالة</th><th>الدرجة</th><th>النتيجة</th><th>ملاحظات</th><th>التاريخ</th></tr>${R.map((r,i)=>`<tr class="${r.ok&&!r.dup?'':'bad'}"><td>${i+1}</td><td>${esc(r.name)}</td><td>${r.ok?(r.dup?'مكرر: اعتُمد رمزه الأحدث':'صالح ✓'):'غير صالح: '+esc(r.why||'')}</td><td>${r.ok?r.s:''}</td><td>${r.ok&&isFinite(r.x)?`<bdi dir="ltr">${r.x} ${esc(u)}</bdi>${isFinite(r.er)?` <small>(يبعد <bdi dir="ltr">${r.er.toFixed(1)}%</bdi> عن المتوقع)</small>`:''}`:''}</td><td>${r.ok?esc(FL(r.f)):''}</td><td>${r.ok?esc(fdate(r.date)):''}</td></tr>`).join('')}</table></div>
   <p class="tools"><button class="btn2" id="vCsv">نزّل الدرجات CSV (Excel وBlackboard)</button></p><p class="crumb">«غير صالح» يعني غالبًا أن الطالب كتب اسمه هنا بشكل يختلف كثيرًا عما كتبه في صفحته، أو نسخ رمز غيره، أو الرمز لمهمة أخرى. الفروق البسيطة (الهمزات، التاء المربوطة، المسافات) لا تؤثر.</p>`;
-  $$('vCsv').onclick=()=>{const q=v=>{v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};dl('marsad-grades-'+(t.c||t.a).replace(/[\\/:*?"<>|\s]+/g,'-')+'.csv',['الاسم,الدرجة,النتيجة,الوحدة,ملاحظات,التاريخ'].concat(V.map(r=>[r.name,r.s,isFinite(r.x)?r.x:'',u,FL(r.f),r.date.toISOString().slice(0,10)].map(q).join(','))).join('\r\n'))}};
+  $$('vCsv').onclick=()=>{const q=v=>{v=String(v==null?'':v);if(/^[=+\-@\t\r]/.test(v))v="'"+v;return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};dl('marsad-grades-'+(t.c||t.a).replace(/[\\/:*?"<>|\s]+/g,'-')+'.csv',['الاسم,الدرجة,النتيجة,الوحدة,ملاحظات,التاريخ'].concat(V.map(r=>[r.name,r.s,isFinite(r.x)?r.x:'',u,FL(r.f),r.date.toISOString().slice(0,10)].map(q).join(','))).join('\r\n'))}};
  if(focus==='verify')setTimeout(()=>$$('verify').scrollIntoView(),50)}
 
 /* ---------- home ---------- */
@@ -529,13 +553,24 @@ function home(){
  <h1>ركن المعلم</h1>
  <p class="intro">أدوات جاهزة لاستخدام معامل المرصد في الحصة والمحاضرة: اعرض المعمل على شاشة القاعة ليفتحه الطلاب على جوالاتهم، واطبع حزمة الدرس بورقة نشاطها ومفتاح إجابتها، واقرأ أفكارًا قصيرة في التدريس بالمحاكي.</p>
  <div class="tcards">
-  <a class="tcard" href="#present"><div class="ic">📽️</div><h3>وضع العرض في القاعة</h3><p>اختر أي معمل من الثانوي أو الجامعة، فيظهر عنوانه ورمز QR كبير يمسحه الطلاب.</p></a>
-  <a class="tcard" href="#packs"><div class="ic">📄</div><h3>حزم دروس الثانوي</h3><p><span data-stat="sec2">13</span> حزمة للثاني الثانوي و<span data-stat="sec3">41</span> للثالث: الأهداف، وخطة حصة 45 دقيقة، وورقة نشاط للطالب، ومفتاح الإجابة.</p></a>
-  <a class="tcard" href="#uni"><div class="ic">🎓</div><h3>حزم المقررات الجامعية</h3><p>32 حزمة: مخرجات التعلم من التوصيف المعتمد، وكل وحدات المقرر وتجاربه برموز QR جاهزة للعرض والطباعة.</p></a>
-  <a class="tcard" href="#studio"><div class="ic">🎯</div><h3>استوديو المعلم</h3><p>جهّز نشاطًا من المختبر الاستقصائي أو تجارب الجوال برابط وQR وورقة عمل، واجمع «رموز الإنجاز» من طلابك لتحصل على جدول درجاتهم.</p></a>
-  <a class="tcard" href="#impact"><div class="ic">📊</div><h3>دراسة الأثر</h3><p>اختبارات قبلية وبعدية جاهزة لخمسة موضوعات، بملفات Blackboard، وحاسبة الكسب المعياري لقياس أثر المعامل في مقررك.</p></a>
-   <a class="tcard" href="#guide"><div class="ic">🧭</div><h3>كيف تدرّس بالمحاكي</h3><p>سبع أفكار قصيرة في التعلم النشط، لكل منها مثال من معامل المرصد.</p></a>
+  <a class="tcard" href="#present"><div class="ic" aria-hidden="true">📽️</div><h3>وضع العرض في القاعة</h3><p>اختر أي معمل من الثانوي أو الجامعة، فيظهر عنوانه ورمز QR كبير يمسحه الطلاب.</p></a>
+  <a class="tcard" href="#packs"><div class="ic" aria-hidden="true">📄</div><h3>حزم دروس الثانوي</h3><p><span data-stat="sec2">13</span> حزمة للثاني الثانوي و<span data-stat="sec3">41</span> للثالث: الأهداف، وخطة حصة 45 دقيقة، وورقة نشاط للطالب، ومفتاح الإجابة.</p></a>
+  <a class="tcard" href="#uni"><div class="ic" aria-hidden="true">🎓</div><h3>حزم المقررات الجامعية</h3><p>${UNI.length} حزمة: مخرجات التعلم من التوصيف المعتمد، وكل وحدات المقرر وتجاربه برموز QR جاهزة للعرض والطباعة.</p></a>
+  <a class="tcard" href="#studio"><div class="ic" aria-hidden="true">🎯</div><h3>استوديو المعلم</h3><p>جهّز نشاطًا من دروس الثانوي أو المختبر الاستقصائي أو تجارب الجوال برابط وQR وورقة عمل، واجمع «رموز الإنجاز» من طلابك لتحصل على جدول درجاتهم.</p></a>
+  <a class="tcard" href="#impact"><div class="ic" aria-hidden="true">📊</div><h3>دراسة الأثر</h3><p>اختبارات قبلية وبعدية جاهزة لخمسة موضوعات، بملفات Blackboard، وحاسبة الكسب المعياري لقياس أثر المعامل في مقررك.</p></a>
+   <a class="tcard" href="#guide"><div class="ic" aria-hidden="true">🧭</div><h3>كيف تدرّس بالمحاكي</h3><p>سبع أفكار قصيرة في التعلم النشط، لكل منها مثال من معامل المرصد.</p></a>
  </div>
+ <section class="howit"><h2>كيف يتواصل المعلم مع طلابه دون حسابات؟</h2>
+ <p class="crumb">لا يحتاج أحد إلى حساب: الرابط ينقل المهمة إلى الطالب، والرمز يعيد نتيجته إليك.</p>
+ <ol class="hsteps">
+  <li><span class="si" aria-hidden="true">🧑‍🏫</span><b>تنشئ مهمة</b> في «استوديو المعلم»: تختار الدرس أو المعمل والشعبة وموعد التسليم، فتحصل على رابط ورمز QR وورقة عمل.</li>
+  <li><span class="si" aria-hidden="true">📲</span><b>توصلها لطلابك</b> كما تفعل عادة: رمز QR على شاشة القاعة، أو الرابط في <bdi>Blackboard</bdi> أو مجموعة الشعبة، أو الورقة المطبوعة.</li>
+  <li><span class="si" aria-hidden="true">🔬</span><b>ينجز الطالب النشاط</b> على جواله أو حاسبه ويكتب اسمه، فيحصل على «رمز إنجاز» قصير فيه درجته ونتيجته. لا يُرسل شيء إلى أي خادم.</li>
+  <li><span class="si" aria-hidden="true">🔑</span><b>يسلّمك الرمز</b> في <bdi>Blackboard</bdi> أو برسالة أو على الورقة.</li>
+  <li><span class="si" aria-hidden="true">📊</span><b>تلصق رموز الشعبة</b> في «صحّح رموز الطلاب»، فتحصل على جدول الدرجات وملف <bdi>Excel</bdi> أو <bdi>Blackboard</bdi>.</li>
+ </ol>
+ <p class="crumb">بلا تسجيل ولا كلمات مرور، ولا تُخزَّن بيانات الطلاب في أي مكان خارج أجهزتكم. الرمز يكشف التعديل اليدوي، لكنه لا يمنع التزوير المتعمد من طالب خبير بالبرمجة، فاستعمله للواجبات والأنشطة لا للاختبارات.</p>
+ </section>
  </div>`}
 
 /* ---------- present picker ---------- */
@@ -553,7 +588,7 @@ function presentPage(){
  const norm=s=>s.replace(/[ًٌٍَُِّْ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').toLowerCase();
  function draw(){const q=norm(pq.trim());let r=all.filter(x=>(pf==='all'||x.k===pf)&&(!q||norm(x.t+' '+x.c).includes(q)));const n=r.length;r=r.slice(0,60);
   const L=document.getElementById('plist');L.innerHTML=r.map((x,i)=>`<div class="item"><span>${fx(x.t)}<small>${fx(x.c)}</small></span><span style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end">${x.pu?`<a class="go" href="${esc(x.pu)}">عرض داخل الدرس</a>`:''}<button class="btn2" data-i="${i}">بطاقة QR</button></span></div>`).join('')+(n>60?`<p class="more">تظهر أول 60 نتيجة من ${n}؛ اكتب كلمة أدق.</p>`:'')+(n?'':'<p class="more">لا نتائج.</p>');
-  L.querySelectorAll('button[data-i]').forEach(b=>b.onclick=()=>{const x=r[+b.dataset.i];present(x.t,x.c,x.u)})}
+  L.querySelectorAll('button[data-i]').forEach(b=>b.onclick=()=>{const x=r[+b.dataset.i];present(x.t,x.c,x.u,x.k)})}
  draw()}
 
 /* ---------- packs list ---------- */
@@ -570,18 +605,25 @@ function packs(){
 }
 
 /* ---------- one pack ---------- */
-function plan(L){const n=L.tabs.length,inC=n<=2?L.tabs:L.tabs.slice(0,2),hw=n<=2?[]:L.tabs.slice(2);const per=Math.round(20/inC.length);
+function plan(L){const n=L.tabs.length,big=L.tabs[0]&&L.tabs[0].task.length>4,inC=big?L.tabs.slice(0,1):n<=2?L.tabs:L.tabs.slice(0,2),hw=L.tabs.filter(t=>!inC.includes(t));const per=Math.round(17/inC.length);
  const rows=[['5','التهيئة: سؤال التوقع',`اعرض السؤال على الشاشة، واطلب من كل طالب أن يختار إجابته ويكتبها قبل أي نقاش، ثم صوّتوا برفع الأيدي. لا تكشف الإجابة الآن.`],
+ ['3','تجهيز الجوالات','اعرض رمز QR، وتأكد أن كل مجموعة فتحت الدرس على التبويب المطلوب قبل البدء.'],
  [String(per*inC.length),'المعمل',inC.map(t=>`<b>${esc(t.n)}</b> (${per} دقائق): ${fx(t.task[0])}`).join('<br>')+(hw.length?`<br><span class="tag">واجب منزلي</span> ${hw.map(t=>esc(t.n)).join('، ')}`:'')],
  ['5','العودة إلى التوقع','اطلب من المجموعات مقارنة توقعها بما قاسته، وفسّر الإجابة الصحيحة انطلاقًا من القياسات لا من القانون وحده.'],
  ['5','الفيزياء حولك',esc(L.life[0].h)+': ناقش التطبيق في دقيقتين، واسأل عن مثال آخر من حياة الطلاب.'],
- ['8','أسئلة بنمط التحصيلي','حلّ ثلاثة أسئلة في الحصة (الأول والثاني والخامس)، والسؤالان الباقيان واجب. أعط التلميح قبل الحل.'],
+ ['8','أسئلة بنمط التحصيلي','حلّ ثلاثة أسئلة في الحصة (الأول والثاني والأخير)، '+(L.quiz.length-3===1?'والسؤال الباقي واجب':L.quiz.length-3===2?'والسؤالان الباقيان واجب':'والأسئلة الباقية ('+(L.quiz.length-3)+') واجب')+'. أعط التلميح قبل الحل.'],
  ['2','الختام','اقرأ الأهداف مع الطلاب، واطلب من كل طالب كتابة جملة واحدة تعلّمها اليوم.']];
  return rows}
+/* خلط ثابت لترتيب الخيارات في الورق المطبوع فقط (صفحات الدروس لا تتأثر) */
+const hs=s=>{let h=2166136261;for(const ch of s){h^=ch.codePointAt(0);h=Math.imul(h,16777619)>>>0}return h};
+const perm=(n,seed)=>{const a=[...Array(n).keys()];let x=seed||1;for(let i=n-1;i>0;i--){x=Math.imul(x^(x>>>15),2246822507)>>>0;x=(x^(x>>>13))>>>0;const j=x%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const ARL=['أ','ب','ج','د','هـ'];
 function pack(id){
  const L=byId[id];if(!L)return home();
+ const PO=perm(L.pred.o.length,hs(id+'|p')),QO=L.quiz.map((q,i)=>perm(q.o.length,hs(id+'|'+i)));
+ const optList=(o,ord)=>`<ol class="opts lt">${ord.map((j,pos)=>`<li><span>${ARL[pos]})</span> ${fx(o[j])}</li>`).join('')}</ol>`;
  const u=lessonUrl(id),rows=plan(L);
- const tab=t=>{const cols=t.cols&&t.cols.length?t.cols:['القراءة 1','القراءة 2','القراءة 3'];return `<h3>${esc(t.n)}</h3><ol>${t.task.map(x=>`<li>${fx(x)}</li>`).join('')}</ol>${t.cols&&t.cols.length?`<table class="tbl blank"><thead><tr><th>#</th>${cols.map(c=>`<th>${fx(c)}</th>`).join('')}</tr></thead><tbody>${[1,2,3,4,5].map(i=>`<tr><td>${i}</td>${cols.map(()=>'<td></td>').join('')}</tr>`).join('')}</tbody></table>`:''}`};
+ const tab=t=>{const cols=t.cols&&t.cols.length?t.cols:['ما غيّرته','ما قسته','ملاحظة'];return `<h3>${esc(t.n)}</h3><ol>${t.task.map(x=>`<li>${fx(x)}</li>`).join('')}</ol>${true?`<table class="tbl blank"><thead><tr><th>#</th>${cols.map(c=>`<th>${fx(c)}</th>`).join('')}</tr></thead><tbody>${[1,2,3,4,5].map(i=>`<tr><td>${i}</td>${cols.map(()=>'<td></td>').join('')}</tr>`).join('')}</tbody></table>`:''}`};
  app.innerHTML=`<div class="wrap tw">${crumb(`<a href="#packs">حزم الدروس</a> › الدرس <bdi dir="ltr">${dn(id)}</bdi>`)}
  <div class="tools noprint"><button class="btn" id="prn">اطبع</button>
   <label><input type="checkbox" data-s="t" checked> دليل المعلم</label>
@@ -601,21 +643,21 @@ function pack(id){
   <p class="crumb">ورقة نشاط الطالب · مرصد الفيزياء</p>
   <h2>الدرس <bdi dir="ltr">${dn(id)}</bdi>: ${esc(L.t)}</h2>
   <table class="tbl"><tbody><tr><th style="width:20%">الاسم</th><td></td><th style="width:12%">الفصل</th><td style="width:20%"></td></tr></tbody></table>
-  <h3>توقّع قبل أن تجرّب</h3><p>${fx(L.pred.q)}</p><ul class="opts">${L.pred.o.map(o=>`<li>${fx(o)}</li>`).join('')}</ul><p>لماذا اخترت هذه الإجابة؟</p><div class="line"></div><div class="line"></div>
+  <h3>توقّع قبل أن تجرّب</h3><p>${fx(L.pred.q)}</p>${optList(L.pred.o,PO)}<p>لماذا اخترت هذه الإجابة؟</p><div class="line"></div><div class="line"></div>
   <h3>في المعمل</h3><p class="crumb">افتح الدرس بمسح الرمز، ونفّذ المهام، وسجّل قراءاتك في الجدول.</p>
   ${L.tabs.map(tab).join('')}
   <h3>بعد التجربة: هل كان توقعك صحيحًا؟ فسّر.</h3><div class="line"></div><div class="line"></div>
-  <h3>أسئلة بنمط التحصيلي</h3><ol>${L.quiz.map(q=>`<li><p style="margin:4px 0">${fx(q.q)}</p><ul class="opts">${q.o.map(o=>`<li>${fx(o)}</li>`).join('')}</ul></li>`).join('')}</ol>
+  <h3>أسئلة بنمط التحصيلي</h3><ol>${L.quiz.map((q,i)=>`<li><p style="margin:4px 0">${fx(q.q)}</p>${optList(q.o,QO[i])}</li>`).join('')}</ol>
  </div>
  <div class="sheet key" data-s="k">
   <p class="crumb">مفتاح الإجابة · للمعلم</p><h2>الدرس <bdi dir="ltr">${dn(id)}</bdi>: ${esc(L.t)}</h2>
-  <h3>سؤال التوقع</h3><p><b>${fx(L.pred.o[L.pred.k])}</b>. ${fx(L.pred.ans)}</p>
-  <h3>الأسئلة</h3><ol>${L.quiz.map(q=>`<li><b>${fx(q.o[q.k])}</b>. ${fx(q.ex)}</li>`).join('')}</ol>
+  <h3>سؤال التوقع</h3><p><b>${ARL[PO.indexOf(L.pred.k)]}) ${fx(L.pred.o[L.pred.k])}</b>. ${fx(L.pred.ans)}</p>
+  <h3>الأسئلة</h3><ol>${L.quiz.map((q,i)=>`<li><b>${ARL[QO[i].indexOf(q.k)]}) ${fx(q.o[q.k])}</b>. ${fx(q.ex)}</li>`).join('')}</ol>
  </div>
  </article></div>`;
  document.getElementById('prn').onclick=()=>window.print();
- document.getElementById('pres1').onclick=()=>present('الدرس '+dn(id)+': '+L.t,L.crs+' · '+L.ch,u);
- app.querySelectorAll('.tools input').forEach(c=>c.onchange=()=>{app.querySelectorAll('.sheet[data-s="'+c.dataset.s+'"]').forEach(s=>s.hidden=!c.checked);const first=app.querySelector('.sheet:not([hidden])');app.querySelectorAll('.sheet').forEach(s=>s.style.breakBefore=s===first?'auto':'')});
+ document.getElementById('pres1').onclick=()=>present('الدرس '+dn(id)+': '+L.t,L.crs+' · '+L.ch,u,'sec');
+ app.querySelectorAll('.tools input[data-s]').forEach(c=>c.onchange=()=>{app.querySelectorAll('.sheet[data-s="'+c.dataset.s+'"]').forEach(s=>s.hidden=!c.checked);const first=app.querySelector('.sheet:not([hidden])');app.querySelectorAll('.sheet').forEach(s=>s.style.breakBefore=s===first?'auto':'')});
  app.querySelector('.sheet[data-s="t"]').style.breakBefore='auto'}
 
 
@@ -664,7 +706,7 @@ function uniPack(sl){
  </div>
  </article></div>`;
  document.getElementById('prn').onclick=()=>window.print();
- document.getElementById('presc').onclick=()=>present(c.n,c.code||'',cu);
+ document.getElementById('presc').onclick=()=>present(c.n,c.code||'',cu,'crs');
  app.querySelectorAll('button[data-u]').forEach(b=>b.onclick=()=>present(b.dataset.t,c.n,b.dataset.u));
  app.querySelectorAll('.tools input').forEach(k=>k.onchange=()=>{app.querySelectorAll('.sheet[data-s="'+k.dataset.s+'"]').forEach(x=>x.hidden=!k.checked);const f=app.querySelector('.sheet:not([hidden])');app.querySelectorAll('.sheet').forEach(x=>x.style.breakBefore=x===f?'auto':'')});
  app.querySelector('.sheet[data-s="t"]').style.breakBefore='auto'}
@@ -685,11 +727,11 @@ function guide(){
  ${G.map(g=>`<section id="g-${g[0]}"><h2>${g[1]}</h2>${g[2].startsWith('<')?g[2]:`<p>${g[2]}</p>`}${g[3]?`<div class="ex"><b>مثال:</b> ${g[3]}</div>`:''}</section>`).join('')}
  </div>`}
 
-function route(){const h=location.hash.slice(1);closePresQuiet();
+let routed=false;function route(){const h=location.hash.slice(1);closePresQuiet();
  if(h==='studio'||h==='verify'){studio(h)}else if(h==='impact'){impactList()}else if(h.startsWith('i-')){impactPack(h.slice(2))}else
  if(h==='present')presentPage();else if(h==='uni')uniList();else if(h.startsWith('u-'))uniPack(h.slice(2));else if(h==='packs')packs();else if(h.startsWith('p-'))pack(h.slice(2));else if(h==='guide'||h.startsWith('g-')){guide();if(h.startsWith('g-')){const e=document.getElementById(h);if(e)e.scrollIntoView()}}else home();
- if(!h.startsWith('g-'))window.scrollTo(0,0);const t=app.querySelector('h1');document.title=(t&&t.textContent!=='ركن المعلم'?t.textContent+' · ':'')+'ركن المعلم · مرصد الفيزياء'}
-function closePresQuiet(){pres.hidden=true}
+ if(!h.startsWith('g-'))window.scrollTo(0,0);const t=app.querySelector('h1');if(t&&routed){t.tabIndex=-1;t.focus({preventScroll:true})}routed=true;document.title=(t&&t.textContent!=='ركن المعلم'?t.textContent+' · ':'')+'ركن المعلم · مرصد الفيزياء'}
+function closePresQuiet(){if(!pres.hidden){pres.hidden=true;['header','main','footer'].forEach(q=>{const e=document.querySelector(q);if(e)e.inert=false});if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}}
 addEventListener('hashchange',route);route();
 }
 </script>

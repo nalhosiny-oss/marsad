@@ -176,8 +176,24 @@ function share(Q,me,t){var c=D.createElement('canvas');c.width=c.height=1080;var
 function pwa(){if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(function(){});
  W.addEventListener('beforeinstallprompt',function(e){e.preventDefault();W.MFX_INSTALL=e;D.dispatchEvent(new Event('mfx-install'))})}
 
+/* ---------------- 9) تخطيط صفحات القراءة: عمود للنص وشريط جانبي ثابت ---------------- */
+var READ=['huna.html','phone.html','ksa.html','heritage.html','nobel.html','research.html'];
+function readLayout(){if(READ.indexOf(PAGE)<0)return;var toc=D.querySelector('main nav.toc');if(!toc)return;
+ var host=toc.parentNode,grid=D.createElement('div'),flow=D.createElement('div'),rail=D.createElement('aside');
+ grid.className='mfx-read';flow.className='mfx-flow';rail.className='mfx-rail';rail.setAttribute('aria-label',toc.getAttribute('aria-label')||'المحتويات');
+ var n=toc.nextSibling,move=[];while(n){move.push(n);n=n.nextSibling}
+ host.insertBefore(grid,toc);rail.appendChild(toc);
+ var top=D.createElement('a');top.href='#';top.className='mfx-top';top.textContent='↑ أعلى الصفحة';top.onclick=function(e){e.preventDefault();scrollTo({top:0,behavior:RM?'auto':'smooth'})};rail.appendChild(top);
+ move.forEach(function(m){flow.appendChild(m)});grid.appendChild(rail);grid.appendChild(flow);
+ /* إبراز القسم الظاهر في القائمة */
+ var links=[].slice.call(toc.querySelectorAll('a[href^="#"]')),map={};links.forEach(function(a){var t=D.getElementById(a.getAttribute('href').slice(1));if(t)map[t.id]=a});
+ if('IntersectionObserver' in W){var vis={};var io=new IntersectionObserver(function(es){es.forEach(function(e){vis[e.target.id]=e.isIntersecting?e.boundingClientRect.top:null});
+   var best=null,bt=1e9;Object.keys(vis).forEach(function(k){if(vis[k]!=null&&Math.abs(vis[k])<bt){bt=Math.abs(vis[k]);best=k}});
+   if(best){links.forEach(function(a){a.removeAttribute('aria-current')});map[best].setAttribute('aria-current','true')}},{rootMargin:'-80px 0px -55% 0px'});
+  Object.keys(map).forEach(function(id){io.observe(D.getElementById(id))})}}
+
 /* ---------------- التشغيل ---------------- */
-function boot(){try{sky()}catch(e){}visit();headerTools();refreshRank(true);reveal();countUp();setTimeout(remember,900);pwa();
+function boot(){try{sky()}catch(e){}try{readLayout()}catch(e){}visit();headerTools();refreshRank(true);reveal();countUp();setTimeout(remember,900);pwa();
  addEventListener('hashchange',function(){setTimeout(remember,500)});
  addEventListener('storage',function(){refreshRank()});
  var last=0;D.addEventListener('click',function(){var n=Date.now();if(n-last>1500){last=n;setTimeout(function(){refreshRank()},600)}},true);

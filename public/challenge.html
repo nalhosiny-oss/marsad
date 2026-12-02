@@ -143,6 +143,15 @@ header.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}he
 .hint{background:#13224A;border-radius:12px;padding:10px 14px;color:var(--soft)}
 .ans b{color:var(--gold2)}
 .you{border-radius:10px;padding:8px 12px;display:inline-block}.you.ok{background:rgba(123,228,149,.12);color:#7BE495}.you.no{background:rgba(255,159,90,.12);color:#FFB88A}
+@media(min-width:1100px){.arch{display:none}}
+.mfx-rail .score{font-size:14px;color:var(--soft);margin:0 4px 12px}.mfx-rail .score b{color:var(--gold);font-size:18px}
+.mfx-rail .rt{font-size:13px;color:var(--mute);margin:10px 4px 6px}
+.mfx-rail .past{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.mfx-rail .past li{display:flex;gap:10px;align-items:flex-start;padding:8px;border-radius:10px;background:rgba(10,20,48,.4)}
+.mfx-rail .past a{color:var(--ink);text-decoration:none;font-size:13.5px;line-height:1.55;display:block}.mfx-rail .past a:hover{color:var(--gold)}
+.mfx-rail .past small{display:block;color:var(--mute);font-size:12px}
+.mfx-rail .mk{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;background:#13224A;color:var(--mute)}.mfx-rail .mk.ok{background:#123A2A;color:#7BE495}.mfx-rail .mk.no{background:#3A1A16;color:#FF9C8A}
+@media(max-width:1099px){.mfx-rail{display:none}}
 .arch{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 18px}
 .arch summary{cursor:pointer;font-weight:600;min-height:40px;display:flex;align-items:center}
 .arch li{margin:12px 0;color:var(--soft)}.arch li b{color:var(--ink)}.arch a{color:var(--gold)}
@@ -269,12 +278,17 @@ const date=w=>new Date(EP+w*7*DAY+12*36e5).toLocaleDateString('ar-SA-u-ca-gregor
 const lab=p=>{const[id,t]=p.l;return id.startsWith('public:')?{u:'public.html#q-'+id.slice(7),t:'الفيزياء للجميع · '+t}:{u:'sec3.html#l'+id,t:'الدرس '+id.replace(/^b/,'')+' · '+t}};
 const app=document.getElementById('app');
 function left(){const nx=EP+(wk()+1)*7*DAY-OFF-Date.now(),d=Math.floor(nx/DAY),h=Math.floor(nx%DAY/36e5);const H=h===1?'ساعة':h===2?'ساعتين':h<11?h+' ساعات':h+' ساعة',D=d===1?'يوم':d===2?'يومين':d+' أيام';return d>0?(h?`${D} و${H}`:D):(h?H:'أقل من ساعة')}
+function rail(w){const n=Math.min(w,CH.length);let a=0,c=0;const it=[];
+ for(let i=w-1;i>=Math.max(0,w-n);i--){const q=pz(i),m=ld('marsad-ch-'+i),Q=lab(q);if(m!==null){a++;if(m===q.k)c++}
+  it.push(`<li><span class="mk ${m===null?'':m===q.k?'ok':'no'}" aria-label="${m===null?'لم تجب':m===q.k?'أصبت':'أخطأت'}">${m===null?'–':m===q.k?'✓':'✗'}</span><span><a href="${Q.u}">${fx(q.q.length>70?q.q.slice(0,68)+'…':q.q)}</a><small>${date(i)}</small></span></li>`)}
+ return `<div class="score"><b>${c}</b> إجابة صحيحة من <b>${a}</b> لغزًا أجبت عنه</div>`+(it.length?`<p class="rt">الألغاز السابقة</p><ol class="past">${it.join('')}</ol>`:'<p class="rt">هذا أول لغز في التحدي. تظهر هنا الألغاز السابقة ونتيجتك فيها.</p>')}
 function draw(){
  const w=wk(),p=pz(w),mine=ld('marsad-ch-'+w),L=lab(p);
  const prev=w>0?pz(w-1):null,pm=w>0?ld('marsad-ch-'+(w-1)):null,PL=prev?lab(prev):null;
  app.innerHTML=`<p class="crumb"><a href="index.html">الرئيسية</a> › تحدي الأسبوع</p>
  <h1>تحدي الأسبوع</h1>
  <p class="intro">هل تعرف الإجابة قبل أن تجرّب؟ لغز جديد كل أحد، تتحقق منه في المعمل، وتعرف الحل في الأحد الذي يليه.</p>
+ <div class="mfx-read"><aside class="mfx-rail" aria-label="رصيدك وأرشيف الألغاز">${rail(w)}</aside><div class="mfx-flow">
  <section class="chc" aria-labelledby="cq"><div class="chh"><span class="tag">الأسبوع ${w+1}</span><span class="cnt">اللغز التالي بعد ${left()}</span></div>
   <h2 id="cq">${fx(p.q)}</h2>
   <div class="opts" role="radiogroup" aria-label="الخيارات">${ord(w).map((i,j)=>`<button type="button" role="radio" aria-checked="${mine===i}" data-i="${i}"><b>${AR[j]}</b><span>${fx(p.o[i])}</span></button>`).join('')}</div>
@@ -288,7 +302,7 @@ function draw(){
   <p class="ans">الإجابة: <b>${AR[pos(w-1,prev.k)]}) ${fx(prev.o[prev.k])}</b></p>
   ${pm!==null?`<p class="you ${pm===prev.k?'ok':'no'}">${pm===prev.k?'✓ أصبت! كانت إجابتك صحيحة.':`إجابتك كانت: ${AR[pos(w-1,pm)]}) ${fx(prev.o[pm])}`}</p>`:''}
   <p>${fx(prev.ex)}</p><p class="crumb">جرّبه في: <a href="${PL.u}">${fx(PL.t)}</a></p></section>`:''}
- ${w>1?`<details class="arch"><summary>أرشيف الألغاز السابقة (${Math.min(w-1,CH.length)})</summary><ol reversed start="${w-1}">${Array.from({length:Math.min(w-1,CH.length)},(_,j)=>w-2-j).map(i=>{const q=pz(i),Q=lab(q);return `<li><p><b>${fx(q.q)}</b><small> · ${date(i)}</small></p><p>الإجابة: ${fx(q.o[q.k])}. ${fx(q.ex)} <a href="${Q.u}">المعمل</a></p></li>`}).join('')}</ol></details>`:''}`;
+ ${w>1?`<details class="arch"><summary>أرشيف الألغاز السابقة (${Math.min(w-1,CH.length)})</summary><ol reversed start="${w-1}">${Array.from({length:Math.min(w-1,CH.length)},(_,j)=>w-2-j).map(i=>{const q=pz(i),Q=lab(q);return `<li><p><b>${fx(q.q)}</b><small> · ${date(i)}</small></p><p>الإجابة: ${fx(q.o[q.k])}. ${fx(q.ex)} <a href="${Q.u}">المعمل</a></p></li>`}).join('')}</ol></details>`:''}</div></div>`;
  app.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{sv('marsad-ch-'+w,b.dataset.i);draw()});
  document.getElementById('hn').onclick=()=>{const t=document.getElementById('ht');t.hidden=!t.hidden};
  document.getElementById('sh').onclick=async()=>{const u='https://marsad.najmalhosiny.com/challenge.html',t='تحدي الأسبوع في مرصد الفيزياء: '+p.q;try{if(navigator.share){await navigator.share({title:'تحدي الأسبوع',text:t,url:u});return}await navigator.clipboard.writeText(t+'\n'+u);app.querySelector('.msg').textContent='نُسخ اللغز والرابط، الصقه حيث تشاء.'}catch(e){}};

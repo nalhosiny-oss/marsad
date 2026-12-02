@@ -19,7 +19,7 @@ module.exports = function buildFx(D) {
 
   // الثانوي
   global.window = {};
-  require(P('sec3-data.js')); require(P('sec2-data.js'));
+  [P('sec3-data.js'), P('sec2-data.js')].forEach(f => { delete require.cache[require.resolve(f)]; require(f); });
   const T3 = window.S3TD, T2 = window.S2TD;
   T3.L.forEach(l => add('الثالث الثانوي', l.t, 'sec3.html#l' + l.id, l.crs + ' · ' + l.ch));
   T2.L.forEach(l => add('الثاني الثانوي', l.t, 'sec2.html#l' + l.id.replace(/^m/, ''), l.crs + ' · ' + l.ch));

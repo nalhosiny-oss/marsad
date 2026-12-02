@@ -156,6 +156,59 @@ a.pp:hover,a.pp:focus-visible{border-color:var(--gold)}
 .pp .jr{color:var(--mute);font-size:13px;text-align:left}
 .more{color:var(--soft)}.more a{color:var(--gold)}
 .model{margin-top:30px;color:var(--mute);font-size:13px;line-height:1.8;border-top:1px solid var(--line);padding-top:12px}
+.ptabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.ptabs button{background:#13224A;border:1px solid #2B3E70;color:var(--ink);border-radius:12px;font:inherit;font-weight:600;font-size:16px;padding:10px 18px;min-height:48px;cursor:pointer}
+.ptabs button[aria-selected=true]{background:var(--gold);color:#0A1430;border-color:var(--gold)}
+.lvsel{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 4px;color:var(--soft)}
+.lvsel button{background:#13224A;border:1px solid #2B3E70;color:var(--ink);border-radius:999px;font:inherit;font-size:15px;padding:6px 16px;min-height:44px;cursor:pointer}
+.lvsel button[aria-pressed=true]{border-color:var(--gold);color:var(--gold);font-weight:600}
+.road{list-style:none;counter-reset:rd;padding:0;margin:14px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
+.road li{counter-increment:rd;position:relative;background:linear-gradient(180deg,#1B2C5C,#111E42);border:1px solid var(--line);border-radius:16px;padding:46px 14px 14px;line-height:1.75}
+.road li::before{content:counter(rd);position:absolute;top:12px;right:14px;width:28px;height:28px;border-radius:50%;background:var(--gold);color:#0A1430;font-weight:700;display:grid;place-items:center}
+.road .si{position:absolute;top:8px;left:12px;font-size:26px}
+.road b{display:block;color:var(--gold2);font-size:17px}
+.road p{margin:4px 0 8px;color:var(--soft);font-size:15px}
+.road a{color:var(--gold);font-size:14.5px;text-decoration:none;font-weight:600}
+@media (min-width:1100px){.road{grid-template-columns:repeat(5,1fr)}.road li:not(:last-child)::after{content:"←";position:absolute;left:-12px;top:22px;color:var(--gold);font-size:18px}}
+.qq{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.qq>div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.qq .no{color:#F1A7A7}.qq .ok{color:#8FE3B5}
+.qq p{margin:6px 0;color:var(--soft)}
+.proj{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;margin-top:12px}
+.pj{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:8px 8px 18px 18px;padding:16px 18px}
+.pj h3{font-size:19px;margin:6px 0 8px;color:var(--gold2)}
+.pj .tg{display:inline-block;font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:1px 10px;color:var(--soft)}
+.pj dl{margin:0;display:grid;gap:4px}.pj dt{color:var(--gold);font-weight:600;font-size:14.5px;margin-top:6px}.pj dd{margin:0;color:var(--soft);font-size:15px}
+.pj ol{margin:2px 0;padding-inline-start:20px}
+.pj .go{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pj .go a,.gobtn{font-size:14px;text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:6px 12px;min-height:40px;display:inline-flex;align-items:center;color:var(--ink);background:#13224A}
+.pj .go a:hover,.gobtn:hover{border-color:var(--gold);color:var(--gold)}
+.tpl{background:var(--card);border:1px dashed var(--gold);border-radius:16px;padding:14px 18px;margin-top:10px}
+.tpl ol{margin:6px 0;padding-inline-start:22px;color:var(--soft);line-height:1.9}.tpl b{color:var(--ink)}
+.rd{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:10px}
+.rd>div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.rd h3{font-size:17px;margin:0 0 6px;color:var(--gold2)}.rd p{margin:0;color:var(--soft);font-size:15px}
+.wex{background:#0F1B3C;border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin-top:12px}
+.wex h3{margin:0 0 8px;font-size:19px}.wex p,.wex li{color:var(--soft)}.wex b{color:var(--ink)}
+.wex table{border-collapse:collapse;margin:8px 0;font-size:14.5px}.wex td,.wex th{border:1px solid var(--line);padding:4px 10px;text-align:center}
+.story{background:#0F1B3C;border-inline-start:4px solid var(--gold);border-radius:12px;padding:12px 16px;margin:12px 0;color:var(--soft);max-width:60em;line-height:1.9}
+.obs{margin:10px 0 0;background:#0F1B3C;border-radius:10px;padding:8px 12px;color:var(--soft);font-size:15px}.obs b{color:var(--gold2)}
+.presets{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:-2px 0 12px;color:var(--soft);font-size:14px}
+.presets button{background:#13224A;border:1px solid #2B3E70;color:var(--ink);border-radius:999px;font:inherit;font-size:14px;padding:4px 14px;min-height:40px;cursor:pointer}
+.presets button:hover{border-color:var(--gold);color:var(--gold)}
+.sens{display:inline-block;margin-top:6px;font-size:14.5px;border:1px solid var(--line);border-radius:10px;padding:4px 10px}
+.tm{background:none;border:0;border-bottom:1px dashed var(--gold);color:inherit;font:inherit;padding:0;cursor:help}
+.tipb{display:block;margin:6px 0;background:#13224A;border:1px solid var(--gold);border-radius:10px;padding:8px 12px;color:var(--ink);font-size:14.5px;font-weight:400;line-height:1.7}
+.key{list-style:none;padding:0;margin:12px 0;display:grid;gap:12px}
+.key li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.key .ti{display:block;font-family:"IBM Plex Sans",sans-serif;text-align:left;color:var(--ink)}
+.key .jr{display:block;text-align:left;color:var(--mute);font-size:13px}
+.key p{margin:6px 0 0;color:var(--soft);font-size:15px}.key p b{color:var(--gold2)}
+.key a{color:var(--gold);font-size:14px}
+details.all{margin-top:10px}details.all summary{cursor:pointer;color:var(--gold);font-weight:600;min-height:44px;display:flex;align-items:center}
+.mapctl .btn2{background:#13224A;border:1px solid #2B3E70;color:var(--ink);border-radius:10px;font:inherit;padding:0 16px;min-height:44px;cursor:pointer}
+.mapwrap canvas:focus-visible{outline:3px solid var(--gold)}
+[hidden]{display:none!important}
 @media(max-width:900px){.plots{grid-template-columns:1fr}.plots canvas{height:200px}.gl{grid-template-columns:1fr}.gl dd{margin-bottom:6px}}
 </style>
 <!--MFX--><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0A1430"><link rel="apple-touch-icon" href="img/icon-192.png"><link rel="stylesheet" href="marsad-fx.css?v=c534fc48"></head>
@@ -211,92 +264,221 @@ a.pp:hover,a.pp:focus-visible{border-color:var(--gold)}
 <main class="wrap rw">
 <p class="crumb"><a href="index.html">الرئيسية</a> › من المعمل إلى البحث</p>
 <h1>من المعمل إلى البحث</h1>
-<p class="intro">ماذا يحدث حين يسقط ضوء ليزر على ليزر آخر؟ قد يتبعه، وقد ينبض، وقد يدخل في الفوضى. جرّب سؤال البحث بنفسك.</p>
-<p class="intro">ماذا يحدث عندما نُسقط ضوء ليزر على ليزر آخر؟ قد يتبعه ويهدأ، وقد ينبض بانتظام، وقد يدخل في الفوضى. هذا هو سؤال البحث الذي يعمل عليه أ.د. نجم الحصيني منذ رسالة الدكتوراه في جامعة إسكس (2007) عن ديناميكا ليزر أشباه الموصلات تحت الحقن الضوئي المفرد والمزدوج، ثم في مشروع بحثي بدعم من مدينة الملك عبدالعزيز للعلوم والتقنية عن الفوضى في الليزرات المحقونة ضوئيًا لاستخدامها في الاتصالات المشفرة، وصولًا إلى أبحاثه الحالية في الحقن بالأمشاط الترددية الضوئية. هنا تجرّب النموذج نفسه المستخدم في هذه الأبحاث.</p>
+<p class="intro">كل اكتشاف كبير بدأ بسؤال صغير: لماذا؟ وماذا لو؟ البحث العلمي ليس حكرًا على العلماء في المختبرات الكبيرة، بل طريقة في التفكير تستطيع أن تبدأها اليوم بجوالك وبهذا المرصد. لا تحتاج إلا فضولك، وسؤالًا واحدًا، وصبرًا على القياس.</p>
+<div class="ptabs" role="tablist" aria-label="أقسام الصفحة">
+ <button type="button" role="tab" id="tb-start" aria-controls="start" aria-selected="true">🌱 ابدأ بحثك</button>
+ <button type="button" role="tab" id="tb-ex" aria-controls="example" aria-selected="false" tabindex="-1">🔬 مثال حي: الليزرات المحقونة</button>
+</div>
 
-<nav class="toc" aria-label="محتويات الصفحة"><a href="#s1">الحقن الضوئي</a><a href="#s2">خريطة الديناميكا</a><a href="#s3">الحقن بمشط ترددي</a><a href="#s4">معادلات المعدل</a><a href="#s5">ليزر لورنز–هاكن</a><a href="#ideas">مفاهيم</a><a href="#apps">لماذا يهمّنا؟</a><a href="#papers">الأبحاث</a></nav>
+<div id="start" role="tabpanel" aria-labelledby="tb-start">
+<div class="lvsel" role="group" aria-label="مستواك الدراسي"><span>أنا:</span><button type="button" data-lv="all" aria-pressed="true">أعرض الكل</button><button type="button" data-lv="s" aria-pressed="false">طالب ثانوي</button><button type="button" data-lv="u" aria-pressed="false">طالب جامعي</button></div>
+
+<section id="road" class="blk">
+<h2>البحث رحلة تبدأ بسؤال</h2>
+<p>أي بحث، من تجربة في حصة الفيزياء إلى رسالة دكتوراه، يمر بخمس محطات. وفي المرصد أداة جاهزة لكل محطة:</p>
+<ol class="road">
+ <li><span class="si" aria-hidden="true">❓</span><b>سؤال</b><p>شيء لاحظته وأثار فضولك، صغه سؤالًا يمكن قياس جوابه.</p><a href="#ask">كيف تصوغه؟ ↓</a></li>
+ <li><span class="si" aria-hidden="true">💡</span><b>فرضية</b><p>توقّع جوابك قبل أن تقيس، واكتب لماذا تتوقعه. الخطأ في التوقع جزء من التعلم.</p><a href="inquiry.html">تدرّب على التوقع في المختبر الاستقصائي</a></li>
+ <li><span class="si" aria-hidden="true">📱</span><b>تجربة</b><p>غيّر شيئًا واحدًا فقط، وثبّت الباقي، وكرر القياس.</p><a href="phone.html">قِس بحساسات جوالك</a></li>
+ <li><span class="si" aria-hidden="true">📈</span><b>تحليل</b><p>ارسم قراءاتك، وطابقها مع قانون، واحسب كم تثق بالنتيجة.</p><a href="notebook.html">دفتر المختبر</a> · <a href="unc.html">عدم اليقين</a></li>
+ <li><span class="si" aria-hidden="true">✍️</span><b>كتابة</b><p>اكتب ما فعلت وما وجدت في صفحة واحدة، ليفهمه غيرك ويعيده.</p><a href="#write">قالب التقرير ↓</a></li>
+</ol>
+</section>
+
+<section id="ask" class="blk">
+<h2>كيف تصوغ سؤالًا بحثيًا؟</h2>
+<p>السؤال الجيد <b>محدد</b> (متغير واحد تغيّره ومتغير واحد تقيسه)، و<b>قابل للقياس</b> بأدوات عندك، وجوابه <b>غير معروف لك</b> بعد.</p>
+<div class="qq">
+ <div><p class="no">✗ كيف يعمل البندول؟</p><p class="ok">✓ هل يتغير زمن تأرجح البندول إذا ضاعفنا طول الخيط؟ وبكم؟</p></div>
+ <div><p class="no">✗ لماذا الصوت مزعج؟</p><p class="ok">✓ بكم ينقص مستوى الصوت كلما ضاعفنا البعد عن مصدره؟</p></div>
+ <div><p class="no">✗ ما هي الفوضى؟</p><p class="ok">✓ عند أي قيمة للضخ يتحول ليزر لورنز من الاستقرار إلى الفوضى؟</p></div>
+</div>
+<p class="obs"><b>جرّب:</b> اختر ظاهرة تحبها، واكتب عنها ثلاثة أسئلة، ثم احذف كل سؤال لا تستطيع قياس جوابه. ما يبقى هو بداية بحثك.</p>
+</section>
+
+<section id="proj" class="blk">
+<h2>مشاريع بحثية صغيرة جاهزة</h2>
+<p>كل مشروع سؤال حقيقي يمكنك إنهاؤه في حصة أو حصتين، بأدوات هذا المرصد وحدها.</p>
+<div class="proj">
+ <article class="pj" data-lv="s"><span class="tg">ثانوي · بالجوال</span><h3>هل يعتمد زمن البندول على طول الخيط؟</h3><dl>
+  <dt>الفرضية</dt><dd>اكتب توقعك: إذا ضاعفت الطول، هل يتضاعف الزمن الدوري؟ أم يزيد بنسبة أقل؟</dd>
+  <dt>الخطوات</dt><dd><ol><li>علّق الجوال بخيطين كما في تجربة البندول، وقِس الزمن الدوري T.</li><li>كرر بأربعة أطوال مختلفة على الأقل (مثل <bdi dir="ltr">30</bdi> و<bdi dir="ltr">50</bdi> و<bdi dir="ltr">70</bdi> و<bdi dir="ltr">90 cm</bdi>).</li><li>أضف كل قياس إلى دفترك، وارسم <bdi dir="ltr">T²</bdi> مقابل L.</li></ol></dd>
+  <dt>ماذا تنتظر؟</dt><dd>إذا كان الرسم خطًا مستقيمًا فإن <bdi dir="ltr">T² ∝ L</bdi>، ومن ميله تحسب تسارع الجاذبية g.</dd>
+  <dt>جملة الخاتمة</dt><dd>«وجدنا أن مربع الزمن الدوري يتناسب مع الطول، وحسبنا g = … ± … m/s²، وتختلف عن القيمة المعروفة بنسبة …%.»</dd></dl>
+  <div class="go"><a href="phone.html#pend">تجربة البندول</a><a href="notebook.html">دفتر المختبر</a><a href="sec2.html">دروس الثاني الثانوي</a></div></article>
+ <article class="pj" data-lv="s"><span class="tg">ثانوي · بالجوال</span><h3>هل يقل الصوت مع مربع البعد؟</h3><dl>
+  <dt>الفرضية</dt><dd>إذا ضاعفت بعدك عن مصدر الصوت، هل يقل مستواه إلى النصف؟ أم أكثر؟</dd>
+  <dt>الخطوات</dt><dd><ol><li>شغّل نغمة ثابتة في مكان مفتوح.</li><li>سجّل مستوى الصوت على أبعاد <bdi dir="ltr">0.5</bdi> و<bdi dir="ltr">1</bdi> و<bdi dir="ltr">2</bdi> و<bdi dir="ltr">4 m</bdi>.</li><li>احسب كم ينقص المستوى بين كل بعد والذي يليه.</li></ol></dd>
+  <dt>ماذا تنتظر؟</dt><dd>قانون التربيع العكسي يتنبأ بنقص نحو <bdi dir="ltr">6 dB</bdi> كلما تضاعف البعد. والأماكن المغلقة تعطي أقل من ذلك بسبب الانعكاسات: وهذا اكتشاف بحد ذاته.</dd>
+  <dt>جملة الخاتمة</dt><dd>«نقص المستوى بمتوسط … dB لكل مضاعفة للبعد، وهذا [يوافق/لا يوافق] التربيع العكسي لأن …»</dd></dl>
+  <div class="go"><a href="phone.html#inv">تجربة الصوت والبعد</a><a href="sec3.html">دروس الثالث الثانوي</a></div></article>
+ <article class="pj" data-lv="u"><span class="tg">جامعي · بالمحاكاة</span><h3>كيف يتغير تردد تذبذبات الاسترخاء مع التيار؟</h3><dl>
+  <dt>الفرضية</dt><dd>النظرية تقول <bdi dir="ltr">f<sub>R</sub>² ∝ (I/I<sub>th</sub> − 1)</bdi>. هل تؤكدها المحاكاة؟</dd>
+  <dt>الخطوات</dt><dd><ol><li>افتح معمل «معادلات المعدل» في المثال الحي.</li><li>سجّل تردد تذبذبات الاسترخاء المقيس عند ستة تيارات بين <bdi dir="ltr">1.5</bdi> و<bdi dir="ltr">4</bdi> مرات العتبة.</li><li>ارسم <bdi dir="ltr">f<sub>R</sub>²</bdi> مقابل <bdi dir="ltr">(p − 1)</bdi> في دفترك، وطابقه بخط مستقيم.</li></ol></dd>
+  <dt>ماذا تنتظر؟</dt><dd>خط مستقيم يمر قرب الأصل. والانحراف عنه عند التيارات القريبة من العتبة سؤال بحثي جديد: لماذا يحدث؟</dd>
+  <dt>جملة الخاتمة</dt><dd>«تتناسب <bdi dir="ltr">f<sub>R</sub>²</bdi> خطيًا مع <bdi dir="ltr">(p − 1)</bdi> بمعامل تحديد …، ولهذا يتسع نطاق تعديل الليزر كلما زاد تيار تشغيله.»</dd></dl>
+  <div class="go"><a href="#s4">معمل معادلات المعدل</a><a href="notebook.html">دفتر المختبر</a><a href="uni.html">المعامل الجامعية</a></div></article>
+ <article class="pj"><span class="tg">ثانوي وجامعي · بالمحاكاة</span><h3>متى يصبح الليزر فوضويًا؟</h3><dl>
+  <dt>الفرضية</dt><dd>هل يتحول الليزر إلى الفوضى تدريجيًا كلما زاد الضخ؟ أم فجأة عند قيمة محددة؟</dd>
+  <dt>الخطوات</dt><dd><ol><li>افتح معمل «ليزر لورنز–هاكن».</li><li>زد الضخ r خطوة خطوة من <bdi dir="ltr">20</bdi> إلى <bdi dir="ltr">30</bdi>، وسجّل عند كل قيمة: هل يلتقي المساران أم يتباعدان؟</li><li>حدّد أصغر r تظهر عنده الفوضى الدائمة.</li></ol></dd>
+  <dt>ماذا تنتظر؟</dt><dd>عتبة حادة قرب <bdi dir="ltr">r ≈ 24.7</bdi>، ومنطقة ضيقة قبلها يعتمد فيها الجواب على نقطة البداية.</dd>
+  <dt>جملة الخاتمة</dt><dd>«ظهرت الفوضى الدائمة عند r ≈ …، وهي قريبة من القيمة النظرية <bdi dir="ltr">24.74</bdi>.»</dd></dl>
+  <div class="go"><a href="#s5">معمل لورنز–هاكن</a><a href="huna.html">هنا وقف العلم</a></div></article>
+</div>
+<p class="obs"><b>أسئلة أخرى جاهزة:</b> في <a href="inquiry.html" style="color:var(--gold)">المختبر الاستقصائي</a> عشرات الأنشطة، يبدأ كل منها بسؤال وتوقع، ثم تجربة تكشف أين أصبت. ابدأ بأي نشاط، ثم اسأل: «ماذا لو غيّرت متغيرًا آخر؟»، فهذا أول سؤال بحثي لك.</p>
+</section>
+
+<section id="write" class="blk">
+<h2>اكتب نتيجتك في صفحة واحدة</h2>
+<p>البحث الذي لا يُكتب لا يعرفه أحد. هذا القالب هو نفسه هيكل الورقة العلمية، مصغرًا:</p>
+<div class="tpl"><ol>
+ <li><b>العنوان:</b> جملة تذكر المتغيرين، مثل «أثر طول الخيط في زمن البندول».</li>
+ <li><b>السؤال والفرضية:</b> ماذا أردت أن تعرف؟ وماذا توقعت؟ ولماذا؟</li>
+ <li><b>الطريقة:</b> الأدوات، وما غيّرته، وما ثبّته، وكم مرة كررت القياس. اكتبها بحيث يعيدها زميلك دون أن يسألك.</li>
+ <li><b>النتائج:</b> جدول ورسم بياني، ومعهما عدم اليقين في كل قياس.</li>
+ <li><b>المناقشة:</b> هل أكدت النتيجة فرضيتك؟ وما مصادر الخطأ؟ وماذا ستغيّر لو أعدت التجربة؟</li>
+ <li><b>الخاتمة:</b> جملتان: ماذا وجدت، ولماذا يهم.</li>
+</ol></div>
+<p class="obs"><b>أدوات تساعدك:</b> <a href="notebook.html" style="color:var(--gold)">دفتر المختبر</a> يرسم ويطابق، و<a href="unc.html" style="color:var(--gold)">حاسبة عدم اليقين</a> تحسب دقة نتيجتك، و<a href="plot.html" style="color:var(--gold)">مرسم الدوال</a> يقارن قانونك بقراءاتك.</p>
+</section>
+
+<section id="read" class="blk">
+<h2>كيف تقرأ ورقة علمية في <bdi dir="ltr">15</bdi> دقيقة؟</h2>
+<p>الباحثون لا يقرؤون الورقة من أولها إلى آخرها. يقرؤونها بهذا الترتيب:</p>
+<div class="rd">
+ <div><h3>1. العنوان والملخص</h3><p>ما السؤال؟ وما الجواب في جملة؟ إذا لم يهمك، انتقل إلى غيرها.</p></div>
+ <div><h3>2. الأشكال</h3><p>انظر إلى الرسوم وتعليقاتها قبل النص. معظم القصة فيها.</p></div>
+ <div><h3>3. الخاتمة</h3><p>ماذا يدّعي المؤلف أنه وجد؟ وما حدود عمله؟</p></div>
+ <div><h3>4. الطريقة أخيرًا</h3><p>اقرأها فقط إذا أردت أن تعيد العمل أو تشك في نتيجته.</p></div>
+</div>
+<div class="wex" data-lv="u">
+ <h3>مثال تطبيقي: ورقة واحدة من هذا الخط البحثي</h3>
+ <p dir="ltr" style="text-align:left;font-family:'IBM Plex Sans',sans-serif;margin:0">N. M. Al-Hosiny, “Chaos Suppression in Optically Injected Semiconductor Lasers Through an Unequally Spaced Optical Frequency Comb,” <i>Photonics</i> 12(4), 357 (2025).</p>
+ <ol>
+  <li><b>العنوان يخبرك بالجواب:</b> «إخماد الفوضى… بمشط غير متساوي التباعد». فالسؤال: هل يكفي أن نجعل المسافات بين أسنان المشط غير متساوية لنقلل الفوضى في الليزر المحقون؟</li>
+  <li><b>الطريقة في سطر:</b> نموذج معادلات المعدل لليزر تابع يُحقن بمشط من خمسة خطوط، يُحل عدديًا بطريقة رونج-كوتا، وهو النوع نفسه من النماذج الذي تجربه في المثال الحي هنا.</li>
+  <li><b>الفكرة الذكية في جدول صغير:</b> خمسة أمشاط تختلف في التباعد فقط (بالجيجاهيرتز):
+   <table dir="ltr"><tr><th>Equal</th><td>0.2, 0.2, 0.2, 0.2</td></tr><tr><th>Unequal</th><td>0.3, 0.4, 0.2, 0.1</td></tr><tr><th>Flipped</th><td>0.1, 0.2, 0.4, 0.3</td></tr></table>
+   والمشط «المقلوب» له التباعدات نفسها بترتيب معكوس: تجربة ضابطة ذكية تفصل أثر التباعد عن أثر الترتيب.</li>
+  <li><b>ماذا وجد؟</b> المشط المتساوي يُبقي الليزر فوضويًا في أغلب قيم الحقن وفرق التردد، أما المشطان غير المتساويين فيعطيان تذبذبًا منتظمًا وطيفًا ضيقًا. والنتيجة: عدم انتظام التباعد، لا ترتيب الخطوط، هو ما يتحكم في الفوضى.</li>
+  <li><b>الحدود:</b> الدراسة نظرية، والتحقق التجريبي متروك لعمل لاحق. والقارئ الناقد يسأل دائمًا: ما الذي لم يُختبر بعد؟</li>
+ </ol>
+ <p><a href="https://doi.org/10.3390/photonics12040357" target="_blank" rel="noopener" style="color:var(--gold)">اقرأ الورقة كاملة (متاحة مجانًا) ↗</a></p>
+</div>
+</section>
+
+<section id="next" class="blk">
+<h2>من سؤال إلى اكتشاف</h2>
+<div class="apps">
+ <div><h3>حين يقف العلم</h3><p>أسئلة لم يجب عنها أحد بعد. ربما تكون أنت من يجيب. <a href="huna.html" style="color:var(--gold)">هنا وقف العلم</a></p></div>
+ <div><h3>أسئلة قادت إلى نوبل</h3><p>كل جائزة بدأت بسؤال بسيط وتجربة صبورة. <a href="nobel.html" style="color:var(--gold)">منصة نوبل</a></p></div>
+ <div data-lv="u"><h3>بحث حقيقي يعمل أمامك</h3><p>جرّب النموذج نفسه المستخدم في أبحاث منشورة عن الليزر والفوضى. <a href="#example" style="color:var(--gold)">المثال الحي</a></p></div>
+ <div data-lv="s"><h3>الأساس من دروسك</h3><p>كل مشروع هنا مبني على ما تدرسه. <a href="sec2.html" style="color:var(--gold)">الثاني الثانوي</a> · <a href="sec3.html" style="color:var(--gold)">الثالث الثانوي</a></p></div>
+</div>
+</section>
+</div>
+
+<div id="example" role="tabpanel" aria-labelledby="tb-ex" hidden>
+<p class="intro">ماذا يحدث حين يسقط ضوء ليزر على ليزر آخر؟ قد يتبعه ويهدأ، وقد ينبض بانتظام، وقد يدخل في الفوضى. هنا تجرّب بنفسك النموذج نفسه المستخدم في أبحاث منشورة على هذا السؤال.</p>
+<nav class="toc" aria-label="محتويات المثال الحي"><a href="#ideas">مفاهيم تحتاجها</a><a href="#s1">الحقن الضوئي</a><a href="#s2">خريطة الديناميكا</a><a href="#s3">الحقن بمشط ترددي</a><a href="#s4">معادلات المعدل</a><a href="#s5">ليزر لورنز–هاكن</a><a href="#apps">لماذا يهمّنا؟</a><a href="#papers">الأبحاث</a></nav>
+<section id="ideas" class="blk">
+<h2>مفاهيم تحتاجها قبل أن تبدأ</h2>
+<p>لا تحفظها؛ عُد إليها، أو اضغط أي مصطلح مسطّر في المعامل ليظهر شرحه.</p>
+<dl class="gl">
+<dt id="g-inj">الحقن الضوئي</dt><dd>إدخال ضوء ليزر خارجي في تجويف ليزر آخر، فيتفاعل الضوءان داخل الوسط الفعّال.</dd>
+<dt id="g-lock">الإقفال الحقني</dt><dd>حين يكون الحقن قويًا وفرق التردد صغيرًا، يتبع التابع تردد السيد ويستقر خرجه.</dd>
+<dt id="g-per">التذبذب الدوري</dt><dd>تنبض الشدة بانتظام بتردد واحد (<bdi dir="ltr">P1</bdi>)، أو تتضاعف دورتها فتظهر في الطيف قمة جديدة عند نصف التردد الأصلي (<bdi dir="ltr">P2</bdi>)؛ وتكرار المضاعفة طريق شائع إلى الفوضى.</dd>
+<dt id="g-chaos">الفوضى</dt><dd>تذبذب غير دوري حساس جدًا للشروط الابتدائية، طيفه عريض متصل، مع أن المعادلات حتمية تمامًا.</dd>
+<dt id="g-alpha">معامل هنري α</dt><dd>معامل توسّع عرض الخط: يربط تغيّر كسب الليزر بتغيّر ترددِه، وهو سبب كثير من عدم الاستقرار في ليزرات أشباه الموصلات.</dd>
+<dt id="g-ro">تذبذبات الاسترخاء</dt><dd>تذبذبات مخمدة في شدة الليزر بعد أي اضطراب، سببها تبادل الطاقة بين الحاملات والفوتونات؛ ترددها بالجيجاهيرتز ويزداد مع التيار.</dd>
+<dt id="g-att">الجاذب الغريب</dt><dd>الشكل الذي يرسمه نظام فوضوي في فضاء متغيراته، كجناحي الفراشة في ليزر لورنز–هاكن: المسار لا يغادره ولا يكرر نفسه أبدًا.</dd>
+<dt id="g-car">كثافة الحاملات</dt><dd>عدد الإلكترونات والفجوات في وحدة الحجم داخل الوسط الفعّال؛ تتبادل الطاقة مع الضوء فتصنع التذبذبات.</dd>
+<dt id="g-db">الديسيبل (dB)</dt><dd>طريقة لكتابة النسب الكبيرة والصغيرة: <bdi dir="ltr">−10 dB</bdi> تعني عُشر، و<bdi dir="ltr">−20 dB</bdi> جزءًا من مئة، و<bdi dir="ltr">−30 dB</bdi> جزءًا من ألف.</dd>
+<dt id="g-ph">صورة الطور</dt><dd>رسم متغيرين معًا (هنا الشدة وكثافة الحاملات) بدل رسم كل منهما مع الزمن. النقطة تعني ثباتًا، والحلقة المغلقة تذبذبًا دوريًا، والخيوط المتشابكة فوضى.</dd>
+<dt id="g-sp">طيف الشدة</dt><dd>يحلل تذبذب الشدة إلى تردداته: قمة حادة تعني تذبذبًا منتظمًا، وطيف عريض متصل يعني فوضى.</dd>
+<dt id="g-inv">انقلاب الإسكان</dt><dd>أن يكون عدد الذرات في المستوى الأعلى أكبر من عددها في الأدنى؛ شرط لازم ليضخم الوسط الضوء.</dd>
+</dl>
+</section>
 
 <section id="s1" class="blk">
 <h2>1. ليزر يُحقن بضوء ليزر آخر</h2>
-<p>ليزر «سيّد» يرسل ضوءه إلى ليزر «تابع» من أشباه الموصلات. تتحكم في أمرين: <b>شدة الحقن</b> (نسبة الضوء المحقون إلى ضوء التابع، بالديسيبل) و<b>فرق التردد</b> بين الليزرين. ويمكنك تغيير <b>معامل هنري α</b> الذي يربط تغيّر الكسب بتغيّر الطور.</p>
+<p>ليزر «سيّد» يرسل ضوءه إلى ليزر «تابع» من أشباه الموصلات. تتحكم في أمرين: <b>شدة الحقن</b>، أي كم من الضوء يدخل التابع مقارنة بضوئه، مقيسة <button type="button" class="tm" data-g="g-db">بالديسيبل</button> (<bdi dir="ltr">−10&nbsp;dB</bdi> تعني أن الضوء المحقون عُشر ضوء التابع)، و<b>فرق التردد</b> بين الليزرين. وهناك عدد ثالث، <button type="button" class="tm" data-g="g-alpha">معامل هنري α</button>: يقيس كم يتغير تردد الليزر (لونه) حين تتغير شدته، وهو سبب كثير من عدم استقرار هذه الليزرات.</p>
 <div class="lab">
  <div class="ctl" id="c1"></div>
- <div class="plots"><figure><figcaption>شدة الخرج مع الزمن</figcaption><canvas id="p1t"></canvas></figure><figure><figcaption>صورة الطور: كثافة الحاملات مقابل الشدة</figcaption><canvas id="p1p"></canvas></figure><figure><figcaption>طيف الشدة (تردد التذبذبات)</figcaption><canvas id="p1f"></canvas></figure></div>
+ <div class="presets" role="group" aria-label="حالات جاهزة"><span>جرّب حالة جاهزة:</span><button type="button" data-k="-6" data-f="-12">إقفال</button><button type="button" data-k="-24" data-f="15">تذبذب منتظم <bdi dir="ltr">P1</bdi></button><button type="button" data-k="-12" data-f="6">مضاعفة الدورة <bdi dir="ltr">P2</bdi></button><button type="button" data-k="-6" data-f="4">فوضى</button></div>
+ <div class="plots"><figure><figcaption>شدة الخرج مع الزمن</figcaption><canvas id="p1t"></canvas></figure><figure><figcaption><button type="button" class="tm" data-g="g-ph">صورة الطور</button>: كثافة الحاملات مقابل الشدة</figcaption><canvas id="p1p"></canvas></figure><figure><figcaption><button type="button" class="tm" data-g="g-sp">طيف الشدة</button> (تردد التذبذبات)</figcaption><canvas id="p1f"></canvas></figure></div>
  <p class="verdict" id="v1" aria-live="polite"></p>
+ <p class="obs"><b>ماذا تلاحظ؟</b> ثبّت شدة الحقن عند <bdi dir="ltr">−6&nbsp;dB</bdi>، وحرّك فرق التردد ببطء من <bdi dir="ltr">−12</bdi> نحو <bdi dir="ltr">+10</bdi>: متى يتحول الخط المستقيم إلى نبضات؟ ومتى تصير النبضات بلا نظام؟</p>
 </div>
 </section>
 
 <section id="s2" class="blk">
 <h2>2. خريطة الديناميكا</h2>
-<p>في الأبحاث لا نكتفي بنقطة واحدة؛ بل نحسب سلوك الليزر عند مئات القيم من شدة الحقن وفرق التردد، فنرسم خريطة. كل خلية هنا محاكاة كاملة. اضغط أي خلية لتنقل قيمتها إلى المعمل الأول.</p>
+<p>في الأبحاث لا نكتفي بنقطة واحدة؛ بل نحسب سلوك الليزر عند مئات القيم من شدة الحقن وفرق التردد، فنرسم خريطة. كل خلية هنا محاكاة كاملة، والخريطة المعروضة محسوبة مسبقًا عند <bdi dir="ltr">α = 3</bdi>. اضغط أي خلية (أو تنقّل بالأسهم ثم Enter) لتنقل قيمتها إلى المعمل الأول.</p>
 <div class="lab">
- <div class="mapwrap"><canvas id="map" aria-label="خريطة الديناميكا: شدة الحقن مقابل فرق التردد"></canvas></div>
+ <div class="mapwrap"><canvas id="map" role="img" tabindex="0" aria-label="خريطة الديناميكا: شدة الحقن مقابل فرق التردد" aria-describedby="mapsel"></canvas></div>
  <div class="legend" id="leg"></div>
- <div class="mapctl"><button class="btn" id="mapgo">ارسم الخريطة</button><span id="mapst" aria-live="polite"></span></div>
+ <div class="mapctl"><button class="btn" id="mapgo">أعد حسابها بقيمة α الحالية</button><button class="btn2" id="mapstop" hidden>أوقف</button><span id="mapst" aria-live="polite"></span></div>
+ <p class="crumb" id="mapsel" aria-live="polite"></p>
+ <p class="obs"><b>ماذا تلاحظ؟</b> اللون الأزرق (الإقفال) لسان يضيق كلما ضعف الحقن. وجزر الفوضى الحمراء تقع على حدود مناطق التذبذب، لا في وسطها. غيّر α في المعمل الأول إلى <bdi dir="ltr">0</bdi> ثم أعد الحساب: ماذا يحدث للفوضى؟</p>
 </div>
 </section>
 
 <section id="s3" class="blk">
 <h2>3. الحقن بمشط ترددي ضوئي</h2>
-<p>المشط الترددي ضوء فيه عدة ترددات متساوية التباعد كأسنان المشط. في أبحاثه الحديثة يحقن أ.د. نجم الحصيني الليزر بمشط بدل خط واحد، مع تثبيت القدرة الكلية المحقونة وتوزيعها على الخطوط، فيدرس كيف تغيّر عدد الخطوط والمسافة بينها من مناطق الفوضى، تقليلًا أو تعزيزًا.</p>
+<p>المشط الترددي ضوء فيه عدة ترددات متساوية التباعد كأسنان المشط. في أبحاثه الحديثة يحقن أ.د. نجم الحصيني الليزر بمشط بدل خط واحد، مع تثبيت القدرة الكلية المحقونة وتوزيعها على الخطوط، فيدرس كيف يغيّر عدد الخطوط والمسافة بينها مناطق الفوضى، تقليلًا أو تعزيزًا.</p>
 <div class="lab">
  <div class="ctl" id="c3"></div>
  <div class="plots"><figure><figcaption>المشط المحقون</figcaption><canvas id="p3c"></canvas></figure><figure><figcaption>شدة الخرج مع الزمن</figcaption><canvas id="p3t"></canvas></figure><figure><figcaption>طيف الشدة</figcaption><canvas id="p3f"></canvas></figure></div>
  <p class="verdict" id="v3" aria-live="polite"></p>
+ <p class="obs"><b>ماذا تلاحظ؟</b> عند فرق تردد <bdi dir="ltr">4&nbsp;GHz</bdi> وشدة <bdi dir="ltr">−10&nbsp;dB</bdi>، بدّل عدد الخطوط بين <bdi dir="ltr">1</bdi> و<bdi dir="ltr">3</bdi> و<bdi dir="ltr">5</bdi> و<bdi dir="ltr">7</bdi>: القدرة الكلية نفسها، فلماذا يتغير السلوك؟ ثم انظر إلى اختبار الحساسية: هل يؤكد التصنيف دائمًا؟</p>
 </div>
 </section>
 
 <section id="s4" class="blk">
 <h2>4. معادلات المعدل: كيف يبدأ الليزر؟</h2>
-<p>قبل الحقن والفوضى، كيف يتصرف ليزر أشباه الموصلات وحده؟ معادلتا المعدل تصفان تبادل الطاقة بين <b>الحاملات</b> (الإلكترونات والفجوات) و<b>الفوتونات</b> في التجويف. شغّل التيار فجأة وراقب: تتأخر الإضاءة قليلًا حتى تبلغ الحاملات العتبة، ثم تتذبذب الشدة تذبذبات مخمدة تسمى <b>تذبذبات الاسترخاء</b> قبل أن تستقر.</p>
+<p>قبل الحقن والفوضى، كيف يتصرف ليزر أشباه الموصلات وحده؟ معادلتا المعدل تصفان تبادل الطاقة بين <b>الحاملات</b> (الإلكترونات والفجوات) و<b>الفوتونات</b> في التجويف. شغّل التيار فجأة وراقب: تتأخر الإضاءة قليلًا حتى تبلغ الحاملات العتبة، ثم يتراكم الضوء بسرعة، ثم تتذبذب الشدة تذبذبات مخمدة تسمى <b>تذبذبات الاسترخاء</b> قبل أن تستقر.</p>
 <div class="lab">
  <div class="ctl" id="c4"></div>
- <div class="plots"><figure><figcaption>الشدة بعد تشغيل التيار</figcaption><canvas id="p4t"></canvas></figure><figure><figcaption>كثافة الحاملات (نسبة إلى العتبة)</figcaption><canvas id="p4n"></canvas></figure><figure><figcaption>منحنى الخرج مع التيار</figcaption><canvas id="p4l"></canvas></figure></div>
+ <div class="plots"><figure><figcaption>الشدة بعد تشغيل التيار</figcaption><canvas id="p4t"></canvas></figure><figure><figcaption><button type="button" class="tm" data-g="g-car">كثافة الحاملات</button> (نسبة إلى العتبة)</figcaption><canvas id="p4n"></canvas></figure><figure><figcaption>منحنى الخرج مع التيار</figcaption><canvas id="p4l"></canvas></figure></div>
  <p class="verdict" id="v4" aria-live="polite"></p>
+ <p class="obs"><b>ماذا تلاحظ؟</b> ارفع التيار من <bdi dir="ltr">1.5</bdi> إلى <bdi dir="ltr">4</bdi> وسجّل تردد التذبذبات: هل يتضاعف حين يتضاعف التيار؟ هذا هو المشروع الجامعي في تبويب «ابدأ بحثك».</p>
 </div>
 </section>
 
 <section id="s5" class="blk">
 <h2>5. ليزر لورنز–هاكن: فوضى من ثلاث معادلات</h2>
-<p>عام 1975 بيّن هيرمان هاكن أن معادلات ليزر أحادي النمط (المجال، والاستقطاب، وانقلاب الإسكان) تطابق معادلات لورنز الشهيرة في الطقس. فالفوضى ليست خاصة بالليزر المحقون، بل تظهر في أبسط ليزر حين يكون فقد التجويف كبيرًا والضخ قويًا. غيّر <b>الضخ r</b> (نسبة إلى العتبة)، وراقب مسارين يبدآن من نقطتين لا يفصل بينهما إلا جزء من مليون.</p>
+<p>عام 1975 بيّن هيرمان هاكن أن معادلات ليزر أحادي النمط (المجال، والاستقطاب، و<button type="button" class="tm" data-g="g-inv">انقلاب الإسكان</button>) تطابق معادلات لورنز الشهيرة في الطقس. فالفوضى ليست خاصة بالليزر المحقون، بل تظهر في أبسط ليزر حين يكون فقد التجويف كبيرًا والضخ قويًا جدًا: نحو <bdi dir="ltr">25</bdi> مرة فوق العتبة، وهذا بعيد عن الليزرات المعتادة، لكنه تحقق في ليزرات غازية خاصة تعمل في الأشعة تحت الحمراء البعيدة. غيّر <b>الضخ r</b> (نسبة إلى العتبة)، وراقب مسارين يبدآن من نقطتين لا يفصل بينهما إلا جزء من مليون.</p>
 <div class="lab">
  <div class="ctl" id="c5"></div>
- <div class="plots"><figure><figcaption>المجال مع الزمن (مساران)</figcaption><canvas id="p5t"></canvas></figure><figure><figcaption>الجاذب: المجال مقابل الانقلاب</figcaption><canvas id="p5a"></canvas></figure><figure><figcaption>تباعد المسارين (مقياس لوغاريتمي)</figcaption><canvas id="p5d"></canvas></figure></div>
+ <div class="plots"><figure><figcaption>المجال مع الزمن (مساران)</figcaption><canvas id="p5t"></canvas></figure><figure><figcaption><button type="button" class="tm" data-g="g-att">الجاذب</button>: المجال مقابل نقص الانقلاب</figcaption><canvas id="p5a"></canvas></figure><figure><figcaption>تباعد المسارين (مقياس لوغاريتمي)</figcaption><canvas id="p5d"></canvas></figure></div>
  <p class="verdict" id="v5" aria-live="polite"></p>
+ <p class="obs"><b>ماذا تلاحظ؟</b> قارن <bdi dir="ltr">r = 20</bdi> و<bdi dir="ltr">r = 28</bdi>: في الأولى يلتقي المساران ويختفي الفرق بينهما، وفي الثانية ينمو الفرق الصغير جدًا حتى يصير كبيرًا. هذا هو «أثر الفراشة». الزمن هنا بوحدات لا بعدية.</p>
 </div>
 </section>
 
-<section id="ideas" class="blk">
-<h2>مفاهيم في سطور</h2>
-<dl class="gl">
-<dt>الحقن الضوئي</dt><dd>إدخال ضوء ليزر خارجي في تجويف ليزر آخر، فيتفاعل الضوءان داخل الوسط الفعّال.</dd>
-<dt>الإقفال الحقني</dt><dd>حين يكون الحقن قويًا وفرق التردد صغيرًا، يتبع التابع تردد السيد ويستقر خرجه.</dd>
-<dt>التذبذب الدوري</dt><dd>تنبض الشدة بتردد واحد (P1) أو بتردد ونصفه (P2 بعد مضاعفة الدورة)، وهي طرق تقود إلى الفوضى.</dd>
-<dt>الفوضى</dt><dd>تذبذب غير دوري حساس جدًا للشروط الابتدائية، طيفه عريض متصل، مع أن المعادلات حتمية تمامًا.</dd>
-<dt>معامل هنري α</dt><dd>معامل توسّع عرض الخط: يربط تغيّر كسب الليزر بتغيّر ترددِه، وهو سبب كثير من عدم الاستقرار في ليزرات أشباه الموصلات.</dd>
-<dt>تذبذبات الاسترخاء</dt><dd>تذبذبات مخمدة في شدة الليزر بعد أي اضطراب، سببها تبادل الطاقة بين الحاملات والفوتونات؛ ترددها بالجيجاهيرتز ويزداد مع التيار.</dd>
-<dt>الجاذب الغريب</dt><dd>الشكل الذي يرسمه نظام فوضوي في فضاء متغيراته، كجناحي الفراشة في ليزر لورنز–هاكن: المسار لا يغادره ولا يكرر نفسه أبدًا.</dd>
-<dt>كثافة الحاملات</dt><dd>عدد الإلكترونات والفجوات في وحدة الحجم داخل الوسط الفعّال؛ تتبادل الطاقة مع الضوء فتصنع التذبذبات.</dd>
-</dl>
-</section>
+
 
 <section id="apps" class="blk">
 <h2>لماذا يهمّنا هذا؟</h2>
 <div class="apps">
 <div><h3>الاتصالات المشفرة</h3><p>يمكن إخفاء رسالة داخل ضوء فوضوي، ولا يستخرجها إلا مستقبل يتزامن مع المرسل.</p></div>
 <div><h3>توليد أرقام عشوائية</h3><p>الفوضى الضوئية مصدر سريع جدًا لأرقام عشوائية تحتاجها أنظمة الأمان.</p></div>
-<div><h3>الحوسبة بالمكمن الضوئي</h3><p>يُستعمل الليزر المحقون عقلًا صغيرًا لمعالجة الإشارات بسرعة الضوء (Reservoir Computing).</p></div>
+<div><h3>الحوسبة بالمكمن الضوئي</h3><p>يُستعمل الليزر المحقون عقلًا صغيرًا لمعالجة الإشارات بسرعة عالية جدًا (<bdi dir="ltr">Reservoir Computing</bdi>).</p></div>
 <div><h3>الفوتونيات الميكروية</h3><p>التذبذب الدوري يولّد إشارات ميكروية نقية ترددها عشرات الجيجاهيرتز.</p></div>
 </div>
 </section>
 
 <section id="papers" class="blk">
 <h2>أبحاث على هذا الخط</h2>
-<p>أبحاث أ.د. نجم الحصيني في ديناميكا الليزرات المحقونة ضوئيًا، من الأحدث إلى الأقدم. تفتح كل بطاقة بحثًا عن الورقة في Google Scholar.</p>
-<div id="plist"></div>
-<p class="more">وله أبحاث أخرى في الخلايا الشمسية بالنقاط الكمية، وليزرات الحالة الصلبة والألياف، والمواد النانوية. القائمة الكاملة في <a href="https://scholar.google.com/citations?user=Us-tmYMAAAAJ" target="_blank" rel="noopener">الملف على Google Scholar</a> و<a href="https://orcid.org/0000-0002-9347-4074" target="_blank" rel="noopener">ORCID</a>.</p>
+<div class="story"><b>قصة هذا الخط البحثي:</b> بدأ السؤال في رسالة الدكتوراه لأ.د. نجم الحصيني في جامعة إسكس (<bdi dir="ltr">2007</bdi>) عن ديناميكا ليزر أشباه الموصلات تحت الحقن الضوئي المفرد والمزدوج، ثم امتد إلى مشروع بحثي بدعم من مدينة الملك عبدالعزيز للعلوم والتقنية عن الفوضى في الليزرات المحقونة ضوئيًا لاستخدامها في الاتصالات المشفرة، ووصل اليوم إلى الحقن بالأمشاط الترددية الضوئية وتوظيفه في الحوسبة الضوئية. سؤال واحد صار خطًا بحثيًا امتد قرابة عشرين عامًا.</div>
+<p>خمس محطات من هذا الخط، لكل منها سؤالها وجوابها في سطرين:</p>
+<ol class="key" id="keyp"></ol>
+<details class="all"><summary>كل الأوراق على هذا الخط (<span id="pcount"></span>)</summary><div id="plist"></div></details>
+<p class="more">وله أبحاث أخرى في الخلايا الشمسية بالنقاط الكمية، وليزرات الحالة الصلبة والألياف، والمواد النانوية. القائمة الكاملة في <a href="https://scholar.google.com/citations?user=Us-tmYMAAAAJ" target="_blank" rel="noopener">الملف على Google Scholar ↗</a> و<a href="https://orcid.org/0000-0002-9347-4074" target="_blank" rel="noopener">ORCID ↗</a>.</p>
 </section>
-<p class="model">النموذج: معادلات المعدّل لسعة المجال وطوره وكثافة الحاملات، بمعاملات ليزر حقيقية (عمر الانبعاث التلقائي 0.43 ns، عمر الفوتون 1.8 ps، معامل الكسب 1.4×10⁻¹² m³/s، تيار الحقن ضعف تيار العتبة، معامل الحقن 90 GHz)، وتُحل في المتصفح بطريقة رونج-كوتا من الرتبة الرابعة.</p>
+<p class="model">النموذج: معادلات المعدّل لسعة المجال وطوره وكثافة الحاملات، بمعاملات ليزر حقيقية: عمر الحاملات <bdi dir="ltr">0.43&nbsp;ns</bdi>، وعمر الفوتون <bdi dir="ltr">1.8&nbsp;ps</bdi>، ومعامل الكسب <bdi dir="ltr">1.4×10⁻¹²&nbsp;m³/s</bdi>، وكثافة الشفافية <bdi dir="ltr">0.5×10²⁴&nbsp;m⁻³</bdi>، وتيار التشغيل ضعف تيار العتبة، ومعدل الحقن <bdi dir="ltr">9×10¹⁰&nbsp;s⁻¹</bdi>. لا يتضمن ضوضاء الانبعاث التلقائي ولا انضغاط الكسب، ويُحل في المتصفح بطريقة رونج-كوتا من الرتبة الرابعة. التصنيف (إقفال، تذبذب، فوضى) آلي تقريبي، يعتمد على عدد قمم الشدة المختلفة، ولهذا نضيف اختبار الحساسية للبداية.</p>
+</div>
 </main>
 <footer><div class="wrap">مرصد الفيزياء · بُني بالذكاء الاصطناعي تحت إشراف أ.د. نجم الحصيني · استخدام تعليمي مجاني مع نسبة العمل إلى صاحبه</div></footer>
 <script>
@@ -305,13 +487,17 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const fx=s=>esc(s).replace(/[A-Za-z0-9][A-Za-z0-9 .,:\-−+×/()%°²]*[A-Za-z0-9)%°²]|[A-Za-z0-9]/g,m=>'<bdi dir="ltr">'+m+'</bdi>');
 /* ===== model (star4) ===== */
 const ts=0.43e-9,tp=1.8e-12,fd=90e9,Gn=1.4e-12,No=0.5e24,Nth=No+1/(Gn*tp),Eos=Math.sqrt(tp*Nth/ts),J=2*Nth/ts;
-function sim(o){const{K,f,a=3,n=1,sp=0,T=7e-9,dt=0.2e-12,rec=4.096e-9,every=5}=o;const L=[];for(let k=0;k<n;k++)L.push([Eos*Math.pow(10,(K-10*Math.log10(n))/20),2*Math.PI*(f+(k-(n-1)/2)*sp)*1e9]);
- let E=Eos,ph=0,N=Nth,t=0;const F=(t,E,ph,N)=>{let sc=0,ss=0;for(let i=0;i<L.length;i++){const x=L[i][1]*t-ph;sc+=L[i][0]*Math.cos(x);ss+=L[i][0]*Math.sin(x)}const g=Gn*(N-Nth);return[0.5*g*E+fd*sc,0.5*a*g+fd*ss/E,J-N/ts-Gn*(N-No)*E*E]};
+function sim(o){const{K,f,a=3,n=1,sp=0,T=7e-9,dt=0.2e-12,rec=4.096e-9,every=5,e0=1}=o;const L=[];for(let k=0;k<n;k++)L.push([Eos*Math.pow(10,(K-10*Math.log10(n))/20),2*Math.PI*(f+(k-(n-1)/2)*sp)*1e9]);
+ let E=Eos*e0,ph=0,N=Nth,t=0;const F=(t,E,ph,N)=>{let sc=0,ss=0;for(let i=0;i<L.length;i++){const x=L[i][1]*t-ph;sc+=L[i][0]*Math.cos(x);ss+=L[i][0]*Math.sin(x)}const g=Gn*(N-Nth);return[0.5*g*E+fd*sc,0.5*a*g+fd*ss/E,J-N/ts-Gn*(N-No)*E*E]};
  const I=[],Nn=[];const steps=Math.round(T/dt),r0=steps-Math.round(rec/dt);
  for(let i=0;i<steps;i++){const k1=F(t,E,ph,N),k2=F(t+dt/2,E+dt/2*k1[0],ph+dt/2*k1[1],N+dt/2*k1[2]),k3=F(t+dt/2,E+dt/2*k2[0],ph+dt/2*k2[1],N+dt/2*k2[2]),k4=F(t+dt,E+dt*k3[0],ph+dt*k3[1],N+dt*k3[2]);
   E+=dt/6*(k1[0]+2*k2[0]+2*k3[0]+k4[0]);ph+=dt/6*(k1[1]+2*k2[1]+2*k3[1]+k4[1]);N+=dt/6*(k1[2]+2*k2[2]+2*k3[2]+k4[2]);t+=dt;if(E<1)E=1;if(i>=r0&&(i-r0)%every===0){I.push((E/Eos)**2);Nn.push(N/Nth)}}
  return{I,N:Nn,ds:dt*every}}
 function classify(x){const m=x.reduce((s,v)=>s+v,0)/x.length,sd=Math.sqrt(x.reduce((s,v)=>s+(v-m)**2,0)/x.length);if(sd/m<0.01)return'lock';const pk=[];for(let i=1;i<x.length-1;i++)if(x[i]>x[i-1]&&x[i]>=x[i+1])pk.push(x[i]);pk.sort((p,q)=>p-q);let c=1;for(let i=1;i<pk.length;i++)if(pk[i]-pk[i-1]>0.02*pk[pk.length-1])c++;return c===1?'P1':c===2?'P2':c<=6?'Pn':'chaos'}
+ /* اختبار الحساسية: نكرر المحاكاة ببداية تختلف بجزء من مليون */
+function sensitive(o,I){const b=sim(Object.assign({},o,{e0:1+1e-6})).I,n=I.length,m=I.reduce((s,v)=>s+v,0)/n;let mx=0;for(let i=n-1000;i<n;i++)mx=Math.max(mx,Math.abs(I[i]-b[i]));return mx/m>0.1}
+const SENS=(cl,sv)=>sv?'<span class="sens" style="border-color:#FF4D6D">اختبار الحساسية: بداية تختلف بجزء من مليون تعطي مسارًا مختلفًا تمامًا. هذه بصمة الفوضى الحقيقية.</span>':cl==='chaos'?'<span class="sens" style="border-color:#F0C35A">اختبار الحساسية: بداية تختلف بجزء من مليون تعطي المسار نفسه تقريبًا، فالتصنيف الآلي قال «فوضى» لكن الاختبار لا يؤكدها؛ قد يكون تذبذبًا معقدًا شبه دوري. هكذا يتحقق الباحث من نتيجته.</span>':'<span class="sens">اختبار الحساسية: بداية تختلف بجزء من مليون تعطي المسار نفسه تقريبًا، فلا فوضى هنا.</span>';
+const plain=h=>h.replace(/<[^>]+>/g,'');
 const CL={lock:['إقفال: خرج ثابت','#4A6FD8'],P1:['تذبذب دوري P1','#7BE495'],P2:['مضاعفة الدورة P2','#F0C35A'],Pn:['تذبذب متعدد الدورات','#FF9F5A'],chaos:['فوضى','#FF4D6D']};
 function fft(re){const n=re.length,im=new Float64Array(n);for(let i=1,j=0;i<n;i++){let b=n>>1;for(;j&b;b>>=1)j^=b;j^=b;if(i<j){[re[i],re[j]]=[re[j],re[i]]}}for(let len=2;len<=n;len<<=1){const a=-2*Math.PI/len;for(let i=0;i<n;i+=len)for(let k=0;k<len/2;k++){const c=Math.cos(a*k),s=Math.sin(a*k),xr=re[i+k+len/2]*c-im[i+k+len/2]*s,xi=re[i+k+len/2]*s+im[i+k+len/2]*c;re[i+k+len/2]=re[i+k]-xr;im[i+k+len/2]=im[i+k]-xi;re[i+k]+=xr;im[i+k]+=xi}}return re.map((r,i)=>Math.hypot(r,im[i]))}
 /* ===== drawing ===== */
@@ -331,27 +517,35 @@ function controls(root,spec,v,onch){root.innerHTML=spec.map(k=>k.opt?`<div class
  return{set(k,val){v[k]=val;const i=root.querySelector(`input[data-c="${k}"]`);if(i)i.value=val;out()}}}
 /* lab 1 */
 const v1={K:-12,f:6,a:3};
-function run1(){const r=sim({K:v1.K,f:v1.f,a:v1.a}),cl=classify(r.I);const show=r.I.slice(-2000),Ns=r.N.slice(-2000);line(document.getElementById('p1t'),show,'الزمن','الشدة','#6FD6FF','2 ns');portrait(document.getElementById('p1p'),show,Ns);spectrum(document.getElementById('p1f'),r.I,r.ds);
- document.getElementById('v1').innerHTML=`<span class="dot" style="background:${CL[cl][1]}"></span> النتيجة: <b>${CL[cl][0]}</b>. ${({lock:'الليزر التابع أُقفل على تردد السيد فخرجه ثابت.',P1:'الشدة تنبض بتردد واحد يظهر قمةً حادة في الطيف.',P2:'تضاعفت الدورة: قمة جديدة في منتصف التردد، وهي خطوة على طريق الفوضى.',Pn:'تذبذب أعقد بعدة ترددات: قريب من حدود الفوضى.',chaos:'الطيف عريض متصل وصورة الطور لا تتكرر: هذه فوضى حتمية.'})[cl]}`}
-const C1=controls(document.getElementById('c1'),[{id:'K',l:'شدة الحقن',min:-30,max:0,step:0.5,u:'dB',dec:1},{id:'f',l:'فرق التردد',min:-20,max:20,step:0.5,u:'GHz',dec:1},{id:'a',l:'معامل هنري α',min:0,max:5,step:0.5,dec:1}],v1,run1);
+function run1(){const o={K:v1.K,f:v1.f,a:v1.a},r=sim(o),cl=classify(r.I),sv=sensitive(o,r.I);const show=r.I.slice(-2000),Ns=r.N.slice(-2000);line(document.getElementById('p1t'),show,'الزمن (ns)','الشدة','#6FD6FF','2 ns');portrait(document.getElementById('p1p'),show,Ns);spectrum(document.getElementById('p1f'),r.I,r.ds);
+ document.getElementById('v1').innerHTML=`<span class="dot" style="background:${CL[cl][1]}"></span> النتيجة: <b>${CL[cl][0]}</b>. ${({lock:'الليزر التابع أُقفل على تردد السيد فخرجه ثابت.',P1:'الشدة تنبض بتردد واحد يظهر قمةً حادة في الطيف.',P2:'تضاعفت الدورة: ظهرت في الطيف قمة جديدة عند نصف التردد الأصلي، وهي خطوة على طريق الفوضى.',Pn:'تذبذب أعقد بعدة ترددات: قريب من حدود الفوضى.',chaos:'الطيف عريض متصل وصورة الطور لا تتكرر: هذه فوضى حتمية.'})[cl]}<br>${SENS(cl,sv)}`;labels(['p1t','p1p','p1f'],document.getElementById('v1'))}
+function labels(ids,v){const t=plain(v.innerHTML);ids.forEach(id=>{const c=document.getElementById(id);c.setAttribute('role','img');c.setAttribute('aria-label',(c.previousElementSibling?c.previousElementSibling.textContent:'')+'. '+t)})}
+const C1=controls(document.getElementById('c1'),[{id:'K',l:'شدة الحقن',min:-30,max:0,step:0.5,u:'dB',dec:1},{id:'f',l:'فرق التردد',min:-20,max:20,step:0.5,u:'GHz',dec:1},{id:'a',l:'معامل هنري α',min:0,max:5,step:0.5,dec:1}],v1,()=>{run1();drawMap()});
+document.querySelectorAll('.presets button').forEach(b=>b.onclick=()=>{C1.set('K',+b.dataset.k);C1.set('f',+b.dataset.f);run1();drawMap()});
 /* map */
-const KS=[],FS=[];for(let K=0;K>=-30;K-=1.5)KS.push(K);for(let f=-20;f<=20;f+=1)FS.push(f);let grid=null,job=0;
+const KS=[],FS=[];for(let K=0;K>=-30;K-=1.5)KS.push(K);for(let f=-20;f<=20;f+=1)FS.push(f);const DEC={L:'lock','1':'P1','2':'P2',n:'Pn',c:'chaos'},PRE=["LLLLLLLLLLLLLL1111111111111111111n1111111", "LLLLLLLLLLL111111111111111122222222222111", "LLLLLLLLLL111111111111122222nnn2222222221", "LLLLLLLLLL111111111111222nccncn222nn22221", "LLLLLLLLLL1111111111122ncccncnn22ncnn2222", "nnnLLLLLLL11111111111222cncccc22ncccn2222", "2cccnnLLLLL11111111111122ccc2c22ncccn2222", "2cc22222LLLL11111122111122cccc22nnnnn2222", "22c12222nnLLL111112cncnn112ncc22222222221", "122c12222cnLLL11112cccccc1122c2n221112221", "121n11nnnnncnLL1112ccncncc111222cccc11221", "121111122nncnnLL111nncccccc11112222c11211", "1111111222nc22nLL111cnccnc2111111222c1211", "111111211111222nLL111ccc2nnc1111112221211", "111112111111222nnL1111ccc22nc111111221211", "112111111111122nnLL111ncc22nn11111112n111", "1112111111111222nnL111ccn2211111111112111", "1111111111111122nnL111cn22211111111111111", "11111111111111222nLL11n222211111111111111", "11111111111111122n1L112222111111111111111", "11111111111111122n1L112222111111111111111"];let grid=PRE.map(r=>[...r].map(c=>DEC[c])),gridA=3,job=0,cx=-1,cy=-1;
 function drawMap(){const cv=document.getElementById('map'),{c,W,H,d}=prep(cv);const x0=46*d,y0=8*d,w=W-56*d,h=H-44*d,cw=w/FS.length,ch=h/KS.length;
  if(grid)grid.forEach((row,j)=>row.forEach((cl,i)=>{if(cl){c.fillStyle=CL[cl][1];c.fillRect(x0+i*cw,y0+j*ch,cw+.5,ch+.5)}}));c.strokeStyle='#2B3E70';c.strokeRect(x0,y0,w,h);
  c.fillStyle='#9FB3E0';c.font=`${10*d}px sans-serif`;c.direction='ltr';c.textAlign='center';[-20,-10,0,10,20].forEach(f=>c.fillText(f,x0+cw*(f+20.5),y0+h+14*d));c.textAlign='right';[0,-9,-18,-27].forEach(K=>c.fillText(K,x0-4*d,y0+ch*(-K/1.5+.5)+4*d));
  c.font=`${11*d}px "IBM Plex Sans Arabic",sans-serif`;c.direction='rtl';c.textAlign='center';c.fillText('فرق التردد (GHz)',x0+w/2,H-6*d);c.save();c.translate(12*d,y0+h/2);c.rotate(-Math.PI/2);c.fillText('شدة الحقن (dB)',0,0);c.restore();
  const kx=FS.indexOf(Math.round(v1.f)),ky=KS.findIndex(K=>Math.abs(K-v1.K)<.76);if(kx>=0&&ky>=0){c.strokeStyle='#fff';c.lineWidth=2*d;c.strokeRect(x0+kx*cw,y0+ky*ch,cw,ch)}
- cv.onclick=e=>{const r=cv.getBoundingClientRect(),X=(e.clientX-r.left)*d,Y=(e.clientY-r.top)*d,i=Math.floor((X-x0)/cw),j=Math.floor((Y-y0)/ch);if(i<0||j<0||i>=FS.length||j>=KS.length)return;C1.set('K',KS[j]);C1.set('f',FS[i]);run1();drawMap();document.getElementById('s1').scrollIntoView({behavior:'smooth'})}}
+ if(cx>=0&&document.activeElement===cv){c.strokeStyle='#F0C35A';c.lineWidth=3*d;c.strokeRect(x0+cx*cw,y0+cy*ch,cw,ch)}
+ cv.onclick=e=>{const r=cv.getBoundingClientRect(),X=(e.clientX-r.left)*d,Y=(e.clientY-r.top)*d,i=Math.floor((X-x0)/cw),j=Math.floor((Y-y0)/ch);if(i<0||j<0||i>=FS.length||j>=KS.length)return;pick(i,j)}}
+function pick(i,j){C1.set('K',KS[j]);C1.set('f',FS[i]);run1();drawMap();document.getElementById('s1').scrollIntoView({behavior:'smooth'})}
+const cellTxt=()=>{const cl=grid&&grid[cy]&&grid[cy][cx];return `الخلية المحددة: شدة الحقن <bdi dir="ltr">${KS[cy]} dB</bdi>، فرق التردد <bdi dir="ltr">${FS[cx]} GHz</bdi>${cl?'، النتيجة: '+CL[cl][0]:''}. اضغط Enter لتجربتها.`};
+{const cv=document.getElementById('map');cv.addEventListener('focus',()=>{if(cx<0){cx=Math.max(0,FS.indexOf(Math.round(v1.f)));cy=Math.max(0,KS.findIndex(K=>Math.abs(K-v1.K)<.76))}document.getElementById('mapsel').innerHTML=cellTxt();drawMap()});cv.addEventListener('blur',drawMap);
+ cv.addEventListener('keydown',e=>{const k=e.key;let m=1;if(k==='ArrowLeft')cx=Math.max(0,cx-1);else if(k==='ArrowRight')cx=Math.min(FS.length-1,cx+1);else if(k==='ArrowUp')cy=Math.max(0,cy-1);else if(k==='ArrowDown')cy=Math.min(KS.length-1,cy+1);else if(k==='Enter'||k===' '){e.preventDefault();pick(cx,cy);return}else m=0;if(m){e.preventDefault();document.getElementById('mapsel').innerHTML=cellTxt();drawMap()}})}
 document.getElementById('leg').innerHTML=Object.values(CL).map(([t,c])=>`<span><i style="background:${c}"></i>${t}</span>`).join('');
-document.getElementById('mapgo').onclick=()=>{const my=++job;grid=KS.map(()=>FS.map(()=>null));let idx=0;const tot=KS.length*FS.length,st=document.getElementById('mapst');const a=v1.a;
- (function step(){if(my!==job)return;const t0=performance.now();while(idx<tot&&performance.now()-t0<30){const j=Math.floor(idx/FS.length),i=idx%FS.length;grid[j][i]=classify(sim({K:KS[j],f:FS[i],a,T:5e-9,rec:2.5e-9}).I);idx++}drawMap();st.innerHTML=idx<tot?`جارٍ الحساب: <bdi dir="ltr">${Math.round(100*idx/tot)}%</bdi> (<bdi dir="ltr">α = ${a}</bdi>)`:`اكتملت ${tot} محاكاة (<bdi dir="ltr">α = ${a}</bdi>). اضغط خلية لتجربتها.`;if(idx<tot)requestAnimationFrame(step)})()};
+document.getElementById('mapstop').onclick=()=>{job++;document.getElementById('mapstop').hidden=true;grid=PRE.map(r=>[...r].map(c=>DEC[c]));gridA=3;document.getElementById('mapst').textContent='أُوقف الحساب، وعادت الخريطة المحسوبة مسبقًا عند α = 3.';drawMap()};
+document.getElementById('mapgo').onclick=()=>{const my=++job;grid=KS.map(()=>FS.map(()=>null));let idx=0;const tot=KS.length*FS.length,st=document.getElementById('mapst');const a=v1.a;gridA=a;document.getElementById('mapstop').hidden=false;
+ (function step(){if(my!==job)return;const t0=performance.now();while(idx<tot&&performance.now()-t0<30){const j=Math.floor(idx/FS.length),i=idx%FS.length;grid[j][i]=classify(sim({K:KS[j],f:FS[i],a,T:5e-9,rec:2.5e-9}).I);idx++}drawMap();st.innerHTML=idx<tot?`جارٍ الحساب: <bdi dir="ltr">${Math.round(100*idx/tot)}%</bdi> (<bdi dir="ltr">α = ${a}</bdi>)`:`اكتملت <bdi dir="ltr">${tot}</bdi> محاكاة (<bdi dir="ltr">α = ${a}</bdi>). اضغط خلية لتجربتها.`;if(idx<tot)requestAnimationFrame(step);else document.getElementById('mapstop').hidden=true})()};
 /* lab 3 */
 const v3={n:5,sp:2,f:4,K:-10};
-function run3(){const r=sim({K:v3.K,f:v3.f,n:v3.n,sp:v3.sp}),cl=classify(r.I);
+function run3(){const o={K:v3.K,f:v3.f,n:v3.n,sp:v3.sp},r=sim(o),cl=classify(r.I),sv=sensitive(o,r.I);
  const cv=document.getElementById('p3c'),{c,W,H,d}=prep(cv);axes(c,W,H,d,'التردد نسبة إلى الليزر التابع (GHz)','الشدة');const x0=34*d,w=W-42*d,y0=8*d,h=H-36*d,X=f=>x0+w*(f+25)/50;c.strokeStyle='#2B3E70';c.setLineDash([4*d,4*d]);c.beginPath();c.moveTo(X(0),y0);c.lineTo(X(0),y0+h);c.stroke();c.setLineDash([]);
- for(let k=0;k<v3.n;k++){const f=v3.f+(k-(v3.n-1)/2)*v3.sp,hh=h*.85/Math.sqrt(v3.n);c.strokeStyle='#F0C35A';c.lineWidth=3*d;c.beginPath();c.moveTo(X(f),y0+h);c.lineTo(X(f),y0+h-hh);c.stroke()}c.fillStyle='#9FB3E0';c.font=`${10*d}px sans-serif`;c.direction='ltr';c.textAlign='center';[-20,0,20].forEach(f=>c.fillText(f,X(f),y0+h+12*d));
- line(document.getElementById('p3t'),r.I.slice(-2000),'الزمن','الشدة','#6FD6FF','2 ns');spectrum(document.getElementById('p3f'),r.I,r.ds);
- document.getElementById('v3').innerHTML=`<span class="dot" style="background:${CL[cl][1]}"></span> النتيجة: <b>${CL[cl][0]}</b>. القدرة الكلية المحقونة ثابتة (${v3.K} dB)، وتتوزع بالتساوي على ${v3.n} ${v3.n===1?'خط':'خطوط'}.`}
+ let out=0;c.save();c.beginPath();c.rect(x0,y0,w,h);c.clip();for(let k=0;k<v3.n;k++){const f=v3.f+(k-(v3.n-1)/2)*v3.sp,hh=h*.85/v3.n;if(Math.abs(f)>25)out++;c.strokeStyle='#F0C35A';c.lineWidth=3*d;c.beginPath();c.moveTo(X(f),y0+h);c.lineTo(X(f),y0+h-hh);c.stroke()}c.restore();c.fillStyle='#9FB3E0';c.font=`${10*d}px sans-serif`;c.direction='ltr';c.textAlign='center';[-20,0,20].forEach(f=>c.fillText(f,X(f),y0+h+12*d));
+ line(document.getElementById('p3t'),r.I.slice(-2000),'الزمن (ns)','الشدة','#6FD6FF','2 ns');spectrum(document.getElementById('p3f'),r.I,r.ds);
+ document.getElementById('v3').innerHTML=`<span class="dot" style="background:${CL[cl][1]}"></span> النتيجة: <b>${CL[cl][0]}</b>. القدرة الكلية المحقونة ثابتة (<bdi dir="ltr">${v3.K} dB</bdi>)، وتتوزع بالتساوي على <bdi dir="ltr">${v3.n}</bdi> ${v3.n===1?'خط':'خطوط'}، فطول كل خط في الرسم الأول يتناسب مع قدرته.${out?` <bdi dir="ltr">${out}</bdi> من الخطوط خارج حدود الرسم.`:''}<br>${SENS(cl,sv)}`;labels(['p3c','p3t','p3f'],document.getElementById('v3'))}
 controls(document.getElementById('c3'),[{id:'n',l:'عدد خطوط المشط',opt:[[1,'1'],[3,'3'],[5,'5'],[7,'7']]},{id:'sp',l:'المسافة بين الخطوط',min:0.2,max:8,step:0.2,u:'GHz',dec:1},{id:'f',l:'فرق تردد مركز المشط',min:-20,max:20,step:0.5,u:'GHz',dec:1},{id:'K',l:'شدة الحقن الكلية',min:-30,max:0,step:0.5,u:'dB',dec:1}],v3,run3);
 
 /* ===== generic xy plot ===== */
@@ -365,20 +559,20 @@ function plotXY(cv,S,xl,yl,xr,yr,xt,yt,log){const{c,W,H,d}=prep(cv);axes(c,W,H,d
 /* lab 4: rate equations (free-running laser, same parameters) */
 const v4={p:2};const Jth=Nth/ts,S0=p=>Math.max(0,(p-1)*Jth)/(Gn*(Nth-No));
 function run4(){const p=v4.p,Jp=p*Jth,dt=0.2e-12,T=5e-9,ev=10;let E=1,N=0;const ti=[],I=[],Nn=[];
- const F=(E,N)=>[0.5*Gn*(N-Nth)*E,Jp-N/ts-Gn*(N-No)*E*E];
- for(let i=0;i<T/dt;i++){const k1=F(E,N),k2=F(E+dt/2*k1[0],N+dt/2*k1[1]),k3=F(E+dt/2*k2[0],N+dt/2*k2[1]),k4=F(E+dt*k3[0],N+dt*k3[1]);E+=dt/6*(k1[0]+2*k2[0]+2*k3[0]+k4[0]);N+=dt/6*(k1[1]+2*k2[1]+2*k3[1]+k4[1]);if(E<1)E=1;if(i%ev===0){ti.push(i*dt*1e9);I.push(E*E/(Eos*Eos));Nn.push(N/Nth)}}
+ const F=(E,N)=>[0.5*Gn*(N-Nth)*E,Jp-N/ts-Gn*(N-No)*E*E];let tN=null;
+ for(let i=0;i<T/dt;i++){const k1=F(E,N),k2=F(E+dt/2*k1[0],N+dt/2*k1[1]),k3=F(E+dt/2*k2[0],N+dt/2*k2[1]),k4=F(E+dt*k3[0],N+dt*k3[1]);E+=dt/6*(k1[0]+2*k2[0]+2*k3[0]+k4[0]);N+=dt/6*(k1[1]+2*k2[1]+2*k3[1]+k4[1]);if(E<1)E=1;if(tN===null&&N>=Nth)tN=i*dt*1e9;if(i%ev===0){ti.push(i*dt*1e9);I.push(E*E/(Eos*Eos));Nn.push(N/Nth)}}
  const Iss=S0(p)/(Eos*Eos),im=Math.max(...I,1e-9);
  plotXY(document.getElementById('p4t'),[{x:ti,y:I,col:'#6FD6FF'},...(p>1?[{x:[0,5],y:[Iss,Iss],col:'#F0C35A',dash:1,lw:1}]:[])],'الزمن (ns)','الشدة',[0,5],[0,im*1.1],['0','5'],null);
  const nm=Math.max(...Nn);plotXY(document.getElementById('p4n'),[{x:ti,y:Nn,col:'#7BE495'},{x:[0,5],y:[1,1],col:'#F0C35A',dash:1,lw:1}],'الزمن (ns)','N / Nth',[0,5],[0,Math.max(1.2,nm*1.1)],['0','5'],['0',(Math.max(1.2,nm*1.1)).toFixed(1)]);
  const px=[],py=[];for(let q=0;q<=4.001;q+=0.05){px.push(q);py.push(S0(q)/(Eos*Eos))}
  plotXY(document.getElementById('p4l'),[{x:px,y:py,col:'#6FD6FF'},{x:[p],y:[Iss],col:'#FF4D6D',dot:1}],'التيار نسبة إلى العتبة','الشدة',[0,4],[0,py[py.length-1]*1.1],['0','4'],null);
- let td=null;for(let i=0;i<I.length;i++)if(I[i]>0.5*Iss&&p>1){td=ti[i];break}
+ const tdT=p>1?ts*Math.log(p/(p-1))*1e9:null;
  const pk=[];for(let i=1;i<I.length-1;i++)if(I[i]>I[i-1]&&I[i]>=I[i+1]&&I[i]>Iss*1.02)pk.push(ti[i]);
  const fm=pk.length>=6?4/(pk[pk.length-1]-pk[pk.length-5]):null,fth=Math.sqrt(Gn*S0(p)/tp)/(2*Math.PI)/1e9;
- const V=document.getElementById('v4');
+ const V=document.getElementById('v4');setTimeout(()=>labels(['p4t','p4n','p4l'],V),0);
  if(p<=1){V.innerHTML='<span class="dot" style="background:#4A6FD8"></span> التيار <b>تحت العتبة</b>: الحاملات تزداد لكنها لا تبلغ قيمة العتبة، فالكسب أقل من الفقد ولا يحدث فعل ليزري. ارفع التيار فوق 1.';return}
- V.innerHTML=`<span class="dot" style="background:#7BE495"></span> فوق العتبة بـ <bdi dir="ltr">${p.toFixed(2)}</bdi> مرة: تأخر بدء الإضاءة نحو <b><bdi dir="ltr">${td!==null?td.toFixed(2):'—'} ns</bdi></b>، وتردد تذبذبات الاسترخاء المقيس <b><bdi dir="ltr">${fm?fm.toFixed(1):'—'} GHz</bdi></b> مقابل <bdi dir="ltr">${fth.toFixed(1)} GHz</bdi> من العلاقة التقريبية <bdi dir="ltr" style="white-space:nowrap">f<sub>R</sub> ≈ (1/2π)√(G<sub>N</sub>S<sub>0</sub>/τ<sub>p</sub>)</bdi>. لاحظ أن زيادة التيار تقصّر التأخر وتسرّع التذبذبات، ولهذا يرتبط عرض نطاق تعديل الليزر بتيار تشغيله. وبعد الاستقرار تبقى الحاملات مثبتة عند العتبة مهما زاد التيار، والزيادة كلها تذهب إلى الضوء.`}
-controls(document.getElementById('c4'),[{id:'p',l:'تيار الحقن نسبة إلى العتبة',min:0.5,max:4,step:0.1,dec:1}],v4,run4);
+ V.innerHTML=`<span class="dot" style="background:#7BE495"></span> فوق العتبة بـ <bdi dir="ltr">${p.toFixed(2)}</bdi> مرة: تبلغ الحاملات العتبة بعد <b><bdi dir="ltr">${tN!==null?tN.toFixed(2):'—'} ns</bdi></b> (والعلاقة النظرية <bdi dir="ltr" style="white-space:nowrap">t<sub>d</sub> = τ<sub>s</sub> ln(p/(p−1))</bdi> تعطي <bdi dir="ltr">${tdT.toFixed(2)} ns</bdi>)، ثم يتراكم الضوء بسرعة (يبدأ النموذج من بذرة ضوء صغيرة جدًا بدل الانبعاث التلقائي)، وتردد تذبذبات الاسترخاء المقيس <b><bdi dir="ltr">${fm?fm.toFixed(1):'—'} GHz</bdi></b> مقابل <bdi dir="ltr">${fth.toFixed(1)} GHz</bdi> من العلاقة التقريبية <bdi dir="ltr" style="white-space:nowrap">f<sub>R</sub> ≈ (1/2π)√(G<sub>N</sub>S<sub>0</sub>/τ<sub>p</sub>)</bdi>. لاحظ أن زيادة التيار تقصّر التأخر وتسرّع التذبذبات، ولهذا يرتبط عرض نطاق تعديل الليزر بتيار تشغيله. وبعد الاستقرار تبقى الحاملات مثبتة عند العتبة مهما زاد التيار، والزيادة كلها تذهب إلى الضوء.`}
+controls(document.getElementById('c4'),[{id:'p',l:'تيار التشغيل نسبة إلى العتبة',min:0.5,max:4,step:0.1,dec:1}],v4,run4);
 /* lab 5: Lorenz–Haken laser */
 const v5={r:28};
 function run5(){const r=v5.r,sg=10,b=8/3,dt=0.004,n=10000,ev=4;
@@ -387,45 +581,67 @@ function run5(){const r=v5.r,sg=10,b=8/3,dt=0.004,n=10000,ev=4;
  let A=[1,1,1],B=[1+1e-6,1,1];const t=[],xa=[],xb=[],za=[],dd=[];
  for(let i=0;i<n;i++){A=st(A);B=st(B);if(i%ev===0){t.push(i*dt);xa.push(A[0]);xb.push(B[0]);za.push(A[2]);dd.push(Math.max(1e-12,Math.hypot(A[0]-B[0],A[1]-B[1],A[2]-B[2])))}}
  const T=n*dt,xm=Math.max(2,...xa.map(Math.abs))*1.1,zm=Math.max(2,...za)*1.1;
- plotXY(document.getElementById('p5t'),[{x:t,y:xa,col:'#6FD6FF',lw:1.2},{x:t,y:xb,col:'#FF9F5A',lw:1.2,dash:1}],'الزمن','المجال x',[0,T],[-xm,xm],['0',String(T)],null);
- const h=Math.floor(xa.length/5);plotXY(document.getElementById('p5a'),[{x:xa.slice(h),y:za.slice(h),col:'rgba(111,214,255,.75)',lw:1}],'المجال x','الانقلاب z',[-xm,xm],[0,zm],[(-xm).toFixed(0),xm.toFixed(0)],null);
- plotXY(document.getElementById('p5d'),[{x:t,y:dd,col:'#FF4D6D'}],'الزمن','|Δ|',[0,T],[-12,2],['0',String(T)],['10⁻¹²','10²'],true);
+ plotXY(document.getElementById('p5t'),[{x:t,y:xa,col:'#6FD6FF',lw:1.2},{x:t,y:xb,col:'#FF9F5A',lw:1.2,dash:1}],'الزمن (وحدات لا بعدية)','المجال x',[0,T],[-xm,xm],['0',String(T)],null);
+ const h=Math.floor(xa.length/5);plotXY(document.getElementById('p5a'),[{x:xa.slice(h),y:za.slice(h),col:'rgba(111,214,255,.75)',lw:1}],'المجال x','نقص الانقلاب z',[-xm,xm],[0,zm],[(-xm).toFixed(0),xm.toFixed(0)],null);
+ plotXY(document.getElementById('p5d'),[{x:t,y:dd,col:'#FF4D6D'}],'الزمن (وحدات لا بعدية)','|Δ|',[0,T],[-12,2],['0',String(T)],['10⁻¹²','10²'],true);
  const rH=sg*(sg+b+3)/(sg-b-1),tail=xa.slice(-Math.floor(xa.length/4)),m=tail.reduce((s,v)=>s+v,0)/tail.length,sd=Math.sqrt(tail.reduce((s,v)=>s+(v-m)**2,0)/tail.length),fin=dd[dd.length-1];
  let k,txt;if(r<1){k=['#4A6FD8','لا ليزر'];txt='الضخ تحت العتبة (r < 1): المجال يخمد إلى الصفر.'}
  else if(sd<0.05){k=['#7BE495','ليزر مستقر'];txt=`المجال يستقر عند قيمة ثابتة ${r>1?'(الموجبة أو السالبة حسب البداية)':''}، والمساران يلتقيان فيتلاشى الفرق بينهما.`+(r>13.9&&r<rH?' قد ترى قبل الاستقرار فترة اضطراب مؤقتة.':'')}
+ else if(r<13.93){k=['#7BE495','يقترب من الاستقرار'];txt='المجال يدور حول نقطة الاستقرار ويقترب منها ببطء، والمساران يقتربان أحدهما من الآخر. أطل الانتظار تجده يستقر.'}
+ else if(r<24.06){k=['#F0C35A','اضطراب مؤقت'];txt=`في هذا المدى (<bdi dir="ltr">13.93 &lt; r &lt; 24.06</bdi>) يستقر الليزر في النهاية، لكن بعد فترة اضطراب قد تطول كثيرًا كلما اقترب r من <bdi dir="ltr">24</bdi>. زمن هذه المحاكاة (<bdi dir="ltr">${T}</bdi> وحدة) لم يكفِ ليستقر، فلا تحكم بالفوضى من مشهد قصير: هذا درس بحثي مهم.`}
  else if(r<rH){k=['#FF4D6D','فوضى'];txt=`مع أن الضخ أقل قليلًا من عتبة عدم الاستقرار الثانية <bdi dir="ltr">r ≈ ${rH.toFixed(1)}</bdi>، فهذه منطقة ضيقة (<bdi dir="ltr">24.06 &lt; r &lt; 24.74</bdi>) يتعايش فيها الليزر المستقر والفوضى، ونقطة البداية هي التي تحدد أيهما يظهر. وهنا ظهرت الفوضى، والمساران يتباعدان.`}
  else{k=['#FF4D6D','فوضى'];txt=`الضخ فوق عتبة عدم الاستقرار الثانية <bdi dir="ltr">r ≈ ${rH.toFixed(1)}</bdi>: المجال يقفز بين الجناحين بلا انتظام، والفرق الابتدائي <bdi dir="ltr">10⁻⁶</bdi> ينمو أُسّيًا (خطًا مستقيمًا صاعدًا على المقياس اللوغاريتمي) حتى يصير المساران مختلفين تمامًا.`}
- document.getElementById('v5').innerHTML=`<span class="dot" style="background:${k[0]}"></span> النتيجة: <b>${k[1]}</b>. ${txt}`}
+ document.getElementById('v5').innerHTML=`<span class="dot" style="background:${k[0]}"></span> النتيجة: <b>${k[1]}</b>. ${txt}`;labels(['p5t','p5a','p5d'],document.getElementById('v5'))}
 controls(document.getElementById('c5'),[{id:'r',l:'الضخ r',min:0.5,max:40,step:0.5,dec:1}],v5,run5);
 /* papers */
 const P=[
 ['2026','Multi-Parameter Control of Chaos in Cascaded Comb-Injected Semiconductor Lasers for Deep Photonic Reservoir Computing','Optics and Spectroscopy (مقبول للنشر)'],
 ['2026','Attractor Selection and Bifurcation Control in Frequency-Comb-Cascaded Injected Semiconductor Lasers via Structured Phase Modulation','Opto-Electronics Review (مقبول للنشر)'],
 ['2026','Finite-time dynamical complexity mapping of frequency-comb-injected semiconductor lasers under different comb-spacing patterns','Int. J. Modern Physics B, 2650246','https://doi.org/10.1142/S0217979226502462'],
-['2026','Spectral control of chaos in semiconductor lasers via dual frequency comb injection','Physica Scripta 101, 265102'],
-['2026','Effects of optical injected comb in semiconductor lasers','Physica Scripta 101(13), 135104'],
-['2025','Effect of optical comb profile in optically injected semiconductor lasers','J. Optoelectronics and Advanced Materials 27(7-8), 283-296'],
-['2025','Chaos Suppression in Optically Injected Semiconductor Lasers Through an Unequally Spaced Optical Frequency Comb','Photonics 12(4), 357'],
-['2025','Frequency Comb Effect on Chaos in Semiconductor Lasers, a Bifurcation Study','International Journal of Optics 2025, 1560108'],
-['2025','Carrier density dynamics and frequency shift in optically injected VCSELs','Optics Communications 574, 131227'],
-['2024','Dual Optical Injection in Semiconductor Lasers with Zero Henry Factor','International Journal of Optics 2024, 6658471'],
-['2024','Frequency pushing and pulling in semiconductor lasers subject to optical frequency comb injection','Results in Engineering 23, 102812'],
-['2023','Dynamics of optically injected semiconductor lasers with zero linewidth enhancement factor','J. Taibah University for Science 17(1), 2163607'],
-['2022','Dynamics of the Frequency Shifts in Semiconductor Lasers under the Injection of a Frequency Comb','Photonics 9, 886'],
-['2022','Frequency Pulling and the Linewidth Enhancement Factor in Optically Injected Semiconductor Laser','Photonics 9(11), 866'],
-['2022','Carrier density variation and linewidth enhancement factor in optically injection locked semiconductor lasers','Laser Physics 32(9), 095401'],
-['2021','3D injection-locking maps of semiconductor laser under multiple optical injections','Journal of Optics (India) 50, 629-636'],
-['2021','Effect of linewidth enhancement factor (LEF) on routes to chaos in optically injected semiconductor lasers','Optica Applicata 51(4), 621-632'],
-['2014','Sensitivity of routes to chaos in optically injected semiconductor lasers','J. Nonlinear Optical Physics & Materials 23(03), 1450036'],
-['2014','Effect of linewidth enhancement factor on the stability map of optically injected distributed feedback laser','Optical Review 21(3), 261-264'],
-['2010','Distributed feedback (DFB) laser under strong optical injection','Optics Communications 283(4), 579-582'],
-['2008','Electron density dynamics in semiconductor lasers under relatively strong dual optical injection','Optics Communications 281(17), 4488-4492'],
-['2007','Tailoring enhanced chaos in optically injected semiconductor lasers','Optics Communications 269, 166-173'],
-['2006','Secondary locking regions in laser diode subject to optical injection from two lasers','Electronics Letters 42, 759'],
-['2006','Correlation of Electron Density Changes With Optical Frequency Shifts in Optically Injected Semiconductor Lasers','IEEE J. Quantum Electronics 42(6), 570-580']];
-document.getElementById('plist').innerHTML='<ol class="pl">'+P.map(p=>{const acc=p[2].includes('مقبول');const u=p[3]||'https://scholar.google.com/scholar?q='+encodeURIComponent('"'+p[1]+'"');return `<li>${acc?`<div class="pp"><span class="yr">${p[0]}</span><span class="ti" dir="ltr">${esc(p[1])}</span><span class="jr">${fx(p[2])}</span></div>`:`<a class="pp" href="${esc(u)}" target="_blank" rel="noopener"><span class="yr">${p[0]}</span><span class="ti" dir="ltr">${esc(p[1])}</span><span class="jr" dir="ltr">${esc(p[2])}${p[3]?' · DOI':''}</span></a>`}</li>`}).join('')+'</ol>';
+['2026','Spectral control of chaos in semiconductor lasers via dual frequency comb injection','Physica Scripta 101, 265102','https://doi.org/10.1088/1402-4896/ae7fbb'],
+['2026','Effects of optical injected comb in semiconductor lasers','Physica Scripta 101(13), 135104','https://doi.org/10.1088/1402-4896/ae5608'],
+['2025','Effect of optical comb profile in optically injected semiconductor lasers','J. Optoelectronics and Advanced Materials 27(7-8), 283-296','https://joam.inoe.ro/articles/effect-of-optical-comb-profile-in-optically-injected-semiconductor-lasers/'],
+['2025','Chaos Suppression in Optically Injected Semiconductor Lasers Through an Unequally Spaced Optical Frequency Comb','Photonics 12(4), 357','https://doi.org/10.3390/photonics12040357'],
+['2025','Frequency Comb Effect on Chaos in Semiconductor Lasers, a Bifurcation Study','International Journal of Optics 2025, 1560108','https://doi.org/10.1155/ijo/1560108'],
+['2025','Carrier density dynamics and frequency shift in optically injected VCSELs','Optics Communications 574, 131227','https://doi.org/10.1016/j.optcom.2024.131227'],
+['2024','Dual Optical Injection in Semiconductor Lasers with Zero Henry Factor','International Journal of Optics 2024, 6658471','https://doi.org/10.1155/2024/6658471'],
+['2024','Frequency pushing and pulling in semiconductor lasers subject to optical frequency comb injection','Results in Engineering 23, 102812','https://doi.org/10.1016/j.rineng.2024.102812'],
+['2023','Dynamics of optically injected semiconductor lasers with zero linewidth enhancement factor','J. Taibah University for Science 17(1), 2163607','https://doi.org/10.1080/16583655.2022.2163607'],
+['2022','Dynamics of the Frequency Shifts in Semiconductor Lasers under the Injection of a Frequency Comb','Photonics 9, 886','https://doi.org/10.3390/photonics9120886'],
+['2022','Frequency Pulling and the Linewidth Enhancement Factor in Optically Injected Semiconductor Laser','Photonics 9(11), 866','https://doi.org/10.3390/photonics9110866'],
+['2022','Carrier density variation and linewidth enhancement factor in optically injection locked semiconductor lasers','Laser Physics 32(9), 095401','https://doi.org/10.1088/1555-6611/ac827d'],
+['2021','3D injection-locking maps of semiconductor laser under multiple optical injections','Journal of Optics (India) 50, 629-636','https://doi.org/10.1007/s12596-021-00742-7'],
+['2021','Effect of linewidth enhancement factor (LEF) on routes to chaos in optically injected semiconductor lasers','Optica Applicata 51(4), 621-632','https://doi.org/10.37190/oa210412'],
+['2014','Sensitivity of routes to chaos in optically injected semiconductor lasers','J. Nonlinear Optical Physics & Materials 23(03), 1450036','https://doi.org/10.1142/S0218863514500362'],
+['2014','Effect of linewidth enhancement factor on the stability map of optically injected distributed feedback laser','Optical Review 21(3), 261-264','https://doi.org/10.1007/s10043-014-0038-5'],
+['2010','Distributed feedback (DFB) laser under strong optical injection','Optics Communications 283(4), 579-582','https://doi.org/10.1016/j.optcom.2009.10.100'],
+['2008','Electron density dynamics in semiconductor lasers under relatively strong dual optical injection','Optics Communications 281(17), 4488-4492','https://doi.org/10.1016/j.optcom.2008.05.001'],
+['2007','Tailoring enhanced chaos in optically injected semiconductor lasers','Optics Communications 269, 166-173','https://doi.org/10.1016/j.optcom.2006.07.066'],
+['2006','Secondary locking regions in laser diode subject to optical injection from two lasers','Electronics Letters 42, 759','https://doi.org/10.1049/el:20061128'],
+['2006','Correlation of Electron Density Changes With Optical Frequency Shifts in Optically Injected Semiconductor Lasers','IEEE J. Quantum Electronics 42(6), 570-580','https://doi.org/10.1109/JQE.2006.874754']];
+const KEY=[
+ ['2006','Correlation of Electron Density Changes With Optical Frequency Shifts in Optically Injected Semiconductor Lasers','IEEE J. Quantum Electronics 42(6), 570-580','https://doi.org/10.1109/JQE.2006.874754','ماذا يحدث لكثافة الإلكترونات داخل الليزر حين يُحقن بضوء ليزر آخر، من الحقن الضعيف إلى القوي؟','بالتجربة والنظرية معًا، مع I. D. Henning وM. J. Adams في جامعة إسكس، رسم خرائط إقفال ثلاثية الأبعاد داخل نطاق الإقفال، ورصد خارجه انزياحات في تردد الرنين ودرسها بانتظام.'],
+ ['2022','Dynamics of the Frequency Shifts in Semiconductor Lasers under the Injection of a Frequency Comb','Photonics 9, 886','https://doi.org/10.3390/photonics9120886','هل تؤثر المسافة بين أسنان المشط المحقون في نطاق الإقفال وفي انزياح تردد الليزر؟','نعم: بمشط من خمسة خطوط متساوية الشدة، كلما زاد التباعد اشتد التقطع عند حدود الإقفال، وزاد دفع التردد خارجه.'],
+ ['2024','Frequency pushing and pulling in semiconductor lasers subject to optical frequency comb injection','Results in Engineering 23, 102812','https://doi.org/10.1016/j.rineng.2024.102812','كيف ينزاح تردد الليزر الحر حين يُحقن بمشط ترددي؟','وجد مع زميليه نوعين من الانزياح، جذب التردد ودفعه، يتبادل الليزر بينهما بانتظام، وحدّد اعتمادهما على تباعد المشط وعدد خطوطه.'],
+ ['2025','Frequency Comb Effect on Chaos in Semiconductor Lasers, a Bifurcation Study','International Journal of Optics 2025, 1560108','https://doi.org/10.1155/ijo/1560108','كيف يغيّر عدد خطوط المشط وتباعدها طريق الليزر من الاستقرار إلى الفوضى؟','تتبّع هذا الانتقال بمخططات التشعب لمشطين من ثلاثة خطوط وخمسة، فكشف أنماطًا لاخطية معقدة تتغير مع معاملات المشط.'],
+ ['2025','Chaos Suppression in Optically Injected Semiconductor Lasers Through an Unequally Spaced Optical Frequency Comb','Photonics 12(4), 357','https://doi.org/10.3390/photonics12040357','هل يكفي أن نجعل المسافات بين أسنان المشط غير متساوية لنقلل الفوضى؟','المشط المتساوي يُبقي الليزر فوضويًا في أغلب الحالات، وغير المتساوي يعطي تذبذبًا منتظمًا؛ فعدم انتظام التباعد هو مفتاح التحكم. وهي المثال التطبيقي في «كيف تقرأ ورقة علمية».']];
+document.getElementById('keyp').innerHTML=KEY.map(k=>`<li><span class="ti" dir="ltr"><bdi>${k[0]}</bdi> · ${esc(k[1])}</span><span class="jr" dir="ltr">${esc(k[2])}</span><p><b>السؤال:</b> ${esc(k[4])}</p><p><b>ماذا وجد؟</b> ${esc(k[5])}</p><a href="${esc(k[3])}" target="_blank" rel="noopener">الورقة ↗</a></li>`).join('');
+document.getElementById('pcount').textContent=P.length;
+document.getElementById('plist').innerHTML='<ol class="pl">'+P.map(p=>{const acc=p[2].includes('مقبول');const u=p[3]||'https://scholar.google.com/scholar?q='+encodeURIComponent('"'+p[1]+'"');return `<li>${acc?`<div class="pp"><span class="yr">${p[0]}</span><span class="ti" dir="ltr">${esc(p[1])}</span><span class="jr">${fx(p[2])}</span></div>`:`<a class="pp" href="${esc(u)}" target="_blank" rel="noopener"><span class="yr">${p[0]}</span><span class="ti" dir="ltr">${esc(p[1])}</span><span class="jr" dir="ltr">${esc(p[2])}${p[3]&&p[3].includes('doi.org')?' · DOI':''} ↗</span></a>`}</li>`}).join('')+'</ol>';
+/* tabs + level + tips + routing */
+const TB=[...document.querySelectorAll('.ptabs [role=tab]')];
+function showTab(id,focus){TB.forEach(b=>{const on=b.getAttribute('aria-controls')===id;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=!on;if(on&&focus)b.focus()});if(id==='example'&&started)setTimeout(()=>{run1();run3();run4();run5();drawMap()},30)}
+TB.forEach((b,i)=>{b.onclick=()=>{const id=b.getAttribute('aria-controls');showTab(id);history.replaceState(null,'','#'+id)};b.onkeydown=e=>{let j=null;if(e.key==='ArrowLeft')j=(i+1)%TB.length;else if(e.key==='ArrowRight')j=(i-1+TB.length)%TB.length;else if(e.key==='Home')j=0;else if(e.key==='End')j=TB.length-1;if(j!==null){e.preventDefault();TB[j].click();TB[j].focus()}}});
+function goHash(){const h=decodeURIComponent(location.hash.slice(1));if(!h)return;const el=document.getElementById(h);if(!el)return;const pn=el.closest('[role=tabpanel]')||(el.getAttribute('role')==='tabpanel'?el:null);if(pn){showTab(pn.id);if(el!==pn)requestAnimationFrame(()=>el.scrollIntoView())}}
+addEventListener('hashchange',goHash);
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1),el=document.getElementById(id);if(!el)return;const pn=el.getAttribute('role')==='tabpanel'?el:el.closest('[role=tabpanel]');if(pn&&pn.hidden){e.preventDefault();showTab(pn.id);history.pushState(null,'','#'+id);requestAnimationFrame(()=>el.getAttribute('role')==='tabpanel'?window.scrollTo({top:document.querySelector('.ptabs').offsetTop-80}):el.scrollIntoView({behavior:'smooth'}))}});
+const LV=[...document.querySelectorAll('.lvsel button')];
+function setLv(v){LV.forEach(b=>b.setAttribute('aria-pressed',b.dataset.lv===v));document.querySelectorAll('#start [data-lv]:not(button)').forEach(x=>x.hidden=v!=='all'&&x.dataset.lv!==v);try{localStorage.setItem('marsad-rs-lv',v)}catch(e){}}
+LV.forEach(b=>b.onclick=()=>setLv(b.dataset.lv));
+try{const v=localStorage.getItem('marsad-rs-lv');if(v&&['all','s','u'].includes(v))setLv(v)}catch(e){}
+document.querySelectorAll('.tm').forEach((b,i)=>{const dt=document.getElementById(b.dataset.g);if(!dt)return;b.setAttribute('aria-expanded','false');b.onclick=()=>{let t=b.nextElementSibling;if(t&&t.classList.contains('tipb')){t.remove();b.setAttribute('aria-expanded','false');return}t=document.createElement('span');t.className='tipb';t.id='tip'+i;t.setAttribute('role','note');t.innerHTML='<b>'+dt.textContent+':</b> '+dt.nextElementSibling.innerHTML;b.after(t);b.setAttribute('aria-controls',t.id);b.setAttribute('aria-expanded','true')}});
 /* start */
-let started=false;const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&!started){started=true;run1();run3();run4();run5();drawMap()}})});io.observe(document.getElementById('s1'));
+let started=false;const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&!started){started=true;run1();run3();run4();run5();drawMap()}})});io.observe(document.getElementById('s1'));goHash();
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(started){run1();run3();run4();run5();drawMap()}},200)});
 }
 </script>

@@ -1,0 +1,61 @@
+<!--TITLE:المرصد بالأرقام--><!--SOLO-->
+<style>
+.ng{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:10px}
+.ng a{display:block;text-decoration:none;color:inherit;border:1px solid rgba(232,190,90,.25);border-radius:14px;padding:14px 12px;text-align:center;background:rgba(255,255,255,.03);transition:border-color .2s,transform .2s}
+.ng a:hover,.ng a:focus-visible{border-color:#e8be5a;transform:translateY(-2px)}
+.ng b{display:block;font-size:1.8rem;color:#e8be5a;line-height:1.2}
+.ng span{display:block;font-size:.95rem;opacity:.9;margin-top:4px}
+.nupd{opacity:.75;font-size:.9rem;margin-top:6px}
+</style>
+<section class="band"><div class="wrap tool">
+<h1>المرصد بالأرقام</h1>
+<p class="lead2">كل ما في المرصد في صفحة واحدة. الأرقام تُحدَّث تلقائيًا مع كل إضافة، وكل بطاقة تأخذك إلى بابها.</p>
+<p class="nupd" id="nUpd"></p>
+<div id="nGroups"></div>
+</div></section>
+<!--SCRIPT-->
+<script>
+(function(){
+var S=window.MARSAD_STATS||{};
+var AG=function(n,few,many){var r=n%100;return r>=3&&r<=10?few:many};
+var G=[
+ ['الجامعة',[
+  ['labs','uni.html','معملًا تفاعليًا'],
+  ['courses','uni.html','مقررًا جامعيًا'],
+  ['practical','practical.html','تجربة عملية'],
+  ['learnCh','learn.html','فصلًا في «تعلّم بالتجربة»'],
+  ['learnPre','learn.html','سؤالًا قبل المعمل'],
+  ['learnPoe','learn.html','موقفًا: توقّع ثم جرّب'],
+  ['learnPost','learn.html','سؤالًا بعد المعمل']]],
+ ['الثانوي',[
+  ['sec3','sec3.html',['دروس للثالث الثانوي','درسًا للثالث الثانوي']],
+  ['sec2','sec2.html',['دروس للثاني الثانوي','درسًا للثاني الثانوي']],
+  ['inquiry','inquiry.html',['أنشطة استقصائية','نشاطًا استقصائيًا']],
+  ['mis','inquiry.html',['أخطاء مفاهيمية نعالجها','خطأً مفاهيميًا نعالجه']]]],
+ ['استكشف',[
+  ['phone','phone.html',['تجارب بجوالك','تجربة بجوالك']],
+  ['why','public.html','سؤال «ليش..؟»'],
+  ['trips','trips.html',['رحلات علمية','رحلة علمية']],
+  ['stations','ksa.html','محطة من تراثنا وبيئتنا'],
+  ['puzzles','challenge.html',['ألغاز أسبوعية','لغزًا أسبوعيًا']]]],
+ ['آفاق',[
+  ['nobel','nobel.html',['جوائز نوبل مشروحة','جائزة نوبل مشروحة']],
+  ['mysteries','huna.html',['ألغاز تنتظر الإثبات','لغزًا ينتظر الإثبات']],
+  ['news','news.html',['أخبار علمية','خبرًا علميًا']],
+  ['issues','news.html',['أعداد شهرية','عددًا شهريًا']]]]
+];
+var h='';
+G.forEach(function(g){
+ var c='';
+ g[1].forEach(function(x){
+  var n=S[x[0]];if(n==null)return;
+  var t=Array.isArray(x[2])?AG(n,x[2][0],x[2][1]):x[2];
+  if(x[0]==='issues'&&n===1)t='عدد شهري واحد';if(x[0]==='issues'&&n===2)t='عددان شهريان';
+  c+='<a href="'+x[1]+'"><b>'+n.toLocaleString('ar-SA-u-nu-latn')+'</b><span>'+t+'</span></a>';
+ });
+ if(c)h+='<div class="tcard"><h2>'+g[0]+'</h2><div class="ng">'+c+'</div></div>';
+});
+document.getElementById('nGroups').innerHTML=h;
+if(S.updated){var d=new Date(S.updated+'T12:00:00');document.getElementById('nUpd').textContent='آخر تحديث: '+d.toLocaleDateString('ar-SA-u-ca-gregory-nu-latn',{day:'numeric',month:'long',year:'numeric'});}
+})();
+</script>

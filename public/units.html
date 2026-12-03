@@ -161,10 +161,10 @@ header.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}he
 .tcard p.hint{color:var(--mute);font-size:14px;margin:6px 0 0}
 .frm{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end}
 .frm label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--soft)}
-.frm input,.frm select,.tcard textarea{background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font:inherit;min-height:42px}
+.frm input,.frm select,.tcard textarea{background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font:inherit;min-height:44px}
 .frm input[dir=ltr]{text-align:left}
-.tbtn{background:var(--gold);color:#0A1430;border:0;border-radius:10px;padding:10px 16px;font:600 15px 'IBM Plex Sans Arabic',sans-serif;cursor:pointer;min-height:42px}
-.tbtn2{background:transparent;color:var(--gold);border:1px solid var(--gold);border-radius:10px;padding:9px 14px;font:inherit;cursor:pointer;min-height:42px}
+.tbtn{background:var(--gold);color:#0A1430;border:0;border-radius:10px;padding:10px 16px;font:600 15px 'IBM Plex Sans Arabic',sans-serif;cursor:pointer;min-height:44px}
+.tbtn2{background:transparent;color:var(--gold);border:1px solid var(--gold);border-radius:10px;padding:9px 14px;font:inherit;cursor:pointer;min-height:44px}
 .out{margin-top:14px;font-size:16px;line-height:1.9}
 .out b{color:var(--gold2)}
 .ttbl{width:100%;border-collapse:collapse;font-size:14.5px}
@@ -172,11 +172,17 @@ header.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}he
 .ttbl th{color:var(--gold)}
 .ttbl td.n{direction:ltr;text-align:left;font-variant-numeric:tabular-nums;white-space:nowrap}
 .seg2{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
-.seg2 button{background:var(--bg2);color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font:inherit;cursor:pointer}
+.seg2 button{background:var(--bg2);color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font:inherit;cursor:pointer;min-height:44px}
 .seg2 button[aria-pressed=true]{background:var(--gold);color:#0A1430;border-color:var(--gold)}
 .err{color:#FF7FA8}
+.ttbl input{background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:inherit;min-height:44px;width:100%}
+.ttbl input[dir=ltr]{text-align:left}
+.when{background:#0F1B3C;border-inline-start:4px solid var(--gold);border-radius:10px;padding:10px 14px;margin:0 0 20px;color:var(--soft);line-height:1.9}.when b{color:var(--gold2)}.when a{color:var(--gold)}
+.warn{color:#F1DDB0}
 .bar{height:10px;border-radius:5px;background:var(--gold);display:inline-block;vertical-align:middle}
 @media(max-width:520px){.ttbl th,.ttbl td{padding:6px 4px}.ttbl{font-size:13px}}
+
+.exact{display:inline-block;font-size:12px;font-family:'IBM Plex Sans Arabic',sans-serif;direction:rtl;background:#1F3A2C;color:#8FE3B5;border:1px solid #2F6B4A;border-radius:999px;padding:0 8px;margin-inline-start:4px}
 </style>
 <!--MFX--><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0A1430"><link rel="apple-touch-icon" href="img/icon-192.png"><link rel="stylesheet" href="marsad-fx.css?v=c534fc48"></head>
 <body>
@@ -235,20 +241,21 @@ header.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}he
 <section class="band"><div class="wrap tool">
 <h1>محوّل الوحدات والبادئات</h1>
 <p class="lead2">هل معادلتك صحيحة؟ حوّل بين الوحدات والبادئات، وتأكد أن طرفيها لهما الوحدة نفسها.</p>
+<p class="when"><b>متى أستعملها؟</b> قبل التعويض في أي قانون: حوّل كل القيم إلى الوحدات الدولية أولًا (cm إلى m، وg إلى kg، و°C إلى K). وبعد اشتقاق علاقة جديدة: تأكد أن وحدة طرفيها واحدة، فإن اختلفتا ففي العلاقة خطأ.</p>
 
 <div class="tcard"><h2>1. التحويل بين الوحدات</h2>
 <div class="seg2" id="cats"></div>
 <div class="frm"><label>القيمة<input id="cv" dir="ltr" value="1"></label><label>من<select id="cf"></select></label><label>إلى<select id="ct"></select></label><button class="tbtn2" type="button" id="sw">⇄ اعكس</button></div>
-<div class="out" id="cOut"></div><div id="cAll"></div></div>
+<div class="out" id="cOut" aria-live="polite"></div><div id="cAll"></div></div>
 
 <div class="tcard"><h2>2. البادئات</h2>
 <table class="ttbl"><thead><tr><th>البادئة</th><th>الرمز</th><th>القيمة</th><th>مثال</th></tr></thead><tbody id="pre"></tbody></table></div>
 
 <div class="tcard"><h2>3. تجانس الوحدات</h2>
-<p style="margin:0 0 10px;color:var(--soft)">اكتب وحدة كل طرف بالرموز الدولية، مثل <bdi dir="ltr">kg*m^2/s^2</bdi> أو <bdi dir="ltr">N*m</bdi> أو <bdi dir="ltr">W*s</bdi>، فنحوّلها إلى الوحدات الأساسية ونقارن بينها.</p>
+<p style="margin:0 0 10px;color:var(--soft)">اكتب وحدة كل طرف بالرموز الدولية، مثل <bdi dir="ltr">kg*m^2/s^2</bdi> أو <bdi dir="ltr">N m</bdi> أو <bdi dir="ltr">J/(kg*K)</bdi>، فنحوّلها إلى الوحدات الأساسية ونقارن بينها.</p>
 <div class="frm"><label style="flex:1 1 240px">الطرف الأيسر<input id="dl" dir="ltr" value="N*m"></label><label style="flex:1 1 240px">الطرف الأيمن<input id="dr" dir="ltr" value="kg*m^2/s^2"></label></div>
-<div class="out" id="dOut"></div>
-<p class="hint">الوحدات المعروفة: الأساسية m و kg و s و A و K و mol و cd، والمشتقة N و J و W و Pa و C و V و Ω (أو ohm) و Hz و T و Wb و F و eV، ويمكن استعمال g بالغرام.</p></div>
+<div class="out" id="dOut" aria-live="polite"></div>
+<p class="hint">الوحدات المعروفة: الأساسية m و kg و s و A و K و mol و cd، والمشتقة N و J و W و Pa و C و V و Ω (أو ohm) و Hz و T و Wb و F و eV، ويمكن استعمال g بالغرام، وأي بادئة مثل <bdi dir="ltr">kJ</bdi> و<bdi dir="ltr">cm</bdi> و<bdi dir="ltr">mA</bdi>. الأقواس مسموحة، والمسافة أو النقطة الوسطى تعني الضرب. وكل ما بعد علامة القسمة في المقام، فـ <bdi dir="ltr">J/kg*K</bdi> تعني <bdi dir="ltr">J/(kg·K)</bdi> كما تُكتب في الكتب.</p></div>
 </div></section>
 
 </main>
@@ -263,13 +270,13 @@ header.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}he
 const T=MTools,$=id=>document.getElementById(id);
 // كل وحدة: [الاسم، الرمز، المعامل إلى الوحدة الدولية]
 const C={
-'الطول':[['متر','m',1],['كيلومتر','km',1e3],['سنتيمتر','cm',1e-2],['ملّيمتر','mm',1e-3],['ميكرومتر','μm',1e-6],['نانومتر','nm',1e-9],['أنجستروم','Å',1e-10],['وحدة فلكية','AU',1.496e11],['سنة ضوئية','ly',9.461e15],['بوصة','in',0.0254],['قدم','ft',0.3048],['ميل','mi',1609.34]],
-'الكتلة':[['كيلوجرام','kg',1],['جرام','g',1e-3],['ملّيجرام','mg',1e-6],['طن','t',1e3],['وحدة كتل ذرية','u',1.6605e-27],['رطل','lb',0.45359]],
-'الزمن':[['ثانية','s',1],['ملّي ثانية','ms',1e-3],['ميكروثانية','μs',1e-6],['نانوثانية','ns',1e-9],['دقيقة','min',60],['ساعة','h',3600],['يوم','d',86400],['سنة','y',3.156e7]],
-'السرعة':[['متر لكل ثانية','m/s',1],['كيلومتر لكل ساعة','km/h',1/3.6],['سنتيمتر لكل ثانية','cm/s',0.01],['ميل لكل ساعة','mph',0.44704],['عقدة','kn',0.51444]],
-'الطاقة':[['جول','J',1],['كيلوجول','kJ',1e3],['إلكترون فولت','eV',1.602e-19],['كيلو واط ساعة','kWh',3.6e6],['سعر حراري','cal',4.184],['كيلو سعر','kcal',4184]],
-'القدرة':[['واط','W',1],['كيلوواط','kW',1e3],['ميجاواط','MW',1e6],['حصان','hp',745.7]],
-'الضغط':[['باسكال','Pa',1],['كيلوباسكال','kPa',1e3],['ضغط جوي','atm',101325],['بار','bar',1e5],['ملّيمتر زئبق','mmHg',133.322]],
+'الطول':[['متر','m',1],['كيلومتر','km',1e3],['سنتيمتر','cm',1e-2],['ملّيمتر','mm',1e-3],['ميكرومتر','μm',1e-6],['نانومتر','nm',1e-9],['أنجستروم','Å',1e-10],['وحدة فلكية','AU',149597870700],['سنة ضوئية','ly',9460730472580800],['فرسخ فلكي','pc',3.0856775814913673e16],['بوصة','in',0.0254],['قدم','ft',0.3048],['ميل','mi',1609.344]],
+'الكتلة':[['كيلوجرام','kg',1],['جرام','g',1e-3],['ملّيجرام','mg',1e-6],['طن','t',1e3],['وحدة كتل ذرية','u',1.66053906892e-27],['رطل','lb',0.45359237]],
+'الزمن':[['ثانية','s',1],['ملّي ثانية','ms',1e-3],['ميكروثانية','μs',1e-6],['نانوثانية','ns',1e-9],['دقيقة','min',60],['ساعة','h',3600],['يوم','d',86400],['سنة','y',3.15576e7]],
+'السرعة':[['متر لكل ثانية','m/s',1],['كيلومتر لكل ساعة','km/h',1/3.6],['سنتيمتر لكل ثانية','cm/s',0.01],['ميل لكل ساعة','mph',0.44704],['عقدة','kn',1852/3600]],
+'الطاقة':[['جول','J',1],['كيلوجول','kJ',1e3],['إلكترون فولت','eV',1.602176634e-19],['كيلو واط ساعة','kWh',3.6e6],['سعر حراري','cal',4.184],['كيلو سعر','kcal',4184]],
+'القدرة':[['واط','W',1],['كيلوواط','kW',1e3],['ميجاواط','MW',1e6],['حصان','hp',745.69987158227022]],
+'الضغط':[['باسكال','Pa',1],['كيلوباسكال','kPa',1e3],['ضغط جوي','atm',101325],['بار','bar',1e5],['ملّيمتر زئبق','mmHg',133.322387415]],
 'الزاوية':[['راديان','rad',1],['درجة','°',Math.PI/180],['دورة','rev',2*Math.PI]],
 'درجة الحرارة':[['سلسيوس','°C','C'],['كلفن','K','K'],['فهرنهايت','°F','F']]};
 let cat='الطول';
@@ -280,23 +287,33 @@ const toK=(v,u)=>u==='C'?v+273.15:u==='F'?(v-32)*5/9+273.15:v,fromK=(k,u)=>u==='
 function cv(v,a,b){return typeof a[2]==='string'?fromK(toK(v,a[2]),b[2]):v*a[2]/b[2]}
 function conv(){const L=C[cat],v=T.num($('cv').value),a=L[+$('cf').value],b=L[+$('ct').value],o=$('cOut');
  if(!isFinite(v)){o.innerHTML='<span class="err">اكتب قيمة عددية.</span>';$('cAll').innerHTML='';return}
- o.innerHTML=`<b dir="ltr">${T.fmt(v,6)} ${a[1]} = ${T.fmt(cv(v,a,b),6)} ${b[1]}</b>`;
- $('cAll').innerHTML=`<table class="ttbl" style="margin-top:10px"><tbody>${L.map(u=>`<tr><td>${u[0]}</td><td class="n">${T.fmt(cv(v,a,u),6)} ${u[1]}</td></tr>`).join('')}</tbody></table>`}
+ const r=cv(v,a,b);o.innerHTML=`<b dir="ltr">${T.fmt(v,6,true)} ${a[1]} = ${T.fmt(r,6,true)} ${b[1]}</b>`+(cat==='درجة الحرارة'&&toK(v,a[2])<0?'<br><span class="err">هذه الدرجة أقل من الصفر المطلق (0 K = −273.15 °C)، ولا توجد درجة حرارة أقل منه.</span>':'');
+ $('cAll').innerHTML=`<table class="ttbl" style="margin-top:10px"><tbody>${L.map(u=>`<tr><td>${u[0]}</td><td class="n">${T.fmt(cv(v,a,u),6,true)} ${u[1]}</td></tr>`).join('')}</tbody></table>`}
 $('cv').oninput=conv;$('cf').onchange=conv;$('ct').onchange=conv;$('sw').onclick=()=>{const x=$('cf').value;$('cf').value=$('ct').value;$('ct').value=x;conv()};fill();
 
-const PR=[['تيرا','T','10¹²','1 TW'],['جيجا','G','10⁹','قدرة محطة كبيرة نحو 1 GW'],['ميجا','M','10⁶','1 MJ'],['كيلو','k','10³','1 km = 1000 m'],['سنتي','c','10⁻²','1 cm'],['ملّي','m','10⁻³','1 mA'],['ميكرو','μ','10⁻⁶','قطر شعرة الإنسان نحو 70 μm'],['نانو','n','10⁻⁹','الضوء الأخضر نحو 550 nm'],['بيكو','p','10⁻¹²','1 pF'],['فمتو','f','10⁻¹⁵','نبضة ليزر قصيرة جدًا نحو 10 fs']];
-$('pre').innerHTML=PR.map(p=>`<tr><td>${p[0]}</td><td class="n">${p[1]}</td><td class="n">${p[2]}</td><td>${p[3].replace(/([0-9][0-9 .]*[A-Za-zμ]+)/g,'<bdi dir="ltr">$1</bdi>')}</td></tr>`).join('');
+const PR=[['إكسا','E','10¹⁸','استهلاك العالم من الطاقة سنويًا نحو 600 EJ'],['بيتا','P','10¹⁵','1 PB في تخزين البيانات'],['تيرا','T','10¹²','1 TW'],['جيجا','G','10⁹','قدرة محطة كبيرة نحو 1 GW'],['ميجا','M','10⁶','1 MJ'],['كيلو','k','10³','1 km = 1000 m'],['هكتو','h','10²','1 hPa = 100 Pa في نشرات الطقس'],['ديكا','da','10¹','نادرة الاستعمال'],['ديسي','d','10⁻¹','1 dL = 100 mL'],['سنتي','c','10⁻²','1 cm'],['ملّي','m','10⁻³','1 mA'],['ميكرو','μ','10⁻⁶','قطر شعرة الإنسان نحو 70 μm'],['نانو','n','10⁻⁹','الضوء الأخضر نحو 550 nm'],['بيكو','p','10⁻¹²','1 pF'],['فمتو','f','10⁻¹⁵','نبضة ليزر قصيرة جدًا نحو 10 fs'],['أتو','a','10⁻¹⁸','نبضات ضوء بالأتوثانية (نوبل 2023)']];
+$('pre').innerHTML=PR.map(p=>`<tr><td>${p[0]}</td><td class="n">${p[1]}</td><td class="n">${p[2]}</td><td>${p[3].replace(/([0-9][0-9 .=]*[A-Za-zμ]+(?: = [0-9 .]+[A-Za-zμ]+)?)/g,'<bdi dir="ltr">$1</bdi>')}</td></tr>`).join('');
 
 // تجانس الوحدات: الأبعاد [m,kg,s,A,K,mol,cd]
 const B={m:[1,0,0,0,0,0,0],kg:[0,1,0,0,0,0,0],g:[0,1,0,0,0,0,0],s:[0,0,1,0,0,0,0],A:[0,0,0,1,0,0,0],K:[0,0,0,0,1,0,0],mol:[0,0,0,0,0,1,0],cd:[0,0,0,0,0,0,1],
  N:[1,1,-2,0,0,0,0],J:[2,1,-2,0,0,0,0],eV:[2,1,-2,0,0,0,0],W:[2,1,-3,0,0,0,0],Pa:[-1,1,-2,0,0,0,0],C:[0,0,1,1,0,0,0],V:[2,1,-3,-1,0,0,0],'Ω':[2,1,-3,-2,0,0,0],ohm:[2,1,-3,-2,0,0,0],Hz:[0,0,-1,0,0,0,0],T:[0,1,-2,-1,0,0,0],Wb:[2,1,-2,-1,0,0,0],F:[-2,-1,4,2,0,0,0]};
 const NM=['m','kg','s','A','K','mol','cd'],NAMED=[['N','نيوتن'],['J','جول'],['W','واط'],['Pa','باسكال'],['C','كولوم'],['V','فولت'],['Ω','أوم'],['Hz','هيرتز'],['T','تسلا'],['Wb','ويبر'],['F','فاراد']];
-function dim(s){s=T.norm(s).replace(/\s/g,'').replace(/·/g,'*');if(!s)throw 0;let d=[0,0,0,0,0,0,0],sign=1;const re=/([*/]?)([A-Za-zΩ]+)(?:\^(-?\d+))?/g;let m,pos=0;
- while((m=re.exec(s))){if(m.index!==pos)throw m[0];pos=re.lastIndex;if(m[1]==='/')sign=-1;else if(m[1]==='*')sign=1;const u=B[m[2]];if(!u)throw m[2];const p=(m[3]?+m[3]:1)*sign;d=d.map((x,i)=>x+u[i]*p)}
- if(pos!==s.length)throw s.slice(pos);return d}
-const show=d=>{const p=[],q=[];d.forEach((x,i)=>{if(x>0)p.push(NM[i]+(x>1?'^'+x:''));if(x<0)q.push(NM[i]+(x<-1?'^'+(-x):''))});return (p.join('·')||'1')+(q.length?'/'+q.join('·'):'')};
+const PF={E:1e18,P:1e15,T:1e12,G:1e9,M:1e6,k:1e3,h:1e2,da:1e1,d:1e-1,c:1e-2,m:1e-3,'μ':1e-6,'µ':1e-6,u:1e-6,n:1e-9,p:1e-12,f:1e-15,a:1e-18};
+function unitDim(w){if(B[w])return B[w];for(const p of ['da',...Object.keys(PF)])if(w.length>p.length&&w.startsWith(p)&&B[w.slice(p.length)]&&w.slice(p.length)!=='kg')return B[w.slice(p.length)];throw w}
+/* محلل صغير: أقواس، وأسس، وضرب بالمسافة أو * أو ·، وكل ما بعد / في المقام حتى نهاية المجموعة */
+function dim(src){const s=T.norm(src).trim();if(!s)throw 0;const tk=s.match(/[A-Za-zΩμµ]+|\d+|\^-?\d+|[()*/·]|\s+/g)||[];if(tk.join('')!==s)throw s.replace(/[A-Za-zΩμµ\d\s()*/·^-]/g,'')||s;
+ let i=0;const add=(a,b,k)=>a.map((x,j)=>x+b[j]*k);
+ function group(){let d=[0,0,0,0,0,0,0],den=false,need=true;
+  for(;;){while(tk[i]&&/^\s+$/.test(tk[i]))i++;const t=tk[i];if(t==null||t===')')break;
+   if(t==='*'||t==='·'){i++;need=true;continue}if(t==='/'){i++;den=true;need=true;continue}
+   const f=factor();d=add(d,f,den?-1:1);need=false}
+  if(need&&d.every(x=>x===0)&&i===0)throw 0;return d}
+ function factor(){const t=tk[i++];let f;if(t==='('){f=group();if(tk[i++]!==')')throw '(';}else if(/^\d+$/.test(t)){if(t!=='1')throw t;f=[0,0,0,0,0,0,0]}else if(/^[A-Za-zΩμµ]+$/.test(t))f=unitDim(t);else throw t;
+  if(tk[i]&&tk[i][0]==='^'){f=f.map(x=>x*+tk[i].slice(1));i++}return f}
+ const d=group();if(i<tk.length)throw tk[i];return d}
+const show=d=>{const p=[],q=[];d.forEach((x,i)=>{if(x>0)p.push(NM[i]+(x>1?'^'+x:''));if(x<0)q.push(NM[i]+(x<-1?'^'+(-x):''))});return (p.join('·')||'1')+(q.length?'/'+(q.length>1?'('+q.join('·')+')':q[0]):'')};
 const named=d=>{const n=NAMED.find(x=>B[x[0]].every((v,i)=>v===d[i]));return n?` = ${n[0]} (${n[1]})`:''};
-function dd(){const o=$('dOut');let a,b;try{a=dim($('dl').value)}catch(e){o.innerHTML='<span class="err">لم أفهم الطرف الأيسر'+(e?': '+T.esc(e):'')+'</span>';return}try{b=dim($('dr').value)}catch(e){o.innerHTML='<span class="err">لم أفهم الطرف الأيمن'+(e?': '+T.esc(e):'')+'</span>';return}
+function dd(){const o=$('dOut');let a,b;try{a=dim($('dl').value)}catch(e){o.innerHTML='<span class="err">لم أفهم الطرف الأيسر'+(e?': <bdi dir="ltr">'+T.esc(e)+'</bdi>':'')+'</span>';return}try{b=dim($('dr').value)}catch(e){o.innerHTML='<span class="err">لم أفهم الطرف الأيمن'+(e?': <bdi dir="ltr">'+T.esc(e)+'</bdi>':'')+'</span>';return}
  const same=a.every((x,i)=>x===b[i]);o.innerHTML=`الطرف الأيسر: <b dir="ltr">${show(a)}${named(a)}</b><br>الطرف الأيمن: <b dir="ltr">${show(b)}${named(b)}</b><br>${same?'<b style="color:#7BE495">الوحدتان متجانستان ✓</b>':'<b class="err">الوحدتان غير متجانستين: راجع المعادلة.</b>'}`}
 $('dl').oninput=dd;$('dr').oninput=dd;dd();
 }

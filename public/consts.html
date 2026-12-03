@@ -161,10 +161,10 @@ header.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}he
 .tcard p.hint{color:var(--mute);font-size:14px;margin:6px 0 0}
 .frm{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end}
 .frm label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--soft)}
-.frm input,.frm select,.tcard textarea{background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font:inherit;min-height:42px}
+.frm input,.frm select,.tcard textarea{background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font:inherit;min-height:44px}
 .frm input[dir=ltr]{text-align:left}
-.tbtn{background:var(--gold);color:#0A1430;border:0;border-radius:10px;padding:10px 16px;font:600 15px 'IBM Plex Sans Arabic',sans-serif;cursor:pointer;min-height:42px}
-.tbtn2{background:transparent;color:var(--gold);border:1px solid var(--gold);border-radius:10px;padding:9px 14px;font:inherit;cursor:pointer;min-height:42px}
+.tbtn{background:var(--gold);color:#0A1430;border:0;border-radius:10px;padding:10px 16px;font:600 15px 'IBM Plex Sans Arabic',sans-serif;cursor:pointer;min-height:44px}
+.tbtn2{background:transparent;color:var(--gold);border:1px solid var(--gold);border-radius:10px;padding:9px 14px;font:inherit;cursor:pointer;min-height:44px}
 .out{margin-top:14px;font-size:16px;line-height:1.9}
 .out b{color:var(--gold2)}
 .ttbl{width:100%;border-collapse:collapse;font-size:14.5px}
@@ -172,11 +172,17 @@ header.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}he
 .ttbl th{color:var(--gold)}
 .ttbl td.n{direction:ltr;text-align:left;font-variant-numeric:tabular-nums;white-space:nowrap}
 .seg2{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
-.seg2 button{background:var(--bg2);color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font:inherit;cursor:pointer}
+.seg2 button{background:var(--bg2);color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font:inherit;cursor:pointer;min-height:44px}
 .seg2 button[aria-pressed=true]{background:var(--gold);color:#0A1430;border-color:var(--gold)}
 .err{color:#FF7FA8}
+.ttbl input{background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:inherit;min-height:44px;width:100%}
+.ttbl input[dir=ltr]{text-align:left}
+.when{background:#0F1B3C;border-inline-start:4px solid var(--gold);border-radius:10px;padding:10px 14px;margin:0 0 20px;color:var(--soft);line-height:1.9}.when b{color:var(--gold2)}.when a{color:var(--gold)}
+.warn{color:#F1DDB0}
 .bar{height:10px;border-radius:5px;background:var(--gold);display:inline-block;vertical-align:middle}
 @media(max-width:520px){.ttbl th,.ttbl td{padding:6px 4px}.ttbl{font-size:13px}}
+
+.exact{display:inline-block;font-size:12px;font-family:'IBM Plex Sans Arabic',sans-serif;direction:rtl;background:#1F3A2C;color:#8FE3B5;border:1px solid #2F6B4A;border-radius:999px;padding:0 8px;margin-inline-start:4px}
 </style>
 <!--MFX--><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0A1430"><link rel="apple-touch-icon" href="img/icon-192.png"><link rel="stylesheet" href="marsad-fx.css?v=c534fc48"></head>
 <body>
@@ -235,9 +241,10 @@ header.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}he
 <section class="band"><div class="wrap tool">
 <h1>الثوابت الفيزيائية وخصائص المواد</h1>
 <p class="lead2">كم الحرارة النوعية للنحاس؟ وما معامل انكسار الماء؟ اكتب اسم الثابت أو المادة، وتجد القيمة التي تعتمدها الكتب.</p>
-<div class="frm" style="margin-bottom:16px"><label style="flex:1 1 300px">ابحث<input id="q" placeholder="مثال: بلانك، الماء، نحاس، c"></label></div>
+<p class="when"><b>متى أستعملها؟</b> في حل المسائل استعمل القيمة المدرسية (العمود الأول). وفي البحث والمقارنة الدقيقة استعمل القيمة الدقيقة. منذ 2019 صارت سبعة ثوابت <span class="exact">مضبوطة بالتعريف</span>: لا خطأ فيها لأن الوحدات الدولية نفسها تُعرَّف بها.</p>
+<div class="frm" style="margin-bottom:16px"><label style="flex:1 1 300px">ابحث<input id="q" placeholder="مثال: بلانك، الماء، نحاس، c"></label><label><span><input type="checkbox" id="prec" checked> اعرض القيم الدقيقة</span></label></div>
 <div id="tabs"></div>
-<p style="color:var(--mute);font-size:14px;padding-bottom:24px">القيم مقرّبة إلى ثلاثة أرقام معنوية غالبًا كما في كتب الفيزياء المدرسية (جداول الحرارة النوعية والحرارة الكامنة من كتاب فيزياء 2)، وقد تختلف قليلًا عن القيم الأدق في المراجع العلمية.</p>
+<p style="color:var(--mute);font-size:14px;padding-bottom:24px">القيم المدرسية مقرّبة إلى ثلاثة أرقام معنوية غالبًا كما في كتب الفيزياء المدرسية (جداول الحرارة النوعية والحرارة الكامنة من كتاب فيزياء 2). والقيم الدقيقة من جدول CODATA 2022 في <a href="https://physics.nist.gov/cuu/Constants/" target="_blank" rel="noopener" style="color:var(--gold)">موقع NIST ↗</a>، والرقمان بين القوسين عدم اليقين في آخر منزلتين، فـ <bdi dir="ltr">6.674 30(15)</bdi> تعني <bdi dir="ltr">6.674 30 ± 0.000 15</bdi>.</p>
 </div></section>
 
 </main>
@@ -251,33 +258,35 @@ header.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}he
 {
 const T=MTools,$=id=>document.getElementById(id);
 const S=[
-['الثوابت الأساسية',['الثابت','الرمز','القيمة','الوحدة'],[
-['سرعة الضوء في الفراغ','c','3.00×10⁸','m/s'],['ثابت الجذب الكوني','G','6.67×10⁻¹¹','N·m²/kg²'],['ثابت بلانك','h','6.63×10⁻³⁴','J·s'],['الشحنة الأساسية','e','1.60×10⁻¹⁹','C'],
-['كتلة الإلكترون','mₑ','9.11×10⁻³¹','kg'],['كتلة البروتون','m_p','1.67×10⁻²⁷','kg'],['كتلة النيوترون','m_n','1.67×10⁻²⁷','kg'],['ثابت كولوم','K','9.0×10⁹','N·m²/C²'],
-['سماحية الفراغ','ε₀','8.85×10⁻¹²','C²/N·m²'],['نفاذية الفراغ','μ₀','4π×10⁻⁷','T·m/A'],['ثابت بولتزمان','k_B','1.38×10⁻²³','J/K'],['عدد أفوجادرو','N_A','6.02×10²³','mol⁻¹'],
-['الثابت العام للغازات','R','8.31','J/(mol·K)'],['ثابت ستيفان – بولتزمان','σ','5.67×10⁻⁸','W/(m²·K⁴)'],['وحدة الكتل الذرية','u','1.66×10⁻²⁷','kg'],['الإلكترون فولت','eV','1.60×10⁻¹⁹','J']]],
+['الثوابت الأساسية',['الثابت','الرمز','القيمة المدرسية','الوحدة','القيمة الدقيقة (CODATA 2022)'],[
+['سرعة الضوء في الفراغ','c','3.00×10⁸','m/s','299 792 458','x'],['ثابت الجذب الكوني','G','6.67×10⁻¹¹','N·m²/kg²','6.674 30(15)×10⁻¹¹'],['ثابت بلانك','h','6.63×10⁻³⁴','J·s','6.626 070 15×10⁻³⁴','x'],['الشحنة الأساسية','e','1.60×10⁻¹⁹','C','1.602 176 634×10⁻¹⁹','x'],
+['كتلة الإلكترون','m_e','9.11×10⁻³¹','kg','9.109 383 7139(28)×10⁻³¹'],['كتلة البروتون','m_p','1.673×10⁻²⁷','kg','1.672 621 925 95(52)×10⁻²⁷'],['كتلة النيوترون','m_n','1.675×10⁻²⁷','kg','1.674 927 500 56(85)×10⁻²⁷'],['ثابت كولوم','K','9.0×10⁹','N·m²/C²','8.987 551 7862(14)×10⁹'],
+['سماحية الفراغ','ε₀','8.85×10⁻¹²','C²/(N·m²)','8.854 187 8188(14)×10⁻¹²'],['نفاذية الفراغ','μ₀','4π×10⁻⁷ ≈ 1.26×10⁻⁶','T·m/A','1.256 637 061 27(20)×10⁻⁶'],['ثابت بولتزمان','k_B','1.38×10⁻²³','J/K','1.380 649×10⁻²³','x'],['عدد أفوجادرو','N_A','6.02×10²³','mol⁻¹','6.022 140 76×10²³','x'],
+['الثابت العام للغازات','R','8.31','J/(mol·K)','8.314 462 618…','x'],['ثابت ستيفان – بولتزمان','σ','5.67×10⁻⁸','W/(m²·K⁴)','5.670 374 419…×10⁻⁸','x'],['وحدة الكتل الذرية','u','1.66×10⁻²⁷','kg','1.660 539 068 92(52)×10⁻²⁷'],['الإلكترون فولت','eV','1.60×10⁻¹⁹','J','1.602 176 634×10⁻¹⁹','x']]],
 ['الأرض والشمس والقمر',['الكمية','الرمز','القيمة','الوحدة'],[
 ['تسارع الجاذبية الأرضية','g','9.80','m/s²'],['كتلة الأرض','m_E','5.97×10²⁴','kg'],['نصف قطر الأرض','r_E','6.38×10⁶','m'],['كتلة الشمس','m_S','1.99×10³⁰','kg'],
 ['نصف قطر الشمس','r_S','6.96×10⁸','m'],['كتلة القمر','m_M','7.35×10²²','kg'],['نصف قطر القمر','r_M','1.74×10⁶','m'],['متوسط البعد بين الأرض والشمس','1 AU','1.50×10¹¹','m'],
 ['متوسط البعد بين الأرض والقمر','','3.84×10⁸','m'],['الضغط الجوي عند سطح البحر','P₀','1.01×10⁵','Pa']]],
-['الحرارة النوعية',['المادة','','C','J/(kg·K)'],[
+['الحرارة النوعية',['المادة','','C (J/(kg·K))',''],[
 ['ألومنيوم','','897',''],['نحاس أصفر','','376',''],['كربون','','710',''],['نحاس','','385',''],['زجاج','','840',''],['جليد','','2060',''],['حديد','','450',''],['رصاص','','130',''],
 ['ميثانول','','2450',''],['فضة','','235',''],['بخار الماء','','2020',''],['ماء','','4180',''],['خارصين','','388','']]],
 ['الحرارة الكامنة',['المادة','','H_f (J/kg)','H_V (J/kg)'],[
 ['نحاس','','2.05×10⁵','5.07×10⁶'],['زئبق','','1.15×10⁴','2.72×10⁵'],['ذهب','','6.30×10⁴','1.64×10⁶'],['ميثانول','','1.09×10⁵','8.78×10⁵'],['حديد','','2.66×10⁵','6.29×10⁶'],
 ['فضة','','1.04×10⁵','2.36×10⁶'],['رصاص','','2.04×10⁴','8.64×10⁵'],['ماء (جليد)','','3.34×10⁵','2.26×10⁶']]],
-['الكثافة',['المادة','','ρ','kg/m³'],[
+['الكثافة',['المادة','','ρ (kg/m³)',''],[
 ['هواء (20 °C)','','1.20',''],['ماء','','1000',''],['ماء البحر','','1030',''],['جليد','','917',''],['زيت','','800',''],['زئبق','','13600',''],['ألومنيوم','','2700',''],['حديد وفولاذ','','7800',''],
 ['نحاس','','8960',''],['رصاص','','11300',''],['ذهب','','19300',''],['خشب (متوسط)','','600','']]],
-['معامل الانكسار',['الوسط','','n','(لضوء 589 nm)'],[
+['معامل الانكسار',['الوسط','','n (لضوء 589 nm)',''],[
 ['فراغ','','1.00',''],['هواء','','1.0003',''],['ماء','','1.33',''],['إيثانول','','1.36',''],['زجاج التاج','','1.52',''],['كوارتز','','1.54',''],['زجاج الصوان','','1.61',''],['ألماس','','2.42','']]],
-['معامل التمدد الطولي',['المادة','','α','°C⁻¹'],[
+['معامل التمدد الطولي',['المادة','','α (°C⁻¹)',''],[
 ['ألومنيوم','','25×10⁻⁶',''],['نحاس أصفر','','19×10⁻⁶',''],['نحاس','','16×10⁻⁶',''],['زجاج ناعم','','9×10⁻⁶',''],['زجاج بايركس','','3×10⁻⁶',''],['فولاذ','','12×10⁻⁶',''],['خرسانة','','12×10⁻⁶',''],['بلاتين','','9×10⁻⁶','']]],
-['سرعة الصوت',['الوسط','','v','m/s'],[
+['سرعة الصوت',['الوسط','','v (m/s)',''],[
 ['هواء (0 °C)','','331',''],['هواء (20 °C)','','343',''],['هيليوم (0 °C)','','972',''],['ماء (25 °C)','','1493',''],['ماء البحر (25 °C)','','1533',''],['نحاس (25 °C)','','3560',''],['حديد (25 °C)','','5130','']]]];
 const nz=s=>String(s).replace(/[ً-ْـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').toLowerCase();
-function draw(){const q=nz($('q').value.trim());$('tabs').innerHTML=S.map(([t,h,R])=>{const r=R.filter(x=>!q||nz(t+' '+x.join(' ')).includes(q));if(!r.length)return '';
- return `<div class="tcard"><h2>${t}</h2><table class="ttbl"><thead><tr><th>${h[0]}</th>${h[1]?`<th>${h[1]}</th>`:''}<th>${h[2]}</th><th>${h[3]}</th></tr></thead><tbody>${r.map(x=>`<tr><td>${T.esc(x[0])}</td>${h[1]?`<td class="n">${T.esc(x[1])}</td>`:''}<td class="n">${T.esc(x[2])}</td><td class="n">${T.esc(x[3])}</td></tr>`).join('')}</tbody></table></div>`}).join('')||'<p>لا نتائج.</p>'}
+const sym=x=>T.esc(x).replace(/_([A-Za-z]+)/g,'<sub>$1</sub>');
+function draw(){const raw=$('q').value.trim(),q=nz(raw),one=/^[A-Za-zα-ωΑ-Ω]$/.test(raw),pr=$('prec').checked;$('tabs').innerHTML=S.map(([t,h,R])=>{const r=R.filter(x=>!raw||(one?(x[1]===raw||x[1].startsWith(raw+'_')):nz(t+' '+x.join(' ')).includes(q)));if(!r.length)return '';const P=pr&&h[4];
+ return `<div class="tcard"><h2>${t}</h2><table class="ttbl"><thead><tr><th>${h[0]}</th>${h[1]?`<th>${h[1]}</th>`:''}<th>${h[2]}</th>${h[3]?`<th>${h[3]}</th>`:''}${P?`<th>${h[4]}</th>`:''}</tr></thead><tbody>${r.map(x=>`<tr><td>${T.esc(x[0])}</td>${h[1]?`<td class="n">${sym(x[1])}</td>`:''}<td class="n">${T.esc(x[2])}</td>${h[3]?`<td class="n">${T.esc(x[3])}</td>`:''}${P?`<td class="n">${T.esc(x[4]||'')}${x[5]?' <span class="exact">مضبوطة</span>':''}</td>`:''}</tr>`).join('')}</tbody></table></div>`}).join('')||'<p>لا نتائج.</p>'}
+$('prec').onchange=draw;
 $('q').oninput=draw;draw();
 }
 </script>

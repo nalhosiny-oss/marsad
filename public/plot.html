@@ -161,10 +161,10 @@ header.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}he
 .tcard p.hint{color:var(--mute);font-size:14px;margin:6px 0 0}
 .frm{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end}
 .frm label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--soft)}
-.frm input,.frm select,.tcard textarea{background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font:inherit;min-height:42px}
+.frm input,.frm select,.tcard textarea{background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font:inherit;min-height:44px}
 .frm input[dir=ltr]{text-align:left}
-.tbtn{background:var(--gold);color:#0A1430;border:0;border-radius:10px;padding:10px 16px;font:600 15px 'IBM Plex Sans Arabic',sans-serif;cursor:pointer;min-height:42px}
-.tbtn2{background:transparent;color:var(--gold);border:1px solid var(--gold);border-radius:10px;padding:9px 14px;font:inherit;cursor:pointer;min-height:42px}
+.tbtn{background:var(--gold);color:#0A1430;border:0;border-radius:10px;padding:10px 16px;font:600 15px 'IBM Plex Sans Arabic',sans-serif;cursor:pointer;min-height:44px}
+.tbtn2{background:transparent;color:var(--gold);border:1px solid var(--gold);border-radius:10px;padding:9px 14px;font:inherit;cursor:pointer;min-height:44px}
 .out{margin-top:14px;font-size:16px;line-height:1.9}
 .out b{color:var(--gold2)}
 .ttbl{width:100%;border-collapse:collapse;font-size:14.5px}
@@ -172,11 +172,17 @@ header.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}he
 .ttbl th{color:var(--gold)}
 .ttbl td.n{direction:ltr;text-align:left;font-variant-numeric:tabular-nums;white-space:nowrap}
 .seg2{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
-.seg2 button{background:var(--bg2);color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font:inherit;cursor:pointer}
+.seg2 button{background:var(--bg2);color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font:inherit;cursor:pointer;min-height:44px}
 .seg2 button[aria-pressed=true]{background:var(--gold);color:#0A1430;border-color:var(--gold)}
 .err{color:#FF7FA8}
+.ttbl input{background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:inherit;min-height:44px;width:100%}
+.ttbl input[dir=ltr]{text-align:left}
+.when{background:#0F1B3C;border-inline-start:4px solid var(--gold);border-radius:10px;padding:10px 14px;margin:0 0 20px;color:var(--soft);line-height:1.9}.when b{color:var(--gold2)}.when a{color:var(--gold)}
+.warn{color:#F1DDB0}
 .bar{height:10px;border-radius:5px;background:var(--gold);display:inline-block;vertical-align:middle}
 @media(max-width:520px){.ttbl th,.ttbl td{padding:6px 4px}.ttbl{font-size:13px}}
+
+.exact{display:inline-block;font-size:12px;font-family:'IBM Plex Sans Arabic',sans-serif;direction:rtl;background:#1F3A2C;color:#8FE3B5;border:1px solid #2F6B4A;border-radius:999px;padding:0 8px;margin-inline-start:4px}
 </style>
 <!--MFX--><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0A1430"><link rel="apple-touch-icon" href="img/icon-192.png"><link rel="stylesheet" href="marsad-fx.css?v=c534fc48"></head>
 <body>
@@ -235,15 +241,17 @@ header.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}he
 <section class="band"><div class="wrap tool">
 <h1>مرسم الدوال وقارئ الرسوم</h1>
 <p class="lead2">ماذا يحدث للمنحنى إذا ضاعفت هذا الثابت؟ حرّك الثوابت وشاهد، أو استخرج النقاط من صورة رسم بياني.</p>
+<p class="when"><b>متى أستعملها؟</b> <b>المرسم:</b> لتفهم قانونًا قبل التجربة: ما أثر كل ثابت في شكل المنحنى؟ <b>قارئ الرسوم:</b> حين تجد رسمًا بيانيًا في كتاب أو ورقة علمية وتريد أرقامه، فتستخرجها وترسلها إلى <a href="notebook.html">دفتر المختبر</a> لتحللها.</p>
 <div class="seg2" id="mode"><button type="button" data-m="f" aria-pressed="true">مرسم الدوال</button><button type="button" data-m="d" aria-pressed="false">قارئ الرسوم</button></div>
 
 <div id="mf">
 <div class="tcard"><div class="seg2" id="ex"></div>
-<div class="frm"><label style="flex:1 1 300px">y = (المتغير x، والثوابت a و b و c)<input id="fx" dir="ltr" value="a*sin(b*x+c)"></label><label>x من<input id="x0" dir="ltr" value="0" style="width:6em"></label><label>إلى<input id="x1" dir="ltr" value="10" style="width:6em"></label>
+<div class="frm"><label style="flex:1 1 300px"><span><bdi dir="ltr">y =</bdi> (المتغير <bdi dir="ltr">x</bdi>، والثوابت <bdi dir="ltr">a</bdi> و<bdi dir="ltr">b</bdi> و<bdi dir="ltr">c</bdi>)</span><input id="fx" dir="ltr" value="a*sin(b*x+c)"></label><label>x من<input id="x0" dir="ltr" value="0" style="width:6em"></label><label>إلى<input id="x1" dir="ltr" value="10" style="width:6em"></label>
 <button class="tbtn2" type="button" id="keep">ثبّت المنحنى للمقارنة</button><button class="tbtn2" type="button" id="clr">امسح المثبّت</button></div>
 <div class="frm" id="sl" style="margin-top:10px"></div>
-<canvas id="cv" style="width:100%;height:380px;margin-top:12px;background:#0B1736;border-radius:12px;touch-action:none"></canvas>
-<div class="out" id="fo"></div></div></div>
+<p class="hint">اكتب <bdi dir="ltr">2x</bdi> أو <bdi dir="ltr">2*x</bdi>، و<bdi dir="ltr">x^2</bdi> للأس، و<bdi dir="ltr">log</bdi> هو اللوغاريتم العشري و<bdi dir="ltr">ln</bdi> الطبيعي، والزوايا داخل <bdi dir="ltr">sin</bdi> بالراديان (أو <bdi dir="ltr">sind</bdi> بالدرجات).</p>
+<canvas id="cv" role="img" aria-label="رسم الدالة" style="width:100%;height:380px;margin-top:12px;background:#0B1736;border-radius:12px;touch-action:none"></canvas>
+<div class="out" id="fo" aria-live="polite"></div></div></div>
 
 <div id="md" hidden>
 <div class="tcard">
@@ -251,10 +259,10 @@ header.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}he
 <div class="frm"><label>صورة الرسم<input type="file" id="img" accept="image/*"></label>
 <label>x₁<input id="X1" dir="ltr" value="0" style="width:6em"></label><label>x₂<input id="X2" dir="ltr" value="10" style="width:6em"></label><label>y₁<input id="Y1" dir="ltr" value="0" style="width:6em"></label><label>y₂<input id="Y2" dir="ltr" value="10" style="width:6em"></label>
 <label>محور x<select id="lx"><option value="0">خطي</option><option value="1">لوغاريتمي</option></select></label><label>محور y<select id="ly"><option value="0">خطي</option><option value="1">لوغاريتمي</option></select></label></div>
-<p class="out" id="dstep" style="margin:10px 0"></p>
-<div class="frm"><button class="tbtn2" type="button" id="undo">تراجع عن آخر نقطة</button><button class="tbtn2" type="button" id="recal">أعد المعايرة</button><button class="tbtn2" type="button" id="csv">انسخ CSV</button><button class="tbtn" type="button" id="nb">أرسل إلى دفتر المختبر</button><span class="hint" id="nbm"></span></div>
-<canvas id="dc" style="width:100%;margin-top:12px;background:#0B1736;border-radius:12px;cursor:crosshair"></canvas>
-<div id="dt" style="margin-top:12px"></div></div></div>
+<p class="out" id="dstep" style="margin:10px 0" aria-live="polite"></p>
+<div class="frm"><button class="tbtn2" type="button" id="undo">تراجع عن آخر نقطة</button><button class="tbtn2" type="button" id="recal">أعد المعايرة</button><button class="tbtn2" type="button" id="csv">انسخ CSV</button><button class="tbtn2" type="button" id="csvd">نزّل CSV</button><button class="tbtn" type="button" id="nb">أرسل إلى دفتر المختبر</button><span class="hint" id="nbm" aria-live="polite"></span></div>
+<canvas id="dc" role="img" aria-label="صورة الرسم البياني ونقاط المعايرة" style="width:100%;margin-top:12px;background:#0B1736;border-radius:12px;cursor:crosshair"></canvas>
+<div id="dt" style="margin-top:12px" aria-live="polite"></div></div></div>
 </div></section>
 
 </main>
@@ -273,21 +281,23 @@ const EX=[['الموجة','a*sin(b*x+c)',0,10,{a:2,b:1.5,c:0}],['السقوط ا
 let P={a:2,b:1.5,c:0},kept=[];
 $('ex').innerHTML=EX.map((e,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===0}">${e[0]}</button>`).join('');
 $('ex').querySelectorAll('button').forEach(b=>b.onclick=()=>{const e=EX[+b.dataset.i];$('fx').value=e[1];$('x0').value=e[2];$('x1').value=e[3];P=Object.assign({},e[4]);kept=[];$('ex').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));sliders()});
-function sliders(){const used=T.vars($('fx').value).filter(n=>n!=='x');$('sl').innerHTML=used.map(n=>{const v=P[n]??1,mx=Math.max(10,Math.abs(v)*3);return `<label>${T.esc(n)} = <output dir="ltr" id="o_${n}">${v}</output><input type="range" data-n="${T.esc(n)}" min="${-mx}" max="${mx}" step="${mx/200}" value="${v}" style="width:200px"></label>`}).join('');
+function sliders(){const used=T.vars($('fx').value).filter(n=>n!=='x');$('sl').innerHTML=used.map(n=>{const v=P[n]??1,mx=Math.max(10,Math.abs(v)*3);return `<label><bdi dir="ltr">${T.esc(n)} = <output id="o_${n}">${v}</output></bdi><input type="range" data-n="${T.esc(n)}" min="${-mx}" max="${mx}" step="${mx/200}" value="${v}" style="width:200px" aria-label="الثابت ${T.esc(n)}"></label>`}).join('');
  $('sl').querySelectorAll('input').forEach(i=>i.oninput=()=>{P[i.dataset.n]=+i.value;$('o_'+i.dataset.n).textContent=(+i.value).toPrecision(3);draw()});draw()}
 const fit=c=>{const r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);c.width=r.width*d;c.height=r.height*d;return d};
-function curve(expr,PP){let f;try{const names=T.vars(expr);f=T.compile(expr,names)}catch(e){return null}const x0=T.num($('x0').value),x1=T.num($('x1').value),pts=[];if(!(x1>x0))return null;
+let cErr='';function curve(expr,PP){let f;cErr='';try{const names=T.vars(expr);f=T.compile(expr,names)}catch(e){cErr=e.ar?e.message:'';return null}const x0=T.num($('x0').value),x1=T.num($('x1').value),pts=[];if(!(x1>x0))return null;
  for(let k=0;k<=400;k++){const x=x0+(x1-x0)*k/400,V=Object.assign({x},PP);let y;try{y=f(V)}catch(e){y=NaN}pts.push([x,isFinite(y)?y:NaN])}return pts}
-function axes(c,W,H,d,x0,x1,y0,y1){const l=56*d,r=W-14*d,t=14*d,b=H-34*d,X=x=>l+(r-l)*(x-x0)/(x1-x0),Y=y=>b-(b-t)*(y-y0)/(y1-y0);c.strokeStyle='#22356A';c.lineWidth=d;c.fillStyle='#9FB3E0';c.font=`${11*d}px sans-serif`;
+function axes(c,W,H,d,x0,x1,y0,y1){c.direction='ltr';const l=56*d,r=W-14*d,t=14*d,b=H-34*d,X=x=>l+(r-l)*(x-x0)/(x1-x0),Y=y=>b-(b-t)*(y-y0)/(y1-y0);c.strokeStyle='#22356A';c.lineWidth=d;c.fillStyle='#9FB3E0';c.font=`${11*d}px sans-serif`;
  for(let k=0;k<=5;k++){const xv=x0+(x1-x0)*k/5,yv=y0+(y1-y0)*k/5;c.beginPath();c.moveTo(X(xv),t);c.lineTo(X(xv),b);c.moveTo(l,Y(yv));c.lineTo(r,Y(yv));c.stroke();c.textAlign='center';c.fillText(T.fmt(xv,3),X(xv),b+16*d);c.textAlign='right';c.fillText(T.fmt(yv,3),l-6*d,Y(yv)+4*d)}
  if(y0<0&&y1>0){c.strokeStyle='#5B6FA0';c.beginPath();c.moveTo(l,Y(0));c.lineTo(r,Y(0));c.stroke()}return{X,Y,l,r,t,b}}
 function draw(){const c=$('cv'),d=fit(c),g=c.getContext('2d'),W=c.width,H=c.height;g.clearRect(0,0,W,H);const cur=curve($('fx').value,P);
- if(!cur){$('fo').innerHTML='<span class="err">راجع العلاقة أو مدى x.</span>';return}const all=[cur,...kept.map(k=>k.p)],ys=all.flat().map(p=>p[1]).filter(isFinite);
+ if(!cur){$('fo').innerHTML='<span class="err">'+T.esc(cErr||'اجعل نهاية مدى x أكبر من بدايته.')+'</span>';$('cv').setAttribute('aria-label','لا رسم: '+(cErr||'مدى x غير صحيح'));return}const all=[cur,...kept.map(k=>k.p)],ys=all.flat().map(p=>p[1]).filter(isFinite);
  if(!ys.length){$('fo').innerHTML='<span class="err">العلاقة غير معرّفة في هذا المدى.</span>';return}
- let y0=Math.min(...ys),y1=Math.max(...ys);if(y1-y0<1e-12){y0-=1;y1+=1}const pad=(y1-y0)*.08;const A=axes(g,W,H,d,cur[0][0],cur[cur.length-1][0],y0-pad,y1+pad);
- const line=(p,col,w)=>{g.strokeStyle=col;g.lineWidth=w*d;g.beginPath();let on=false;p.forEach(([x,y])=>{if(!isFinite(y)){on=false;return}on?g.lineTo(A.X(x),A.Y(y)):g.moveTo(A.X(x),A.Y(y));on=true});g.stroke()};
+ const so=[...ys].sort((a,b)=>a-b),qq=p=>so[Math.min(so.length-1,Math.max(0,Math.round(p*(so.length-1))))];let y0=so[0],y1=so[so.length-1],clip=false;
+ if(so.length>20){const a=qq(.02),b=qq(.98),sp=(b-a)||1;if(y1-y0>8*sp){y0=a-sp*.5;y1=b+sp*.5;clip=true}}if(y1-y0<1e-12){y0-=1;y1+=1}const pad=(y1-y0)*.08;const A=axes(g,W,H,d,cur[0][0],cur[cur.length-1][0],y0-pad,y1+pad);
+ const span=(y1-y0)||1;const line=(p,col,w)=>{g.save();g.beginPath();g.rect(A.l,A.t,A.r-A.l,A.b-A.t);g.clip();g.strokeStyle=col;g.lineWidth=w*d;g.beginPath();let on=false,py=NaN;p.forEach(([x,y])=>{if(!isFinite(y)){on=false;return}if(on&&Math.abs(y-py)>span*.6&&Math.sign(y)!==Math.sign(py))on=false;on?g.lineTo(A.X(x),A.Y(y)):g.moveTo(A.X(x),A.Y(y));on=true;py=y});g.stroke();g.restore()};
+ $('cv').setAttribute('aria-label','رسم y = '+$('fx').value+' من x = '+cur[0][0]+' إلى '+cur[cur.length-1][0]+'، وقيم y بين '+T.fmt(Math.min(...ys),3)+' و'+T.fmt(Math.max(...ys),3));
  kept.forEach((k,i)=>line(k.p,['#6FD6FF','#FF7FA8','#7BE495','#D4A5FF'][i%4],1.6));line(cur,'#F0C35A',2.4);
- $('fo').innerHTML=kept.length?kept.map((k,i)=>`<span style="color:${['#6FD6FF','#FF7FA8','#7BE495','#D4A5FF'][i%4]}">●</span> <bdi dir="ltr">${T.esc(k.t)}</bdi>`).join('<br>')+'<br><span style="color:#F0C35A">●</span> المنحنى الحالي':''}
+ $('fo').innerHTML=(kept.length?kept.map((k,i)=>`<span style="color:${['#6FD6FF','#FF7FA8','#7BE495','#D4A5FF'][i%4]}">●</span> <bdi dir="ltr">${T.esc(k.t)}</bdi>`).join('<br>')+'<br><span style="color:#F0C35A">●</span> المنحنى الحالي':'')+(clip?'<br><span class="warn">قيم y تكبر جدًا قرب بعض النقاط (خط تقارب)، فحصرنا المحور في المدى المفيد.</span>':'')}
 $('fx').oninput=sliders;$('x0').oninput=draw;$('x1').oninput=draw;
 $('keep').onclick=()=>{const c=curve($('fx').value,P);if(c){kept.push({p:c,t:$('fx').value+'  ('+Object.entries(P).filter(([k])=>T.vars($('fx').value).includes(k)).map(([k,v])=>k+'='+(+v).toPrecision(3)).join(', ')+')'});draw()}};
 $('clr').onclick=()=>{kept=[];draw()};addEventListener('resize',()=>{if(!$('mf').hidden)draw();else ddraw()});
@@ -298,17 +308,25 @@ let im=null,cal=[],pts=[];const NEED=['انقر على النقطة x₁ على 
 $('img').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{im=new Image();im.onload=()=>{cal=[];pts=[];ddraw()};im.src=r.result};r.readAsDataURL(f)};
 function scaleV(p,a,b,va,vb,lg){if(lg){va=Math.log10(va);vb=Math.log10(vb)}const v=va+(p-a)*(vb-va)/(b-a);return lg?Math.pow(10,v):v}
 function val(p){const v=k=>T.num($(k).value),lx=$('lx').value==='1',ly=$('ly').value==='1';return[scaleV(p[0],cal[0][0],cal[1][0],v('X1'),v('X2'),lx),scaleV(p[1],cal[2][1],cal[3][1],v('Y1'),v('Y2'),ly)]}
+function calWarn(){if(cal.length<4)return '';const v=k=>T.num($(k).value),lx=$('lx').value==='1',ly=$('ly').value==='1';
+ if(Math.abs(cal[0][0]-cal[1][0])<3)return 'نقرت النقطتين x₁ وx₂ في الموضع نفسه تقريبًا. اضغط «أعد المعايرة» وانقرهما متباعدتين.';
+ if(Math.abs(cal[2][1]-cal[3][1])<3)return 'نقرت النقطتين y₁ وy₂ في الموضع نفسه تقريبًا. اضغط «أعد المعايرة» وانقرهما متباعدتين.';
+ if(!['X1','X2','Y1','Y2'].every(k=>isFinite(v(k))))return 'اكتب قيم نقاط المعايرة الأربع أعلاه.';
+ if(v('X1')===v('X2')||v('Y1')===v('Y2'))return 'قيمتا نقطتي المعايرة على المحور نفسه متساويتان. اكتب قيمتين مختلفتين.';
+ if((lx&&(v('X1')<=0||v('X2')<=0))||(ly&&(v('Y1')<=0||v('Y2')<=0)))return 'المحور اللوغاريتمي لا يحتوي صفرًا ولا قيمًا سالبة: اكتب قيم معايرة موجبة.';return ''}
 function ddraw(){const c=$('dc');if(!im){c.style.height='180px';const d=fit(c),g=c.getContext('2d');g.clearRect(0,0,c.width,c.height);g.fillStyle='#9FB3E0';g.font=`${14*d}px sans-serif`;g.textAlign='center';g.fillText('ارفع صورة الرسم البياني',c.width/2,c.height/2);$('dstep').textContent='';$('dt').innerHTML='';return}
- const w=c.getBoundingClientRect().width;c.style.height=Math.round(w*im.height/im.width)+'px';const d=fit(c),g=c.getContext('2d'),s=c.width/im.width;g.drawImage(im,0,0,c.width,c.height);
+ const w=c.getBoundingClientRect().width;c.style.height=Math.round(w*im.height/im.width)+'px';const d=fit(c),g=c.getContext('2d'),s=c.width/im.width;g.direction='ltr';g.drawImage(im,0,0,c.width,c.height);
  cal.forEach((p,i)=>{g.strokeStyle=i<2?'#6FD6FF':'#FF7FA8';g.lineWidth=2*d;g.beginPath();g.arc(p[0]*s,p[1]*s,7*d,0,7);g.stroke();g.fillStyle=g.strokeStyle;g.font=`bold ${12*d}px sans-serif`;g.fillText(['x₁','x₂','y₁','y₂'][i],p[0]*s+10*d,p[1]*s-8*d)});
  pts.forEach(p=>{g.fillStyle='#F0C35A';g.beginPath();g.arc(p[0]*s,p[1]*s,4.5*d,0,7);g.fill()});
- $('dstep').textContent=cal.length<4?NEED[cal.length]+' (القيمة في الخانة أعلاه).':'المعايرة جاهزة: انقر على نقاط المنحنى.';
- $('dt').innerHTML=pts.length&&cal.length===4?`<table class="ttbl"><thead><tr><th>#</th><th>x</th><th>y</th></tr></thead><tbody>${pts.map((p,i)=>{const v=val(p);return `<tr><td>${i+1}</td><td class="n">${T.fmt(v[0],4)}</td><td class="n">${T.fmt(v[1],4)}</td></tr>`}).join('')}</tbody></table>`:''}
+ const w8=calWarn();$('dstep').innerHTML=cal.length<4?NEED[cal.length]+' (القيمة في الخانة أعلاه).':(w8?'<span class="err">'+w8+'</span>':'المعايرة جاهزة: انقر على نقاط المنحنى ('+pts.length+' نقطة حتى الآن).');$('dc').setAttribute('aria-label','صورة الرسم البياني: '+cal.length+' من 4 نقاط معايرة، و'+pts.length+' نقطة على المنحنى');
+ $('dt').innerHTML=pts.length&&cal.length===4&&!w8?`<table class="ttbl"><thead><tr><th>#</th><th>x</th><th>y</th></tr></thead><tbody>${pts.map((p,i)=>{const v=val(p);return `<tr><td>${i+1}</td><td class="n">${T.fmt(v[0],4)}</td><td class="n">${T.fmt(v[1],4)}</td></tr>`}).join('')}</tbody></table>`:''}
 $('dc').onclick=e=>{if(!im)return;const r=$('dc').getBoundingClientRect(),p=[(e.clientX-r.left)*im.width/r.width,(e.clientY-r.top)*im.height/r.height];if(cal.length<4)cal.push(p);else pts.push(p);ddraw()};
 $('undo').onclick=()=>{if(pts.length)pts.pop();else cal.pop();ddraw()};$('recal').onclick=()=>{cal=[];ddraw()};
 ['X1','X2','Y1','Y2','lx','ly'].forEach(k=>$(k).addEventListener('input',ddraw));
-const rows=()=>cal.length===4?pts.map(p=>val(p).map(v=>+v.toPrecision(5))):[];
-$('csv').onclick=()=>{const t='x,y\n'+rows().map(r=>r.join(',')).join('\n');try{navigator.clipboard.writeText(t).then(()=>$('nbm').textContent='نُسخ.')}catch(e){$('nbm').textContent='تعذّر النسخ.'}};
+const rows=()=>cal.length===4&&!calWarn()?pts.map(p=>val(p).map(v=>+v.toPrecision(5))):[];
+const csvT=()=>'x,y\n'+rows().map(r=>r.join(',')).join('\n');
+$('csv').onclick=()=>{if(!rows().length){$('nbm').textContent='أكمل المعايرة وانقر على نقاط أولًا.';return}try{navigator.clipboard.writeText(csvT()).then(()=>$('nbm').textContent='نُسخ.',()=>$('nbm').textContent='تعذّر النسخ؛ استعمل «نزّل CSV».')}catch(e){$('nbm').textContent='تعذّر النسخ؛ استعمل «نزّل CSV».'}};
+$('csvd').onclick=()=>{if(!rows().length){$('nbm').textContent='أكمل المعايرة وانقر على نقاط أولًا.';return}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csvT()],{type:'text/csv'}));a.download='marsad-points.csv';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);$('nbm').textContent='نُزّل الملف.'};
 $('nb').onclick=()=>{const R=rows();if(!R.length){$('nbm').textContent='أكمل المعايرة وانقر على نقاط أولًا.';return}const id=MarsadNB.add({t:'نقاط من رسم بياني',src:'plot',cols:[{n:'x',u:''},{n:'y',u:''}],rows:R,an:{x:0,y:1,m:'lin',res:[],th:''},note:'نقاط مستخرجة من صورة رسم بياني بقارئ الرسوم.'});MarsadNB.toast($('nbm'),id)};
 ddraw();
 }

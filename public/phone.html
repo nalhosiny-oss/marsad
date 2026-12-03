@@ -492,13 +492,14 @@ function period(d,s){const m=s.reduce((a,v)=>a+v,0)/s.length,amp=std(s);const cr
 const std=a=>{const m=a.reduce((s,v)=>s+v,0)/a.length;return Math.sqrt(a.reduce((s,v)=>s+(v-m)**2,0)/a.length)};
 const bestAxis=w=>['ra','rb','rg'].map(k=>[k,std(w.map(p=>p[k]))]).sort((a,b)=>b[1]-a[1])[0][0];
 /* ---------- analyses ---------- */
-const A={};
+const A={},SUMM={};
 A.pend=d=>{if(d.length<60){msg('pend','التسجيل قصير جدًا. سجّل 15 ثانية على الأقل.');return}
  const ax=bestAxis(d),s=d.map(p=>p[ax]),m=s.reduce((a,v)=>a+v,0)/s.length,amp=std(s);
  if(amp<5){msg('pend','الحركة ضعيفة جدًا. تأكد أن الجوال يتأرجح بحرية ثم أعد المحاولة.');return}
  const cr=[];let arm=false;for(let i=1;i<s.length;i++){const a=s[i-1]-m,b=s[i]-m;if(a<-0.3*amp)arm=true;if(arm&&a<0&&b>=0){cr.push(d[i-1].t+(d[i].t-d[i-1].t)*(-a)/(b-a||1));arm=false}}
  const P=cr.slice(1).map((v,i)=>v-cr[i]).sort((a,b)=>a-b);if(P.length<3){msg('pend','لم تكتمل ثلاث دورات. سجّل مدة أطول.');return}
  const T=P[Math.floor(P.length/2)],L=+$('pL').value/100,hp=+$('pH').value/100,Le=L+hp*hp/(12*L),g0s=4*Math.PI**2*L/T**2,g=4*Math.PI**2*Le/T**2,Tt=2*Math.PI*Math.sqrt(Le/G0);
+ SUMM.pend={L:+L.toFixed(3),T:+T.toFixed(4)};
  plot($('pendC'),{xr:[d[0].t,d[d.length-1].t],yr:ext(s),xl:'s',hl:cr.map(x=>({x,col:'rgba(240,195,90,.35)'})),S:[{x:d.map(p=>p.t),y:s,col:'#6FD6FF'}]});
  msg('pend',`الدورة المقيسة T = <b>${B(nf(T,3)+' s')}</b> (من ${P.length} دورة). بنموذج البندول البسيط: ${B('g = '+nf(g0s,2)+' m/s²')}. وبنموذج البندول الفيزيائي (الطول الفعّال ${B(nf(Le*100,1)+' cm')}): <b>${B('g = '+nf(g,2)+' m/s²')}</b>، والقيمة المعروفة ${B('9.81 m/s²')} (الفرق ${B(nf(Math.abs(g-G0)/G0*100,1)+'%')}). الدورة المتوقعة نظريًا ${B(nf(Tt,3)+' s')}. التصحيح صغير (نحو ${B(nf((Le/L-1)*100,1)+'%')})، لكنه منهجي: يزيد كلما قصر الخيط. والمصدر الأكبر للخطأ عادة قياس L إلى منتصف الجوال.`)};
 A.fall=d=>{if(d.length<20){msg('fall','التسجيل قصير جدًا.');return}
@@ -519,7 +520,7 @@ A.spring=d=>{if(d.length<60){msg('spring','التسجيل قصير جدًا. س�
  const ax=bestAcc(d),s=d.map(p=>p[ax]),r=period(d,s);
  plot($('springC'),{xr:[d[0].t,d[d.length-1].t],yr:ext(s),xl:'s',hl:r.cr.map(x=>({x,col:'rgba(240,195,90,.35)'})),S:[{x:d.map(p=>p.t),y:s,col:'#6FD6FF'}]});
  if(r.amp<0.15||r.P.length<3){msg('spring','لم تكتمل ثلاث اهتزازات واضحة. اسحب الجوال قليلًا إلى أسفل واتركه يهتز، وسجّل مدة أطول.');return}
- const m=+$('spM').value/1000,ms=+$('spS').value/1000,x=+$('spX').value/100,k=4*Math.PI**2*(m+ms/3)/r.T**2,ks=x>0?m*G0/x:null;
+ const m=+$('spM').value/1000,ms=+$('spS').value/1000,x=+$('spX').value/100,k=4*Math.PI**2*(m+ms/3)/r.T**2,ks=x>0?m*G0/x:null;SUMM.spring={m:+m.toFixed(4),T:+r.T.toFixed(4)};
  msg('spring',`الدورة <b>${B('T = '+nf(r.T,3)+' s')}</b> (من ${r.P.length} اهتزازة)، فثابت النابض <b>${B((ms>0?'k = 4π²(m + mₛ/3)/T² = ':'k = 4π²m/T² = ')+nf(k,1)+' N/m')}</b>.${ks?` ومن الاستطالة الساكنة ${B(nf(x*100,1)+' cm')}: ${B('k = mg/x = '+nf(ks,1)+' N/m')} (الفرق ${B(nf(Math.abs(k-ks)/ks*100,0)+'%')}).`:''} إذا كان الفرق بين الطريقتين كبيرًا فالسبب غالبًا أن النابض لا يتبع قانون هوك في هذا المدى (كالرباط المطاطي)، أو أن كتلته غير مهملة.`)};
 A.elev=d=>{if(d.length<120||d[d.length-1].t<5){msg('elev','التسجيل قصير. ابدأ قبل حركة المصعد بثانيتين وأوقف بعد توقفه بثانيتين.');return}
  const n0=d.findIndex(p=>p.t>1.5),g0=d.slice(0,Math.max(10,n0)).reduce((s,p)=>s+mag(p),0)/Math.max(10,n0);
@@ -800,9 +801,19 @@ function nbData(x){const d=LASTD[x];
  const ui=MarsadAsg.mount($('asgBox'),TK,res,{title:'التجربة: '+title,extra:ex,rule:'نفّذ التجربة بجوالك (لا بالبيانات النموذجية)، ثم اكتب نتيجتك النهائية وأنشئ الرمز. البيانات النموذجية تُقبل للتجربة فقط، ويظهر استعمالها لمعلمك.'+(t.e!==undefined&&t.e!==''?' تُحسب الدرجة أيضًا من قرب نتيجتك من القيمة المتوقعة.':'')});
  $('asgX').oninput=ui.refresh;new MutationObserver(ui.refresh).observe($(t.a+'R'),{childList:true,subtree:true,characterData:true});
  const go=sec.querySelector('h2');const lk=document.createElement('p');lk.innerHTML=`<a class="btn2" href="#${t.a}" style="display:inline-flex;align-items:center;text-decoration:none">انتقل إلى التجربة المطلوبة ↓</a>`;$('asgBox').appendChild(lk);sec.style.outline='2px solid var(--gold)';sec.style.outlineOffset='6px';sec.style.borderRadius='12px';}}
+/* البندول والنابض: كل ضغطة تضيف صفًا واحدًا (الطول أو الكتلة، والزمن الدوري) إلى آخر جدول من التجربة نفسها */
+const SUMBASE={pend:{t:'البندول: الطول والزمن الدوري',cols:[{n:'L',u:'m'},{n:'T',u:'s'}],row:v=>[v.L,v.T],an:{x:0,y:1,ty:'sq',m:'prop',res:[{n:'g',e:'4*pi^2/b',u:'m/s²'}],th:'9.81'},note:'كل صف قياس بطول مختلف من تجربة البندول في الجوال. ارسم T² مقابل L: الميل 4π²/g. (الطول هنا إلى منتصف الجوال، دون تصحيح البندول الفيزيائي.)'},
+ spring:{t:'النابض: الكتلة والزمن الدوري',cols:[{n:'m',u:'kg'},{n:'T',u:'s'}],row:v=>[v.m,v.T],an:{x:0,y:1,ty:'sq',m:'lin',res:[{n:'k',e:'4*pi^2/b',u:'N/m'}]},note:'كل صف قياس بكتلة مختلفة من تجربة النابض في الجوال. T² = (4π²/k)·m + ثابت صغير بسبب كتلة النابض.'}};
+function addSum(x,m,fresh){const B0=SUMBASE[x],v=SUMM[x],row=B0.row(v),demo=!!(($(x+'R')||{}).querySelector&&$(x+'R').querySelector('.demo-tag'));const D=MarsadNB.load(),src='phone:'+x+':sum';let set=fresh?null:D.sets.find(s=>s.src===src);
+ if(set){const lr=set.rows[set.rows.length-1];if(lr&&lr[0]===row[0]&&lr[1]===row[1]){m.textContent='هذا القياس مضاف من قبل. غيّر '+(x==='pend'?'الطول':'الكتلة')+' وأعد التجربة.';return}set.rows.push(row);set.off=(set.off||[]).concat(false);set.when=new Date().toISOString();if(demo&&!/نموذجية/.test(set.note))set.note+='\nتنبيه: بعض الصفوف من البيانات النموذجية.';
+  if(!MarsadNB.save(D)){MarsadNB.toast(m,null);return}m.innerHTML='أُضيف الصف '+set.rows.length+' إلى جدول «'+B0.t+'». <a href="notebook.html#'+set.id+'">افتح دفتر المختبر</a>';return}
+ const id=MarsadNB.add({t:B0.t,src,cols:B0.cols,rows:[row],an:JSON.parse(JSON.stringify(B0.an)),note:B0.note+(demo?'\nتنبيه: بعض الصفوف من البيانات النموذجية.':'')});if(!id){MarsadNB.toast(m,null);return}
+ m.innerHTML='بدأنا جدولًا جديدًا «'+B0.t+'» بهذا القياس. غيّر '+(x==='pend'?'الطول':'الكتلة')+' وأعد التجربة واضغط «أضف إلى دفتري» مرة أخرى، فيُضاف كل قياس صفًا جديدًا. <a href="notebook.html#'+id+'">افتح دفتر المختبر</a>'}
 document.querySelectorAll('section.ex').forEach(sec=>{const x=sec.id,g=sec.querySelector('[data-a="go"]');if(!g)return;const b=document.createElement('button');b.type='button';b.className='btn2';b.textContent='أضف إلى دفتري';const m=document.createElement('p');m.className='nbm';m.setAttribute('aria-live','polite');
  g.parentElement.appendChild(b);g.parentElement.after(m);
+ if(SUMBASE[x]){const n2=document.createElement('button');n2.type='button';n2.className='btn2';n2.textContent='ابدأ جدولًا جديدًا';n2.onclick=()=>{if(!window.MarsadNB)return;if(!SUMM[x]){m.textContent='شغّل التجربة أو «بيانات نموذجية» أولًا.';return}addSum(x,m,true)};g.parentElement.appendChild(n2)}
  b.onclick=()=>{if(!window.MarsadNB)return;const res=($(x+'R')||{}).textContent||'',dd=nbData(x);if(!dd&&res.trim().length<12){m.textContent='شغّل التجربة أو «بيانات نموذجية» أولًا، ثم أضفها إلى دفترك.';return}
+  if(SUMM[x]&&SUMBASE[x]){addSum(x,m,false);return}
   const v=dd||{cols:[{n:'القياس',u:''}],rows:[[NaN]],an:{x:0,y:0,m:'none'}};
   const id=MarsadNB.add({t:sec.querySelector('h2').textContent.replace(/^\d+\.\s*/,''),src:'phone:'+x,cols:v.cols,rows:v.rows,an:v.an,note:'نتيجة التجربة في الجوال: '+res.trim()+(v.note?'\n'+v.note:'')+(dd?'':'\nاكتب قياساتك المتكررة في الجدول.')});MarsadNB.toast(m,id)}});
 }

@@ -12,9 +12,18 @@ const uniq = (f, re) => new Set(read(f).match(re) || []).size;
 const idx = read('index.html');
 const i = idx.indexOf('const DATA=') + 11, j = idx.indexOf('</script>', i);
 const D = JSON.parse(idx.slice(i, j).trim().replace(/;\s*$/, ''));
-// صفحتا المعامل الجامعية والعملية تحملان نسخة من DATA نفسها: تُنسخ من index.html تلقائيًا
-['uni.html', 'practical.html'].forEach(f => { const t = read(f), a = t.indexOf('const DATA=') + 11, b = t.indexOf('</script>', a);
-  if (a > 10) fs.writeFileSync(P(f), t.slice(0, a) + idx.slice(i, j) + t.slice(b)); });
+// صفحات المعامل الجامعية والعملية وركن المعلم تقرأ DATA من ملف مشترك labs-data.js يُولَّد من index.html
+// (المصدر يبقى index.html)، فيحمّله المتصفح مرة واحدة بدل نسخة داخل كل صفحة.
+{ const json = JSON.stringify(D), lh = require('crypto').createHash('md5').update(json).digest('hex').slice(0, 8);
+  fs.writeFileSync(P('labs-data.js'), '/* يُولَّد تلقائيًا من DATA في index.html بالأمر: node tools/update-stats.js — لا تعدّله يدويًا */\nwindow.DATA=' + json + ';\n');
+  ['uni.html', 'practical.html', 'teacher.html'].forEach(f => { let t = read(f); const t0 = t;
+    const k = t.indexOf('const DATA={');
+    if (k >= 0) { let d = 0, e = k + 11; for (; e < t.length; e++) { const c = t[e]; if (c === '"') { e++; while (t[e] !== '"') { if (t[e] === '\\') e++; e++; } } else if (c === '{' || c === '[') d++; else if (c === '}' || c === ']') { d--; if (d === 0) break; } }
+      t = t.slice(0, k) + 'const DATA=window.DATA' + t.slice(e + 1); }
+    t = t.replace(/<script src="labs-data\.js(\?v=\w+)?"><\/script>/, '');
+    const s0 = t.indexOf('const DATA=window.DATA'), sc = t.lastIndexOf('<script', s0);
+    if (s0 >= 0 && sc >= 0) t = t.slice(0, sc) + '<script src="labs-data.js?v=' + lh + '"></script>' + t.slice(sc);
+    if (t !== t0) fs.writeFileSync(P(f), t); }); }
 global.window = {}; require(P('news-data.js'));
 const news = window.NEWS || [];
 require(P('learn-data.js'));

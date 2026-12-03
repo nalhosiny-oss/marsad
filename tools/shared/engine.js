@@ -62,12 +62,15 @@ function makeLab(root,spec,T,col,fx,meta){
   if(sp.graph){fitp.innerHTML=sp.graph(c,W,H,d,st)||'';bidi(fitp);return}
   const pts=st.rows.map(r=>{const a=sp.xy(r);return{x:a[0],y:a[1],g:a[2]==null?0:a[2]}});
   const l=52*d,r=W-14*d,t=14*d,b=H-38*d;
-  let xm=Math.max(sp.xmax||0,...pts.map(p=>p.x))*1.1||1,ym=Math.max(sp.ymax||0,...pts.map(p=>p.y))*1.1||1,y0=Math.min(0,...pts.map(p=>p.y))*1.1;
-  const X=x=>l+(r-l)*x/xm,Y=y=>b-(b-t)*(y-y0)/(ym-y0);
+  /* المحوران يبدآن من الصفر، ويمتدان إلى القيم السالبة إن وُجدت (مثل الزخم في التصادم وجهًا لوجه) */
+  let xm=Math.max(sp.xmax||0,...pts.map(p=>p.x))*1.1||1,x0=Math.min(0,...pts.map(p=>p.x))*1.1,ym=Math.max(sp.ymax||0,...pts.map(p=>p.y))*1.1||1,y0=Math.min(0,...pts.map(p=>p.y))*1.1;
+  if(xm<=0)xm=Math.abs(x0)*.1||1;if(ym<=0)ym=Math.abs(y0)*.1||1;
+  const X=x=>l+(r-l)*(x-x0)/(xm-x0),Y=y=>b-(b-t)*(y-y0)/(ym-y0);
   c.direction='ltr';c.strokeStyle='#2B3E70';c.lineWidth=d;c.font=`${11*d}px "IBM Plex Sans Arabic",sans-serif`;c.fillStyle='#9FB3E0';
   const nf=(v,s)=>Math.abs(s)<0.01?v.toExponential(1):Math.abs(s)<1?v.toFixed(2):Math.abs(s)<10?v.toFixed(1):v.toFixed(0);
-  for(let k=0;k<=4;k++){const yy=t+(b-t)*k/4,yv=ym-(ym-y0)*k/4;c.beginPath();c.moveTo(l,yy);c.lineTo(r,yy);c.stroke();c.textAlign='right';c.fillText(nf(yv,ym-y0),l-6*d,yy+4*d);c.textAlign='center';c.fillText(nf(xm*k/4,xm),l+(r-l)*k/4,b+14*d)}
+  for(let k=0;k<=4;k++){const yy=t+(b-t)*k/4,yv=ym-(ym-y0)*k/4;c.beginPath();c.moveTo(l,yy);c.lineTo(r,yy);c.stroke();c.textAlign='right';c.fillText(nf(yv,ym-y0),l-6*d,yy+4*d);c.textAlign='center';c.fillText(nf(x0+(xm-x0)*k/4,xm-x0),l+(r-l)*k/4,b+14*d)}
   if(y0<0){c.strokeStyle='#5B6FA0';c.beginPath();c.moveTo(l,Y(0));c.lineTo(r,Y(0));c.stroke()}
+  if(x0<0){c.strokeStyle='#5B6FA0';c.beginPath();c.moveTo(X(0),t);c.lineTo(X(0),b);c.stroke()}
   c.fillStyle='#C9D5F2';const dir=s=>c.direction=/[؀-ۿ]/.test(s)?'rtl':'ltr';dir(sp.xl);c.fillText(sp.xl,(l+r)/2,H-6*d);c.save();c.translate(12*d,(t+b)/2);c.rotate(-Math.PI/2);dir(sp.yl);c.fillText(sp.yl,0,0);c.restore();c.direction='ltr';
   const out=[],groups=[...new Set(pts.map(p=>p.g))];
   groups.forEach((g,gi)=>{const P=pts.filter(p=>p.g===g),cc=GC[gi%GC.length];
@@ -76,7 +79,7 @@ function makeLab(root,spec,T,col,fx,meta){
    else if(sp.fit&&P.length>=(sp.minPts||3)){let m,bb=0;
     if(sp.fit==='o'){let a=0,s=0;P.forEach(p=>{a+=p.x*p.y;s+=p.x*p.x});m=s?a/s:0}
     else{const n=P.length,sx=P.reduce((a,p)=>a+p.x,0),sy=P.reduce((a,p)=>a+p.y,0),sxx=P.reduce((a,p)=>a+p.x*p.x,0),sxy=P.reduce((a,p)=>a+p.x*p.y,0);m=(n*sxy-sx*sy)/(n*sxx-sx*sx||1);bb=(sy-m*sx)/n}
-    c.strokeStyle=cc;c.setLineDash([6*d,5*d]);c.lineWidth=1.5*d;c.beginPath();const x0=sp.fit==='o'?0:Math.min(...P.map(p=>p.x)),x1=xm/1.1;c.moveTo(X(x0),Y(m*x0+bb));c.lineTo(X(x1),Y(m*x1+bb));c.stroke();c.setLineDash([]);
+    c.strokeStyle=cc;c.setLineDash([6*d,5*d]);c.lineWidth=1.5*d;c.beginPath();const xa=sp.fit==='o'?Math.min(0,...P.map(p=>p.x)):Math.min(...P.map(p=>p.x)),x1=Math.max(...P.map(p=>p.x),sp.fit==='o'?0:-Infinity);c.moveTo(X(xa),Y(m*xa+bb));c.lineTo(X(x1),Y(m*x1+bb));c.stroke();c.setLineDash([]);
     if(sp.fitTxt)out.push(`<span style="color:${cc}">●</span> `+sp.fitTxt(m,bb,g))}});
   fitp.innerHTML=out.length?out.join('<br>'):(pts.length&&sp.fit?(sp.minPts===2?'سجّل قراءتين على الأقل':'سجّل ثلاث قراءات على الأقل')+' ليُرسم أفضل خط ويُحسب الميل.':'');bidi(fitp);
  }

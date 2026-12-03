@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://marsad.najmalhosiny.com/sitemap.xml

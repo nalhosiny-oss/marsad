@@ -28,3 +28,5 @@
 @media(max-width:520px){.ttbl th,.ttbl td{padding:6px 4px}.ttbl{font-size:13px}}
 
 .exact{display:inline-block;font-size:12px;font-family:'IBM Plex Sans Arabic',sans-serif;direction:rtl;background:#1F3A2C;color:#8FE3B5;border:1px solid #2F6B4A;border-radius:999px;padding:0 8px;margin-inline-start:4px}
+
+.tcard{overflow-x:auto}

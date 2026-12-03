@@ -16,6 +16,10 @@ module.exports = function buildFx(D) {
   for (const m of idx.matchAll(/<a class="door" href="([^"]+)"[^>]*>[\s\S]*?<h3>([\s\S]*?)<\/h3><p>([\s\S]*?)<\/p><\/a>/g))
     if (!seen.has(m[1])) { seen.add(m[1]); add('باب', m[2], m[1], m[3]); }
   add('باب', 'مسيرتي: رتبتك ونقاطك وشاراتك', 'me.html', 'تقدّمك في المرصد، وسلسلة أيامك، وسؤال اليوم، وتثبيت المرصد كتطبيق');
+  if (!seen.has('learn.html')) add('باب', 'تعلّم بالتجربة', 'learn.html', 'أسئلة قبل المعمل، وتوقّع ثم جرّب، وأسئلة بعد المعمل للمقررات الجامعية');
+  add('البحث', 'ابدأ بحثك: كيف تصوغ سؤالًا بحثيًا', 'research.html#start', 'رحلة البحث في خمس محطات، ومشاريع بحثية صغيرة جاهزة للثانوي والجامعة، وكيف تقرأ ورقة علمية');
+  add('البحث', 'مثال حي: الليزرات المحقونة والفوضى', 'research.html#example', 'معامل تفاعلية من أبحاث منشورة: الحقن الضوئي، وخريطة الديناميكا، والأمشاط الترددية، وليزر لورنز');
+  add('ركن المعلم', 'كيف يتواصل المعلم مع طلابه دون حسابات؟', 'teacher.html#how', 'مهمة برابط ورمز QR، ورمز إنجاز يسلّمه الطالب، وجدول درجات من الرموز');
 
   // الثانوي
   global.window = {};
@@ -43,8 +47,9 @@ module.exports = function buildFx(D) {
   }
 
   // أدوات
-  [['أداة', 'حساب الارتياب وانتشار الخطأ', 'unc.html'], ['أداة', 'تحويل الوحدات', 'units.html'], ['أداة', 'الثوابت الفيزيائية', 'consts.html'],
-   ['أداة', 'رسم البيانات ومطابقة الخط', 'plot.html'], ['أداة', 'دفتر المختبر', 'notebook.html']].forEach(x => add(x[0], x[1], x[2]));
+  // أسماء الأدوات من عناوين صفحاتها نفسها
+  ['unc.html', 'units.html', 'consts.html', 'plot.html', 'notebook.html'].forEach(f => { const m = read(f).match(/<title>([^<·]+)/); add('أداة', m ? m[1].trim() : f, f); });
+  arr(P('notebook.html'), 'TPL').filter(t => t.k !== 'blank').forEach(t => add('قالب في دفتر المختبر', t.t, 'notebook.html', t.note || ''));
 
   fs.writeFileSync(P('search-index.js'), '/* يُولَّد تلقائيًا من tools/build-fx.js — لا تعدّله يدويًا */\nwindow.MSEARCH=' + JSON.stringify(S) + ';\n');
 
@@ -61,14 +66,24 @@ module.exports = function buildFx(D) {
   // ربط الواجهة الحيّة بكل صفحة (مرة واحدة فقط)
   const hv = f => require('crypto').createHash('md5').update(fs.readFileSync(P(f))).digest('hex').slice(0, 8);
   const HEAD = '<!--MFX--><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0A1430"><link rel="apple-touch-icon" href="img/icon-192.png"><link rel="stylesheet" href="marsad-fx.css?v=' + hv('marsad-fx.css') + '">';
+  const SEO = require('./seo.js'), SITE = 'https://marsad.najmalhosiny.com/';
+  const attr = x => String(x).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  const seo = (f, t) => { const d = SEO[f]; if (!d) return ''; const m = t.match(/<title>([^<]*)<\/title>/), ti = m ? m[1] : 'مرصد الفيزياء', u = SITE + (f === 'index.html' ? '' : f);
+    return '<!--SEO--><meta name="description" content="' + attr(d) + '"><link rel="canonical" href="' + u + '"><meta property="og:type" content="website"><meta property="og:site_name" content="مرصد الفيزياء"><meta property="og:locale" content="ar_SA"><meta property="og:title" content="' + attr(ti) + '"><meta property="og:description" content="' + attr(d) + '"><meta property="og:url" content="' + u + '"><meta property="og:image" content="' + SITE + 'img/og.jpg"><meta name="twitter:card" content="summary_large_image"><!--/SEO-->'; };
   const FOOT = '<!--MFX--><script src="marsad-fx.js?v=' + hv('marsad-fx.js') + '" defer></script>';
   let linked = 0;
   for (const f of fs.readdirSync(ROOT).filter(x => x.endsWith('.html'))) {
     let t = read(f); const t0 = t;
     t = t.replace(/<!--MFX-->[^\n]*?marsad-fx\.css(\?v=\w+)?">/, '').replace(/<!--MFX--><script src="marsad-fx\.js(\?v=\w+)?" defer><\/script>/, '');
-    t = t.replace('</head>', HEAD + '</head>').replace(/<\/body>(?![\s\S]*<\/body>)/, FOOT + '</body>');
+    t = t.replace(/<!--SEO-->[\s\S]*?<!--\/SEO-->/, '');
+    t = t.replace('</head>', seo(f, t) + HEAD + '</head>').replace(/<\/body>(?![\s\S]*<\/body>)/, FOOT + '</body>');
     if (t !== t0) fs.writeFileSync(P(f), t);
     linked++;
   }
-  return { search: S.length, daily: Q.length, linked };
+  // خريطة الموقع: كل الصفحات عدا صفحة الخطأ
+  const pages = fs.readdirSync(ROOT).filter(x => x.endsWith('.html') && x !== '404.html').sort((a, b) => (a === 'index.html' ? -1 : b === 'index.html' ? 1 : a < b ? -1 : 1));
+  fs.writeFileSync(P('sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + pages.map(f => '  <url><loc>' + SITE + (f === 'index.html' ? '' : f) + '</loc></url>').join('\n') + '\n</urlset>\n');
+  const noSeo = pages.filter(f => !SEO[f]);
+  if (noSeo.length) console.warn('صفحات بلا وصف في tools/seo.js:', noSeo.join('، '));
+  return { search: S.length, daily: Q.length, linked, sitemap: pages.length };
 };

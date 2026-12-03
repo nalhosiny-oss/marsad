@@ -51,8 +51,8 @@ LABS.momentum={
   draw(c,v,W,H,d,t,col,st){MOM.track(c,W,H,d,t,st,{...v,colC:col,labC:f2(v.mC)+' kg',labD:f2(v.mD)+' kg',go:'أطلق العربتين'})},
   read(v,st){const pi=v.mC*v.vC+v.mD*v.vD;if(!st.m.done)return `الزخم الابتدائي للنظام p_i = m_C v_Ci + m_D v_Di = <b>${MV(pi)} kg·m/s</b>`;
    const m=st.m.res.m;return `قبل: v_Ci = ${MV(m.vC)} m/s، v_Di = ${MV(m.vD)} m/s، <b>p_i = ${MV(m.pi)} kg·m/s</b><br>بعد: v_Cf = ${MV(m.vCf)} m/s، v_Df = ${MV(m.vDf)} m/s، <b>p_f = ${MV(m.pf)} kg·m/s</b><br>Δp_C = ${MV(m.dC)} kg·m/s، Δp_D = ${MV(m.dD)} kg·m/s`},
-  rec(v,st){if(!st.m.done)return null;const m=st.m.res.m;if(m.pi<=0)return null;return{type:v.type,real:v.real,mC:v.mC,mD:v.mD,...m}},
-  recNo:'أطلق العربتين وانتظر حتى تتصادما ثم سجّل. ولكي تُرسم النقطة اجعل الزخم الابتدائي موجبًا (في اتجاه حركة C).',
+  rec(v,st){if(!st.m.done)return null;const m=st.m.res.m;return{type:v.type,real:v.real,mC:v.mC,mD:v.mD,...m}},
+  recNo:'أطلق العربتين وانتظر حتى تتصادما ثم سجّل. الزخم الابتدائي يمكن أن يكون موجبًا أو سالبًا أو صفرًا، وكلها نقاط على الخط نفسه.',
   cols:[['النوع',r=>(r.type==='s'?'ملتحم':'مرن')+(r.real?' · حقيقي':'')],['m_C (kg)',r=>f2(r.mC)],['v_Ci (m/s)',r=>MV(r.vC)],['m_D (kg)',r=>f2(r.mD)],['v_Di (m/s)',r=>MV(r.vD)],['v_Cf (m/s)',r=>MV(r.vCf)],['v_Df (m/s)',r=>MV(r.vDf)],['p_i (kg·m/s)',r=>MV(r.pi)],['p_f (kg·m/s)',r=>MV(r.pf)]],
   xy:r=>[r.pi,r.pf,(r.type==='s'?'ملتحم':'مرن')+(r.real?' · حقيقي':' · مثالي')],xl:'p_i (kg·m/s)',yl:'p_f (kg·m/s)',fit:'o',
   fitTxt:(m,b,g)=>`${g}: الميل p_f/p_i ≈ <b>${f2(m,3)}</b>`+(Math.abs(m-1)<0.005?'، أي p_f = p_i: الزخم محفوظ.':m<1?'، أقل من 1: أثّر الاحتكاك (قوة خارجية) في العربتين قبل البوابة الثانية، فالنظام ليس معزولًا تمامًا.':'، والفرق عن 1 من عدم دقة القياس.'),

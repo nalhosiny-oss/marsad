@@ -421,6 +421,7 @@ const YOUNG={id:'young',
  controls:[{k:'lam',l:'الطول الموجي λ',min:400,max:700,step:1,u:'nm',d:0},{k:'d',l:'المسافة بين الشقين d',min:0.1,max:1,step:0.01,u:'mm',d:2},{k:'D',l:'بعد الشاشة D',min:0.5,max:3,step:0.05,u:'m',d:2}],
  init:()=>({lam:633,d:0.3,D:1.5}),
  pts:[],noise:null,
+ /* افتراض النموذج: عرض كل شق a ثابت عند سدس المسافة بين الشقين، فيظهر غلاف الحيود حول هدب التداخل */
  Iy(st,y_mm,real){const y=y_mm/1000,lam=st.lam*1e-9,d=st.d/1000,a=d/6,D=st.D;const b=Math.PI*a*y/(lam*D),env=b===0?1:Math.pow(Math.sin(b)/b,2);let I=Math.pow(Math.cos(Math.PI*d*y/(lam*D)),2)*env;if(real)I=0.85*I+0.1;return I},
  draw(cv,st,real){const{c,W,H}=prep(cv),span=25,X=y=>W/2+y*(W-30)/(2*span),sh=H*0.42;
   if(real&&!this.noise)this.noise=Array.from({length:600},()=>Math.random());
@@ -527,7 +528,7 @@ const ACTS=[
 {id:'young',sim:'young',t:'تداخل الشق المزدوج',q:'كيف نقيس طول موجة الضوء بمسطرة؟',
  predict:{q:'في تجربة يونغ، إذا زدنا المسافة بين الشقين d، فإن الهدب على الشاشة:',o:['تتباعد','تتقارب','لا تتغير','تختفي'],a:1,mis:{0:'wider-spread',2:'fringes-fixed'}},
  setup:{lam:633,d:0.3,D:1.5},
- task:'غيّر المسافة بين الشقين d من <bdi dir="ltr">0.2 mm</bdi> إلى <bdi dir="ltr">0.6 mm</bdi> وراقب الهدب. ثم غيّر الطول الموجي (لون الضوء) وبُعد الشاشة D. لاحظ: أي التغييرات يباعد الهدب، وأيها يقاربها؟',
+ task:'غيّر المسافة بين الشقين d من <bdi dir="ltr">0.2 mm</bdi> إلى <bdi dir="ltr">0.6 mm</bdi> وراقب الهدب. ثم غيّر الطول الموجي (لون الضوء) وبُعد الشاشة D. لاحظ: أي التغييرات يباعد الهدب، وأيها يقاربها؟ <small>(في هذا النموذج عرض كل شق ثابت عند سُدس المسافة بينهما، ولهذا يخفت السطوع كلما ابتعدت عن المركز: هذا غلاف الحيود.)</small>',
  verify:{p:'اضبط <bdi dir="ltr">d = 0.30 mm</bdi> و<bdi dir="ltr">D = 1.50 m</bdi>. انقر على مركز هدبة مضيئة ثم على مركز هدبة تبعد عنها خمس هدب، واقسم المسافة على 5 لتحصل على Δy، ثم احسب الطول الموجي λ بالنانومتر.',unit:'nm',dp:0,tol:[0.04,0.08],
   truth:st=>st.lam,
   diag:(v,t)=>{const r=v/t;return Math.abs(r-1e-9)<2e-10?'اكتب الناتج بالنانومتر: <bdi dir="ltr">1 nm = 10⁻⁹ m</bdi>.':(Math.abs(r-1000)<150||Math.abs(r-0.001)<0.00015)?'تحقق من تحويل الملّيمتر إلى متر في Δy وd.':Math.abs(r-5)<0.5?'يبدو أنك نسيت القسمة على عدد الهدب (5).':null},

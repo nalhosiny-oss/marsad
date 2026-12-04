@@ -175,7 +175,7 @@ header.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}he
 .dots button{font:inherit;font-size:12px;width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--bg2);color:var(--mute);cursor:pointer}
 .dots button.ans{background:#22356A;color:var(--ink)}.dots button.cur{border-color:var(--gold);color:var(--gold2)}
 .ex{background:var(--bg2);border-radius:12px;padding:10px 14px;line-height:1.8;margin:12px 0 8px}.ok{color:#7BE495}.no{color:#FF7FA8}
-.ll{display:inline-block;color:var(--gold);margin:4px 0 10px}
+.ll{display:inline-block;color:var(--gold);margin:4px 0 10px}p.ll a{color:var(--gold)}p.ll small{color:var(--mute)}
 .hint{font:inherit;background:none;border:0;color:var(--gold);cursor:pointer;padding:6px 0;text-decoration:underline}.hn{color:var(--soft);margin:6px 0}
 .bt{display:grid;gap:8px;margin:12px 0}
 .bt div{display:grid;grid-template-columns:minmax(120px,1.2fr) 2fr auto auto;gap:10px;align-items:center;font-size:14px}
@@ -246,7 +246,7 @@ header.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}he
 <section class="band" id="tahsili">
 <div class="wrap">
 <h1 class="ph">التحصيلي: فيزياء الثانوية</h1>
-<p class="sub"><span data-stat="tahsili">485</span> سؤالًا بنمط التحصيلي من دروس الصفوف الثلاثة، مرتبة في <span id="nTop">12</span> موضوعًا. كل سؤال تخطئ فيه يأخذك إلى الدرس الذي يشرحه بمعمله.</p>
+<p class="sub"><span data-stat="tahsili">605</span> سؤالًا بنمط التحصيلي من دروس الصفوف الثلاثة، منها <span id="nMix">120</span> سؤالًا تكامليًا يجمع بين فصول وصفوف مختلفة، مرتبة في <span id="nTop">12</span> موضوعًا. كل سؤال تخطئ فيه يأخذك إلى الدرس الذي يشرحه بمعمله.</p>
 <div class="tt" role="tablist">
 <button type="button" role="tab" data-v="test">اختبر نفسك</button>
 <button type="button" role="tab" data-v="prac">تدرّب حسب الموضوع</button>
@@ -267,17 +267,17 @@ const D=window.TAHS,$=id=>document.getElementById(id),tv=$('tv');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fx=s=>esc(s).replace(/[+°A-Za-z0-9π√½(lλθΔαβωτεγμρφ−|][A-Za-z0-9Ω^∝ₑ½ .=×÷+\-−²³⁻¹⁰⁴⁵⁶⁷⁸⁹√()πθλΔαβωτεγμρφ/½≈°_'′₀₁₂ₛₚ·,%|]*[A-Za-z0-9Ωₑ½)²³⁻¹⁰⁴⁵⁶⁷⁸⁹°₀₁₂ₛₚ'′%θωατγλρμβπφΔ|]|[A-Za-z0-9]/g,m=>'<bdi dir="ltr">'+m+'</bdi>');
 const GN=['','الأول','الثاني','الثالث'],AL='أبجد';
-$('nTop').textContent=D.T.length;
+$('nTop').textContent=D.T.length;$('nMix').textContent=D.Q.filter(q=>q[6]===2).length;
 let S={};try{S=JSON.parse(localStorage.getItem('marsad-tahsili')||'{}')}catch(e){}
 S.t=S.t||{};S.seen=S.seen||[];S.hist=S.hist||[];
 const save=()=>{try{localStorage.setItem('marsad-tahsili',JSON.stringify(S))}catch(e){}};
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const L=i=>D.L[D.Q[i][0]],topic=i=>L(i)[3],grade=i=>L(i)[2];
+const L=i=>D.L[D.Q[i][0]],topic=i=>D.Q[i][8]!=null?D.Q[i][8]:L(i)[3],grade=i=>D.Q[i][7]||L(i)[2];
 const rec=(i,ok)=>{const t=topic(i);S.t[t]=S.t[t]||{a:0,c:0};S.t[t].a++;if(ok)S.t[t].c++;S.seen.push(i);if(S.seen.length>300)S.seen=S.seen.slice(-300)};
 // اختيار أسئلة: يفضّل ما لم يُرَ مؤخرًا
 const pick=(pool,n)=>{const seen=new Set(S.seen),a=shuf(pool.filter(i=>!seen.has(i))),b=shuf(pool.filter(i=>seen.has(i)));return a.concat(b).slice(0,n)};
-const qHTML=(i,name)=>{const q=D.Q[i];return `<p class="qmeta">${esc(D.T[topic(i)])} · ${esc(L(i)[4])}${q[6]?' · سؤال توقّع':''}</p><p class="qq">${fx(q[1])}</p><div class="opts">${q[2].map((o,k)=>`<button type="button" data-k="${k}" name="${name}"><span class="al">${AL[k]}</span><span>${fx(o)}</span></button>`).join('')}</div>`};
-const lessonLink=i=>`<a class="ll" href="${esc(L(i)[1])}">راجع الدرس وجرّب معمله: ${esc(L(i)[0])} ←</a>`;
+const qHTML=(i,name)=>{const q=D.Q[i];return `<p class="qmeta">${esc(D.T[topic(i)])} · ${esc(L(i)[4])}${q[6]===1?' · سؤال توقّع':q[6]===2?' · سؤال تكاملي':''}</p><p class="qq">${fx(q[1])}</p><div class="opts">${q[2].map((o,k)=>`<button type="button" data-k="${k}" name="${name}"><span class="al">${AL[k]}</span><span>${fx(o)}</span></button>`).join('')}</div>`};
+const lessonLink=i=>{const ls=D.Q[i][9]||[D.Q[i][0]];return ls.length>1?`<p class="ll">راجع الدروس وجرّب معاملها: ${ls.map(j=>`<a href="${esc(D.L[j][1])}">${esc(D.L[j][0])}</a> <small>(${esc(D.L[j][4])})</small>`).join('، ')}</p>`:`<a class="ll" href="${esc(D.L[ls[0]][1])}">راجع الدرس وجرّب معمله: ${esc(D.L[ls[0]][0])} ←</a>`};
 
 /* ---------- اختبر نفسك ---------- */
 let T=null,tick=null;

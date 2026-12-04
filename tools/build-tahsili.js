@@ -36,6 +36,16 @@ module.exports = function () {
       if (l.pred && l.pred.mis) Object.values(l.pred.mis).forEach(m => { if (Array.isArray(m) && m[0]) M[tp].push([m[0], m[1] || '', li]) });
     });
   }
+  // الأسئلة التكاملية (tools/tahsili/mixed.js)
+  delete require.cache[require.resolve('./tahsili/mixed.js')];
+  const URL = { 1: 'sec1.html#l', 2: 'sec2.html#l', 3: 'sec3.html#l' };
+  require('./tahsili/mixed.js').forEach((m, n) => {
+    const ls = m.r.map(r => { const [g, id] = r.split(':'), u = URL[g] + id, i = L.findIndex(x => x[1] === u); if (i < 0) throw new Error('سؤال تكاملي ' + (n + 1) + ': درس غير موجود ' + r); return i; });
+    if (!(m.k >= 0 && m.k < m.o.length) || !TOPICS[m.t]) throw new Error('سؤال تكاملي ' + (n + 1) + ': بيانات غير صحيحة');
+    // توزيع موضع الإجابة الصحيحة على البدائل الأربعة بتدوير البدائل (ترتيبها الدوري لا يتغير)
+    const want = (n * 7 + 3) % m.o.length, sh = (m.k - want + m.o.length) % m.o.length, o = m.o.map((_, j) => m.o[(j + sh) % m.o.length]);
+    Q.push([ls[0], m.q, o, want, m.ex, m.h || '', 2, Math.max(...ls.map(i => L[i][2])), m.t, ls]);
+  });
   if (miss.length) throw new Error('فصول بلا موضوع في build-tahsili.js: ' + [...new Set(miss)].join('، '));
   const out = { T: TOPICS.map(t => t[0]), L, Q, F, M };
   fs.writeFileSync(P('tahsili-data.js'), '/* يُولَّد تلقائيًا من tools/build-tahsili.js — لا تعدّله يدويًا */\nwindow.TAHS=' + JSON.stringify(out) + ';\n');

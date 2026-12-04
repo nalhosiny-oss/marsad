@@ -215,6 +215,15 @@ canvas.small{width:100%;height:220px;display:block;border-radius:12px;margin-top
 .how{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
 .how h3{margin:0 0 4px;font-size:17px;color:var(--gold2)}.how p{margin:0;color:var(--soft);font-size:15px}.how a{color:var(--gold)}
 .note{color:var(--mute);font-size:14px;border-top:1px solid var(--line);padding-top:14px;margin-top:26px}.note a{color:var(--gold)}
+#pdfbox{position:fixed;left:-10000px;top:0;width:794px;padding:0 52px;background:#fff;color:#000;direction:rtl;font:15px/1.6 'IBM Plex Sans Arabic',sans-serif}
+#pdfbox h1{font-family:'Reem Kufi',sans-serif;font-size:26px;margin:0 0 4px}
+#pdfbox h2{font-size:18px;margin:16px 0 8px;border-bottom:1px solid #999}
+#pdfbox table{border-collapse:collapse;font-size:13.5px}
+#pdfbox th,#pdfbox td{border:1px solid #999;padding:2px 9px;text-align:center}
+#pdfbox img{width:100%;display:block;margin:6px auto}
+#pdfbox .meta{color:#333}
+#pdfbox ul{list-style:none;padding:0}
+#pdfbox footer{margin-top:18px;color:#555;font-size:12px;border-top:1px solid #999;padding:4px 0 0;background:none}
 .report{display:none}
 @media print{
  @page{margin:14mm}
@@ -564,7 +573,26 @@ function report(){const s=cur,{P,on,F,R,M}=compute(s),{xl,yl}=axisNames(s),c1=do
  <h2>البيانات</h2><table><tr><th>#</th>${s.cols.map(c=>`<th>${B(esc(c.n)+(c.u?' ('+esc(c.u)+')':''))}</th>`).join('')}</tr>${rows.map((r,i)=>`<tr${s.off[i]?' style="color:#999"':''}><td>${i+1}</td>${r.map(v=>`<td>${B(ok(v)?fmt(v,6):'')}</td>`).join('')}</tr>`).join('')}</table>${s.rows.length>60?`<p class="meta">عرضنا أول 60 صفًا من ${s.rows.length}.</p>`:''}${s.off.some(Boolean)?'<p class="meta">الصفوف الرمادية مستبعدة من الملاءمة.</p>':''}
  <h2>الرسم البياني والملاءمة</h2><img alt="الرسم البياني" src="${c1.toDataURL('image/png')}">${F&&!F.err?`<img alt="البواقي" src="${c2.toDataURL('image/png')}">`:''}${fitH}
  <h2>الملاحظات والاستنتاج</h2><p>${esc(s.note||'').replace(/\n/g,'<br>')||'—'}</p><footer>أُعدّ بدفتر المختبر في مرصد الفيزياء · marsad.najmalhosiny.com</footer>`;
+ if(isMobile()){pdfReport(s);return}
  setTimeout(()=>{try{window.print()}catch(e){flash('افتح قائمة المتصفح واختر «طباعة» لحفظ التقرير PDF.')}},60)}
+/* الجوال: نافذة الطباعة لا تعمل في التطبيق المثبّت ومتصفحات التطبيقات، فننزّل ملف PDF مباشرة */
+function isMobile(){try{return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)||matchMedia('(pointer:coarse)').matches}catch(e){return false}}
+const loadJS=src=>new Promise((ok,no)=>{if(document.querySelector('script[src="'+src+'"]')&&(src.includes('html2canvas')?window.html2canvas:window.jspdf))return ok();const e=document.createElement('script');e.src=src;e.onload=ok;e.onerror=no;document.head.appendChild(e)});
+let pdfBusy=false;
+async function pdfReport(s){if(pdfBusy)return;pdfBusy=true;const b=$('repB'),bt=b.textContent;b.disabled=true;b.textContent='نجهّز ملف PDF…';let box;
+ try{await Promise.all([loadJS('vendor/html2canvas.min.js'),loadJS('vendor/jspdf.umd.min.js')]);try{await document.fonts.ready}catch(e){}
+  box=document.createElement('div');box.id='pdfbox';box.innerHTML=$('report').innerHTML;document.body.appendChild(box);
+  await Promise.all([...box.querySelectorAll('img')].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r})));
+  /* مواضع القطع المسموحة: نهايات العناصر وصفوف الجداول، حتى لا ينقطع سطر بين صفحتين */
+  const top0=box.getBoundingClientRect().top,cuts=[...box.querySelectorAll(':scope>*, tr, li')].filter(e=>!/^H[12]$/.test(e.tagName)).map(e=>e.getBoundingClientRect().bottom-top0).sort((a,b)=>a-b);
+  const SC=2,cv=await html2canvas(box,{scale:SC,backgroundColor:'#fff',useCORS:true,logging:false}),W=box.offsetWidth,H=box.scrollHeight;
+  const pdf=new jspdf.jsPDF({unit:'pt',format:'a4',compress:true}),pw=pdf.internal.pageSize.getWidth(),ph=pdf.internal.pageSize.getHeight(),k=pw/W,M=40,PH=Math.floor((ph-2*M)/k);
+  let y=0,first=true;while(y<H-2){let e=Math.min(y+PH,H);if(e<H){const c=cuts.filter(v=>v>y+PH*0.5&&v<=y+PH).pop();if(c)e=Math.ceil(c)+2}
+   const h=e-y,pc=document.createElement('canvas');pc.width=cv.width;pc.height=Math.round(h*SC);const g=pc.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,pc.width,pc.height);g.drawImage(cv,0,Math.round(y*SC),cv.width,pc.height,0,0,pc.width,pc.height);
+   if(!first)pdf.addPage();first=false;pdf.addImage(pc.toDataURL('image/jpeg',0.92),'JPEG',0,M,pw,h*k);y=e}
+  dl(fname(s.t||'تقرير تجربة')+'.pdf',pdf.output('blob'),'application/pdf');flash('نزّلنا التقرير ملف PDF.')}
+ catch(e){flash('تعذّر إنشاء ملف PDF على هذا الجهاز. جرّب فتح الصفحة في المتصفح نفسه (سفاري أو كروم) لا من داخل تطبيق آخر.')}
+ finally{box&&box.remove();b.disabled=false;b.textContent=bt;pdfBusy=false}}
 
 /* ---------- الشريط العلوي ---------- */
 $('tpl').innerHTML=TPL.map(T=>`<option value="${T.k}">${esc(T.t)}</option>`).join('');

@@ -15,7 +15,7 @@ const allL=[],CRS={1:{t:'فيزياء <bdi dir="ltr">3-1</bdi>',s:'الفصل ا
 const dn=id=>id.replace(/^b/,'');let LMETA=null;
 
 function home(k){k=k||1;const C=CRS[k],mine=allL.filter(x=>x.k===k&&S3.L[x.id]),done=mine.filter(x=>st[x.id]&&st[x.id].quiz).length;
- app.innerHTML=`<section class="wrap s3intro"><p class="crumb" style="color:var(--mute);font-size:14px;margin:12px 0 6px"><a href="index.html" style="color:var(--gold);text-decoration:none">الرئيسية</a> › الثالث الثانوي</p><p class="eyebrow">الصف الثالث الثانوي · نظام المسارات</p><h1>الثالث الثانوي</h1>
+ app.innerHTML=`<section class="wrap s3intro"><p class="crumb" style="color:var(--mute);font-size:14px;margin:12px 0 6px"><a href="index.html" style="color:var(--gold);text-decoration:none">الرئيسية</a> › <a href="secondary.html" style="color:var(--gold);text-decoration:none">فيزياء الثانوية</a> › الثالث الثانوي</p><p class="eyebrow">الصف الثالث الثانوي · نظام المسارات</p><h1>الثالث الثانوي</h1>
  <p class="lead">لماذا تتلوّن فقاعة الصابون؟ ولماذا تطفو السفينة الحديدية؟ أسئلة كتابك، تقيس إجاباتها بنفسك.</p>
  <nav class="crs" aria-label="المقرر">${[1,2].map(n=>`<a href="#c${n}" ${n===k?'aria-current="page"':''}><b>${CRS[n].t}</b><span>${CRS[n].s}</span></a>`).join('')}</nav>
  <p class="count">أنهيت <b>${done}</b> من ${mine.length} درسًا. <span>يُحسب الدرس حين تجيب عن كل أسئلة «تحقّق من فهمك».</span></p></section>

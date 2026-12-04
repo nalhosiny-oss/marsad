@@ -156,7 +156,10 @@ canvas.small{width:100%;height:220px;display:block;border-radius:12px;margin-top
 .me{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--soft)}.me input{width:12em}
 .fileb input{position:absolute;opacity:0;width:1px;height:1px}
 .fileb:focus-within{outline:2px solid var(--gold);outline-offset:2px}
-.flash{min-height:0;margin:0 0 10px;color:var(--gold2);font-size:15px}
+.flash{position:fixed;z-index:60;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,12px);width:max-content;max-width:min(92vw,560px);margin:0;padding:10px 18px;border:1px solid var(--gold);border-radius:14px;background:#13224A;color:var(--gold2);font-size:15px;line-height:1.6;text-align:center;box-shadow:0 8px 28px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+.flash:not(:empty){opacity:1;transform:translate(-50%,0)}
+@media print{.flash{display:none!important}}
+textarea.lit{border-color:var(--gold);box-shadow:0 0 0 3px rgba(240,195,90,.35);transition:box-shadow .3s}
 .nbg{display:grid;grid-template-columns:minmax(200px,260px) minmax(0,1fr);gap:16px;align-items:start}
 @media(max-width:980px){.nbg{grid-template-columns:1fr}.sets{max-height:none!important;display:flex;overflow-x:auto;gap:8px;padding-bottom:4px}.sets button{min-width:200px}}
 .sets{display:grid;gap:8px;max-height:80vh;overflow-y:auto}
@@ -444,7 +447,11 @@ function editor(){const E=$('ed');if(!cur){E.innerHTML='<p class="empty">اخت�
  $('repB').onclick=report;
  $('conB').onclick=()=>{const{F,R,M}=compute(s),{xl,yl}=axisNames(s);if(!F||F.err){flash('أكمل الملاءمة أولًا، ثم اطلب جملة الاستنتاج.');return}const r0=s.an.res[0],x=R[0],t=toNum(s.an.th);
   let c=`العلاقة بين ${yl} و${xl} ${s.an.m==='prop'?'خطية تمر بنقطة الأصل':s.an.m==='lin'?'خطية':'تتبع النموذج '+M.eq} بمعامل تحديد ${F.R2.toFixed(4)}`;if(r0&&x&&!x.err)c+=`، وقيمة ${r0.n||'النتيجة'} = ${pm(x.v,x.s)}${r0.u?' '+r0.u:''}`;if(ok(t)&&x&&!x.err)c+=`، تختلف عن القيمة النظرية (${fmt(t,4)}) بنسبة ${fmt(Math.abs(x.v-t)/Math.abs(t)*100,2)}%`;c+='. وأكبر مصدر محتمل للخطأ: …';
-  s.note=(s.note?s.note.replace(/\s+$/,'')+'\n\n':'')+c;$('tN').value=s.note;persist();$('tN').focus()};
+  const n0=s.note||'',had=s.sug&&n0.includes(s.sug);s.note=had?n0.replace(s.sug,c):(n0?n0.replace(/\s+$/,'')+'\n\n':'')+c;s.sug=c;
+  const ta=$('tN');ta.value=s.note;persist();const i=s.note.lastIndexOf(c);
+  try{ta.focus({preventScroll:true});ta.setSelectionRange(i+c.length,i+c.length)}catch(e){}
+  ta.scrollTop=ta.scrollHeight;ta.scrollIntoView({behavior:'smooth',block:'center'});ta.classList.add('lit');setTimeout(()=>ta.classList.remove('lit'),1600);
+  flash(had?'حدّثنا جملة الاستنتاج المقترحة في الملاحظات. أكمل مصدر الخطأ بكلماتك.':'أضفنا جملة استنتاج مقترحة في الملاحظات. أكمل مصدر الخطأ بكلماتك.')};
  $('dupB').onclick=()=>{const c=JSON.parse(JSON.stringify(s));c.id=NB.uid();c.t=s.t+' (نسخة)';c.src='copy';c.when=new Date().toISOString();delete c.demo;D.sets.unshift(c);persist();location.hash=c.id};
  const del=$('delB');let armed=null;del.onclick=()=>{if(!armed){del.classList.add('sure');del.textContent='اضغط مرة أخرى للتأكيد';armed=setTimeout(()=>{armed=null;del.classList.remove('sure');del.textContent='احذف'},4000);return}
   clearTimeout(armed);D.sets=D.sets.filter(x=>x.id!==s.id);persist();flash('حُذف الجدول «'+(s.t||'')+'».');cur=null;history.replaceState(null,'',location.pathname);if(D.sets[0])openSet(D.sets[0].id);else{list();editor()}};

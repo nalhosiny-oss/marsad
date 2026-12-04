@@ -82,11 +82,11 @@ function countUp(){
 var RANKS=[[0,'مراقب'],[100,'راصد'],[300,'مستكشف'],[700,'فلكي'],[1500,'عالم مرصد'],[3000,'أسطورة المرصد']];
 function lessons(key){var s=get(key,{}),o={done:0,chal:0,pred:0,lessons:0};Object.keys(s).forEach(function(id){var p=s[id]||{};o.lessons++;if(p.quiz)o.done++;if(p.chal)o.chal+=Object.keys(p.chal).length;if(p.pred!=null)o.pred++});return o}
 function stats(){
- var s3=lessons('marsad-sec3'),s2=lessons('marsad-sec2'),nb=get('marsad-nb-v1',{}),inq=get('marsad-inq-v1',{}),tr=get('marsad-trips2',{}),dly=get('marsad-daily',{}),days=get('marsad-days',[]);
+ var s3=lessons('marsad-sec3'),s2=lessons('marsad-sec2'),s1=lessons('marsad-sec1'),nb=get('marsad-nb-v1',{}),inq=get('marsad-inq-v1',{}),tr=get('marsad-trips2',{}),dly=get('marsad-daily',{}),days=get('marsad-days',[]);
  var wk=0;try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^marsad-ch-\d+$/.test(k))wk++}}catch(e){}
  var trips=0,tripsDone=0;Object.keys(tr).forEach(function(k){var d=(tr[k]||{}).done||0;trips+=d;if(d>=5)tripsDone++});
  var dOk=Object.keys(dly).filter(function(k){return dly[k]&&dly[k].ok}).length;
- return{lessons:s3.done+s2.done,chal:s3.chal+s2.chal,pred:s3.pred+s2.pred,nb:((nb&&nb.sets)||[]).length,inqDone:Object.keys(inq.done||{}).length,inqBest:Object.keys(inq.best||{}).length,
+ return{lessons:s3.done+s2.done+s1.done,chal:s3.chal+s2.chal+s1.chal,pred:s3.pred+s2.pred+s1.pred,nb:((nb&&nb.sets)||[]).length,inqDone:Object.keys(inq.done||{}).length,inqBest:Object.keys(inq.best||{}).length,
   stations:trips,tripsDone:tripsDone,weekly:wk,weeklyOk:Object.keys(get('marsad-ch-ok',{})||{}).length,daily:dOk,days:days.length,streak:streak(days)}}
 function streak(days){if(!days.length)return 0;var set={};days.forEach(function(d){set[d]=1});var n=0,d=new Date(today()+'T12:00:00Z');if(!set[today()])d.setUTCDate(d.getUTCDate()-1);
  while(set[d.toISOString().slice(0,10)]){n++;d.setUTCDate(d.getUTCDate()-1)}return n}

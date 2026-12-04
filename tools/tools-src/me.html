@@ -56,10 +56,10 @@ function go(){var F=window.MarsadFX;if(!F){return setTimeout(go,60)}
   '<div class="me-bar" role="progressbar" aria-valuenow="'+k+'" aria-valuemin="0" aria-valuemax="100"><i style="width:'+k+'%"></i></div><small style="color:var(--mute)">'+(r.next?('بقي لك '+(r.need-x)+' نقطة لتصبح «'+r.next+'»'):'بلغت أعلى رتبة في المرصد!')+'</small></div>';
  var B=F.badges(s),BI=['📘','📚','🎓','🧪','🔎','🧠','📓','🧭','🚀','🔥','💪','🏆','🎯','🧩'];
  document.getElementById('meBdg').innerHTML=B.map(function(b,i){return '<div class="'+(b.on?'':'off')+'"><i aria-hidden="true">'+BI[i%BI.length]+'</i><b>'+b.t+'</b><span>'+b.d+'</span></div>'}).join('')+'';
- var P=[['sec3.html','الثالث الثانوي'],['sec2.html','الثاني الثانوي'],['inquiry.html','المختبر الاستقصائي'],['trips.html','الرحلات العلمية'],['challenge.html','تحدي الأسبوع'],['notebook.html','دفتر المختبر']];
+ var P=[['sec3.html','الثالث الثانوي'],['sec2.html','الثاني الثانوي'],['sec1.html','الأول الثانوي'],['inquiry.html','المختبر الاستقصائي'],['trips.html','الرحلات العلمية'],['challenge.html','تحدي الأسبوع'],['notebook.html','دفتر المختبر']];
  var g=function(k){try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return{}}};
  var cnt=function(key){var o=g(key),d=0;Object.keys(o).forEach(function(i){if(o[i]&&o[i].quiz)d++});return d};
- var txt=['أنهيت '+cnt('marsad-sec3')+' درسًا من '+(window.MARSAD_STATS?MARSAD_STATS.sec3:''),'أنهيت '+cnt('marsad-sec2')+' درسًا من '+(window.MARSAD_STATS?MARSAD_STATS.sec2:''),
+ var txt=['أنهيت '+cnt('marsad-sec3')+' درسًا من '+(window.MARSAD_STATS?MARSAD_STATS.sec3:''),'أنهيت '+cnt('marsad-sec2')+' درسًا من '+(window.MARSAD_STATS?MARSAD_STATS.sec2:''),'أنهيت '+cnt('marsad-sec1')+' درسًا من '+(window.MARSAD_STATS?MARSAD_STATS.sec1:''),
   'أنهيت '+s.inqDone+' نشاطًا من '+(window.MARSAD_STATS?MARSAD_STATS.inquiry:''),'قطعت '+s.stations+' محطة، وأتممت '+s.tripsDone+' رحلة','أجبت عن '+s.weekly+' لغزًا أسبوعيًا، وأصبت في '+(s.weeklyOk||0),'أرسلت '+s.nb+' مجموعة قراءات'];
  document.getElementById('meProg').innerHTML=P.map(function(p,i){return '<a href="'+p[0]+'"><b>'+p[1]+'</b><br><small>'+txt[i]+'</small></a>'}).join('');
  document.getElementById('meLadder').textContent=F.ranks.map(function(q){return q[1]+' ('+q[0]+')'}).join(' ← ');

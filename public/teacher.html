@@ -286,7 +286,7 @@ main{min-height:70vh}
 </a>
 <nav aria-label="أقسام المرصد" class="mnav" id="mnav">
 <a href="index.html">الرئيسية</a>
-<div class="dd"><button type="button" aria-expanded="false" aria-controls="dd-learn">تعلّم</button><div class="ddm" id="dd-learn"><a href="uni.html">المعامل الجامعية<small><span data-stat="courses">46</span> مقررًا نظريًا</small></a><a href="practical.html">المعامل العملية الجامعية<small><span data-stat="practical">45</span> تجربة</small></a><a href="learn.html">تعلّم بالتجربة<small>أسئلة قبل المعمل وبعده</small></a><a href="secondary.html">فيزياء الثانوية<small>دروس فيزياء 2 و3 بمعاملها</small></a><a href="inquiry.html">المختبر الاستقصائي<small>توقّع، جرّب، تحقّق، فسّر، انقل</small></a><a href="sky.html">سماء المفاهيم<small>خريطة المفاهيم وروابطها</small></a><a href="trips.html">الرحلات العلمية<small><span data-stat="trips">15</span> رحلة بين المقررات</small></a></div></div>
+<div class="dd"><button type="button" aria-expanded="false" aria-controls="dd-learn">تعلّم</button><div class="ddm" id="dd-learn"><a href="uni.html">المعامل الجامعية<small><span data-stat="courses">46</span> مقررًا نظريًا</small></a><a href="practical.html">المعامل العملية الجامعية<small><span data-stat="practical">45</span> تجربة</small></a><a href="learn.html">تعلّم بالتجربة<small>أسئلة قبل المعمل وبعده</small></a><a href="secondary.html">فيزياء الثانوية<small>دروس فيزياء 1 و2 و3 بمعاملها</small></a><a href="inquiry.html">المختبر الاستقصائي<small>توقّع، جرّب، تحقّق، فسّر، انقل</small></a><a href="sky.html">سماء المفاهيم<small>خريطة المفاهيم وروابطها</small></a><a href="trips.html">الرحلات العلمية<small><span data-stat="trips">15</span> رحلة بين المقررات</small></a></div></div>
 <div class="dd"><button type="button" aria-expanded="false" aria-controls="dd-explore">استكشف</button><div class="ddm" id="dd-explore"><a href="phone.html">معمل الجوال<small>جوالك جهاز قياس</small></a><a href="public.html">الفيزياء للجميع<small>أسئلة «ليش؟» بمحاكيات</small></a><a href="ksa.html">فيزياء من المملكة<small>ظواهر من بيئتنا</small></a><a href="heritage.html">ابن الهيثم ورفاقه<small>محطات من تراثنا العلمي</small></a><a href="challenge.html">تحدي الأسبوع<small>لغز جديد كل أحد</small></a></div></div>
 <div class="dd"><button type="button" aria-expanded="false" aria-controls="dd-afaq">آفاق</button><div class="ddm" id="dd-afaq"><a href="nobel.html">منصة نوبل<small>فائزو نوبل في الفيزياء</small></a><a href="huna.html">هنا وقف العلم<small>ألغاز تنتظر الإثبات</small></a><a href="news.html">أخبار الفيزياء<small>أحدث الاكتشافات كل شهر</small></a></div></div><a href="teacher.html" aria-current="page">ركن المعلم</a>
 <a href="research.html" title="من المعمل إلى البحث">البحث</a>
@@ -315,16 +315,18 @@ const UNI=[{"s": "laser", "g": "mine", "lv": null, "n": "فيزياء الليز
 const TD=window.S3TD;</script>
 <script src="asg.js"></script>
 <script src="sec2-data.js"></script>
+<script src="sec1-data.js"></script>
 <script>
 {
 const MB='https://marsad.najmalhosiny.com/',VB='https://vl.najmalhosiny.com/';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fx=s=>esc(s).replace(/[A-Za-z0-9π√½(lλθΔαβωτμρφ−][A-Za-z0-9 .=×÷+\-−²³⁻¹⁰⁴⁵⁶⁷⁸⁹√()πθλΔαβωτμρφ/½≈°_'′₀₁₂ₛₚ·,%]*[A-Za-z0-9)²³⁻¹⁰⁴⁵⁶⁷⁸⁹°₀₁₂ₛₚ'′%θωατλ]|[A-Za-z0-9]/g,m=>'<bdi dir="ltr">'+m+'</bdi>');
-const dn=id=>id.replace(/^[bm]/,'');
+const dn=id=>id.replace(/^[bmf]/,'');
 if(window.S2TD){TD.C[3]=S2TD.C;S2TD.L.forEach(l=>TD.L.push(l))}
+if(window.S1TD){TD.C[4]=S1TD.C;S1TD.L.forEach(l=>TD.L.push(l))}
 const qrSvg=u=>{const q=qrcode(0,'M');q.addData(u);q.make();return q.createSvgTag({cellSize:4,margin:2,scalable:true})};
 const app=document.getElementById('app');
-const lessonPage=id=>id[0]==='m'?'sec2.html#l'+id.slice(1):'sec3.html#l'+id;
+const lessonPage=id=>id[0]==='m'?'sec2.html#l'+id.slice(1):id[0]==='f'?'sec1.html#l'+id.slice(1):'sec3.html#l'+id;
 const lessonUrl=id=>MB+lessonPage(id);
 const LS=TD.L,byId={};LS.forEach(l=>byId[l.id]=l);
 const crumb=a=>`<p class="crumb bc"><a href="index.html">الرئيسية</a> › ${a?`<a href="#">ركن المعلم</a> › ${a}`:'ركن المعلم'}</p>`;
@@ -459,16 +461,16 @@ const INQ=[{"id":"lens","t":"العدسة المحدبة","q":"كيف تصنع �
 const PH=[["pend","البندول: قِس تسارع الجاذبية g","g","m/s²","9.81"],["spring","الكتلة المعلقة بنابض: قِس ثابت النابض k","k","N/m",""],["fall","السقوط الحر: انعدام الوزن وزمن السقوط","t","s",""],["elev","المصعد: متى تشعر بأنك أثقل؟","أكبر تسارع a","m/s²",""],["incl","زاوية الميل: الجوال ميزان ماء","θ","°",""],["circ","الحركة الدائرية: التسارع المركزي a = ω²r","a","m/s²",""],["snd","الصوت والرنين: قِس سرعة الصوت بأنبوب مغلق","v","m/s","343"],["echo","صدى التصفيق: سرعة الصوت من الصدى","v","m/s","343"],["inv","الصوت والبعد: هل تقل الشدة مع مربع البعد؟","ميل L مقابل log r","dB","-20"],["beat","الضربات: نغمتان متقاربتان","تردد الضربات","Hz",""],["angm","حفظ الزخم الزاوي: لماذا يدور المتزلج أسرع؟","نسبة السرعتين ω₂/ω₁","",""],["stat","الاحتكاك السكوني: متى يبدأ الانزلاق؟","μs","",""],["kin","الاحتكاك الحركي: كم يتباطأ الجوال المنزلق؟","μk","",""],["damp","التخميد: كيف يخبو الاهتزاز؟","τ","s",""],["bigp","البندول بزوايا كبيرة: متى يفشل التقريب؟","T عند 60°","s",""],["walk","فيزياء المشي: الساق بندول","تردد الخطوات","Hz",""],["str","الوتر المهتز: قانون ميرسين","v","m/s",""],["harm","التوافقيات: لماذا تختلف أصوات الآلات؟","f₀","Hz",""],["dopp","أثر دوبلر: سمعتَ صفارة الإسعاف تتغير؟","v","m/s",""],["noise","مقياس الضجيج: كم يرتفع صوت مكانك؟","Leq","dB",""]];
 const SK='marsad-studio-v1',sGet=()=>{try{return JSON.parse(localStorage.getItem(SK))||{tasks:[]}}catch(e){return{tasks:[]}}},sSet=o=>{try{localStorage.setItem(SK,JSON.stringify(o))}catch(e){}};
 const S2M={q:'أسئلة التحصيلي',c:'تحدي الخبير',a:'الأسئلة وتحدي الخبير'};
-const taskUrl=(t,tok)=>t.k==='s'?MB+'sec2.html?t='+tok+'#l'+t.a:t.k==='t'?MB+'sec3.html?t='+tok+'#l'+t.a:MB+(t.k==='i'?'inquiry.html':'phone.html')+'?t='+tok+(t.k==='i'?'#'+t.a:'');
-const taskTitle=t=>t.k==='s'?'الدرس '+t.a+': '+((byId['m'+t.a]||{}).t||'')+' · '+(S2M[t.m]||''):t.k==='t'?((byId[t.a]||{}).crs||'')+' · الدرس '+t.a.replace(/^b/,'')+': '+((byId[t.a]||{}).t||'')+' · '+(S2M[t.m]||''):t.k==='i'?((INQ.find(x=>x.id===t.a)||{}).t||t.a)+' · '+(t.m==='c'?'تحدي الخبير':'تعلّم موجّه')+(t.r?' · المعمل الحقيقي':''):'تجربة الجوال: '+((PH.find(x=>x[0]===t.a)||[])[1]||t.a);
-const taskUnit=t=>t.k==='s'||t.k==='t'?'':t.k==='i'?((INQ.find(x=>x.id===t.a)||{}).u||''):(t.u||'');
+const taskUrl=(t,tok)=>t.k==='s'?MB+'sec2.html?t='+tok+'#l'+t.a:t.k==='f'?MB+'sec1.html?t='+tok+'#l'+t.a:t.k==='t'?MB+'sec3.html?t='+tok+'#l'+t.a:MB+(t.k==='i'?'inquiry.html':'phone.html')+'?t='+tok+(t.k==='i'?'#'+t.a:'');
+const taskTitle=t=>t.k==='s'||t.k==='f'?'الدرس '+t.a+': '+((byId[(t.k==='s'?'m':'f')+t.a]||{}).t||'')+' · '+(S2M[t.m]||''):t.k==='t'?((byId[t.a]||{}).crs||'')+' · الدرس '+t.a.replace(/^b/,'')+': '+((byId[t.a]||{}).t||'')+' · '+(S2M[t.m]||''):t.k==='i'?((INQ.find(x=>x.id===t.a)||{}).t||t.a)+' · '+(t.m==='c'?'تحدي الخبير':'تعلّم موجّه')+(t.r?' · المعمل الحقيقي':''):'تجربة الجوال: '+((PH.find(x=>x[0]===t.a)||[])[1]||t.a);
+const taskUnit=t=>t.k==='s'||t.k==='f'||t.k==='t'?'':t.k==='i'?((INQ.find(x=>x.id===t.a)||{}).u||''):(t.u||'');
 const FL=f=>{const M=MarsadAsg.F,o=[];if(f&M.REAL)o.push('المعمل الحقيقي');if(f&M.DEMO)o.push('بيانات نموذجية');if(f&M.METHOD)o.push('اطّلع على طريقة الحل');return o.join('، ')};
 const fdate=d=>{try{return d.toLocaleDateString('ar-SA-u-ca-gregory-nu-latn',{day:'numeric',month:'short'})}catch(e){return d.toISOString().slice(0,10)}};
 const lines=n=>Array.from({length:n},()=>'<div class="line"></div>').join('');
 const blankDef=['ما غيّرته','ما قسته','ملاحظة'];
 const blank=(cols,n)=>`<table class="tbl"><tr><th>#</th>${cols.map(c=>`<th>${fx(c)}</th>`).join('')}</tr>${Array.from({length:n},(_,i)=>`<tr><td>${i+1}</td>${cols.map(()=>'<td>&nbsp;</td>').join('')}</tr>`).join('')}</table>`;
 function sheetHtml(t,url){const I=t.k==='i'?INQ.find(x=>x.id===t.a):null,P=t.k==='p'?PH.find(x=>x[0]===t.a):null,u=taskUnit(t);
- let b='';const SL=t.k==='s'?byId['m'+t.a]:t.k==='t'?byId[t.a]:null;
+ let b='';const SL=t.k==='s'?byId['m'+t.a]:t.k==='f'?byId['f'+t.a]:t.k==='t'?byId[t.a]:null;
  if(SL)b=`<h3>1. أتوقّع</h3><p>${fx(SL.pred.q)}</p><p>توقعي: ..........................................................</p><h3>2. أجرّب وأسجّل</h3>${(SL.tabs.filter(x=>x.cols&&x.cols.length).slice(0,1).concat(SL.tabs.some(x=>x.cols&&x.cols.length)?[]:[{n:SL.tabs[0]?SL.tabs[0].n:'',cols:blankDef}])).map(x=>`<p>${esc(x.n)}</p>${blank(x.cols,5)}`).join('')}${t.m!=='q'&&SL.chal?`<h3>3. تحدي الخبير</h3><p>${fx(SL.chal.p)}</p><p>تقديري: .....................</p>`:''}<h3>${t.m!=='q'&&SL.chal?'4':'3'}. أجيب عن أسئلة التحصيلي في صفحة الدرس</h3>${lines(2)}`;
  else if(I&&t.m!=='c')b=`<h3>1. أتوقّع</h3><p>${fx(I.p)}</p><p>توقعي: ..........................................................</p>
   <h3>2. أجرّب وأسجّل</h3>${blank(I.cols,6)}<h3>3. أتحقق</h3><p>${fx(I.v)}</p><p>نتيجتي: ..................... ${fx(u)}</p>
@@ -480,7 +482,7 @@ function sheetHtml(t,url){const I=t.k==='i'?INQ.find(x=>x.id===t.a):null,P=t.k==
   <p>الاسم: ............................................ الرقم: ....................</p>${t.x?`<p><b>تعليمات المعلم:</b> ${esc(t.x)}</p>`:''}${b}
   <div class="endc"><h3>رمز الإنجاز</h3><p class="crumb">في نهاية النشاط اكتب اسمك، واضغط «أنشئ رمز الإنجاز»، وانسخ الرمز هنا أو أرسله لمعلمك.</p><div class="line" style="height:34px"></div></div></div></article>`}
 function studio(focus){const S=sGet();
- const opts=`<optgroup label="المختبر الاستقصائي">${INQ.map(x=>`<option value="i:${x.id}">${esc(x.t)}</option>`).join('')}</optgroup><optgroup label="دروس الثالث الثانوي">${LS.filter(l=>l.id[0]!=='m').map(l=>`<option value="t:${l.id}">${esc(l.crs)} · الدرس ${l.id.replace(/^b/,'')}: ${esc(l.t)}</option>`).join('')}</optgroup><optgroup label="دروس الثاني الثانوي">${LS.filter(l=>l.id[0]==='m').map(l=>`<option value="s:${l.id.slice(1)}">الدرس ${l.id.slice(1)}: ${esc(l.t)}</option>`).join('')}</optgroup><optgroup label="تجارب الجوال">${PH.map(x=>`<option value="p:${x[0]}">${esc(x[1])}</option>`).join('')}</optgroup>`;
+ const opts=`<optgroup label="المختبر الاستقصائي">${INQ.map(x=>`<option value="i:${x.id}">${esc(x.t)}</option>`).join('')}</optgroup><optgroup label="دروس الثالث الثانوي">${LS.filter(l=>l.id[0]!=='m'&&l.id[0]!=='f').map(l=>`<option value="t:${l.id}">${esc(l.crs)} · الدرس ${l.id.replace(/^b/,'')}: ${esc(l.t)}</option>`).join('')}</optgroup><optgroup label="دروس الثاني الثانوي">${LS.filter(l=>l.id[0]==='m').map(l=>`<option value="s:${l.id.slice(1)}">الدرس ${l.id.slice(1)}: ${esc(l.t)}</option>`).join('')}</optgroup><optgroup label="دروس الأول الثانوي">${LS.filter(l=>l.id[0]==='f').map(l=>`<option value="f:${l.id.slice(1)}">الدرس ${l.id.slice(1)}: ${esc(l.t)}</option>`).join('')}</optgroup><optgroup label="تجارب الجوال">${PH.map(x=>`<option value="p:${x[0]}">${esc(x[1])}</option>`).join('')}</optgroup>`;
  app.innerHTML=`<div class="wrap tw">${crumb('استوديو المعلم')}<div class="noprint">
  <h1>استوديو المعلم</h1>
  <p class="intro">جهّز نشاطًا لطلابك في دقيقة: اختر النشاط وطريقته، فتحصل على رابط ورمز QR وورقة عمل للطباعة. يُكمل الطالب النشاط وينشئ «رمز إنجاز» مرتبطًا باسمه، فيه درجته ونتيجته، ثم يسلّمه لك. تلصق رموز الشعبة كلها هنا فتحصل على جدول الدرجات. بلا تسجيل دخول، ولا تُرسل أي بيانات إلى المرصد.</p>
@@ -511,12 +513,12 @@ function studio(focus){const S=sGet();
  const $$=id=>document.getElementById(id);
  const kind=()=>$$('sA').value.split(':');
  const sync=()=>{const[k,a]=kind();app.querySelectorAll('.sform [data-k]').forEach(l=>l.hidden=!l.dataset.k.split(' ').includes(k));
-  if(k==='s'||k==='t'){const L0=byId[(k==='s'?'m':'')+a],hc=!!(L0&&L0.chal);[...$$('sS').options].forEach(o=>o.disabled=!hc&&o.value!=='q');if(!hc)$$('sS').value='q'}
+  if(k==='s'||k==='f'||k==='t'){const L0=byId[(k==='s'?'m':k==='f'?'f':'')+a],hc=!!(L0&&L0.chal);[...$$('sS').options].forEach(o=>o.disabled=!hc&&o.value!=='q');if(!hc)$$('sS').value='q'}
   if(k==='p'){const P=PH.find(x=>x[0]===a);$$('sQ').value=P[2];$$('sU').value=P[3];$$('sE').value=P[4]}
-  $$('sHelp').textContent=k==='s'||k==='t'?'يفتح الطالب الدرس ويحل أسئلته بنمط التحصيلي (الدرجة نسبة الإجابات الصحيحة)، و/أو تحدي الخبير (لكل طالب قيم مخفية عشوائية، والدرجة بعدد الحالات التي حلّها من ثلاث).':k==='i'?($$('sM').value==='c'?'في «تحدي الخبير» يحصل كل طالب على قيمة مخفية عشوائية مختلفة، وتُحسب درجته من دقة تقديره.':'في التعلّم الموجّه تُحسب الدرجة من 100: التوقع 10، والتحقق بالقياس 40 (تنقص مع التلميحات)، والتفسير 20، ونقل المعرفة 30.'):'يكتب الطالب نتيجته النهائية بعد التجربة. إذا كتبت قيمة متوقعة، تبقى عندك ولا تظهر في رابط الطالب، وتُحسب الدرجة من قرب نتيجته منها عند التصحيح هنا. ويظهر لك إن استعمل البيانات النموذجية بدل جواله.'};
+  $$('sHelp').textContent=k==='s'||k==='f'||k==='t'?'يفتح الطالب الدرس ويحل أسئلته بنمط التحصيلي (الدرجة نسبة الإجابات الصحيحة)، و/أو تحدي الخبير (لكل طالب قيم مخفية عشوائية، والدرجة بعدد الحالات التي حلّها من ثلاث).':k==='i'?($$('sM').value==='c'?'في «تحدي الخبير» يحصل كل طالب على قيمة مخفية عشوائية مختلفة، وتُحسب درجته من دقة تقديره.':'في التعلّم الموجّه تُحسب الدرجة من 100: التوقع 10، والتحقق بالقياس 40 (تنقص مع التلميحات)، والتفسير 20، ونقل المعرفة 30.'):'يكتب الطالب نتيجته النهائية بعد التجربة. إذا كتبت قيمة متوقعة، تبقى عندك ولا تظهر في رابط الطالب، وتُحسب الدرجة من قرب نتيجته منها عند التصحيح هنا. ويظهر لك إن استعمل البيانات النموذجية بدل جواله.'};
  $$('sA').onchange=sync;$$('sM').onchange=sync;$$('sS').onchange=sync;sync();
  $$('sGo').onclick=()=>{const[k,a]=kind(),t={k,a,n:$$('sN').value.trim(),c:$$('sC').value.trim(),d:$$('sD').value.trim(),x:$$('sX').value.trim().slice(0,240)};
-  if(k==='s'||k==='t'){t.m=$$('sS').value}else if(k==='i'){t.m=$$('sM').value;t.r=+$$('sR').value}else{t.q=$$('sQ').value.trim();t.u=$$('sU').value.trim();}
+  if(k==='s'||k==='f'||k==='t'){t.m=$$('sS').value}else if(k==='i'){t.m=$$('sM').value;t.r=+$$('sR').value}else{t.q=$$('sQ').value.trim();t.u=$$('sU').value.trim();}
   const ev=k==='p'?$$('sE').value.trim().replace(/[٫,]/g,'.'):'';
   const tok=MarsadAsg.makeTask(t),S2=sGet();if(ev!==''){S2.exp=S2.exp||{};S2.exp[t.id]=ev}S2.me=t.n;S2.tasks.unshift({tok,made:new Date().toISOString()});sSet(S2);showOut(tok);list();$$('sOut').scrollIntoView({behavior:'smooth'})};
  function showOut(tok){const t=MarsadAsg.readTask(tok),url=taskUrl(t,tok);
@@ -554,7 +556,7 @@ function home(){
  <p class="intro">أدوات جاهزة لاستخدام معامل المرصد في الحصة والمحاضرة: اعرض المعمل على شاشة القاعة ليفتحه الطلاب على جوالاتهم، واطبع حزمة الدرس بورقة نشاطها ومفتاح إجابتها، واقرأ أفكارًا قصيرة في التدريس بالمحاكي.</p>
  <div class="tcards">
   <a class="tcard" href="#present"><div class="ic" aria-hidden="true">📽️</div><h3>وضع العرض في القاعة</h3><p>اختر أي معمل من الثانوي أو الجامعة، فيظهر عنوانه ورمز QR كبير يمسحه الطلاب.</p></a>
-  <a class="tcard" href="#packs"><div class="ic" aria-hidden="true">📄</div><h3>حزم دروس الثانوي</h3><p><span data-stat="sec2">13</span> حزمة للثاني الثانوي و<span data-stat="sec3">41</span> للثالث: الأهداف، وخطة حصة 45 دقيقة، وورقة نشاط للطالب، ومفتاح الإجابة.</p></a>
+  <a class="tcard" href="#packs"><div class="ic" aria-hidden="true">📄</div><h3>حزم دروس الثانوي</h3><p><span data-stat="sec1">18</span> حزمة للأول الثانوي و<span data-stat="sec2">13</span> للثاني و<span data-stat="sec3">41</span> للثالث: الأهداف، وخطة حصة 45 دقيقة، وورقة نشاط للطالب، ومفتاح الإجابة.</p></a>
   <a class="tcard" href="#uni"><div class="ic" aria-hidden="true">🎓</div><h3>حزم المقررات الجامعية</h3><p>${UNI.length} حزمة: مخرجات التعلم من التوصيف المعتمد، وكل وحدات المقرر وتجاربه برموز QR جاهزة للعرض والطباعة.</p></a>
   <a class="tcard" href="#studio"><div class="ic" aria-hidden="true">🎯</div><h3>استوديو المعلم</h3><p>جهّز نشاطًا من دروس الثانوي أو المختبر الاستقصائي أو تجارب الجوال برابط وQR وورقة عمل، واجمع «رموز الإنجاز» من طلابك لتحصل على جدول درجاتهم.</p></a>
   <a class="tcard" href="#impact"><div class="ic" aria-hidden="true">📊</div><h3>دراسة الأثر</h3><p>اختبارات قبلية وبعدية جاهزة لخمسة موضوعات، بملفات Blackboard، وحاسبة الكسب المعياري لقياس أثر المعامل في مقررك.</p></a>
@@ -594,11 +596,11 @@ function presentPage(){
 /* ---------- packs list ---------- */
 let pk=3;
 function packs(){
- const cr=[3,1,2].filter(k=>TD.C[k]).map(k=>TD.C[k]);
+ const cr=[4,3,1,2].filter(k=>TD.C[k]).map(k=>TD.C[k]);
  app.innerHTML=`<div class="wrap tw">${crumb('حزم الدروس')}
  <h1>حزم دروس الثانوي</h1>
  <p class="intro">لكل درس حزمة قابلة للطباعة: الأهداف والمفردات كما في الكتاب، وخطة حصة مدتها 45 دقيقة، وورقة نشاط للطالب بجدول قراءات فارغ، وأسئلة بنمط التحصيلي، ومفتاح إجابة منفصل للمعلم، ورمز QR للدرس.</p>
- <div class="crs2" role="group" aria-label="الفصل الدراسي">${[3,1,2].filter(k=>TD.C[k]).map(k=>`<button data-k="${k}" aria-pressed="${pk===k}">${fx(TD.C[k].t)}</button>`).join('')}</div>
+ <div class="crs2" role="group" aria-label="الفصل الدراسي">${[4,3,1,2].filter(k=>TD.C[k]).map(k=>`<button data-k="${k}" aria-pressed="${pk===k}">${fx(TD.C[k].t)}</button>`).join('')}</div>
  <div id="pkl"></div></div>`;
  app.querySelectorAll('.crs2 button').forEach(b=>b.onclick=()=>{pk=+b.dataset.k;packs()});
  const C=TD.C[pk];document.getElementById('pkl').innerHTML=C.ch.map(ch=>`<div class="chap"><h3><i style="background:${ch.col}"></i>الفصل ${ch.n}: ${esc(ch.t)}</h3><div class="list">${ch.l.map(([id,t])=>byId[id]?`<a class="item" href="#p-${id}"><span>الدرس <bdi dir="ltr">${dn(id)}</bdi>: ${esc(t)}</span><span class="go">الحزمة ←</span></a>`:'').join('')}</div></div>`).join('');
@@ -736,5 +738,5 @@ function closePresQuiet(){if(!pres.hidden){pres.hidden=true;['header','main','fo
 addEventListener('hashchange',route);route();
 }
 </script>
-<!--MFX--><script src="marsad-fx.js?v=7774faae" defer></script></body>
+<!--MFX--><script src="marsad-fx.js?v=78cac6ce" defer></script></body>
 </html>

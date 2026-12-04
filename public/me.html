@@ -226,7 +226,7 @@ header.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}he
 </a>
 <nav aria-label="أقسام المرصد" class="mnav" id="mnav">
 <a href="index.html">الرئيسية</a>
-<div class="dd"><button type="button" aria-expanded="false" aria-controls="dd-learn">تعلّم</button><div class="ddm" id="dd-learn"><a href="uni.html">المعامل الجامعية<small><span data-stat="courses">46</span> مقررًا نظريًا</small></a><a href="practical.html">المعامل العملية الجامعية<small><span data-stat="practical">45</span> تجربة</small></a><a href="learn.html">تعلّم بالتجربة<small>أسئلة قبل المعمل وبعده</small></a><a href="secondary.html">فيزياء الثانوية<small>دروس فيزياء 2 و3 بمعاملها</small></a><a href="inquiry.html">المختبر الاستقصائي<small>توقّع، جرّب، تحقّق، فسّر، انقل</small></a><a href="sky.html">سماء المفاهيم<small>خريطة المفاهيم وروابطها</small></a><a href="trips.html">الرحلات العلمية<small><span data-stat="trips">15</span> رحلة بين المقررات</small></a></div></div>
+<div class="dd"><button type="button" aria-expanded="false" aria-controls="dd-learn">تعلّم</button><div class="ddm" id="dd-learn"><a href="uni.html">المعامل الجامعية<small><span data-stat="courses">46</span> مقررًا نظريًا</small></a><a href="practical.html">المعامل العملية الجامعية<small><span data-stat="practical">45</span> تجربة</small></a><a href="learn.html">تعلّم بالتجربة<small>أسئلة قبل المعمل وبعده</small></a><a href="secondary.html">فيزياء الثانوية<small>دروس فيزياء 1 و2 و3 بمعاملها</small></a><a href="inquiry.html">المختبر الاستقصائي<small>توقّع، جرّب، تحقّق، فسّر، انقل</small></a><a href="sky.html">سماء المفاهيم<small>خريطة المفاهيم وروابطها</small></a><a href="trips.html">الرحلات العلمية<small><span data-stat="trips">15</span> رحلة بين المقررات</small></a></div></div>
 <div class="dd"><button type="button" aria-expanded="false" aria-controls="dd-explore">استكشف</button><div class="ddm" id="dd-explore"><a href="phone.html">معمل الجوال<small>جوالك جهاز قياس</small></a><a href="public.html">الفيزياء للجميع<small>أسئلة «ليش؟» بمحاكيات</small></a><a href="ksa.html">فيزياء من المملكة<small>ظواهر من بيئتنا</small></a><a href="heritage.html">ابن الهيثم ورفاقه<small>محطات من تراثنا العلمي</small></a><a href="challenge.html">تحدي الأسبوع<small>لغز جديد كل أحد</small></a></div></div>
 <div class="dd"><button type="button" aria-expanded="false" aria-controls="dd-afaq">آفاق</button><div class="ddm" id="dd-afaq"><a href="nobel.html">منصة نوبل<small>فائزو نوبل في الفيزياء</small></a><a href="huna.html">هنا وقف العلم<small>ألغاز تنتظر الإثبات</small></a><a href="news.html">أخبار الفيزياء<small>أحدث الاكتشافات كل شهر</small></a></div></div><a href="teacher.html">ركن المعلم</a>
 <a href="research.html" title="من المعمل إلى البحث">البحث</a>
@@ -304,10 +304,10 @@ function go(){var F=window.MarsadFX;if(!F){return setTimeout(go,60)}
   '<div class="me-bar" role="progressbar" aria-valuenow="'+k+'" aria-valuemin="0" aria-valuemax="100"><i style="width:'+k+'%"></i></div><small style="color:var(--mute)">'+(r.next?('بقي لك '+(r.need-x)+' نقطة لتصبح «'+r.next+'»'):'بلغت أعلى رتبة في المرصد!')+'</small></div>';
  var B=F.badges(s),BI=['📘','📚','🎓','🧪','🔎','🧠','📓','🧭','🚀','🔥','💪','🏆','🎯','🧩'];
  document.getElementById('meBdg').innerHTML=B.map(function(b,i){return '<div class="'+(b.on?'':'off')+'"><i aria-hidden="true">'+BI[i%BI.length]+'</i><b>'+b.t+'</b><span>'+b.d+'</span></div>'}).join('')+'';
- var P=[['sec3.html','الثالث الثانوي'],['sec2.html','الثاني الثانوي'],['inquiry.html','المختبر الاستقصائي'],['trips.html','الرحلات العلمية'],['challenge.html','تحدي الأسبوع'],['notebook.html','دفتر المختبر']];
+ var P=[['sec3.html','الثالث الثانوي'],['sec2.html','الثاني الثانوي'],['sec1.html','الأول الثانوي'],['inquiry.html','المختبر الاستقصائي'],['trips.html','الرحلات العلمية'],['challenge.html','تحدي الأسبوع'],['notebook.html','دفتر المختبر']];
  var g=function(k){try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return{}}};
  var cnt=function(key){var o=g(key),d=0;Object.keys(o).forEach(function(i){if(o[i]&&o[i].quiz)d++});return d};
- var txt=['أنهيت '+cnt('marsad-sec3')+' درسًا من '+(window.MARSAD_STATS?MARSAD_STATS.sec3:''),'أنهيت '+cnt('marsad-sec2')+' درسًا من '+(window.MARSAD_STATS?MARSAD_STATS.sec2:''),
+ var txt=['أنهيت '+cnt('marsad-sec3')+' درسًا من '+(window.MARSAD_STATS?MARSAD_STATS.sec3:''),'أنهيت '+cnt('marsad-sec2')+' درسًا من '+(window.MARSAD_STATS?MARSAD_STATS.sec2:''),'أنهيت '+cnt('marsad-sec1')+' درسًا من '+(window.MARSAD_STATS?MARSAD_STATS.sec1:''),
   'أنهيت '+s.inqDone+' نشاطًا من '+(window.MARSAD_STATS?MARSAD_STATS.inquiry:''),'قطعت '+s.stations+' محطة، وأتممت '+s.tripsDone+' رحلة','أجبت عن '+s.weekly+' لغزًا أسبوعيًا، وأصبت في '+(s.weeklyOk||0),'أرسلت '+s.nb+' مجموعة قراءات'];
  document.getElementById('meProg').innerHTML=P.map(function(p,i){return '<a href="'+p[0]+'"><b>'+p[1]+'</b><br><small>'+txt[i]+'</small></a>'}).join('');
  document.getElementById('meLadder').textContent=F.ranks.map(function(q){return q[1]+' ('+q[0]+')'}).join(' ← ');
@@ -332,5 +332,5 @@ document.getElementById('meDel').onclick=function(){if(!confirm('سيُحذف ك
 go()})();
 </script>
 
-<!--MFX--><script src="marsad-fx.js?v=7774faae" defer></script></body>
+<!--MFX--><script src="marsad-fx.js?v=78cac6ce" defer></script></body>
 </html>

@@ -23,10 +23,11 @@ module.exports = function buildFx(D) {
 
   // الثانوي
   global.window = {};
-  [P('sec3-data.js'), P('sec2-data.js')].forEach(f => { delete require.cache[require.resolve(f)]; require(f); });
-  const T3 = window.S3TD, T2 = window.S2TD;
+  [P('sec3-data.js'), P('sec2-data.js'), P('sec1-data.js')].forEach(f => { delete require.cache[require.resolve(f)]; require(f); });
+  const T3 = window.S3TD, T2 = window.S2TD, T1 = window.S1TD;
   T3.L.forEach(l => add('الثالث الثانوي', l.t, 'sec3.html#l' + l.id, l.crs + ' · ' + l.ch));
   T2.L.forEach(l => add('الثاني الثانوي', l.t, 'sec2.html#l' + l.id.replace(/^m/, ''), l.crs + ' · ' + l.ch));
+  T1.L.forEach(l => add('الأول الثانوي', l.t, 'sec1.html#l' + l.id.replace(/^f/, ''), l.crs + ' · ' + l.ch));
 
   // المعامل الجامعية والعملية
   D.L.forEach(l => add('معمل جامعي', l.t, VL + l.u, l.c + (l.x ? ' · ' + l.x : '')));
@@ -55,9 +56,9 @@ module.exports = function buildFx(D) {
 
   // بنك «سؤال اليوم»: أسئلة اختبارات دروس الثاني والثالث الثانوي (ترتيب ثابت حتى لا يتغير سؤال اليوم بعد كل بناء)
   const Q = [];
-  [[T3, 'sec3.html'], [T2, 'sec2.html']].forEach(([T, f]) => T.L.forEach(l => (l.quiz || []).forEach(q => {
+  [[T3, 'sec3.html'], [T2, 'sec2.html'], [T1, 'sec1.html']].forEach(([T, f]) => T.L.forEach(l => (l.quiz || []).forEach(q => {
     const o = q.o.map(strip); if (o.some(x => !x) || q.k == null) return;
-    Q.push({ q: strip(q.q), o, k: q.k, ex: strip(q.ex), l: l.t, u: f + '#l' + l.id.replace(/^m/, ''), id: l.id + ':' + strip(q.q).slice(0, 24) });
+    Q.push({ q: strip(q.q), o, k: q.k, ex: strip(q.ex), l: l.t, u: f + '#l' + l.id.replace(/^[mf]/, ''), id: l.id + ':' + strip(q.q).slice(0, 24) });
   })));
   Q.sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
   Q.forEach(q => delete q.id);

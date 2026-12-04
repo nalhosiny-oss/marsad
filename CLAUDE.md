@@ -26,14 +26,17 @@
     python3 tools/build-learn-data.py <مسار نسخة مستودع vl>
     node tools/update-stats.js
 
-## الثاني والثالث الثانوي (sec2.html و sec3.html)
+## الأول والثاني والثالث الثانوي (sec1.html و sec2.html و sec3.html)
 الصفحتان مولّدتان؛ لا تعدّلهما مباشرة. الأجزاء المشتركة في `tools/shared/` (head.html والمحرك engine.js وextra.css)، وأجزاء كل صف في `tools/sec2/` و`tools/sec3/` (data.js وlabs.js وmain.js، وتحديات الخبير في lessons/ للثاني وchal/ للثالث). بعد أي تعديل:
 
+    python3 tools/sec1/build.py
     python3 tools/sec2/build.py
     python3 tools/sec3/build.py
     node tools/update-stats.js
 
-يولّد البناء أيضًا `public/sec2-data.js` و`public/sec3-data.js` لركن المعلم.
+يولّد البناء أيضًا `public/sec1-data.js` و`public/sec2-data.js` و`public/sec3-data.js` لركن المعلم.
+- الأول الثانوي (فيزياء 1، 18 درسًا في 6 فصول): أجزاؤه في `tools/sec1/` (data.js وlabs.js وmain.js، والدروس مع معاملها في lessons/1.js إلى 6.js حسب الفصل). معرّفات دروسه في ركن المعلم تبدأ بـ f، ونوع مهمته في الاستوديو f.
+- لم يُربط الأول الثانوي بعد بـ «سماء المفاهيم» (sky).
 
 ## صفحات «أدوات»
 مصادرها في `tools/tools-src/` (unc، units، consts، plot + tools.css)، والدوال المشتركة في `public/tools.js`. بعد أي تعديل عليها أو على رأس الصفحات/التذييل في uni.html شغّل:

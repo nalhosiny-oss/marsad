@@ -46,6 +46,7 @@ const S = {
   sec3: uniq('sec3.html', /'b?\d-\d{1,2}'/g),
   sec2: count('sec2.html', /'\d-\d':\{lab:/g),
   sec1: count('sec1.html', /'\d-\d':\{lab:/g),
+  tahsili: require('./build-tahsili.js')(),
   why: arr(P('public.html'), 'Q').length,
   trips: arr(P('trips.html'), 'TRIPS').length,
   phone: count('phone.html', /<section class="ex"/g),

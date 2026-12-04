@@ -73,3 +73,13 @@ main>h1:not(#_),main>:not(.hero) h1:not(#_){font-size:clamp(30px,3vw,46px);line-
  .mfx-rail nav.toc a[aria-current]{border-inline-start-color:var(--gold,#F0C35A)!important;color:var(--gold,#F0C35A)!important;background:rgba(240,195,90,.09)!important;font-weight:600}
  .mfx-rail .mfx-top{display:block;margin:12px 4px 0;padding-top:10px;border-top:1px solid var(--line,#22356A);color:var(--mute,#8FA0C8);font-size:13px;text-decoration:none}
 }
+
+/* عداد الزيارات */
+.mfx-visits{margin-top:8px;font-size:13.5px;opacity:.9}
+.mfx-visits b{color:#F0C35A;font-weight:700}
+[data-visits]{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 26px;margin:14px auto 4px;padding:14px 20px;max-width:620px;border:1px solid rgba(240,195,90,.35);border-radius:14px;background:rgba(240,195,90,.06);text-align:center}
+[data-visits][hidden]{display:none}
+.mfx-vn{display:flex;flex-direction:column;line-height:1.25}
+.mfx-vn b{font-size:28px;color:#F0C35A}
+.mfx-vn small{font-size:13px;opacity:.85}
+.mfx-vs{flex-basis:100%;font-size:12.5px;opacity:.7}

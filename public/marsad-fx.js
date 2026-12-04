@@ -1,6 +1,6 @@
 /* مرصد الفيزياء: الواجهة الحيّة المشتركة بين كل الصفحات
    سماء متحركة، وظهور عند التمرير، وعدّ الأرقام، ونقاط ورتب وشارات، وبحث فوري، وسؤال اليوم، وتثبيت كتطبيق.
-   كل البيانات تُحفظ في متصفح الزائر فقط، ولا يُرسل شيء إلى أي خادم. */
+   كل البيانات تُحفظ في متصفح الزائر فقط؛ والشيء الوحيد الذي يُرسل هو زيادة عداد الزيارات بواحد، بلا أي بيانات عن الزائر. */
 (function(){
 'use strict';
 var D=document,W=window,RM=W.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -194,8 +194,20 @@ function readLayout(){if(READ.indexOf(PAGE)<0)return;var toc=D.querySelector('ma
    if(best){links.forEach(function(a){a.removeAttribute('aria-current')});map[best].setAttribute('aria-current','true')}},{rootMargin:'-80px 0px -55% 0px'});
   Object.keys(map).forEach(function(id){io.observe(D.getElementById(id))})}}
 
+/* ---------------- 10) عداد الزيارات (منذ الإطلاق في 4 ديسمبر 2026) ---------------- */
+/* زيارة واحدة لكل جلسة تصفح: التنقل بين الصفحات في الجلسة نفسها لا يضيف زيارة جديدة */
+function hits(){var f=D.querySelector('footer .wrap'),boxes=[].slice.call(D.querySelectorAll('[data-visits]'));
+ var line=null;if(f){line=D.createElement('div');line.className='mfx-visits';line.hidden=true;f.appendChild(line)}
+ var seen=false;try{seen=sessionStorage.getItem('marsad-visit')==='1'}catch(e){}
+ fetch('/api/visits',{method:seen?'GET':'POST',cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(v){
+  if(!v||typeof v.total!=='number')return;try{sessionStorage.setItem('marsad-visit','1')}catch(e){}
+  var n=function(x){return Number(x).toLocaleString('en-US')};
+  if(line){line.innerHTML='زيارات المرصد منذ إطلاقه في 4 ديسمبر 2026: <b>'+n(v.total)+'</b> · اليوم: <b>'+n(v.today)+'</b>';line.hidden=false}
+  boxes.forEach(function(b){b.innerHTML='<span class="mfx-vn"><b>'+n(v.total)+'</b><small>زيارة منذ الإطلاق</small></span><span class="mfx-vn"><b>'+n(v.today)+'</b><small>زيارة اليوم</small></span><span class="mfx-vs">منذ إطلاق المرصد في 4 ديسمبر 2026</span>';b.hidden=false});
+ }).catch(function(){})}
+
 /* ---------------- التشغيل ---------------- */
-function boot(){try{sky()}catch(e){}try{readLayout()}catch(e){}visit();headerTools();refreshRank(true);reveal();countUp();setTimeout(remember,900);pwa();
+function boot(){try{hits()}catch(e){}try{sky()}catch(e){}try{readLayout()}catch(e){}visit();headerTools();refreshRank(true);reveal();countUp();setTimeout(remember,900);pwa();
  addEventListener('hashchange',function(){setTimeout(remember,500)});
  addEventListener('storage',function(){refreshRank()});
  var last=0;D.addEventListener('click',function(){var n=Date.now();if(n-last>1500){last=n;setTimeout(function(){refreshRank()},600)}},true);

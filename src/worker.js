@@ -2,6 +2,8 @@
    يحفظ عددين فقط: إجمالي الزيارات منذ الإطلاق، وزيارات كل يوم بتوقيت السعودية.
    لا يُحفظ أي شيء عن الزائر (لا عنوان IP ولا متصفح ولا ملفات تعريف). */
 import { DurableObject } from 'cloudflare:workers';
+import { handleGuestbook } from './guestbook.js';
+export { Guestbook } from './guestbook.js';
 
 const LAUNCH = '2026-12-04';
 const day = () => new Date(Date.now() + 3 * 36e5).toISOString().slice(0, 10);
@@ -30,6 +32,11 @@ export default {
       const c = env.COUNTER.get(env.COUNTER.idFromName('marsad'));
       if (req.method === 'POST') return json(await c.hit());
       if (req.method === 'GET') return json(await c.read());
+      return new Response(null, { status: 405 });
+    }
+    if (u.pathname === '/api/gb' || u.pathname === '/api/report' || u.pathname === '/api/gb/admin') {
+      const r = await handleGuestbook(req, env, u);
+      if (r) return r;
       return new Response(null, { status: 405 });
     }
     return env.ASSETS.fetch(req);

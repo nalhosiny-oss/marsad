@@ -206,8 +206,25 @@ function hits(){var f=D.querySelector('footer .wrap'),boxes=[].slice.call(D.quer
   boxes.forEach(function(b){b.innerHTML='<span class="mfx-vn"><b>'+n(v.total)+'</b><small>زيارة منذ الإطلاق</small></span><span class="mfx-vn"><b>'+n(v.today)+'</b><small>زيارة اليوم</small></span><span class="mfx-vs">منذ إطلاق المرصد في 4 ديسمبر 2026</span>';b.hidden=false});
  }).catch(function(){})}
 
+
+/* ---------------- 11) دفتر الزوار و«ملاحظة على هذه الصفحة» في تذييل كل صفحة ---------------- */
+/* الملاحظات لا تُنشر؛ تصل إلى أ.د. نجم الحصيني فقط (src/guestbook.js) */
+function feedback(){var f=D.querySelector('footer .wrap');if(!f)return;
+ var row=D.createElement('div');row.className='mfx-fb';
+ row.innerHTML=(location.pathname.indexOf('guestbook')<0?'<a href="guestbook.html">✒︎ دفتر الزوار</a>':'')+'<button type="button">لاحظت خطأ أو لديك اقتراح لهذه الصفحة؟</button>';
+ f.appendChild(row);
+ row.querySelector('button').onclick=function(){var t0=Date.now(),o=D.createElement('div');o.className='mfx-fbo';
+  o.innerHTML='<form class="mfx-fbd" role="dialog" aria-modal="true" aria-labelledby="mfxFbH"><button type="button" class="x" aria-label="إغلاق">×</button><h3 id="mfxFbH">ملاحظة على هذه الصفحة</h3><p>خطأ علمي، أو كتابي، أو معمل لا يعمل، أو اقتراح؟ تصل ملاحظتك إلى أ.د. نجم الحصيني مباشرة ولا تُنشر.</p><textarea name="t" maxlength="1200" required placeholder="اكتب ما لاحظته، وأين في الصفحة…"></textarea><input name="n" maxlength="40" placeholder="اسمك (اختياري)"><input name="w" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="s">أرسل الملاحظة</button><p class="m" role="status" aria-live="polite"></p></form>';
+  D.body.appendChild(o);var F=o.querySelector('form'),M=o.querySelector('.m'),close=function(){o.remove();D.removeEventListener('keydown',k)},k=function(e){if(e.key==='Escape')close()};
+  D.addEventListener('keydown',k);o.onclick=function(e){if(e.target===o)close()};F.querySelector('.x').onclick=close;F.t.focus();
+  F.onsubmit=function(e){e.preventDefault();var t=F.t.value.trim();if(t.length<5){M.textContent='اكتب ملاحظة أوضح قليلًا.';return}
+   var b=F.querySelector('.s');b.disabled=true;M.textContent='جارٍ الإرسال…';
+   fetch('/api/report',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:t,name:F.n.value,hp:F.w.value,t:t0,page:(location.pathname.slice(1)||'index.html')+location.hash})})
+   .then(function(r){return r.json()}).then(function(d){if(d.ok){F.innerHTML='<h3>شكرًا لك!</h3><p>وصلت ملاحظتك، وستساعد في تحسين المرصد.</p><button type="button" class="s">إغلاق</button>';F.querySelector('.s').onclick=close}else{M.textContent=d.err||'تعذّر الإرسال.';b.disabled=false}})
+   .catch(function(){M.textContent='تعذّر الاتصال، حاول مرة أخرى.';b.disabled=false})}}}
+
 /* ---------------- التشغيل ---------------- */
-function boot(){try{hits()}catch(e){}try{sky()}catch(e){}try{readLayout()}catch(e){}visit();headerTools();refreshRank(true);reveal();countUp();setTimeout(remember,900);pwa();
+function boot(){try{hits()}catch(e){}try{feedback()}catch(e){}try{sky()}catch(e){}try{readLayout()}catch(e){}visit();headerTools();refreshRank(true);reveal();countUp();setTimeout(remember,900);pwa();
  addEventListener('hashchange',function(){setTimeout(remember,500)});
  addEventListener('storage',function(){refreshRank()});
  var last=0;D.addEventListener('click',function(){var n=Date.now();if(n-last>1500){last=n;setTimeout(function(){refreshRank()},600)}},true);

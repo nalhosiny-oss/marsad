@@ -166,7 +166,7 @@ header.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}he
 @media(max-width:900px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:640px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .author span.aibuilt{display:inline-block;margin-top:6px;font-size:13px;color:var(--gold2)}.statband .allnum{display:block;width:100%;max-width:none;text-align:center;margin:4px 0 0}.allnum a{color:var(--gold2)}
 </style>
-<!--SEO--><meta name="description" content="منصة عربية لتعلّم الفيزياء بالتجربة: معامل افتراضية للجامعة والثانوية، وتجارب بالجوال، ومختبر استقصائي، وأدوات للطالب والمعلم."><link rel="canonical" href="https://marsad.najmalhosiny.com/"><meta property="og:type" content="website"><meta property="og:site_name" content="مرصد الفيزياء"><meta property="og:locale" content="ar_SA"><meta property="og:title" content="مرصد الفيزياء"><meta property="og:description" content="منصة عربية لتعلّم الفيزياء بالتجربة: معامل افتراضية للجامعة والثانوية، وتجارب بالجوال، ومختبر استقصائي، وأدوات للطالب والمعلم."><meta property="og:url" content="https://marsad.najmalhosiny.com/"><meta property="og:image" content="https://marsad.najmalhosiny.com/img/og.jpg"><meta name="twitter:card" content="summary_large_image"><!--/SEO--><!--MFX--><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0A1430"><link rel="apple-touch-icon" href="img/icon-192.png"><link rel="stylesheet" href="marsad-fx.css?v=92e4a7ef"></head>
+<!--SEO--><meta name="description" content="منصة عربية لتعلّم الفيزياء بالتجربة: معامل افتراضية للجامعة والثانوية، وتجارب بالجوال، ومختبر استقصائي، وأدوات للطالب والمعلم."><link rel="canonical" href="https://marsad.najmalhosiny.com/"><meta property="og:type" content="website"><meta property="og:site_name" content="مرصد الفيزياء"><meta property="og:locale" content="ar_SA"><meta property="og:title" content="مرصد الفيزياء"><meta property="og:description" content="منصة عربية لتعلّم الفيزياء بالتجربة: معامل افتراضية للجامعة والثانوية، وتجارب بالجوال، ومختبر استقصائي، وأدوات للطالب والمعلم."><meta property="og:url" content="https://marsad.najmalhosiny.com/"><meta property="og:image" content="https://marsad.najmalhosiny.com/img/og.jpg"><meta name="twitter:card" content="summary_large_image"><!--/SEO--><!--MFX--><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0A1430"><link rel="apple-touch-icon" href="img/icon-192.png"><link rel="stylesheet" href="marsad-fx.css?v=5596af13"></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF1C9"/><stop offset=".35" stop-color="#E9C278"/><stop offset=".6" stop-color="#B98A3E"/><stop offset=".85" stop-color="#F3D9A0"/><stop offset="1" stop-color="#8E6328"/></linearGradient>
@@ -269,6 +269,52 @@ header.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}he
 </div>
 </section>
 
+<section class="band gbband" id="guestbook" aria-labelledby="gbH">
+<style>
+.gbband{position:relative;overflow:hidden}
+.gbband::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 85% 0%,rgba(240,195,90,.10),transparent 60%),radial-gradient(50% 70% at 10% 100%,rgba(111,214,255,.08),transparent 60%);pointer-events:none}
+.gbtop{position:relative;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 24px;margin-bottom:22px}
+.gbtop h2{display:flex;align-items:center;gap:12px}
+.gbtop h2 svg{width:40px;height:40px;flex:none}
+.gbtop .sub{margin:6px 0 0}
+.gbcta{gap:8px;font-size:16px;min-height:48px;box-shadow:0 10px 30px rgba(240,195,90,.25)}
+.gbtrack{position:relative;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 2px 10px;-webkit-mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.gbtrack::-webkit-scrollbar{display:none}
+.gbq{flex:0 0 min(86%,380px);scroll-snap-align:start;position:relative;background:linear-gradient(160deg,#13224A,#0F1B3C);border:1px solid #2B3E70;border-radius:20px;padding:22px 22px 16px;display:flex;flex-direction:column;gap:12px;margin:0}
+.gbq::before{content:"”";position:absolute;top:-4px;inset-inline-end:16px;font-family:'Reem Kufi',serif;font-size:76px;line-height:1;color:var(--gold);opacity:.25}
+.gbq blockquote{margin:0;font-size:16.5px;line-height:1.85;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap}
+.gbq figcaption{margin-top:auto;display:flex;align-items:center;gap:10px;border-top:1px dashed #22356A;padding-top:12px}
+.gbq .av{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-family:'Reem Kufi',sans-serif;color:#0A1430;background:var(--ac)}
+.gbq figcaption b{display:block;font-size:15px;line-height:1.3}.gbq figcaption small{color:var(--mute);font-size:12.5px}
+.gbinv{flex:1 1 100%;text-align:center;border:1px dashed #2B3E70;border-radius:20px;padding:34px 20px;color:var(--soft);font-size:17px}
+.gbinv b{color:var(--gold)}
+.gbnav{display:flex;justify-content:center;gap:8px;margin-top:10px}
+.gbnav button{width:10px;height:10px;border-radius:99px;border:0;background:#2B3E70;padding:0;cursor:pointer;transition:width .3s,background .3s}
+.gbnav button[aria-current=true]{width:26px;background:var(--gold)}
+@media(prefers-reduced-motion:reduce){.gbnav button{transition:none}}
+</style>
+<div class="wrap">
+<div class="gbtop"><div><h2 id="gbH"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M30 6c-8 2-14 8-17 17l-2 8 6-5c7-1 12-7 13-15 .5-2 .5-4 0-5z" fill="#F0C35A"/><path d="M11 31l11-16" stroke="#0A1430" stroke-width="1.2"/><circle cx="8" cy="10" r="1.3" fill="#FFE7A3"/><circle cx="33" cy="28" r="1.1" fill="#FFE7A3"/></svg>قالوا عن المرصد</h2><p class="sub">رسائل زوار المرصد من طلاب ومعلمين ومحبين للفيزياء.</p></div>
+<a class="btn gbcta" href="guestbook.html">اكتب في دفتر الزوار <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></a></div>
+<div class="gbtrack" id="gbTrack" tabindex="0" aria-label="رسائل الزوار"><p class="gbinv">الدفتر ينتظر أول رسالة في سمائه. <b>كن أول من يكتب فيه!</b></p></div>
+<div class="gbnav" id="gbNav"></div>
+</div>
+<script>
+(()=>{const T=document.getElementById('gbTrack'),N=document.getElementById('gbNav');if(!T)return;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),AC=['#F0C35A','#6FD6FF','#D4A5FF','#7BE495','#FFB86B','#FF9EC4'];
+fetch('/api/gb').then(r=>r.ok?r.json():null).then(d=>{const L=(d&&d.items||[]).slice(0,10);if(!L.length)return;
+ T.innerHTML=L.map(x=>{const n=x.name||'زائر المرصد',h=[...n].reduce((a,c)=>a+c.charCodeAt(0),0);return `<figure class="gbq"><blockquote>${esc(x.text)}</blockquote><figcaption><span class="av" style="--ac:${AC[h%AC.length]}">${esc([...n][0])}</span><span><b>${esc(n)}</b><small>${esc(x.role||'زائر')}</small></span></figcaption></figure>`}).join('');
+ const C=[...T.children];if(C.length<2)return;
+ N.innerHTML=C.map((_,i)=>`<button type="button" aria-label="الرسالة ${i+1}" aria-current="${i===0}"></button>`).join('');
+ const B=[...N.children];let cur=0,stop=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const go=i=>{cur=(i+C.length)%C.length;T.scrollTo({left:T.scrollLeft+C[cur].getBoundingClientRect().right-T.getBoundingClientRect().right+2,behavior:'smooth'})};
+ B.forEach((b,i)=>b.onclick=()=>{stop=true;go(i)});
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6){const i=C.indexOf(e.target);cur=i;B.forEach((b,j)=>b.setAttribute('aria-current',j===i))}}),{root:T,threshold:.6});C.forEach(c=>io.observe(c));
+ ['pointerdown','focusin','wheel','touchstart'].forEach(ev=>T.addEventListener(ev,()=>stop=true,{passive:true}));
+ setInterval(()=>{if(!stop&&!document.hidden)go(cur+1)},6500)}).catch(()=>{})})();
+</script>
+</section>
+
 </main>
 
 <footer><div class="wrap">مرصد الفيزياء · بُني بالذكاء الاصطناعي تحت إشراف أ.د. نجم الحصيني · استخدام تعليمي مجاني مع نسبة العمل إلى صاحبه، ويُمنع الاستخدام التجاري</div></footer>
@@ -323,5 +369,5 @@ document.getElementById('chips').innerHTML=['التداخل','الرنين','ا�
 document.querySelectorAll('#chips button').forEach(b=>b.addEventListener('click',()=>{q.value=b.textContent;run()}));
 }
 </script>
-<!--MFX--><script src="marsad-fx.js?v=c831a0c4" defer></script></body>
+<!--MFX--><script src="marsad-fx.js?v=8dcdc069" defer></script></body>
 </html>

@@ -85,12 +85,12 @@ function stats(){
  var s3=lessons('marsad-sec3'),s2=lessons('marsad-sec2'),s1=lessons('marsad-sec1'),nb=get('marsad-nb-v1',{}),inq=get('marsad-inq-v1',{}),tr=get('marsad-trips2',{}),dly=get('marsad-daily',{}),days=get('marsad-days',[]);
  var wk=0;try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^marsad-ch-\d+$/.test(k))wk++}}catch(e){}
  var trips=0,tripsDone=0;Object.keys(tr).forEach(function(k){var d=(tr[k]||{}).done||0;trips+=d;if(d>=5)tripsDone++});
- var dOk=Object.keys(dly).filter(function(k){return dly[k]&&dly[k].ok}).length;
+ var dOk=Object.keys(dly).filter(function(k){return dly[k]&&dly[k].ok}).length,spt=get('marsad-spot',{})||{},spOk=Object.keys(spt).filter(function(k){return spt[k]&&spt[k].ok}).length;
  return{lessons:s3.done+s2.done+s1.done,chal:s3.chal+s2.chal+s1.chal,pred:s3.pred+s2.pred+s1.pred,nb:((nb&&nb.sets)||[]).length,inqDone:Object.keys(inq.done||{}).length,inqBest:Object.keys(inq.best||{}).length,
-  stations:trips,tripsDone:tripsDone,weekly:wk,weeklyOk:Object.keys(get('marsad-ch-ok',{})||{}).length,daily:dOk,days:days.length,streak:streak(days)}}
+  stations:trips,tripsDone:tripsDone,weekly:wk,weeklyOk:Object.keys(get('marsad-ch-ok',{})||{}).length,daily:dOk,spot:spOk,days:days.length,streak:streak(days)}}
 function streak(days){if(!days.length)return 0;var set={};days.forEach(function(d){set[d]=1});var n=0,d=new Date(today()+'T12:00:00Z');if(!set[today()])d.setUTCDate(d.getUTCDate()-1);
  while(set[d.toISOString().slice(0,10)]){n++;d.setUTCDate(d.getUTCDate()-1)}return n}
-function xp(s){s=s||stats();return s.lessons*30+s.chal*20+s.pred*5+Math.min(s.nb,60)*10+s.inqDone*40+s.inqBest*30+s.stations*10+s.weekly*15+(s.weeklyOk||0)*15+s.daily*15+Math.min(s.days,365)*2}
+function xp(s){s=s||stats();return s.lessons*30+s.chal*20+s.pred*5+Math.min(s.nb,60)*10+s.inqDone*40+s.inqBest*30+s.stations*10+s.weekly*15+(s.weeklyOk||0)*15+s.daily*15+(s.spot||0)*10+Math.min(s.days,365)*2}
 function rank(x){var r=RANKS[0],nx=null;for(var i=0;i<RANKS.length;i++){if(x>=RANKS[i][0])r=RANKS[i];else{nx=RANKS[i];break}}return{name:r[1],at:r[0],next:nx?nx[1]:null,need:nx?nx[0]:null,i:RANKS.indexOf(r)}}
 var BADGES=[
  ['أول درس','أنهيت أول درس في الثانوي',function(s){return s.lessons>=1}],

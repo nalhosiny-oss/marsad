@@ -65,6 +65,7 @@ const S = {
   phone: count('phone.html', /<section class="ex"/g),
   stations: count('heritage.html', /<section class="ex"/g) + count('ksa.html', /<section class="ex"/g),
   puzzles: arr(P('challenge.html'), 'CH').length,
+  spot: (fs.readFileSync(P('spot-data.js'), 'utf8').match(/\{id:\d+,/g) || []).length,
   nobel: count('nobel.html', /<section class="ex nb"/g),
   mysteries: count('huna.html', /<section class="ex mys"/g),
   news: news.reduce((a, x) => a + x.items.length, 0),

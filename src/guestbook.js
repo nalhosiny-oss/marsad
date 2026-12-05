@@ -26,16 +26,7 @@ const parseMeta = (m) => { try { return JSON.parse(m || '{}') || {}; } catch (e)
 /* «صوّت لما يُبنى»: اقتراحات الزوار (idea) لا تظهر للتصويت إلا بعد موافقة أ.د. نجم الحصيني، والأصوات أعداد فقط */
 const IDEA_CATS = ['معمل أو تجربة', 'درس أو شرح', 'لعبة أو تحدٍّ', 'أداة', 'أخرى'];
 const IDEA_ST = { wip: 'قيد البناء', built: 'أُنجزت' };
-const SEED_IDEAS = [
-  ['التجربة الجماعية الشهرية', 'كل شهر تجربة يجريها الزوار بجوالاتهم (مثل قياس تسارع الجاذبية بالبندول)، وتظهر نتائج الجميع في رسم واحد وخريطة مدن.', 'معمل أو تجربة', ''],
-  ['تحدي الفصل المباشر', 'المعلم يفتح جلسة برمز، والطلاب يجيبون من جوالاتهم، والنتائج تتحرك على شاشة الفصل لحظة بلحظة.', 'لعبة أو تحدٍّ', ''],
-  ['تقدير فيرمي اليومي', 'سؤال تقديري كل يوم، تكتب تقديرك ثم ترى أين يقع بين تقديرات الزوار وكيف يُحسب الجواب المعقول.', 'لعبة أو تحدٍّ', ''],
-  ['رفيق سقراطي بالذكاء الاصطناعي', 'رفيق يحاورك في الدرس بالأسئلة بدل أن يعطيك الجواب مباشرة.', 'أداة', ''],
-  ['معمل الفلك', 'محاكاة للكواكب والأقمار والكسوف والسماء الليلية فوق مدينتك.', 'معمل أو تجربة', ''],
-  ['توقّع ثم شاهد', 'مقاطع قصيرة لتجارب حقيقية تتوقف قبل النتيجة، تتوقع ثم تشاهد ما حدث.', 'درس أو شرح', ''],
-  ['غرفة الهروب الفيزيائية', 'قصة «لغز المرصد المغلق»: أبواب لا تُفتح إلا بقياسات صحيحة من المحاكيات.', 'لعبة أو تحدٍّ', 'wip'],
-  ['اكتشف الخطأ الفيزيائي', 'مشاهد مرسومة فيها خطأ علمي، تلمس موضعه ثم تقرأ الشرح.', 'لعبة أو تحدٍّ', 'wip'],
-];
+
 
 export class Guestbook extends DurableObject {
   constructor(ctx, env) {
@@ -75,16 +66,7 @@ export class Guestbook extends DurableObject {
     return { items };
   }
 
-  seedIdeas() {
-    if (this.ctx.storage.kv.get('ideasSeeded')) return;
-    const ts = Date.now();
-    SEED_IDEAS.forEach((x, i) => this.ctx.storage.sql.exec(`INSERT INTO e(kind,name,role,text,page,status,reply,ts,meta) VALUES('idea','مرصد الفيزياء','',?,'ideas.html','ok','',?,?)`,
-      x[0], ts - i * 1000, JSON.stringify({ d: x[1], c: x[2], st: x[3] })));
-    this.ctx.storage.kv.put('ideasSeeded', 1);
-  }
-
   ideas() {
-    this.seedIdeas();
     const rows = this.ctx.storage.sql.exec(`SELECT e.id,e.name,e.text,e.reply,e.meta,e.ts,COALESCE(iv.n,0) v FROM e LEFT JOIN iv ON iv.id=e.id WHERE e.kind='idea' AND e.status='ok' ORDER BY v DESC, e.ts DESC LIMIT 300`).toArray();
     return { items: rows.map((x) => { const m = parseMeta(x.meta); return { id: x.id, name: x.name, t: x.text, d: m.d || '', c: m.c || '', st: m.st || '', reply: x.reply, ts: x.ts, v: x.v }; }) };
   }

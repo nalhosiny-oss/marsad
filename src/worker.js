@@ -74,7 +74,7 @@ export default {
       }
       return new Response(null, { status: 405 });
     }
-    if (u.pathname === '/api/gb' || u.pathname === '/api/report' || u.pathname === '/api/gb/admin') {
+    if (u.pathname === '/api/gb' || u.pathname === '/api/report' || u.pathname === '/api/gb/admin' || u.pathname === '/api/stars') {
       const r = await handleGuestbook(req, env, u);
       if (r) return r;
       return new Response(null, { status: 405 });

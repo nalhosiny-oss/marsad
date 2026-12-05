@@ -39,6 +39,12 @@ const LT = (window.LEARN || {}).tot || {};
 // التجارب العملية الفعلية: تُستثنى دروس «المقدمة»
 const isExp = p => /^(التجربة|Experiment)/.test(p.t);
 
+// تفاصيل باب التحصيلي والدروس وسماء المفاهيم (تُقرأ بعد توليد tahsili-data.js)
+require('./build-tahsili.js')();
+const SKYR = require('./build-sky.js')(D);
+['tahsili-data.js', 'sec1-data.js', 'sec2-data.js', 'sec3-data.js'].forEach(f => { delete require.cache[require.resolve(P(f))]; require(P(f)); });
+const TQ = window.TAHS, SEC = [window.S1TD, window.S2TD, window.S3TD];
+
 const S = {
   labs: D.L.length + D.P.filter(isExp).length,
   courses: D.C.length,
@@ -46,7 +52,14 @@ const S = {
   sec3: uniq('sec3.html', /'b?\d-\d{1,2}'/g),
   sec2: count('sec2.html', /'\d-\d':\{lab:/g),
   sec1: count('sec1.html', /'\d-\d':\{lab:/g),
-  tahsili: require('./build-tahsili.js')(),
+  tahsili: TQ.Q.length,
+  tahsiliMix: TQ.Q.filter(q => q[6] === 2).length,
+  tahsiliTopics: TQ.T.length,
+  tahsiliLaws: TQ.F.reduce((a, x) => a + x.length, 0),
+  expert: SEC.reduce((a, T) => a + T.L.filter(l => l.chal).length, 0),
+  concepts: SKYR.concepts,
+  research: count('research.html', /<div class="lab">/g),
+  tools: fs.readdirSync(path.join(__dirname, 'tools-src')).filter(f => f.endsWith('.html') && !['me.html', 'stats.html'].includes(f)).length + 1,
   why: arr(P('public.html'), 'Q').length,
   trips: arr(P('trips.html'), 'TRIPS').length,
   phone: count('phone.html', /<section class="ex"/g),
@@ -79,5 +92,5 @@ for (const f of fs.readdirSync(path.join(__dirname, '..', 'public')).filter(x =>
 console.log('تم تحديث الأرقام:', S, '— مواضع نصية:', n);
 
 // الواجهة الحيّة: فهرس البحث، وبنك سؤال اليوم، وربط marsad-fx بكل الصفحات
-console.log('سماء المفاهيم:', require('./build-sky.js')(D));
+console.log('سماء المفاهيم:', SKYR);
 console.log('الواجهة الحيّة:', require('./build-fx.js')(D));

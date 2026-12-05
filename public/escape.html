@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>غرفة الهروب · مرصد الفيزياء</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: هادئ وفخم، مرصد ليلي
+   IDEA: لوحة مرصد فلكي: قبة ذهبية تطل على سماء المفاهيم
+   PICTURE: الشعار الذهبي (قبة فوق مدارات ذرة) في قلب الواجهة
+   COLOUR and TYPE: كحلي ليلي، ذهبي معدني، أزرق سماوي خافت؛ IBM Plex Sans Arabic للعناوين (عريض) وللنص
+   LAYOUT: رأس ثابت، واجهة بشعار وبحث، أبواب، مقررات بتبويبات، رحلات، تذييل */
+:root{color-scheme:dark;--bg:#0A1430;--bg2:#0F1B3C;--card:#111E42;--line:#22356A;--ink:#E8ECF6;--soft:#B5C2E2;--mute:#8FA0C8;--gold:#F0C35A;--gold2:#FFE7A3}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 'IBM Plex Sans Arabic',system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1560px;margin:0 auto;padding:0 max(3vw,16px)}
+h1,h2,h3{font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:700;line-height:1.2;margin:0;text-wrap:balance}
+header{position:sticky;top:0;z-index:10;background:rgba(10,20,48,.92);backdrop-filter:blur(8px);border-bottom:1px solid #16264f}
+.hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding-block:10px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand svg{width:54px;height:51px;flex:none}
+.brand b{display:block;font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:700;font-size:24px;line-height:1.2}
+.brand span{display:block;font-size:13px;color:var(--gold)}
+nav{display:flex;flex-wrap:wrap;gap:2px}
+nav a{text-decoration:none;padding:10px 12px;border-radius:10px;font-size:15px;min-height:44px;display:flex;align-items:center}
+nav a:hover,nav a:focus-visible{background:#16264f}
+.hero{position:relative;overflow:hidden;padding-block:clamp(24px,3.5vw,52px)}
+.stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.8}
+.hgrid{position:relative;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.5fr);gap:clamp(24px,4vw,56px);align-items:center}
+.eyebrow{color:var(--gold);font-weight:600;margin:0 0 12px}
+.hero h1{font-size:clamp(40px,6vw,66px);font-weight:700}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--soft);max-width:46em;margin:18px 0 24px}
+.logoBig{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.logoBig svg{width:min(100%,300px);height:auto;filter:drop-shadow(0 18px 40px rgba(240,195,90,.18))}
+.logoBig b{font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:700;font-size:clamp(30px,3.4vw,42px)}
+.author{margin-top:6px;font-size:17px;font-weight:600;color:var(--ink);line-height:1.6}.author span{font-size:14px;font-weight:400;color:var(--soft)}
+.logoBig small{color:var(--mute);letter-spacing:.06em;font-size:13px}
+.search{position:relative;max-width:520px}
+.slogan{font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:700;font-size:clamp(22px,2.6vw,30px);color:var(--gold);margin:6px 0 14px}
+.sbox{display:flex;gap:8px;background:#13224A;border:1px solid #2B3E70;border-radius:14px;padding:6px}
+.sbox:focus-within{border-color:var(--gold)}
+.sbox input{flex:1;background:transparent;border:0;color:var(--ink);font:inherit;font-size:16px;padding:10px 12px;outline:0}
+.sbox button,.btn{background:var(--gold);color:#0A1430;border:0;border-radius:10px;font:inherit;font-weight:600;padding:0 20px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.res{margin-top:10px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;max-height:380px;overflow:auto;display:none}
+.res.on{display:block}
+.res a{display:block;padding:10px 14px;text-decoration:none;border-bottom:1px solid #18295a}
+.res a:hover,.res a:focus-visible{background:#16264f}
+.res small{display:block;color:var(--mute);font-size:13px}
+.res mark{background:none;color:var(--gold2);font-weight:600}
+.res p{margin:0;padding:12px 14px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips button{background:transparent;border:1px solid var(--line);color:var(--soft);border-radius:999px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer;min-height:36px}
+.chips button:hover{border-color:var(--gold);color:var(--gold)}
+.band{padding-block:clamp(32px,5vw,64px)}
+.band h2{font-size:clamp(28px,3vw,38px);margin-bottom:8px}
+.sub{color:var(--soft);margin:0 0 24px}
+.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px}
+.door{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;text-decoration:none;display:flex;flex-direction:column;gap:8px;transition:border-color .2s,transform .2s}
+a.door:hover{border-color:var(--gold);transform:translateY(-2px)}
+.door h3{font-size:22px}
+.door p{margin:0;color:var(--soft);font-size:15px}
+.door{border-top:3px solid var(--dc,var(--gold))}
+.dic{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:color-mix(in srgb,var(--dc) 16%,transparent);color:var(--dc);margin-bottom:4px}
+.dic svg{width:30px;height:30px}
+.door h3{font-size:20px}.door p{font-size:14.5px}
+.dgrp{display:flex;align-items:center;gap:12px;font-size:22px;color:var(--dc);margin:28px 0 14px}.dgrp::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--dc))}
+
+.soon{align-self:flex-start;font-size:12px;color:#0A1430;background:#9FB3E0;border-radius:999px;padding:2px 10px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.tabs button{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:8px 18px;font:inherit;font-weight:600;cursor:pointer;min-height:44px}
+.tabs button[aria-selected=true]{background:var(--gold);color:#0A1430;border-color:var(--gold)}
+.lvl{font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:700;color:var(--gold);font-size:18px;margin:18px 0 10px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.csearch{margin:0 0 14px}
+.csearch input{width:100%;max-width:560px;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:0 14px;min-height:46px;font:inherit}
+.csearch input:focus{outline:2px solid var(--gold);outline-offset:1px}
+.jump{position:sticky;top:var(--hh,64px);z-index:5;display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:6px;align-items:center;background:rgba(10,20,48,.94);backdrop-filter:blur(6px);padding:8px 0;margin-bottom:4px;border-bottom:1px solid var(--line)}
+.jump span{flex:0 0 auto;color:var(--mute);font-size:14px;margin-inline-end:4px}
+.jump a{flex:0 0 auto;border:1px solid var(--line);border-radius:999px;padding:4px 12px;min-height:34px;display:inline-flex;align-items:center;text-decoration:none;font-size:14px}
+.jump a:hover,.jump a:focus-visible{border-color:var(--gold);color:var(--gold)}
+.lvl{scroll-margin-top:calc(var(--hh,64px) + 60px)}
+.units{margin-top:4px}
+.units summary{cursor:pointer;color:var(--gold2,var(--gold));font-size:14px;min-height:32px;display:inline-flex;align-items:center}
+.units ol,.rl{margin:6px 0 0;padding-inline-start:22px;font-size:14px;line-height:1.7}
+.units a,.rl a{text-decoration:none}.units a:hover,.rl a:hover{color:var(--gold);text-decoration:underline}
+.rl em{font-style:normal;font-size:12px;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:0 6px}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px}
+.rcount{color:var(--mute);margin:4px 0 0}
+.note{color:var(--mute);font-size:14px;margin-top:14px}
+.course.hl{border-color:var(--gold);box-shadow:0 0 0 2px rgba(240,195,90,.25)}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
+.course{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.course b{font-size:17px}
+.course small{color:var(--mute);font-size:13px}
+.course .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.course .row a{font-size:14px;text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:6px 12px;min-height:36px;display:inline-flex;align-items:center}
+.course .row a:hover{border-color:var(--gold);color:var(--gold)}
+.course .row a.th{background:#16264f}
+.trips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.trip{background:var(--bg2);border-top:3px solid var(--gold);border-radius:6px 6px 18px 18px;padding:22px}
+.trip h3{font-size:22px;margin-bottom:12px}
+.trip ol{margin:0;padding:0;list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:6px}
+.trip li{counter-increment:s;display:flex;gap:10px;align-items:baseline}
+.trip li::before{content:counter(s);flex:none;width:24px;height:24px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);font-size:13px;display:grid;place-items:center}
+.trip li a{text-decoration:none;color:var(--soft)}
+.trip li a:hover{color:var(--gold2)}
+.trip .q{margin:14px 0 0;color:var(--gold2);font-size:15px;border-top:1px solid var(--line);padding-top:12px}
+.stats{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:16px;border:1px solid var(--line);border-radius:18px;padding:20px;text-align:center}
+.stats b{display:block;font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:700;font-size:clamp(26px,3.3vw,40px);color:var(--gold)}
+.stats span{font-size:14px;line-height:1.35;display:block}
+.stats span{color:var(--soft)}
+footer{border-top:1px solid #1E2E5C;padding:28px 0;color:var(--mute);font-size:14px;text-align:center}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media(max-width:760px){.hgrid{grid-template-columns:1fr}.logoBig{order:-1}.logoBig svg{width:min(70%,260px)}nav{width:100%;overflow-x:auto;flex-wrap:nowrap}nav a{flex:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}a.door{transition:none}}
+/*NAV2*/
+html{scroll-padding-top:84px}
+.hd{flex-wrap:nowrap}
+nav.mnav{display:flex;align-items:center;gap:2px;width:auto;overflow:visible;flex-wrap:nowrap}
+nav.mnav>a,.dd>button{text-decoration:none;padding:10px 12px;border-radius:10px;font:inherit;font-size:15px;min-height:44px;display:flex;align-items:center;gap:6px;background:none;border:0;color:var(--ink);cursor:pointer;white-space:nowrap}
+nav.mnav>a:hover,nav.mnav>a:focus-visible,.dd>button:hover,.dd>button:focus-visible,.dd.open>button{background:#16264f}
+nav.mnav a[aria-current=page],.dd.cur>button{color:var(--gold)}
+.dd{position:relative}
+.dd>button::after{content:'';width:6px;height:6px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.dd.open>button::after{transform:translateY(2px) rotate(225deg)}
+.ddm{position:absolute;top:calc(100% + 6px);inset-inline-start:0;min-width:270px;background:#0F1B3C;border:1px solid #22356A;border-radius:14px;padding:8px;box-shadow:0 18px 40px rgba(0,0,0,.5);display:none;gap:2px;z-index:40}
+.dd.open .ddm{display:grid}
+.ddm a{display:block;padding:9px 12px;border-radius:10px;text-decoration:none;color:var(--ink);font-size:15px}
+.ddm a small{display:block;color:var(--mute);font-size:12.5px;margin-top:1px}
+.ddm a:hover,.ddm a:focus-visible{background:#16264f}
+.ddm a[aria-current=page]{color:var(--gold);background:#13224A}
+.burger{display:none;flex-direction:column;justify-content:center;gap:5px;width:46px;height:46px;border-radius:12px;background:#13224A;border:1px solid #2B3E70;cursor:pointer;padding:0 12px;flex:none}
+.burger span{display:block;height:2px;background:var(--ink);border-radius:2px;transition:transform .2s,opacity .2s}
+header.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}header.open .burger span:nth-child(2){opacity:0}header.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media (max-width:900px){
+ html{scroll-padding-top:76px}
+ .hd{padding-block:8px}
+ .brand svg{width:40px;height:38px}.brand b{font-size:20px}.brand span span{font-size:11.5px}
+ .burger{display:flex}
+ nav.mnav{display:none}
+ header.open nav.mnav{display:flex;flex-direction:column;align-items:stretch;position:absolute;top:100%;inset-inline:0;background:#0A1430;border-bottom:1px solid #16264f;max-height:calc(100vh - 70px);overflow-y:auto;padding:10px 16px 22px;gap:2px;box-shadow:0 20px 40px rgba(0,0,0,.5)}
+ header.open .dd>button{pointer-events:none;color:var(--gold2);font-size:13px;min-height:30px;padding:12px 12px 2px}
+ header.open .dd>button::after{display:none}
+ header.open .ddm{display:grid;position:static;min-width:0;box-shadow:none;border:0;background:none;padding:0}
+ header.open nav.mnav>a{font-size:16px}
+}
+@media (max-width:420px){.brand span span{display:none}}
+.statband{padding:0 0 8px;margin-top:-8px}
+@media(max-width:900px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:640px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.crumbs{color:var(--mute);font-size:14px;margin:0 auto;padding-top:22px}.crumbs a{color:var(--gold)}
+.band h1.ph{font-size:clamp(30px,3.4vw,42px);margin-bottom:8px}
+.tool{max-width:1100px}
+.tool h1{font-size:clamp(30px,3.4vw,42px);margin:10px 0 6px}
+.tool .lead2{color:var(--soft);margin:0 0 22px;max-width:70ch}
+.tcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin:0 0 20px}
+.tcard h2{font-size:22px;margin:0 0 10px}
+.tcard p.hint{color:var(--mute);font-size:14px;margin:6px 0 0}
+.frm{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end}
+.frm label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--soft)}
+.frm input,.frm select,.tcard textarea{background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font:inherit;min-height:44px}
+.frm input[dir=ltr]{text-align:left}
+.tbtn{background:var(--gold);color:#0A1430;border:0;border-radius:10px;padding:10px 16px;font:600 15px 'IBM Plex Sans Arabic',sans-serif;cursor:pointer;min-height:44px}
+.tbtn2{background:transparent;color:var(--gold);border:1px solid var(--gold);border-radius:10px;padding:9px 14px;font:inherit;cursor:pointer;min-height:44px}
+.out{margin-top:14px;font-size:16px;line-height:1.9}
+.out b{color:var(--gold2)}
+.ttbl{width:100%;border-collapse:collapse;font-size:14.5px}
+.ttbl th,.ttbl td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:right}
+.ttbl th{color:var(--gold)}
+.ttbl td.n{direction:ltr;text-align:left;font-variant-numeric:tabular-nums;white-space:nowrap}
+.seg2{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.seg2 button{background:var(--bg2);color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font:inherit;cursor:pointer;min-height:44px}
+.seg2 button[aria-pressed=true]{background:var(--gold);color:#0A1430;border-color:var(--gold)}
+.err{color:#FF7FA8}
+.ttbl input{background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:inherit;min-height:44px;width:100%}
+.ttbl input[dir=ltr]{text-align:left}
+.when{background:#0F1B3C;border-inline-start:4px solid var(--gold);border-radius:10px;padding:10px 14px;margin:0 0 20px;color:var(--soft);line-height:1.9}.when b{color:var(--gold2)}.when a{color:var(--gold)}
+.warn{color:#F1DDB0}
+.bar{height:10px;border-radius:5px;background:var(--gold);display:inline-block;vertical-align:middle}
+@media(max-width:520px){.ttbl th,.ttbl td{padding:6px 4px}.ttbl{font-size:13px}}
+
+.exact{display:inline-block;font-size:12px;font-family:'IBM Plex Sans Arabic',sans-serif;direction:rtl;background:#1F3A2C;color:#8FE3B5;border:1px solid #2F6B4A;border-radius:999px;padding:0 8px;margin-inline-start:4px}
+
+.tcard{overflow-x:auto}
+</style>
+<!--SEO--><meta name="description" content="غرفة الهروب الفيزيائية «لغز المرصد المغلق»: خمسة أبواب لا تُفتح إلا بقياسات صحيحة في البندول والعدسات وقانون أوم والمقذوفات وانكسار الضوء."><link rel="canonical" href="https://marsad.najmalhosiny.com/escape.html"><meta property="og:type" content="website"><meta property="og:site_name" content="مرصد الفيزياء"><meta property="og:locale" content="ar_SA"><meta property="og:title" content="غرفة الهروب · مرصد الفيزياء"><meta property="og:description" content="غرفة الهروب الفيزيائية «لغز المرصد المغلق»: خمسة أبواب لا تُفتح إلا بقياسات صحيحة في البندول والعدسات وقانون أوم والمقذوفات وانكسار الضوء."><meta property="og:url" content="https://marsad.najmalhosiny.com/escape.html"><meta property="og:image" content="https://marsad.najmalhosiny.com/img/og.jpg"><meta name="twitter:card" content="summary_large_image"><!--/SEO--><!--MFX--><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0A1430"><link rel="apple-touch-icon" href="img/icon-192.png"><link rel="stylesheet" href="marsad-fx.css?v=51eeb84d"></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF1C9"/><stop offset=".35" stop-color="#E9C278"/><stop offset=".6" stop-color="#B98A3E"/><stop offset=".85" stop-color="#F3D9A0"/><stop offset="1" stop-color="#8E6328"/></linearGradient>
+<linearGradient id="mgv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF1C9"/><stop offset=".45" stop-color="#D9AE62"/><stop offset="1" stop-color="#7E5622"/></linearGradient>
+<linearGradient id="dome" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7E5622"/><stop offset=".3" stop-color="#E9C278"/><stop offset=".55" stop-color="#FFF1C9"/><stop offset=".8" stop-color="#C79B52"/><stop offset="1" stop-color="#6E4A1C"/></linearGradient>
+<radialGradient id="gal" cx="45%" cy="40%" r="70%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".15" stop-color="#C9B8FF"/><stop offset=".45" stop-color="#4C4FC4"/><stop offset=".8" stop-color="#151A4A"/><stop offset="1" stop-color="#0A0E2C"/></radialGradient>
+<radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFE7A3" stop-opacity=".9"/><stop offset="1" stop-color="#FFE7A3" stop-opacity="0"/></radialGradient>
+<clipPath id="slit"><path d="M118 36 L140 40 L146 92 L114 92 Z"/></clipPath>
+</defs><symbol id="logo" viewBox="0 24 240 226">
+
+
+<g fill="none" stroke="url(#mg)" stroke-width="5">
+<ellipse cx="120" cy="150" rx="92" ry="34"/>
+<ellipse cx="120" cy="150" rx="92" ry="34" transform="rotate(60 120 150)"/>
+<ellipse cx="120" cy="150" rx="92" ry="34" transform="rotate(-60 120 150)"/>
+</g>
+
+
+<path d="M52 98 A68 66 0 0 1 188 98 Z" fill="url(#dome)"/>
+<g fill="none" stroke="#7E5622" stroke-width="1.6" opacity=".7"><path d="M78 98 A44 64 0 0 1 120 33"/><path d="M162 98 A44 64 0 0 0 120 33"/><path d="M57 80 H183"/><path d="M66 62 H174"/></g>
+<path d="M118 36 L140 40 L146 92 L114 92 Z" fill="#0A0E2C"/>
+<g clip-path="url(#slit)"><rect x="100" y="30" width="60" height="70" fill="url(#gal)"/><g fill="#fff"><circle cx="122" cy="52" r="1"/><circle cx="136" cy="70" r=".8"/><circle cx="128" cy="82" r="1.1"/></g></g>
+<path d="M114 92 L118 36" stroke="url(#mgv)" stroke-width="3"/><path d="M146 92 L140 40" stroke="url(#mgv)" stroke-width="3"/>
+<rect x="44" y="96" width="152" height="12" rx="3" fill="url(#mg)"/>
+<rect x="56" y="108" width="128" height="6" rx="2" fill="#7E5622"/>
+<g fill="url(#mgv)"><circle cx="212" cy="150" r="7"/><circle cx="166" cy="229.7" r="7"/><circle cx="74" cy="229.7" r="7"/></g>
+
+<circle cx="120" cy="158" r="26" fill="url(#glow)"/>
+<path d="M120 138 L124.5 153.5 L140 158 L124.5 162.5 L120 178 L115.5 162.5 L100 158 L115.5 153.5 Z" fill="url(#mg)"/>
+<path d="M120 146 L122 156 L132 158 L122 160 L120 170 L118 160 L108 158 L118 156 Z" transform="rotate(45 120 158)" fill="#FFF1C9"/>
+</symbol></svg>
+<header>
+<div class="wrap hd">
+<a class="brand" href="#top" aria-label="مرصد الفيزياء، الصفحة الرئيسية">
+<svg viewBox="0 0 240 226" aria-hidden="true"><use href="#logo"/></svg>
+<span><b>مرصد الفيزياء</b><span>من السؤال إلى القياس · أ.د. نجم الحصيني</span></span>
+</a>
+<nav aria-label="أقسام المرصد" class="mnav" id="mnav">
+<a href="index.html">الرئيسية</a>
+<div class="dd"><button type="button" aria-expanded="false" aria-controls="dd-learn">تعلّم</button><div class="ddm" id="dd-learn"><a href="uni.html">المعامل الجامعية<small><span data-stat="courses">46</span> مقررًا نظريًا</small></a><a href="practical.html">المعامل العملية الجامعية<small><span data-stat="practical">45</span> تجربة</small></a><a href="learn.html">تعلّم بالتجربة<small>أسئلة قبل المعمل وبعده</small></a><a href="secondary.html">فيزياء الثانوية<small>دروس فيزياء 1 و2 و3 بمعاملها</small></a><a href="inquiry.html">المختبر الاستقصائي<small>توقّع، جرّب، تحقّق، فسّر، انقل</small></a><a href="sky.html">سماء المفاهيم<small>خريطة المفاهيم وروابطها</small></a><a href="trips.html">الرحلات العلمية<small><span data-stat="trips">15</span> رحلة بين المقررات</small></a></div></div>
+<div class="dd cur"><button type="button" aria-expanded="false" aria-controls="dd-explore">استكشف</button><div class="ddm" id="dd-explore"><a href="phone.html">معمل الجوال<small>جوالك جهاز قياس</small></a><a href="public.html">الفيزياء للجميع<small>أسئلة «ليش؟» بمحاكيات</small></a><a href="ksa.html">فيزياء من المملكة<small>ظواهر من بيئتنا</small></a><a href="heritage.html">ابن الهيثم ورفاقه<small>محطات من تراثنا العلمي</small></a><a href="challenge.html">تحدي الأسبوع<small>لغز جديد كل أحد</small></a><a href="spot.html">اكتشف الخطأ<small>مشاهد فيها خطأ فيزيائي</small></a><a href="escape.html" aria-current="page">غرفة الهروب<small>لغز المرصد المغلق</small></a><a href="stars.html">نجوم المرصد<small>إنجازات الطلاب والمعلمين</small></a><a href="ideas.html">صوّت لما يُبنى<small>اقترح فكرة وصوّت للجديد</small></a></div></div>
+<div class="dd"><button type="button" aria-expanded="false" aria-controls="dd-afaq">آفاق</button><div class="ddm" id="dd-afaq"><a href="nobel.html">منصة نوبل<small>فائزو نوبل في الفيزياء</small></a><a href="huna.html">هنا وقف العلم<small>ألغاز تنتظر الإثبات</small></a><a href="news.html">أخبار الفيزياء<small>أحدث الاكتشافات كل شهر</small></a></div></div><a href="teacher.html">ركن المعلم</a>
+<a href="research.html" title="من المعمل إلى البحث">البحث</a>
+<div class="dd"><button type="button" aria-expanded="false" aria-controls="dd-tools">أدوات</button><div class="ddm" id="dd-tools"><a href="notebook.html">دفتر المختبر<small>سجّل، ارسم، طابق، قدّر الخطأ</small></a><a href="unc.html">حاسبة عدم اليقين<small>الأرقام المعنوية وانتشار الخطأ</small></a><a href="units.html">محوّل الوحدات<small>البادئات وتجانس الوحدات</small></a><a href="consts.html">الثوابت وخصائص المواد<small>القيم المعتمدة في الكتب</small></a><a href="plot.html">مرسم الدوال وقارئ الرسوم<small>ارسم علاقة أو استخرج نقاطًا من صورة</small></a></div></div>
+</nav>
+<button type="button" class="burger" aria-expanded="false" aria-controls="mnav" aria-label="القائمة"><span></span><span></span><span></span></button>
+</div>
+</header>
+<!--NAVJS--><script>(()=>{const h=document.querySelector("header");if(!h)return;const b=h.querySelector(".burger"),D=[...h.querySelectorAll(".dd")];const shut=()=>D.forEach(x=>{x.classList.remove("open");x.firstElementChild.setAttribute("aria-expanded","false")});b.onclick=e=>{const o=h.classList.toggle("open");b.setAttribute("aria-expanded",o);e.stopPropagation()};D.forEach(d=>{const t=d.firstElementChild;t.onclick=e=>{if(h.classList.contains("open"))return;const o=!d.classList.contains("open");shut();if(o){d.classList.add("open");t.setAttribute("aria-expanded","true")}e.stopPropagation()}});document.addEventListener("click",e=>{if(!h.contains(e.target)){shut();h.classList.remove("open");b.setAttribute("aria-expanded","false")}});document.addEventListener("keydown",e=>{if(e.key==="Escape"){shut();h.classList.remove("open");b.setAttribute("aria-expanded","false")}});h.querySelectorAll("nav.mnav a").forEach(a=>a.addEventListener("click",()=>{shut();h.classList.remove("open")}))})()</script>
+
+<main id="top">
+<style>
+.gbh{position:relative;overflow:hidden;padding-block:clamp(30px,5vw,70px) clamp(18px,3vw,36px);text-align:center}
+.gbh .ey{color:var(--gold);font-weight:600;margin:0 0 10px;letter-spacing:.02em}
+.gbh h1{font-size:clamp(38px,5.6vw,62px)}
+.gbh p.ld{color:var(--soft);font-size:clamp(17px,1.6vw,19px);max-width:40em;margin:16px auto 0}
+.gbh .quill{width:84px;height:84px;margin:0 auto 14px;display:block;filter:drop-shadow(0 10px 30px rgba(240,195,90,.35))}
+.gbstat{display:inline-flex;gap:10px;align-items:baseline;margin-top:18px;border:1px solid var(--line);border-radius:999px;padding:6px 18px;color:var(--soft);font-size:15px}
+.gbstat b{font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:700;color:var(--gold);font-size:22px}
+.gbgrid{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start;padding-bottom:clamp(40px,6vw,80px)}
+.gbform{position:sticky;top:calc(var(--hh,70px) + 16px);background:linear-gradient(160deg,#13224A,#0F1B3C);border:1px solid #2B3E70;border-radius:22px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.gbform::before{content:"";position:absolute;inset:-1px;border-radius:22px;padding:1px;background:linear-gradient(160deg,rgba(240,195,90,.7),transparent 40%,transparent 70%,rgba(111,214,255,.35));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.gbform h2{font-size:24px;margin-bottom:4px}
+.gbform .hint{color:var(--mute);font-size:14px;margin:0 0 16px}
+.fl{display:block;margin-bottom:14px}
+.fl span{display:block;font-size:14px;color:var(--soft);margin-bottom:6px}
+.fl input,.fl select,.fl textarea{width:100%;background:#0A1430;border:1px solid #2B3E70;color:var(--ink);border-radius:12px;padding:10px 12px;font:inherit;font-size:16px;min-height:46px}
+.fl textarea{min-height:140px;resize:vertical;line-height:1.7}
+.fl input:focus,.fl select:focus,.fl textarea:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:transparent}
+.cnt{display:block;text-align:left;direction:ltr;color:var(--mute);font-size:12.5px;margin-top:4px}.fl .cnt span{display:inline;margin:0;color:inherit;font-size:inherit}.more[hidden]{display:none}
+.hp{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);opacity:0;pointer-events:none}
+.send{width:100%;justify-content:center;font-size:17px;min-height:50px;gap:8px}
+.send[disabled]{opacity:.6;cursor:wait}
+.fmsg{margin:12px 0 0;font-size:15px;border-radius:12px;padding:10px 14px;display:none}
+.fmsg.ok{display:block;background:rgba(123,228,149,.1);border:1px solid #7BE495;color:#C9F5D4}
+.fmsg.err{display:block;background:rgba(255,120,120,.08);border:1px solid #FF9A9A;color:#FFD0D0}
+.priv{color:var(--mute);font-size:12.5px;margin:12px 0 0;line-height:1.6}
+.wall h2{font-size:clamp(24px,2.6vw,32px);margin-bottom:4px}
+.wall .sub{margin-bottom:18px}
+.flt{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.flt button{background:transparent;border:1px solid var(--line);color:var(--soft);border-radius:999px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer;min-height:38px}
+.flt button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#0A1430;font-weight:600}
+.notes{columns:2 300px;column-gap:16px}
+.note{break-inside:avoid;margin:0 0 16px;position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 20px 16px;opacity:0;transform:translateY(12px);animation:nIn .6s ease forwards}
+.note::before{content:"”";position:absolute;top:-6px;inset-inline-end:16px;font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:700;font-size:72px;line-height:1;color:var(--gold);opacity:.22}
+.note p{margin:0;white-space:pre-wrap;font-size:16px;line-height:1.85}
+.who{display:flex;align-items:center;gap:10px;margin-top:14px;padding-top:12px;border-top:1px dashed #22356A}
+.av{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:700;font-size:17px;color:#0A1430;background:var(--ac,#F0C35A)}
+.who b{display:block;font-size:15px;line-height:1.3}
+.who small{display:block;color:var(--mute);font-size:12.5px}
+.rep{margin-top:12px;background:rgba(240,195,90,.07);border-inline-start:3px solid var(--gold);border-radius:10px;padding:10px 12px;font-size:14.5px;color:var(--gold2)}
+.rep b{display:block;font-size:13px;color:var(--gold)}
+.empty{text-align:center;border:1px dashed #2B3E70;border-radius:20px;padding:40px 20px;color:var(--soft)}
+.empty svg{width:70px;height:70px;opacity:.85;margin-bottom:10px}
+.more{display:block;margin:6px auto 0;background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:8px 22px;font:inherit;cursor:pointer;min-height:44px}
+@keyframes nIn{to{opacity:1;transform:none}}
+@media(max-width:900px){.gbgrid{grid-template-columns:1fr}.gbform{position:relative;top:0}}
+@media(prefers-reduced-motion:reduce){.note{animation:none;opacity:1;transform:none}}
+
+.sth .stars{width:120px;height:84px;margin:0 auto 10px;display:block;filter:drop-shadow(0 10px 30px rgba(240,195,90,.35))}
+.chipsN{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px}
+.chipsN span{border:1px solid var(--line);border-radius:999px;padding:6px 16px;color:var(--soft);font-size:15px}
+.chipsN b{font-family:'IBM Plex Sans Arabic',sans-serif;color:var(--gold);font-size:20px;margin-inline-end:6px}
+.tabsS{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:8px 0 22px}
+.tabsS button{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:14px;padding:10px 20px;font:inherit;font-weight:600;font-size:16px;cursor:pointer;min-height:48px}
+.tabsS button[aria-selected=true]{background:var(--gold);border-color:var(--gold);color:#0A1430}
+.tabsS svg{width:20px;height:20px}
+.pnl[hidden]{display:none}
+.pintro{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;margin-bottom:18px}
+.pintro p{margin:0;color:var(--soft);max-width:46em}
+.addB{gap:8px;min-height:46px}
+.sform{position:relative;max-width:620px;margin:0 auto 26px;background:linear-gradient(160deg,#13224A,#0F1B3C);border:1px solid #2B3E70;border-radius:22px;padding:22px}
+.sform[hidden]{display:none}
+.sform h3{font-size:21px;margin:0 0 4px}
+.sform .hint{color:var(--mute);font-size:14px;margin:0 0 14px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.cons{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:var(--soft);margin:4px 0 14px;line-height:1.6}
+.cons input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:#F0C35A}
+.mine{border:1px dashed #2B3E70;border-radius:16px;padding:14px;margin-bottom:14px}
+.mine .rk{color:var(--gold);font-weight:700}
+.bdg{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.bdg span{background:rgba(240,195,90,.1);border:1px solid rgba(240,195,90,.35);color:#FFE7A3;border-radius:999px;padding:2px 10px;font-size:13px}
+.wallS{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.st{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;opacity:0;transform:translateY(12px);animation:nIn .6s ease forwards}
+.st.hon{text-align:center;background:radial-gradient(120% 90% at 50% 0%,rgba(240,195,90,.12),transparent 60%),var(--card)}
+.st.hon .av{width:56px;height:56px;font-size:24px;margin:0 auto 8px;box-shadow:0 0 0 4px rgba(240,195,90,.15),0 0 26px rgba(240,195,90,.35)}
+.st.hon h4{margin:0;font-size:19px}.st.hon small{color:var(--mute)}
+.st.hon .rkc{display:inline-block;margin-top:8px;color:#0A1430;background:var(--gold);border-radius:999px;padding:1px 12px;font-size:13px;font-weight:700}
+.st.hon .bdg{justify-content:center}
+.st .msgS{margin:10px 0 0;font-size:15px;color:var(--soft)}
+.st.cls h4{margin:0 0 2px;font-size:18px;display:flex;align-items:center;gap:8px}.st.cls h4 svg{width:24px;height:24px;flex:none;color:#7BE495}
+.st.cls .sub2{color:var(--mute);font-size:13.5px;margin:0 0 10px}
+.st p.tx{margin:0;white-space:pre-wrap;line-height:1.85}
+.st.sty::before{content:"”";position:absolute;top:-6px;inset-inline-end:16px;font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:700;font-size:72px;line-height:1;color:var(--gold);opacity:.22}
+.wallS .empty{grid-column:1/-1}
+@media(max-width:560px){.row2{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.st{animation:none;opacity:1;transform:none}}
+
+.idbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 18px}
+.idlist{display:flex;flex-direction:column;gap:12px}
+.idc{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;opacity:0;transform:translateY(10px);animation:nIn .5s ease forwards}
+.vb{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:64px;min-height:64px;border:1px solid #2B3E70;background:#0F1B3C;color:var(--ink);border-radius:14px;font:inherit;cursor:pointer;padding:6px 8px;transition:transform .15s,background .2s,border-color .2s}
+.vb svg{width:20px;height:20px}.vb b{font-family:'IBM Plex Sans Arabic',sans-serif;font-size:20px;line-height:1.1}
+.vb[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#0A1430}
+.vb:active{transform:scale(.94)}
+.vb[disabled]{opacity:.6;cursor:default}
+.idc h3{margin:0;font-size:18px;line-height:1.5}
+.idc p{margin:6px 0 0;color:var(--soft);font-size:15px;line-height:1.75}
+.tg{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tg span{border:1px solid var(--line);border-radius:999px;padding:1px 10px;font-size:12.5px;color:var(--mute)}
+.tg .wip{border-color:#6FD6FF;color:#6FD6FF}.tg .built{border-color:#7BE495;color:#7BE495}
+.idc .rep{margin-top:10px}
+
+.sp-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.sp-prog{display:flex;flex-wrap:wrap;gap:6px}
+.sp-prog button{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--soft);font:inherit;font-size:14px;cursor:pointer}
+.sp-prog button.ok{background:rgba(123,228,149,.15);border-color:#7BE495;color:#7BE495}
+.sp-prog button.rev{background:rgba(255,127,127,.1);border-color:#FF9A9A;color:#FF9A9A}
+.sp-prog button[aria-current=true]{outline:2px solid var(--gold);outline-offset:1px}
+.sp-score{color:var(--soft);font-size:15px}.sp-score b{color:var(--gold);font-size:20px}
+.sp-card{max-width:720px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px}
+.sp-card h2{font-size:clamp(20px,2.4vw,26px);margin:0 0 4px}
+.sp-card .q{color:var(--soft);margin:0 0 12px}
+.sp-stage{position:relative;border-radius:16px;overflow:hidden;background:radial-gradient(120% 100% at 50% 0%,#13224A,#0A1430);border:1px solid #22356A;touch-action:manipulation}
+.sp-stage svg{display:block;width:100%;height:auto;cursor:crosshair;font-family:'IBM Plex Sans Arabic',sans-serif}
+.sp-msg{min-height:28px;margin:12px 0 0;font-size:16px}
+.sp-msg.no{color:#FFB3B3}.sp-msg.ok{color:#7BE495;font-weight:600}
+.sp-x{margin-top:10px;background:rgba(240,195,90,.07);border-inline-start:3px solid var(--gold);border-radius:12px;padding:12px 14px;line-height:1.9}
+.sp-x[hidden]{display:none}
+.sp-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.sp-btns button[hidden]{display:none}
+@keyframes spP{0%{opacity:0;transform:scale(.6)}100%{opacity:1;transform:scale(1)}}
+.mk{animation:spP .3s ease both;transform-box:fill-box;transform-origin:center}
+.sp-done{text-align:center;padding:20px}
+
+.eintro{max-width:640px;margin:0 auto;text-align:center;background:radial-gradient(120% 100% at 50% 0%,rgba(240,195,90,.12),transparent 60%),var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}
+.eintro ul{text-align:start;color:var(--soft);line-height:1.9;margin:12px auto;max-width:30em}
+.etop{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.edoors{display:flex;gap:8px}
+.edoor{display:flex;flex-direction:column;align-items:center;justify-content:center;width:54px;height:62px;border-radius:12px 12px 4px 4px;border:1px solid var(--line);background:#0F1B3C;color:var(--ink);cursor:pointer;font:inherit}
+.edoor span{font-size:22px;line-height:1}.edoor small{font-size:12px;color:var(--mute)}
+.edoor.op{border-color:#7BE495;background:rgba(123,228,149,.1)}.edoor.cur{outline:2px solid var(--gold);outline-offset:1px}.edoor[disabled]{opacity:.45;cursor:not-allowed}
+.etime{color:var(--gold);font-weight:600;direction:ltr}
+.ecard{max-width:760px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px}
+.etopic{color:var(--gold);font-size:14px;margin:0}.ecard h2{margin:2px 0 8px;font-size:clamp(22px,2.6vw,28px)}
+.estory{color:var(--soft);line-height:1.9;margin:0 0 8px}.enote{background:rgba(111,214,255,.07);border-inline-start:3px solid #6FD6FF;border-radius:10px;padding:8px 12px;margin:0 0 12px}
+.esim{border:1px solid #22356A;border-radius:16px;padding:12px;background:#0B1532}
+.esim.shake{animation:eSh .4s}@keyframes eSh{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.ecv{display:block;width:100%;height:260px;border-radius:12px;background:radial-gradient(120% 100% at 50% 0%,#13224A,#0A1430)}
+.esl{display:block;margin-top:12px;font-size:15px;color:var(--soft)}.esl output{color:var(--gold);font-weight:600;margin-inline-start:6px}.esl input{width:100%;accent-color:#F0C35A;margin-top:6px;direction:ltr}
+.erow{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.eread{margin:10px 0 0;font-size:16px}.eread b{color:var(--gold)}
+.elock{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px;margin-top:14px;border:1px dashed var(--gold);border-radius:14px;padding:12px}
+.elock label{flex:1 1 200px;font-size:15px;color:var(--soft)}.elock input{display:block;width:100%;margin-top:6px;background:#0A1430;border:1px solid #2B3E70;color:var(--ink);border-radius:10px;padding:8px 12px;font:inherit;font-size:20px;direction:ltr;text-align:center;min-height:46px}
+.emsg{min-height:26px;margin:10px 0 0}.emsg.ok{color:#7BE495;font-weight:600}.emsg.no{color:#FFB3B3}
+.ehint{margin:10px 0 0;background:rgba(240,195,90,.07);border-radius:10px;padding:10px 12px;line-height:1.9}.ehint[hidden]{display:none}
+.efinal{text-align:center;padding:20px 6px}.eburst{font-size:64px}.efinal p{line-height:1.9}.emut{color:var(--mute)}
+@media(prefers-reduced-motion:reduce){.esim.shake{animation:none}}
+</style>
+<section class="gbh"><div class="wrap">
+<svg class="quill" viewBox="0 0 84 84" aria-hidden="true"><defs><linearGradient id="eg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF1C9"/><stop offset=".5" stop-color="#E9C278"/><stop offset="1" stop-color="#9C6E2E"/></linearGradient></defs><circle cx="42" cy="42" r="40" fill="#111E42" stroke="url(#eg)" stroke-width="1.5"/><path d="M22 56a20 20 0 0 1 40 0z" fill="url(#eg)"/><rect x="38" y="40" width="8" height="16" fill="#0A1430"/><rect x="18" y="56" width="48" height="6" rx="2" fill="#9C6E2E"/><circle cx="58" cy="24" r="10" fill="none" stroke="url(#eg)" stroke-width="3"/><path d="M50 30l-10 10" stroke="url(#eg)" stroke-width="3"/></svg>
+<p class="ey">غرفة الهروب الفيزيائية</p>
+<h1>لغز المرصد المغلق</h1>
+<p class="ld">انقطعت الكهرباء عن المرصد ليلًا وأُغلقت أبوابه الخمسة. لا مفتاح معك، بل قوانين الفيزياء. قِس واحسب وافتح الأبواب واحدًا بعد الآخر.</p>
+</div></section>
+<div class="wrap" style="padding-bottom:clamp(40px,6vw,80px)">
+<div class="eintro" id="eIntro">
+<h2>قبل أن تبدأ</h2>
+<ul><li>خمسة أبواب: الساعة، والعدسة، والمقاومة، والقذيفة، والضوء.</li><li>كل باب يُفتح بقياس من محاكٍ أمامك، أو بإصابة هدف.</li><li>لكل باب تلميح إن احتجت، والوقت يُحسب من أول باب.</li><li>كل لعبة جديدة تأتي بقيم جديدة، فلا تنفعك أجوبة غيرك.</li><li>تحتاج آلة حاسبة بسيطة (حاسبة الجوال تكفي).</li></ul>
+<button class="btn" type="button" id="eStart">ادخل المرصد</button>
+</div>
+<div id="eGame" hidden>
+<div class="etop"><div class="edoors" id="eDoors" role="group" aria-label="الأبواب"></div><div><span class="etime" id="eTime"></span> <button class="btn2" type="button" id="eReset" style="margin-inline-start:8px">لعبة جديدة</button></div></div>
+<div class="ecard" id="eCard"></div>
+</div>
+</div>
+</main>
+
+<footer><div class="wrap">مرصد الفيزياء · بُني بالذكاء الاصطناعي تحت إشراف أ.د. نجم الحصيني · استخدام تعليمي مجاني مع نسبة العمل إلى صاحبه، ويُمنع الاستخدام التجاري</div></footer>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),KEY='marsad-escape',G=9.8;
+const pick=a=>a[Math.floor(Math.random()*a.length)],rnd=(a,b,s)=>Math.round((a+Math.random()*(b-a))/s)*s;
+function newGame(){return{s:{L:pick([0.45,0.6,0.75,0.9,1.1,1.25]),u:rnd(28,45,1),f:pick([10,12,15,18,20]),R:pick([47,68,100,150,220]),d:rnd(6,14,0.5),n:+rnd(1.40,1.60,0.02).toFixed(2)},open:[],t0:0,t1:0,best:null}}
+let S;try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}if(!S||!S.s)S=newGame();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const fmtT=ms=>{const s=Math.round(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const num=v=>parseFloat(String(v).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace('،','.').replace(',','.'));
+function fit(c){const r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);c.width=Math.max(1,r.width*d);c.height=Math.max(1,r.height*d);return d}
+function T(c,s,x,y,d,o={}){c.font=`${o.b?'600 ':''}${(o.z||12)*d}px "IBM Plex Sans Arabic",sans-serif`;c.fillStyle=o.c||'#C9D5F2';c.textAlign=o.a||'center';c.direction=/[؀-ۿ]/.test(s)?'rtl':'ltr';c.fillText(s,x,y);c.direction='ltr'}
+let stopAnim=null;
+const DOORS=[
+{k:'pend',n:'باب الساعة',topic:'الحركة الدورية',story:'انقطعت الكهرباء عن المرصد في منتصف الليل وأُغلقت أبوابه الخمسة. على الباب الأول قفل رقمي، وبجانبه بندول معلّق وورقة كُتب عليها: «الرمز هو زمن الدورة الواحدة لهذا البندول بالثواني، إلى منزلتين عشريتين».',
+ note:s=>`طول خيط البندول على الورقة: <b dir="ltr">L = ${s.L.toFixed(2)} m</b>`,
+ q:'زمن الدورة T بالثواني',hint:'شغّل البندول واحسب زمن 10 اهتزازات كاملة بالمؤقت ثم اقسم على 10. أو احسبه من القانون T = 2π√(L/g) حيث g = 9.8 m/s².',
+ ans:s=>2*Math.PI*Math.sqrt(s.L/G),tol:0.04,
+ ui:`<canvas class="ecv"></canvas><div class="erow"><button class="btn2" type="button" data-a="go">أطلق البندول</button><button class="btn2" type="button" data-a="sw">ابدأ المؤقت</button><button class="btn2" type="button" data-a="rs">صفّر المؤقت</button></div><p class="eread" dir="ltr">⏱ <b data-o="t">0.00</b> s</p>`,
+ run(root,s){const c=root.querySelector('canvas');let d=fit(c),on=false,t0=0,sw=null,acc=0,stop=false;const w=2*Math.PI/(2*Math.PI*Math.sqrt(s.L/G)),A=0.2;
+  root.querySelector('[data-a=go]').onclick=e=>{on=true;t0=performance.now();e.target.textContent='أعد الإطلاق'};
+  const sb=root.querySelector('[data-a=sw]'),out=root.querySelector('[data-o=t]');
+  sb.onclick=()=>{if(sw==null){sw=performance.now();sb.textContent='أوقف المؤقت'}else{acc+=performance.now()-sw;sw=null;sb.textContent='تابع المؤقت'}};
+  root.querySelector('[data-a=rs]').onclick=()=>{acc=0;sw=null;sb.textContent='ابدأ المؤقت';out.textContent='0.00'};
+  function fr(now){if(stop)return;const W=c.width,H=c.height,x=c.getContext('2d');x.clearRect(0,0,W,H);
+   const th=on?A*Math.cos(w*(now-t0)/1000):A,px=W/2,py=18*d,len=Math.min(H-50*d,(H-50*d)*s.L/1.3+30*d);
+   x.strokeStyle='#5B6FA0';x.lineWidth=3*d;x.beginPath();x.moveTo(px-60*d,py);x.lineTo(px+60*d,py);x.stroke();
+   const bx=px+len*Math.sin(th),by=py+len*Math.cos(th);x.strokeStyle='#C9D5F2';x.lineWidth=1.5*d;x.beginPath();x.moveTo(px,py);x.lineTo(bx,by);x.stroke();
+   x.fillStyle='#F0C35A';x.beginPath();x.arc(bx,by,11*d,0,7);x.fill();
+   x.setLineDash([4*d,4*d]);x.strokeStyle='#2B3E70';x.beginPath();x.moveTo(px,py);x.lineTo(px,py+len+16*d);x.stroke();x.setLineDash([]);
+   if(sw!=null)out.textContent=((acc+now-sw)/1000).toFixed(2);requestAnimationFrame(fr)}
+  requestAnimationFrame(fr);const rs=()=>{d=fit(c)};addEventListener('resize',rs);return()=>{stop=true;removeEventListener('resize',rs)}}},
+{k:'lens',n:'باب العدسة',topic:'العدسات المحدّبة',story:'خلف الباب الأول ممر مظلم ينتهي بباب ثانٍ. على قفله نُقش: «الرمز هو البعد البؤري للعدسة بالسنتيمتر». أمامك منضدة بصرية: شمعة وعدسة محدّبة مجهولة وشاشة يمكنك تحريكها.',
+ note:s=>`بُعد الشمعة عن العدسة: <b dir="ltr">${s.u} cm</b>`,
+ q:'البعد البؤري f بالسنتيمتر',hint:'حرّك الشاشة حتى تصبح صورة اللهب أوضح ما يمكن، واقرأ بُعد الصورة v. ثم استعمل قانون العدسات: 1/f = 1/u + 1/v.',
+ ans:s=>1/(1/s.u+1/(1/(1/s.f-1/s.u))),tol:1,
+ ui:`<canvas class="ecv"></canvas><label class="esl">بُعد الشاشة عن العدسة <output data-o="s" dir="ltr">60 cm</output><input type="range" min="5" max="120" step="0.5" value="60" data-i="s"></label>`,
+ run(root,s){const c=root.querySelector('canvas'),inp=root.querySelector('[data-i=s]'),o=root.querySelector('[data-o=s]');let d=fit(c),stop=false;const v=1/(1/s.f-1/s.u);
+  inp.oninput=()=>{o.textContent=(+inp.value).toFixed(1)+' cm'};
+  function fr(){if(stop)return;const W=c.width,H=c.height,x=c.getContext('2d');x.clearRect(0,0,W,H);const sc=(W-30*d)/(s.u+125),ox=15*d,ax=H*0.55,lx=ox+s.u*sc,sx=lx+(+inp.value)*sc;
+   x.strokeStyle='#2B3E70';x.lineWidth=d;x.beginPath();x.moveTo(0,ax);x.lineTo(W,ax);x.stroke();
+   x.fillStyle='#F5F0E1';x.fillRect(ox-4*d,ax-30*d,8*d,30*d);x.fillStyle='#F0C35A';x.beginPath();x.ellipse(ox,ax-38*d,5*d,9*d,0,0,7);x.fill();
+   x.strokeStyle='#6FD6FF';x.lineWidth=3*d;x.beginPath();x.ellipse(lx,ax,7*d,55*d,0,0,7);x.stroke();
+   x.fillStyle='#C9D5F2';x.fillRect(sx-2*d,ax-70*d,4*d,140*d);
+   const s0=+inp.value,blur=Math.min(40,Math.abs(1-s0/v)*(55))*d,m=(s0/v)*(v/s.u),hh=38*d*Math.min(4,v/s.u);
+   x.save();x.globalAlpha=Math.max(.15,1-blur/(40*d));x.fillStyle='#F0C35A';x.shadowColor='#F0C35A';x.shadowBlur=blur;x.beginPath();x.ellipse(sx-8*d,ax+hh*0.9,4*d+blur/3,8*d*Math.min(3,v/s.u)+blur/3,0,0,7);x.fill();x.restore();
+   T(x,'الشمعة',ox+10*d,ax+20*d,d,{z:11});T(x,'العدسة',lx,ax-64*d,d,{z:11,c:'#6FD6FF'});T(x,'الشاشة',sx,ax-78*d,d,{z:11});requestAnimationFrame(fr)}
+  requestAnimationFrame(fr);const rs=()=>{d=fit(c)};addEventListener('resize',rs);return()=>{stop=true;removeEventListener('resize',rs)}}},
+{k:'ohm',n:'باب المقاومة',topic:'قانون أوم',story:'الباب الثالث يعمل بالكهرباء، وقفله يطلب «مقاومة الموصّل المجهول بالأوم». أمامك دائرة فيها مصدر جهد يمكنك ضبطه، وأميتر وفولتميتر.',
+ note:()=>'غيّر جهد المصدر وراقب قراءتي الجهازين.',
+ q:'المقاومة R بالأوم (Ω)',hint:'اقرأ الجهد V والتيار I عند أكثر من قيمة. المقاومة هي R = V / I، وانتبه إلى أن التيار معروض بالمللي أمبير (1 mA = 0.001 A).',
+ ans:s=>s.R,tol:s=>Math.max(1,s.R*0.03),
+ ui:`<canvas class="ecv"></canvas><label class="esl">جهد المصدر <output data-o="v" dir="ltr">6.0 V</output><input type="range" min="1.5" max="12" step="0.5" value="6" data-i="v"></label>`,
+ run(root,s){const c=root.querySelector('canvas'),inp=root.querySelector('[data-i=v]'),o=root.querySelector('[data-o=v]');let d=fit(c),stop=false;inp.oninput=()=>{o.textContent=(+inp.value).toFixed(1)+' V'};
+  function meter(x,cx,cy,r,l,val){x.fillStyle='#0F1B3C';x.strokeStyle='#C9D5F2';x.lineWidth=2*d;x.beginPath();x.arc(cx,cy,r,0,7);x.fill();x.stroke();T(x,l,cx,cy-r*0.2,d,{z:15,b:1,c:'#F0C35A'});T(x,val,cx,cy+r*0.5,d,{z:10.5,b:1})}
+  function fr(){if(stop)return;const W=c.width,H=c.height,x=c.getContext('2d');x.clearRect(0,0,W,H);const V=+inp.value,I=V/s.R*1000;
+   const l=40*d,r=W-46*d,t=36*d,b=H-46*d;x.strokeStyle='#6FD6FF';x.lineWidth=2.5*d;x.strokeRect(l,t,r-l,b-t);
+   x.fillStyle='#0A1430';x.fillRect(l-14*d,(t+b)/2-22*d,28*d,44*d);x.strokeStyle='#C9D5F2';x.lineWidth=3*d;x.beginPath();x.moveTo(l-12*d,(t+b)/2-6*d);x.lineTo(l+12*d,(t+b)/2-6*d);x.stroke();x.lineWidth=5*d;x.beginPath();x.moveTo(l-6*d,(t+b)/2+6*d);x.lineTo(l+6*d,(t+b)/2+6*d);x.stroke();
+   x.fillStyle='#0A1430';x.fillRect((l+r)/2-34*d,t-12*d,68*d,24*d);x.strokeStyle='#F0C35A';x.lineWidth=2.5*d;x.strokeRect((l+r)/2-34*d,t-12*d,68*d,24*d);T(x,'R = ?',(l+r)/2,t+5*d,d,{z:13,b:1,c:'#F0C35A'});
+   meter(x,(l+r)/2,b,31*d,'A',I.toFixed(1)+' mA');meter(x,r,(t+b)/2,31*d,'V',V.toFixed(1)+' V');requestAnimationFrame(fr)}
+  requestAnimationFrame(fr);const rs=()=>{d=fit(c)};addEventListener('resize',rs);return()=>{stop=true;removeEventListener('resize',rs)}}},
+{k:'proj',n:'باب القذيفة',topic:'حركة المقذوفات',story:'الباب الرابع لا رمز له. زر فتحه على الأرض بعيدًا عنك، ولا يمكنك الوصول إليه. معك قاذف كرات صغير: اضبط زاويته وسرعته، وأصب الزر بكرة لينفتح الباب.',
+ note:s=>`بُعد الزر عن القاذف: <b dir="ltr">${s.d.toFixed(1)} m</b> (على مستوى القاذف نفسه)`,
+ q:null,hint:'المدى الأفقي على أرض مستوية: R = v² sin(2θ) / g. عند θ = 45° يكون R = v²/g، فالسرعة المطلوبة v = √(g·R).',
+ ui:`<canvas class="ecv"></canvas><label class="esl">زاوية الإطلاق <output data-o="a" dir="ltr">45°</output><input type="range" min="10" max="80" step="1" value="45" data-i="a"></label><label class="esl">سرعة الإطلاق <output data-o="v" dir="ltr">8.0 m/s</output><input type="range" min="2" max="15" step="0.1" value="8" data-i="v"></label><div class="erow"><button class="btn" type="button" data-a="fire">أطلق الكرة</button></div><p class="eread" data-o="r"></p>`,
+ run(root,s,win){const c=root.querySelector('canvas'),ia=root.querySelector('[data-i=a]'),iv=root.querySelector('[data-i=v]'),oa=root.querySelector('[data-o=a]'),ov=root.querySelector('[data-o=v]'),or=root.querySelector('[data-o=r]');let d=fit(c),stop=false,shot=null,trail=[];
+  ia.oninput=()=>oa.textContent=ia.value+'°';iv.oninput=()=>ov.textContent=(+iv.value).toFixed(1)+' m/s';
+  root.querySelector('[data-a=fire]').onclick=()=>{shot={t0:performance.now(),a:+ia.value*Math.PI/180,v:+iv.value,done:false};trail=[];or.textContent=''};
+  function fr(now){if(stop)return;const W=c.width,H=c.height,x=c.getContext('2d');x.clearRect(0,0,W,H);const sc=(W-30*d)/16,ox=15*d,gy=H-24*d;
+   x.strokeStyle='#5B6FA0';x.lineWidth=2*d;x.beginPath();x.moveTo(0,gy);x.lineTo(W,gy);x.stroke();for(let m=0;m<=16;m+=2)T(x,String(m),ox+m*sc,gy+16*d,d,{z:10,c:'#5B6FA0'});
+   const tx=ox+s.d*sc;x.fillStyle='#EF4444';x.fillRect(tx-8*d,gy-6*d,16*d,6*d);T(x,'الزر',tx,gy-12*d,d,{z:11,c:'#FF9A9A'});
+   const a=+ia.value*Math.PI/180;x.strokeStyle='#F0C35A';x.lineWidth=6*d;x.beginPath();x.moveTo(ox,gy);x.lineTo(ox+22*d*Math.cos(a),gy-22*d*Math.sin(a));x.stroke();
+   if(shot){const tt=(now-shot.t0)/1000*1.2,tf=2*shot.v*Math.sin(shot.a)/G,tc=Math.min(tt,tf),X=shot.v*Math.cos(shot.a)*tc,Y=shot.v*Math.sin(shot.a)*tc-G*tc*tc/2;trail.push([X,Y]);
+    x.fillStyle='#6FD6FF';trail.forEach((p,i)=>{if(i%3==0){x.beginPath();x.arc(ox+p[0]*sc,gy-p[1]*sc,2*d,0,7);x.fill()}});x.fillStyle='#fff';x.beginPath();x.arc(ox+X*sc,gy-Y*sc,6*d,0,7);x.fill();
+    if(tt>=tf&&!shot.done){shot.done=true;const R=shot.v*shot.v*Math.sin(2*shot.a)/G;if(Math.abs(R-s.d)<=0.3){or.innerHTML='🎯 أصبت الزر! سقطت الكرة على بعد <span dir="ltr">'+R.toFixed(2)+' m</span>.';setTimeout(win,700)}else or.innerHTML='سقطت الكرة على بعد <span dir="ltr">'+R.toFixed(2)+' m</span>. '+(R<s.d?'قصيرة، جرّب مرة أخرى.':'أبعد من الزر، جرّب مرة أخرى.')}}
+   requestAnimationFrame(fr)}
+  requestAnimationFrame(fr);const rs=()=>{d=fit(c)};addEventListener('resize',rs);return()=>{stop=true;removeEventListener('resize',rs)}}},
+{k:'snell',n:'باب الضوء',topic:'انكسار الضوء',story:'الباب الأخير باب الخروج، وقفله زجاجي. كُتب عليه: «الرمز هو معامل انكسار هذا الزجاج، إلى منزلتين عشريتين». بجانبه مؤشر ليزر يمكنك توجيهه إلى قطعة من الزجاج نفسه، ومنقلة.',
+ note:()=>'غيّر زاوية سقوط الليزر، واقرأ زاوية الانكسار على المنقلة.',
+ q:'معامل الانكسار n',hint:'قانون سنل: n₁ sin i = n₂ sin r. الضوء قادم من الهواء (n₁ = 1)، فإن n = sin i / sin r. خذ أكثر من قراءة للتأكد.',
+ ans:s=>s.n,tol:0.02,
+ ui:`<canvas class="ecv"></canvas><label class="esl">زاوية السقوط <output data-o="i" dir="ltr">40°</output><input type="range" min="5" max="80" step="1" value="40" data-i="i"></label><p class="eread" data-o="r"></p>`,
+ run(root,s){const c=root.querySelector('canvas'),ii=root.querySelector('[data-i=i]'),oi=root.querySelector('[data-o=i]'),or=root.querySelector('[data-o=r]');let d=fit(c),stop=false;ii.oninput=()=>oi.textContent=ii.value+'°';
+  function fr(){if(stop)return;const W=c.width,H=c.height,x=c.getContext('2d');x.clearRect(0,0,W,H);const cx=W/2,cy=H*0.45,L=Math.min(W,H)*0.42;
+   x.fillStyle='rgba(111,214,255,.15)';x.fillRect(0,cy,W,H-cy);x.strokeStyle='#6FD6FF';x.lineWidth=1.5*d;x.beginPath();x.moveTo(0,cy);x.lineTo(W,cy);x.stroke();
+   x.setLineDash([5*d,4*d]);x.strokeStyle='#5B6FA0';x.beginPath();x.moveTo(cx,cy-L);x.lineTo(cx,cy+L);x.stroke();x.setLineDash([]);
+   x.strokeStyle='#2B3E70';x.beginPath();x.arc(cx,cy,L*0.55,0,7);x.stroke();for(let k=0;k<360;k+=10){const a=k*Math.PI/180,r1=L*0.55,r2=r1-(k%30?5:10)*d;x.beginPath();x.moveTo(cx+r1*Math.sin(a),cy-r1*Math.cos(a));x.lineTo(cx+r2*Math.sin(a),cy-r2*Math.cos(a));x.stroke()}
+   const i=+ii.value*Math.PI/180,r=Math.asin(Math.sin(i)/s.n);
+   x.strokeStyle='#EF4444';x.lineWidth=3*d;x.shadowColor='#EF4444';x.shadowBlur=8*d;x.beginPath();x.moveTo(cx-L*Math.sin(i),cy-L*Math.cos(i));x.lineTo(cx,cy);x.lineTo(cx+L*Math.sin(r),cy+L*Math.cos(r));x.stroke();x.shadowBlur=0;
+   T(x,'هواء',W-20*d,cy-10*d,d,{a:'right',z:12});T(x,'زجاج',W-20*d,cy+20*d,d,{a:'right',z:12});
+   or.innerHTML='زاوية الانكسار على المنقلة: <b dir="ltr">'+(r*180/Math.PI).toFixed(1)+'°</b>';requestAnimationFrame(fr)}
+  requestAnimationFrame(fr);const rs=()=>{d=fit(c)};addEventListener('resize',rs);return()=>{stop=true;removeEventListener('resize',rs)}}}
+];
+let cur=0;
+function strip(){$('#eDoors').innerHTML=DOORS.map((D,i)=>{const o=S.open.includes(D.k),can=o||i===S.open.length;return `<button type="button" data-i="${i}" class="edoor${o?' op':''}${i===cur?' cur':''}" ${can?'':'disabled'} aria-label="${D.n}${o?'، مفتوح':can?'':'، مقفل'}"><span>${o?'🔓':can?'🚪':'🔒'}</span><small>${i+1}</small></button>`}).join('');
+ $('#eTime').textContent=S.t0?(S.t1?'خرجت في '+fmtT(S.t1-S.t0):'⏱ '+fmtT(Date.now()-S.t0)):''}
+function show(i){if(stopAnim){stopAnim();stopAnim=null}cur=i;const D=DOORS[i],o=S.open.includes(D.k);strip();
+ $('#eCard').innerHTML=`<p class="etopic">الباب ${i+1} من 5 · ${D.topic}</p><h2>${D.n}</h2><p class="estory">${D.story}</p><p class="enote">${D.note(S.s)}</p><div class="esim">${D.ui}</div>
+ ${D.q?`<form class="elock" novalidate><label>${D.q}<input inputmode="decimal" autocomplete="off" required ${o?'disabled':''}></label><button class="btn" ${o?'disabled':''}>افتح القفل</button></form>`:''}
+ <p class="emsg" aria-live="polite"></p><div class="erow"><button class="btn2" type="button" data-a="hint">تلميح</button>${o&&i<4?`<button class="btn" type="button" data-a="next">إلى الباب التالي</button>`:''}</div><p class="ehint" hidden></p>`;
+ const root=$('#eCard');stopAnim=D.run(root,S.s,()=>win(i));
+ root.querySelector('[data-a=hint]').onclick=()=>{const h=root.querySelector('.ehint');h.textContent='💡 '+D.hint;h.hidden=false};
+ const nx=root.querySelector('[data-a=next]');if(nx)nx.onclick=()=>show(i+1);
+ if(o)msg('🔓 هذا الباب مفتوح.','ok');
+ const f=root.querySelector('.elock');if(f)f.onsubmit=e=>{e.preventDefault();const v=num(f.querySelector('input').value);if(!isFinite(v))return msg('اكتب رقمًا.','no');
+  const a=D.ans(S.s),tol=typeof D.tol==='function'?D.tol(S.s):D.tol;if(Math.abs(v-a)<=tol+1e-9)win(i);else{const m=root.querySelector('.esim');m.classList.remove('shake');void m.offsetWidth;m.classList.add('shake');msg('✖ القفل لم ينفتح. راجع قياسك وحسابك ثم حاول مرة أخرى.','no')}}}
+function msg(t,c){const m=$('#eCard .emsg');m.textContent=t;m.className='emsg '+c}
+function win(i){const D=DOORS[i];if(!S.t0)S.t0=Date.now();if(!S.open.includes(D.k))S.open.push(D.k);
+ if(S.open.length===5&&!S.t1){S.t1=Date.now();const t=S.t1-S.t0;if(!S.best||t<S.best)S.best=t;if(window.MarsadFX&&MarsadFX.track)MarsadFX.track('escape')}save();
+ if(S.open.length===5)return final();show(i);msg('🔓 انفتح '+D.n+'! تابع إلى الباب التالي.','ok');const nb=document.querySelector('#eCard [data-a=next]');if(nb)nb.focus()}
+function final(){if(stopAnim){stopAnim();stopAnim=null}strip();const t=S.t1-S.t0;
+ $('#eCard').innerHTML=`<div class="efinal"><div class="eburst">🌌</div><h2>خرجت من المرصد!</h2><p>عادت الكهرباء، وانفتح باب الخروج على سماء الطائف. فتحت الأبواب الخمسة بالفيزياء وحدها في <b dir="ltr">${fmtT(t)}</b>${S.best&&S.best<t?` (أفضل زمن لك <b dir="ltr">${fmtT(S.best)}</b>)`:''}.</p><p class="emut">الساعة، والعدسة، والمقاومة، والقذيفة، والضوء: كلها قياسات حقيقية يجريها الفيزيائيون كل يوم.</p><div class="erow" style="justify-content:center"><button class="btn" type="button" id="eAgain">العب مرة أخرى بقيم جديدة</button><a class="btn2" href="stars.html#hon">ضع نجمتك في لوحة الشرف</a></div></div>`;
+ $('#eAgain').onclick=()=>{const b=S.best;S=newGame();S.best=b;save();show(0)}}
+$('#eDoors').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled){const i=+b.dataset.i;if(S.open.length===5&&i===4&&S.open.includes('snell'))return final();show(i)}};
+setInterval(()=>{if(S.t0&&!S.t1)$('#eTime').textContent='⏱ '+fmtT(Date.now()-S.t0)},1000);
+$('#eStart').onclick=()=>{if(!S.t0){S.t0=Date.now();save()}$('#eIntro').hidden=true;$('#eGame').hidden=false;S.open.length===5?final():show(Math.min(S.open.length,4))};
+if(S.t0){$('#eIntro').hidden=true;$('#eGame').hidden=false;S.open.length===5?final():show(Math.min(S.open.length,4))}
+$('#eReset').onclick=()=>{if(confirm('تبدأ لعبة جديدة بقيم جديدة؟')){const b=S.best;S=newGame();S.best=b;save();$('#eIntro').hidden=false;$('#eGame').hidden=true;if(stopAnim){stopAnim();stopAnim=null}}};
+})();
+</script>
+<!--MFX--><script src="marsad-fx.js?v=3bb90dd1" defer></script></body>
+</html>

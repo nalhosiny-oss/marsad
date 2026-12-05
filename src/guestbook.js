@@ -23,6 +23,20 @@ const RANKS = ['مراقب', 'راصد', 'مستكشف', 'فلكي', 'عالم �
 const KIND_LABEL = (k) => (k === 'gb' ? 'دفتر الزوار' : k === 'rp' ? 'ملاحظة على صفحة' : STAR_KINDS[k] || k);
 const parseMeta = (m) => { try { return JSON.parse(m || '{}') || {}; } catch (e) { return {}; } };
 
+/* «صوّت لما يُبنى»: اقتراحات الزوار (idea) لا تظهر للتصويت إلا بعد موافقة أ.د. نجم الحصيني، والأصوات أعداد فقط */
+const IDEA_CATS = ['معمل أو تجربة', 'درس أو شرح', 'لعبة أو تحدٍّ', 'أداة', 'أخرى'];
+const IDEA_ST = { wip: 'قيد البناء', built: 'أُنجزت' };
+const SEED_IDEAS = [
+  ['التجربة الجماعية الشهرية', 'كل شهر تجربة يجريها الزوار بجوالاتهم (مثل قياس تسارع الجاذبية بالبندول)، وتظهر نتائج الجميع في رسم واحد وخريطة مدن.', 'معمل أو تجربة', ''],
+  ['تحدي الفصل المباشر', 'المعلم يفتح جلسة برمز، والطلاب يجيبون من جوالاتهم، والنتائج تتحرك على شاشة الفصل لحظة بلحظة.', 'لعبة أو تحدٍّ', ''],
+  ['تقدير فيرمي اليومي', 'سؤال تقديري كل يوم، تكتب تقديرك ثم ترى أين يقع بين تقديرات الزوار وكيف يُحسب الجواب المعقول.', 'لعبة أو تحدٍّ', ''],
+  ['رفيق سقراطي بالذكاء الاصطناعي', 'رفيق يحاورك في الدرس بالأسئلة بدل أن يعطيك الجواب مباشرة.', 'أداة', ''],
+  ['معمل الفلك', 'محاكاة للكواكب والأقمار والكسوف والسماء الليلية فوق مدينتك.', 'معمل أو تجربة', ''],
+  ['توقّع ثم شاهد', 'مقاطع قصيرة لتجارب حقيقية تتوقف قبل النتيجة، تتوقع ثم تشاهد ما حدث.', 'درس أو شرح', ''],
+  ['غرفة الهروب الفيزيائية', 'قصة «لغز المرصد المغلق»: أبواب لا تُفتح إلا بقياسات صحيحة من المحاكيات.', 'لعبة أو تحدٍّ', 'wip'],
+  ['اكتشف الخطأ الفيزيائي', 'مشاهد مرسومة فيها خطأ علمي، تلمس موضعه ثم تقرأ الشرح.', 'لعبة أو تحدٍّ', 'wip'],
+];
+
 export class Guestbook extends DurableObject {
   constructor(ctx, env) {
     super(ctx, env);
@@ -32,6 +46,7 @@ export class Guestbook extends DurableObject {
       id INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT, name TEXT, role TEXT, text TEXT, page TEXT,
       status TEXT, reply TEXT, ts INTEGER)`);
     try { ctx.storage.sql.exec(`ALTER TABLE e ADD COLUMN meta TEXT`); } catch (e) { /* موجود */ }
+    ctx.storage.sql.exec(`CREATE TABLE IF NOT EXISTS iv(id INTEGER PRIMARY KEY, n INTEGER DEFAULT 0)`);
   }
 
   key() {
@@ -58,6 +73,49 @@ export class Guestbook extends DurableObject {
     const rows = this.ctx.storage.sql.exec(`SELECT id,kind,name,role,text,reply,meta,ts FROM e WHERE kind IN ('cls','hon','sty') AND status='ok' ORDER BY ts DESC LIMIT 400`).toArray();
     const items = rows.map((x) => ({ id: x.id, kind: x.kind, name: x.name, role: x.role, text: x.text, reply: x.reply, ts: x.ts, ...parseMeta(x.meta) }));
     return { items };
+  }
+
+  seedIdeas() {
+    if (this.ctx.storage.kv.get('ideasSeeded')) return;
+    const ts = Date.now();
+    SEED_IDEAS.forEach((x, i) => this.ctx.storage.sql.exec(`INSERT INTO e(kind,name,role,text,page,status,reply,ts,meta) VALUES('idea','مرصد الفيزياء','',?,'ideas.html','ok','',?,?)`,
+      x[0], ts - i * 1000, JSON.stringify({ d: x[1], c: x[2], st: x[3] })));
+    this.ctx.storage.kv.put('ideasSeeded', 1);
+  }
+
+  ideas() {
+    this.seedIdeas();
+    const rows = this.ctx.storage.sql.exec(`SELECT e.id,e.name,e.text,e.reply,e.meta,e.ts,COALESCE(iv.n,0) v FROM e LEFT JOIN iv ON iv.id=e.id WHERE e.kind='idea' AND e.status='ok' ORDER BY v DESC, e.ts DESC LIMIT 300`).toArray();
+    return { items: rows.map((x) => { const m = parseMeta(x.meta); return { id: x.id, name: x.name, t: x.text, d: m.d || '', c: m.c || '', st: m.st || '', reply: x.reply, ts: x.ts, v: x.v }; }) };
+  }
+
+  vote(b, ip) {
+    const id = Math.floor(Number(b.id)), dir = b.dir === -1 ? -1 : 1;
+    const ok = this.ctx.storage.sql.exec(`SELECT COUNT(*) n FROM e WHERE id=? AND kind='idea' AND status='ok'`, id).one().n;
+    if (!ok) return { ok: false, err: 'الفكرة غير موجودة.' };
+    const now = Date.now(), win = 10 * 60e3, key = 'v:' + ip;
+    const r = this.rate.get(key) || [now, 0];
+    if (now - r[0] > win) { r[0] = now; r[1] = 0; }
+    r[1]++; this.rate.set(key, r);
+    if (r[1] > 40) return { ok: false, err: 'صوّتّ كثيرًا خلال وقت قصير، حاول بعد دقائق.' };
+    this.ctx.storage.sql.exec(`INSERT INTO iv(id,n) VALUES(?,?) ON CONFLICT(id) DO UPDATE SET n=MAX(0,n+?)`, id, Math.max(0, dir), dir);
+    return { ok: true, v: this.ctx.storage.sql.exec(`SELECT n FROM iv WHERE id=?`, id).one().n };
+  }
+
+  async suggest(b, ip) {
+    if (b.hp) return { ok: true };
+    if (!b.t || Date.now() - Number(b.t) < 4000) return { ok: false, err: 'تمهّل قليلًا ثم أرسل.' };
+    if (this.limited(ip)) return { ok: false, err: 'أرسلت عدة اقتراحات خلال وقت قصير، حاول بعد دقائق.' };
+    const t = clean(b.text, 90).replace(/\s+/g, ' '), d = clean(b.d, 500), name = clean(b.name, 40).replace(/\s+/g, ' ');
+    if (t.length < 6) return { ok: false, err: 'اكتب عنوانًا أوضح لفكرتك.' };
+    if (LINK.test(t) || LINK.test(d)) return { ok: false, err: 'لا تُقبل الروابط.' };
+    const c = IDEA_CATS.includes(b.c) ? b.c : 'أخرى';
+    const pending = this.ctx.storage.sql.exec(`SELECT COUNT(*) n FROM e WHERE status='new'`).one().n;
+    if (pending > 800) return { ok: false, err: 'الصفحة مزدحمة الآن، حاول لاحقًا.' };
+    const ts = Date.now(), meta = { d, c, st: '' };
+    const id = this.ctx.storage.sql.exec(`INSERT INTO e(kind,name,role,text,page,status,reply,ts,meta) VALUES('idea',?,'',?,'ideas.html','new','',?,?) RETURNING id`, name, t, ts, JSON.stringify(meta)).one().id;
+    this.ctx.waitUntil(this.mail({ id, kind: 'idea', name, role: '', text: t + (d ? '\n\n' + d : ''), page: 'ideas.html', ts, meta: { c } }).catch(() => {}));
+    return { ok: true };
   }
 
   async submitStar(b, ip) {
@@ -123,11 +181,11 @@ export class Guestbook extends DurableObject {
     const env = this.env;
     if (!env.MAIL || !env.NOTIFY_TO || !env.NOTIFY_FROM) return;
     const admin = `${SITE}/api/gb/admin?k=${this.key()}`;
-    const isStar = !!STAR_KINDS[x.kind];
-    const isGb = x.kind === 'gb' || isStar;
+    const isStar = !!STAR_KINDS[x.kind], isIdea = x.kind === 'idea';
+    const isGb = x.kind === 'gb' || isStar || isIdea;
     const m = x.meta || {};
-    const extra = isStar ? [m.city && 'المدينة: ' + m.city, m.school && 'المدرسة: ' + m.school, m.grade && 'الفصل: ' + m.grade, m.rank && 'الرتبة: ' + m.rank + ' (' + m.xp + ' نقطة)', m.badges && m.badges.length && 'الشارات: ' + m.badges.join('، ')].filter(Boolean).map((t) => `<p style="margin:0 0 6px">${esc(t)}</p>`).join('') : '';
-    const subj = isStar ? `نجوم المرصد: ${STAR_KINDS[x.kind]} جديد${x.name ? ' من ' + x.name : ''}` : isGb ? `رسالة جديدة في دفتر زوار المرصد${x.name ? ' من ' + x.name : ''}` : 'ملاحظة جديدة على صفحة في المرصد';
+    const extra = isIdea ? `<p style="margin:0 0 6px">${esc('التصنيف: ' + (m.c || ''))}</p>` : isStar ? [m.city && 'المدينة: ' + m.city, m.school && 'المدرسة: ' + m.school, m.grade && 'الفصل: ' + m.grade, m.rank && 'الرتبة: ' + m.rank + ' (' + m.xp + ' نقطة)', m.badges && m.badges.length && 'الشارات: ' + m.badges.join('، ')].filter(Boolean).map((t) => `<p style="margin:0 0 6px">${esc(t)}</p>`).join('') : '';
+    const subj = isIdea ? `اقتراح جديد للتصويت في المرصد${x.name ? ' من ' + x.name : ''}` : isStar ? `نجوم المرصد: ${STAR_KINDS[x.kind]} جديد${x.name ? ' من ' + x.name : ''}` : isGb ? `رسالة جديدة في دفتر زوار المرصد${x.name ? ' من ' + x.name : ''}` : 'ملاحظة جديدة على صفحة في المرصد';
     const html = `<div dir="rtl" style="font-family:Tahoma,Arial,sans-serif;background:#0A1430;color:#E8ECF6;padding:24px;border-radius:14px;max-width:560px">
 <h2 style="color:#F0C35A;margin:0 0 12px">${esc(subj)}</h2>
 ${isGb ? `<p style="margin:0 0 6px"><b>الاسم:</b> ${esc(x.name || 'زائر')} ${x.role ? '· ' + esc(x.role) : ''}</p>` : `<p style="margin:0 0 6px"><b>الصفحة:</b> <a style="color:#6FD6FF" href="${SITE}/${esc(x.page)}">${esc(x.page || 'غير محددة')}</a></p>${x.name ? `<p style="margin:0 0 6px"><b>المرسل:</b> ${esc(x.name)} ${x.role ? '· ' + esc(x.role) : ''}</p>` : ''}`}
@@ -156,6 +214,11 @@ ${extra}${x.text ? `<div style="background:#111E42;border:1px solid #22356A;bord
     else if (a === 'done') sql.exec(`UPDATE e SET status='done' WHERE id=?`, id);
     else if (a === 'del') sql.exec(`DELETE FROM e WHERE id=?`, id);
     else if (a === 'reply') sql.exec(`UPDATE e SET reply=? WHERE id=?`, clean(reply, 600), id);
+    else if (a === 'wip' || a === 'built' || a === 'prop') {
+      const r = sql.exec(`SELECT meta FROM e WHERE id=? AND kind='idea'`, id).toArray()[0];
+      if (r) { const m = parseMeta(r.meta); m.st = a === 'prop' ? '' : a; sql.exec(`UPDATE e SET meta=? WHERE id=?`, JSON.stringify(m), id); }
+    }
+    if (a === 'del') sql.exec(`DELETE FROM iv WHERE id=?`, id);
     return true;
   }
 
@@ -169,8 +232,16 @@ ${extra}${x.text ? `<div style="background:#111E42;border:1px solid #22356A;bord
       rpDone: all.filter((x) => x.kind === 'rp' && x.status === 'done').slice(0, 50),
       stNew: all.filter((x) => STAR_KINDS[x.kind] && x.status === 'new'),
       stOk: all.filter((x) => STAR_KINDS[x.kind] && x.status === 'ok'),
+      idNew: all.filter((x) => x.kind === 'idea' && x.status === 'new'),
+      idOk: this.ideas().items,
     };
   }
+}
+
+function ideaSec(k, L) {
+  const f = (x, a, label, cls = '', conf = '') => `<form method="post"${conf ? ` onsubmit="return confirm('${conf}')"` : ''}><input type="hidden" name="k" value="${esc(k)}"><input type="hidden" name="id" value="${x.id}"><input type="hidden" name="a" value="${a}"><button class="${cls}">${label}</button></form>`;
+  const rep = (x) => `<form method="post" class="rf"><input type="hidden" name="k" value="${esc(k)}"><input type="hidden" name="id" value="${x.id}"><input type="hidden" name="a" value="reply"><input name="reply" maxlength="600" placeholder="ردّك على الفكرة (اختياري)" value="${esc(x.reply)}"><button>حفظ الرد</button></form>`;
+  return `<h2>صوّت لما يُبنى: الأفكار المعروضة <span>${L.length}</span></h2>` + (L.length ? L.map((x) => `<article class="c"><div class="m"><span class="k">${x.v} صوت</span><b>${esc(x.t)}</b>${x.st ? `<span class="r">${esc(IDEA_ST[x.st])}</span>` : ''}<span class="r">${esc(x.c)}</span></div>${x.d ? `<p>${esc(x.d)}</p>` : ''}<div class="b">${x.st !== 'wip' ? f(x, 'wip', 'قيد البناء') : ''}${x.st !== 'built' ? f(x, 'built', 'أُنجزت', 'ok') : ''}${x.st ? f(x, 'prop', 'أرجعها مقترحة') : ''}${f(x, 'hide', 'إخفاء')}${f(x, 'del', 'حذف', 'del', 'حذف الفكرة وأصواتها نهائيًا؟')}${rep(x)}</div></article>`).join('') : '<p class="e">لا أفكار.</p>');
 }
 
 function adminPage(k, d, msg) {
@@ -179,11 +250,13 @@ function adminPage(k, d, msg) {
   const f = (x, a, label, cls = '', conf = '') => `<form method="post"${conf ? ` onsubmit="return confirm('${conf}')"` : ''}><input type="hidden" name="k" value="${esc(k)}"><input type="hidden" name="id" value="${x.id}"><input type="hidden" name="a" value="${a}"><button class="${cls}">${label}</button></form>`;
   const rep = (x) => `<form method="post" class="rf"><input type="hidden" name="k" value="${esc(k)}"><input type="hidden" name="id" value="${x.id}"><input type="hidden" name="a" value="reply"><input name="reply" maxlength="600" placeholder="ردّ قصير يظهر تحت الرسالة (اختياري)" value="${esc(x.reply)}"><button>حفظ الرد</button></form>`;
   const sec = (t, arr, btns, empty) => `<h2>${t} <span>${arr.length}</span></h2>${arr.length ? arr.map((x) => card(x, btns)).join('') : `<p class="e">${empty}</p>`}`;
-  return `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>إدارة دفتر الزوار ونجوم المرصد · مرصد الفيزياء</title>
+  return `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>إدارة دفتر الزوار والنجوم والتصويت · مرصد الفيزياء</title>
 <style>:root{color-scheme:dark}body{margin:0;background:#0A1430;color:#E8ECF6;font:16px/1.7 system-ui,'Segoe UI',Tahoma,sans-serif}main{max-width:860px;margin:0 auto;padding:20px 16px 60px}h1{color:#F0C35A;margin:0 0 4px;font-size:26px}h2{margin:28px 0 10px;font-size:20px;border-bottom:1px solid #22356A;padding-bottom:6px}h2 span{background:#F0C35A;color:#0A1430;border-radius:99px;padding:0 10px;font-size:14px}.c{background:#111E42;border:1px solid #22356A;border-radius:14px;padding:14px 16px;margin-bottom:12px}.m{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:14px}.r{color:#6FD6FF}time{color:#8FA0C8}.pg{color:#F0C35A}.c p{white-space:pre-wrap;margin:8px 0}.rep{color:#FFE7A3;font-size:14px}.k{background:#6FD6FF;color:#0A1430;border-radius:99px;padding:0 10px;font-size:13px;font-weight:700}.mt{color:#C9D3EE;font-size:14px}.b{display:flex;flex-wrap:wrap;gap:8px;align-items:center}form{margin:0}button{font:inherit;border:1px solid #2B3E70;background:#16264f;color:#E8ECF6;border-radius:10px;padding:8px 16px;min-height:42px;cursor:pointer}button.ok{background:#F0C35A;color:#0A1430;border-color:#F0C35A;font-weight:700}button.del{color:#FF9A9A}.rf{display:flex;gap:6px;flex:1 1 100%}.rf input{flex:1;background:#0F1B3C;border:1px solid #2B3E70;color:#E8ECF6;border-radius:10px;padding:8px 10px;font:inherit;font-size:14px}.e{color:#8FA0C8}.msg{background:#13224A;border:1px solid #F0C35A;border-radius:10px;padding:8px 12px}a{color:#6FD6FF}</style></head><body><main>
-<h1>إدارة دفتر الزوار ونجوم المرصد</h1><p class="e">هذه الصفحة لك وحدك؛ لا تشارك رابطها. <a href="/guestbook.html" target="_blank">دفتر الزوار</a> · <a href="/stars.html" target="_blank">نجوم المرصد</a></p>${msg ? `<p class="msg">${esc(msg)}</p>` : ''}
+<h1>إدارة دفتر الزوار ونجوم المرصد</h1><p class="e">هذه الصفحة لك وحدك؛ لا تشارك رابطها. <a href="/guestbook.html" target="_blank">دفتر الزوار</a> · <a href="/stars.html" target="_blank">نجوم المرصد</a> · <a href="/ideas.html" target="_blank">صوّت لما يُبنى</a></p>${msg ? `<p class="msg">${esc(msg)}</p>` : ''}
 ${sec('رسائل تنتظر موافقتك', d.gbNew, (x) => f(x, 'ok', 'نشر', 'ok') + f(x, 'del', 'حذف', 'del', 'حذف الرسالة نهائيًا؟') + rep(x), 'لا رسائل جديدة.')}
 ${sec('نجوم المرصد: مشاركات تنتظر موافقتك', d.stNew, (x) => f(x, 'ok', 'نشر', 'ok') + f(x, 'del', 'حذف', 'del', 'حذف المشاركة نهائيًا؟') + rep(x), 'لا مشاركات جديدة.')}
+${sec('اقتراحات للتصويت تنتظر موافقتك', d.idNew, (x) => f(x, 'ok', 'اعرضها للتصويت', 'ok') + f(x, 'del', 'حذف', 'del', 'حذف الاقتراح نهائيًا؟'), 'لا اقتراحات جديدة.')}
+${ideaSec(k, d.idOk)}
 ${sec('ملاحظات على الصفحات (لا تُنشر)', d.rpNew, (x) => f(x, 'done', 'تمت المعالجة', 'ok') + f(x, 'del', 'حذف', 'del', 'حذف الملاحظة؟'), 'لا ملاحظات جديدة.')}
 ${sec('رسائل منشورة', d.gbOk, (x) => f(x, 'hide', 'إخفاء') + f(x, 'del', 'حذف', 'del', 'حذف الرسالة نهائيًا؟') + rep(x), 'لم تُنشر رسائل بعد.')}
 ${sec('نجوم المرصد: منشورة', d.stOk, (x) => f(x, 'hide', 'إخفاء') + f(x, 'del', 'حذف', 'del', 'حذف المشاركة نهائيًا؟') + rep(x), 'لم يُنشر شيء بعد.')}
@@ -191,11 +264,21 @@ ${sec('ملاحظات عولجت (آخر 50)', d.rpDone, (x) => f(x, 'del', 'ح�
 </main></body></html>`;
 }
 
-const MSG = { ok: 'نُشر.', hide: 'أُخفي.', done: 'عُلّمت الملاحظة بأنها عولجت.', del: 'حُذف العنصر.', reply: 'حُفظ الرد.' };
+const MSG = { wip: 'عُلّمت قيد البناء.', built: 'عُلّمت مُنجزة.', prop: 'أُرجعت مقترحة.', ok: 'نُشر.', hide: 'أُخفي.', done: 'عُلّمت الملاحظة بأنها عولجت.', del: 'حُذف العنصر.', reply: 'حُفظ الرد.' };
 
 export async function handleGuestbook(req, env, u) {
   const gb = env.GUESTBOOK.get(env.GUESTBOOK.idFromName('marsad'));
   const p = u.pathname;
+  if (p === '/api/ideas') {
+    if (req.method === 'GET') return json(await gb.ideas(), 200, { 'Cache-Control': 'no-store' });
+    if (req.method === 'POST') {
+      let b = {};
+      try { b = await req.json(); } catch { return json({ ok: false, err: 'طلب غير صالح.' }, 400); }
+      const ip = req.headers.get('CF-Connecting-IP') || 'x';
+      const r = b.action === 'vote' ? await gb.vote(b, ip) : await gb.suggest(b, ip);
+      return json(r, r.ok ? 200 : 400);
+    }
+  }
   if (p === '/api/stars') {
     if (req.method === 'GET') return json(await gb.stars(), 200, { 'Cache-Control': 'public, max-age=30' });
     if (req.method === 'POST') {

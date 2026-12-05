@@ -9,3 +9,12 @@ a.btn2{text-decoration:none;display:inline-flex;align-items:center}
 .count span{display:block;font-size:13px;color:var(--soft);margin-top:2px}
 .chlab{margin:12px 0}
 .task bdi{white-space:nowrap}
+
+.shb{margin-top:8px}
+.shp{margin-top:10px;border:1px dashed #2B3E70;border-radius:14px;padding:12px}
+.shp label{display:block;font-size:14px;color:var(--soft)}
+.shp input{width:100%;margin-top:6px;background:#0A1430;border:1px solid #2B3E70;color:var(--ink);border-radius:10px;padding:8px 10px;font:inherit;font-size:15px;min-height:42px}
+.shbt{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.shm{font-size:13.5px;color:#C9F5D4;margin:8px 0 0;word-break:break-all}
+.shr{margin:0 0 14px;border:1px solid var(--gold);background:rgba(240,195,90,.08);border-radius:16px;padding:14px 16px}
+.shr b{display:block;color:var(--gold)}.shr p{margin:6px 0;font-size:17px}.shr small{color:var(--soft)}

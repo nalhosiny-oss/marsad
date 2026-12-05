@@ -22,14 +22,29 @@ function nbOf(sp){if(sp.nb)return sp.nb;if(!sp.rec||!sp.cols||!sp.cols.length)re
    const j=cols.findIndex((_,ci)=>rows.every((row,ri)=>typeof row[ci]==='number'&&Math.abs(row[ci]-v[ri])<=0.006*Math.max(Math.abs(v[ri]),1e-12)));
    if(j>=0)return j;cols.push(nbSplit(k?sp.yl:sp.xl));rows.forEach((row,ri)=>row.push(+v[ri].toPrecision(6)));return cols.length-1});
   return{cols,rows,an:{x:ax[0],y:ax[1],m:sp.fit==='o'?'prop':sp.fit?'lin':'none',res:[]},note:'الرسم في المعمل: '+String(sp.yl).replace(/<[^>]*>/g,'')+' مقابل '+String(sp.xl).replace(/<[^>]*>/g,'')+'.'+tg}}}}
+// ===== مشاركة التجربة برابط: يحفظ تبويب المعمل وقيم الضوابط وقراءات الجدول وسؤالًا لصديق في الرابط نفسه (لا يُرسل شيء إلى أي خادم) =====
+const SHARE_OK=/^[A-Za-z0-9؀-ۿ _.,\-+%()°]{0,40}$/;
+function shB64(o){const b=new TextEncoder().encode(JSON.stringify(o));let t='';b.forEach(x=>t+=String.fromCharCode(x));return btoa(t).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function shUnB64(s){try{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const t=atob(s),u=new Uint8Array(t.length);for(let i=0;i<t.length;i++)u[i]=t.charCodeAt(i);return JSON.parse(new TextDecoder().decode(u))}catch(e){return null}}
+const shVal=v=>typeof v==='number'?(isFinite(v)?+v.toPrecision(6):null):typeof v==='boolean'?v:typeof v==='string'&&SHARE_OK.test(v)?v:null;
+function shRow(r){if(!r||typeof r!=='object'||Array.isArray(r))return null;const o={};for(const k of Object.keys(r).slice(0,20)){if(!/^\w{1,20}$/.test(k))continue;const v=shVal(r[k]);if(v!==null)o[k]=v}return o}
+function mtrack(k){let n=0;const f=()=>{if(window.MarsadFX&&MarsadFX.track)MarsadFX.track(k);else if(n++<20)setTimeout(f,500)};f()}
+function shareIn(meta){if(!meta)return null;let x=null;try{x=new URLSearchParams(location.search).get('x')}catch(e){}if(!x)return null;const o=shUnB64(x);
+ if(!o||o.l!==meta.id||o.k!==((meta&&meta.k)||'sec2'))return null;return o}
 function makeLab(root,spec,T,col,fx,meta){
  const keys=Object.keys(spec),S={};
  keys.forEach(k=>{const v={};(spec[k].ctl||[]).forEach(c=>v[c.id]=c.v);S[k]={v,rows:[],m:{}}});
  let tab=keys[0],t0=performance.now(),stop=false,dirty=true;
+ const SH=root.id==='lab'?shareIn(meta):null;
+ if(SH&&S[SH.t]){tab=SH.t;const sp=spec[tab],st=S[tab];(sp.ctl||[]).forEach(c=>{const v=SH.v&&SH.v[c.id];if(v==null)return;if(c.opt){if(c.opt.some(o=>o[0]==v))st.v[c.id]=v}else if(typeof v==='number'&&isFinite(v))st.v[c.id]=Math.min(c.max,Math.max(c.min,v))});
+  if(Array.isArray(SH.r))st.rows=SH.r.slice(0,15).map(shRow).filter(r=>{if(!r)return false;try{(sp.cols||[]).forEach(c=>c[1](r));if(sp.xy){const a=sp.xy(r);if(!isFinite(a[0])||!isFinite(a[1]))return false}return true}catch(e){return false}});if(sp.onchange)try{sp.onchange(st)}catch(e){}
+  try{const u=new URL(location.href);u.searchParams.delete('x');history.replaceState(null,'',u.pathname+u.search+u.hash)}catch(e){}
+  mtrack('shared')}
  root.innerHTML=`<div class="lab"><div class="ltabs" role="tablist">${keys.map(k=>`<button role="tab" type="button" data-t="${k}">${T[k].n}</button>`).join('')}</div>
  <div class="lgrid"><div class="stage"><canvas class="cv" aria-label="رسم المعمل"></canvas><div class="watch" hidden></div></div>
  <div class="side"><div class="ctl"></div><ol class="task"></ol></div></div>
  <div class="lgrid2"><div class="tbl"></div><div class="gr"><canvas class="gv" aria-label="الرسم البياني"></canvas><p class="fit"></p></div></div></div>`;
+ if(SH&&S[SH.t]){const bn=document.createElement('div');bn.className='shr';bn.innerHTML='<b>🔗 أرسل لك صديقك هذه التجربة بإعداداته وقراءاته</b><p></p><small>جرّب بنفسك: غيّر القيم وراقب ما يحدث، ثم أرسل له تفسيرك.</small>';bn.querySelector('p').textContent='«'+(typeof SH.q==='string'&&SH.q.trim()?SH.q.trim().slice(0,140):'هل تستطيع تفسير ما يحدث هنا؟')+'»';root.prepend(bn);setTimeout(()=>bn.scrollIntoView({behavior:'smooth',block:'start'}),300)}
  const cv=root.querySelector('.cv'),gv=root.querySelector('.gv'),ctl=root.querySelector('.ctl'),g2=root.querySelector('.lgrid2');
  const fit=c=>{const r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);c.width=Math.max(1,r.width*d);c.height=Math.max(1,r.height*d);return r.width?c.width/r.width:1};
  const fmtV=(c,v)=>c.opt?'':(c.dec!=null?(+v).toFixed(c.dec):v)+(c.u?' '+c.u:'');
@@ -39,11 +54,17 @@ function makeLab(root,spec,T,col,fx,meta){
   root.querySelector('.task').innerHTML=T[tab].task.map(t=>`<li>${fx(t)}</li>`).join('');
   ctl.innerHTML=(sp.ctl||[]).map(c=>c.opt?`<div class="sl"><span class="sll">${c.l}</span><div class="seg">${c.opt.map(o=>`<button type="button" data-c="${c.id}" data-v="${o[0]}" aria-pressed="${st.v[c.id]==o[0]}">${o[1]}</button>`).join('')}</div></div>`
    :`<label>${c.l} <output data-o="${c.id}">${fmtV(c,st.v[c.id])}</output><input data-i="${c.id}" type="range" min="${c.min}" max="${c.max}" step="${c.step}" value="${st.v[c.id]}"></label>`).join('')
-   +`<p class="read"></p>`+(sp.rec?`<button class="btn rec" type="button">${sp.recL||'سجّل القراءة'}</button><button class="btn2 clr" type="button">امسح الجدول</button>`:'')+(sp.btn?`<button class="btn2 act" type="button">${sp.btn}</button>`:'')+(nbOf(sp)&&window.MarsadNB?`<button class="btn2 nbb" type="button">أرسل إلى دفتر المختبر</button><p class="nbm" aria-live="polite"></p>`:'');
+   +`<p class="read"></p>`+(sp.rec?`<button class="btn rec" type="button">${sp.recL||'سجّل القراءة'}</button><button class="btn2 clr" type="button">امسح الجدول</button>`:'')+(sp.btn?`<button class="btn2 act" type="button">${sp.btn}</button>`:'')+(root.id==='lab'?`<button class="btn2 shb" type="button">🔗 شارك هذه التجربة مع صديق</button><div class="shp" hidden><label>سؤالك لصديقك<input maxlength="140" value="هل تستطيع تفسير ما يحدث هنا؟"></label><div class="shbt"><button class="btn shgo" type="button">شارك الرابط</button><button class="btn2 shcp" type="button">انسخ الرابط</button></div><p class="shm" aria-live="polite"></p></div>`:'')+(nbOf(sp)&&window.MarsadNB?`<button class="btn2 nbb" type="button">أرسل إلى دفتر المختبر</button><p class="nbm" aria-live="polite"></p>`:'');
   ctl.querySelectorAll('input[data-i]').forEach(e=>e.oninput=()=>{const c=sp.ctl.find(x=>x.id===e.dataset.i);st.v[c.id]=+e.value;ctl.querySelector(`[data-o="${c.id}"]`).textContent=fmtV(c,e.value);if(sp.onchange)sp.onchange(st);dirty=true;if(sp.graph)plot()});
   ctl.querySelectorAll('button[data-c]').forEach(b=>b.onclick=()=>{const id=b.dataset.c,raw=b.dataset.v;st.v[id]=isNaN(+raw)?raw:+raw;ctl.querySelectorAll(`button[data-c="${id}"]`).forEach(x=>x.setAttribute('aria-pressed',x===b));if(sp.onchange)sp.onchange(st);dirty=true;if(sp.graph)plot()});
   const r=ctl.querySelector('.rec');if(r)r.onclick=()=>{const row=sp.rec(st.v,st);if(row){st.rows.push(row);table()}else{const f=root.querySelector('.fit');f.innerHTML='⚠ '+(sp.recNo||'لا تُقبل هذه القراءة في هذه الحالة.');bidi(f)}};
   const cl=ctl.querySelector('.clr');if(cl)cl.onclick=()=>{st.rows=[];table()};
+  const shb=ctl.querySelector('.shb');if(shb){const P=ctl.querySelector('.shp'),M=P.querySelector('.shm'),Q=P.querySelector('input');shb.onclick=()=>{P.hidden=!P.hidden;M.textContent='';if(!P.hidden)Q.focus()};
+   const link=()=>{const v={};Object.keys(st.v).forEach(k=>{const x=shVal(st.v[k]);if(x!==null)v[k]=x});const o={k:(meta&&meta.k)||'sec2',l:meta.id,t:tab,v,r:st.rows.slice(-12).map(shRow).filter(Boolean),q:Q.value.trim().slice(0,140)};
+    return location.origin+location.pathname+'?x='+shB64(o)+location.hash};
+   const done=()=>mtrack('share');
+   P.querySelector('.shcp').onclick=()=>{const u=link();try{navigator.clipboard.writeText(u).then(()=>{M.textContent='نُسخ الرابط. ألصقه لصديقك في أي تطبيق.';done()},()=>{M.textContent=u})}catch(e){M.textContent=u}};
+   P.querySelector('.shgo').onclick=()=>{const u=link(),t='جرّب هذه التجربة في مرصد الفيزياء: '+(Q.value.trim()||'');if(navigator.share)navigator.share({title:'تجربة من مرصد الفيزياء',text:t,url:u}).then(done,()=>{});else P.querySelector('.shcp').click()}}
   const a=ctl.querySelector('.act');if(a)a.onclick=()=>{sp.act(st);dirty=true};
   const nb=ctl.querySelector('.nbb');if(nb)nb.onclick=()=>{const m=ctl.querySelector('.nbm');if(!st.rows.length){m.textContent='سجّل قراءة واحدة على الأقل أولًا.';return}
    const N=nbOf(sp),O=N.make?N.make(st.rows):{cols:N.cols,rows:st.rows.map(N.row),an:JSON.parse(JSON.stringify(N.an)),note:N.note},id=MarsadNB.add(Object.assign({t:(meta?meta.t+' · ':'')+T[tab].n,src:((meta&&meta.k)||'sec2')+':'+(meta?meta.id:'')+':'+tab},O));MarsadNB.toast(m,id)};

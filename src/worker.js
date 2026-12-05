@@ -9,7 +9,7 @@ const LAUNCH = '2026-12-04';
 const day = () => new Date(Date.now() + 3 * 36e5).toISOString().slice(0, 10);
 const month = () => day().slice(0, 7);
 /* عدّادات الاستخدام المجهولة: كل مفتاح عدد إجمالي فقط (وعدد للشهر الحالي)، ولا يُحفظ شيء عن الجهاز أو المستخدم */
-const USAGE = ['learner', 'active', 'lessons', 'pred', 'chal', 'nb', 'inq', 'stations', 'weekly', 'daily', 'tahsili', 'phone', 'vl', 'codes'];
+const USAGE = ['learner', 'active', 'lessons', 'pred', 'chal', 'nb', 'inq', 'stations', 'weekly', 'daily', 'tahsili', 'phone', 'vl', 'codes', 'share', 'shared'];
 const ONCE = { learner: 1, active: 1 };
 const json = (o) => new Response(JSON.stringify(o), { headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' } });
 

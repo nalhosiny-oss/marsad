@@ -5,6 +5,7 @@
     python3 tools/build-teacher-uni.py <مسار نسخة مستودع vl>
 
 - الوحدات (U) والتجارب العملية (P) ورابط المقرر تُؤخذ من DATA في public/index.html.
+- صفحة مواءمة الأنشطة مع المخرجات (map) تُضاف تلقائيًا إذا وُجد public/<s>/clo-map.html في vl
 - مخرجات التعلم (clo) والألوان تُؤخذ من مستودع vl للمقررات الجديدة فقط
   (assets/<s>/clo.html و COURSES في public/index.html)؛ المقررات الموجودة تحتفظ بمخرجاتها.
 - لا يعدّل مستودع vl.
@@ -77,6 +78,8 @@ def main():
             e.update({'n': c['name'], 'code': c['code'], 'U': U, 'P': P, 'cu': c['href']})
             if c.get('lv'):
                 e['lv'] = c['lv']
+            if vl and os.path.exists(os.path.join(vl, 'public', s, 'clo-map.html')):
+                e['map'] = s + '/clo-map.html'
             if vl and not e.get('clo'):
                 e['clo'] = clo(vl, s)
                 if s in vc:

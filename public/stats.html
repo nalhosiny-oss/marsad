@@ -247,11 +247,19 @@ header.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}he
 .ng b{display:block;font-size:1.8rem;color:#e8be5a;line-height:1.2}
 .ng span{display:block;font-size:.95rem;opacity:.9;margin-top:4px}
 .nupd{opacity:.75;font-size:.9rem;margin-top:6px}
+.ug small{display:block;font-size:.8rem;opacity:.7;margin-top:4px}
+.ug a:not([href]){cursor:default}
+.ug a:not([href]):hover{transform:none;border-color:rgba(232,190,90,.25)}
+#uCard{margin-bottom:18px}
 </style>
 <section class="band"><div class="wrap tool">
 <h1>المرصد بالأرقام</h1>
 <p class="lead2">كل ما في المرصد في صفحة واحدة. الأرقام تُحدَّث تلقائيًا مع كل إضافة، وكل بطاقة تأخذك إلى بابها.</p>
 <p class="nupd" id="nUpd"></p>
+<div class="tcard" id="uCard"><h2>الاستخدام الفعلي</h2>
+<div data-visits hidden></div>
+<div class="ng ug" id="uGrid"><p class="nupd">جارٍ جلب الأرقام…</p></div>
+<p class="nupd" id="uNote">أعداد مجهولة الهوية: يُعدّ الفعل فقط (درس أُنجز، قراءات حُفظت…)، ولا يُرسل أي شيء مما يكتبه المستخدم أو يحفظه، ولا أي معلومة عنه أو عن جهازه.</p></div>
 <div id="nGroups"></div>
 </div></section>
 
@@ -320,5 +328,17 @@ if(S.updated){var d=new Date(S.updated+'T12:00:00');document.getElementById('nUp
 })();
 </script>
 
-<!--MFX--><script src="marsad-fx.js?v=8dcdc069" defer></script></body>
+<script>
+(function(){
+var U=[['learner','متعلّم بدأ التعلّم فعلًا','learn.html'],['active','متعلّم نشط هذا الشهر',null],['lessons','درسًا أُنجز في الثانوي','secondary.html'],['pred','توقّعًا سُجّل قبل التجربة','secondary.html'],['chal','حالة حُلّت في تحديات الخبير','secondary.html'],['nb','مجموعة قراءات حُفظت في دفتر المختبر','notebook.html'],['inq','نشاطًا استقصائيًا أُنجز','inquiry.html'],['tahsili','اختبارًا تحصيليًا أُنهي','tahsili.html'],['phone','تجربة جوال شُغّلت','phone.html'],['vl','معملًا جامعيًا فُتح','uni.html'],['codes','رمز إنجاز أُصدر لمعلم','teacher.html'],['stations','محطة قُطعت في الرحلات العلمية','trips.html'],['weekly','لغزًا أسبوعيًا حُلّ','challenge.html'],['daily','إجابة صحيحة لسؤال اليوم',null]];
+var g=document.getElementById('uGrid'),f=function(n){return Number(n).toLocaleString('ar-SA-u-nu-latn')};
+fetch('/api/usage',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(d){
+ if(!d||!d.total){g.innerHTML='<p class="nupd">تعذّر جلب الأرقام الآن.</p>';return}
+ g.innerHTML=U.map(function(u){var t=d.total[u[0]]||0,m=d.month[u[0]]||0,mm=u[0]==='active'?'':'<small>هذا الشهر: '+f(m)+'</small>',v=u[0]==='active'?m:t;
+  return (u[2]?'<a href="'+u[2]+'">':'<a>')+'<b>'+f(v)+'</b><span>'+u[1]+'</span>'+mm+'</a>'}).join('');
+ if(d.since){var x=new Date(d.since+'T12:00:00');document.getElementById('uNote').insertAdjacentText('afterbegin','العدّ منذ '+x.toLocaleDateString('ar-SA-u-ca-gregory-nu-latn',{day:'numeric',month:'long',year:'numeric'})+'. ')}
+}).catch(function(){g.innerHTML='<p class="nupd">تعذّر جلب الأرقام الآن.</p>'});
+})();
+</script>
+<!--MFX--><script src="marsad-fx.js?v=b7258bfc" defer></script></body>
 </html>

@@ -308,7 +308,7 @@ function testRun(){
 function testEnd(timeout){
  clearInterval(tick);const n=T.qs.length;let s=0;const byT={};
  T.qs.forEach((q,k)=>{const ok=T.a[k]===D.Q[q][3];if(ok)s++;if(T.a[k]!=null)rec(q,ok);const t=topic(q);byT[t]=byT[t]||[0,0];byT[t][0]++;if(ok)byT[t][1]++});
- S.hist.push({s,n,d:new Date().toLocaleDateString('ar-SA-u-nu-latn',{day:'numeric',month:'long'})});if(S.hist.length>30)S.hist=S.hist.slice(-30);save();
+ S.hist.push({s,n,d:new Date().toLocaleDateString('ar-SA-u-nu-latn',{day:'numeric',month:'long'})});if(S.hist.length>30)S.hist=S.hist.slice(-30);save();if(window.MarsadFX&&MarsadFX.track)MarsadFX.track('tahsili');
  const wrong=T.qs.map((q,k)=>[q,k]).filter(([q,k])=>T.a[k]!==D.Q[q][3]);
  tv.innerHTML=`<div class="card"><h2>${timeout?'انتهى الوقت. ':''}نتيجتك: ${s} من ${n} (${Math.round(s/n*100)}%)</h2>
  <div class="bt">${Object.entries(byT).sort((a,b)=>a[1][1]/a[1][0]-b[1][1]/b[1][0]).map(([t,[a,c]])=>`<div><span>${esc(D.T[t])}</span><i style="--p:${c/a*100}%"></i><b>${c}/${a}</b></div>`).join('')}</div>
@@ -361,5 +361,5 @@ document.querySelectorAll('.tt button').forEach(b=>b.onclick=()=>show(b.dataset.
 show(['test','prac','rev','weak'].includes(location.hash.slice(1))?location.hash.slice(1):'test');
 }
 </script>
-<!--MFX--><script src="marsad-fx.js?v=8dcdc069" defer></script></body>
+<!--MFX--><script src="marsad-fx.js?v=b7258bfc" defer></script></body>
 </html>

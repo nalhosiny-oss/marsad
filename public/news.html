@@ -285,5 +285,5 @@ $('iss').innerHTML=D.map((x,i)=>`<button type="button" data-i="${i}">${esc(x.tit
 $('iss').querySelectorAll('button').forEach(b=>b.onclick=()=>{cur=+b.dataset.i;tag='';history.replaceState(null,'','#'+D[cur].id);render()});
 cur=pick();render();{const h=location.hash.slice(1),el=h&&document.getElementById(h);if(el&&el.tagName==='ARTICLE')el.scrollIntoView()}addEventListener('hashchange',()=>{cur=pick();render()})}
 </script>
-<!--MFX--><script src="marsad-fx.js?v=8dcdc069" defer></script></body>
+<!--MFX--><script src="marsad-fx.js?v=b7258bfc" defer></script></body>
 </html>

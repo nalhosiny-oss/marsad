@@ -223,13 +223,38 @@ function feedback(){var f=D.querySelector('footer .wrap');if(!f)return;
    .then(function(r){return r.json()}).then(function(d){if(d.ok){F.innerHTML='<h3>شكرًا لك!</h3><p>وصلت ملاحظتك، وستساعد في تحسين المرصد.</p><button type="button" class="s">إغلاق</button>';F.querySelector('.s').onclick=close}else{M.textContent=d.err||'تعذّر الإرسال.';b.disabled=false}})
    .catch(function(){M.textContent='تعذّر الاتصال، حاول مرة أخرى.';b.disabled=false})}}}
 
+/* ---------------- 12) عدّادات الاستخدام المجهولة (/api/usage) ---------------- */
+/* تُرسل زيادات أعداد فقط (درس أُنجز، قراءات حُفظت في الدفتر، تجربة جوال…)؛ لا تُرسل البيانات نفسها ولا أي معرّف للجهاز أو المستخدم.
+   أول مرة يعمل فيها هذا على جهاز تُحفظ نقطة البداية دون إرسال، فالعدّ يبدأ من تاريخ التفعيل. */
+var UMAP={lessons:'lessons',pred:'pred',chal:'chal',nb:'nb',inqDone:'inq',stations:'stations',weeklyOk:'weekly',daily:'daily'},uq={},uT=null,uSeen={};
+function track(k){if(!k)return;uq[k]=(uq[k]||0)+1;usageSoon()}
+function usageSoon(){clearTimeout(uT);uT=setTimeout(usageFlush,2500)}
+function usageFlush(){try{
+ var s=stats(),base=get('marsad-usage-base',null),cur={},d={},any=false;
+ Object.keys(UMAP).forEach(function(k){cur[UMAP[k]]=s[k]||0});
+ if(base)Object.keys(cur).forEach(function(k){var v=cur[k]-(base[k]||0);if(v>0){d[k]=v;any=true}});
+ put('marsad-usage-base',cur);
+ Object.keys(uq).forEach(function(k){d[k]=(d[k]||0)+uq[k];any=true});uq={};
+ if(!any)return;
+ if(!get('marsad-usage-l',0)){d.learner=1;put('marsad-usage-l',1)}
+ var m=today().slice(0,7);if(get('marsad-usage-m','')!==m){d.active=1;put('marsad-usage-m',m)}
+ fetch('/api/usage',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d),keepalive:true}).catch(function(){})}catch(e){}}
+function usageHooks(){
+ /* أول تشغيل: نقطة بداية بلا إرسال */
+ if(!get('marsad-usage-base',null)){var s=stats(),b={};Object.keys(UMAP).forEach(function(k){b[UMAP[k]]=s[k]||0});put('marsad-usage-base',b)}
+ D.addEventListener('click',function(e){var t=e.target&&e.target.closest?e.target.closest('a,button'):null;if(!t)return;
+  if(t.tagName==='A'&&/vl\.najmalhosiny\.com/.test(t.href||''))track('vl');
+  else if(t.tagName==='BUTTON'&&t.dataset&&t.dataset.x&&(t.dataset.a==='go'||t.dataset.a==='demo')&&/phone/.test(location.pathname)){if(!uSeen[t.dataset.x]){uSeen[t.dataset.x]=1;track('phone')}}
+  usageSoon()},true);
+ addEventListener('pagehide',function(){if(uT){clearTimeout(uT);uT=null;usageFlush()}})}
+
 /* ---------------- التشغيل ---------------- */
-function boot(){try{hits()}catch(e){}try{feedback()}catch(e){}try{sky()}catch(e){}try{readLayout()}catch(e){}visit();headerTools();refreshRank(true);reveal();countUp();setTimeout(remember,900);pwa();
+function boot(){try{hits()}catch(e){}try{usageHooks();usageSoon()}catch(e){}try{feedback()}catch(e){}try{sky()}catch(e){}try{readLayout()}catch(e){}visit();headerTools();refreshRank(true);reveal();countUp();setTimeout(remember,900);pwa();
  addEventListener('hashchange',function(){setTimeout(remember,500)});
  addEventListener('storage',function(){refreshRank()});
  var last=0;D.addEventListener('click',function(){var n=Date.now();if(n-last>1500){last=n;setTimeout(function(){refreshRank()},600)}},true);
  var dl=D.getElementById('mfxDaily');if(dl)daily(dl);
  var cont=D.getElementById('mfxContinue');if(cont){var l=get('marsad-last',null);if(l&&l.u){cont.hidden=false;cont.innerHTML='<a class="mfx-btn" href="'+esc(l.u)+'">تابع من حيث توقفت: '+esc(l.t)+'</a>'}}}
-W.MarsadFX={stats:stats,xp:xp,rank:rank,ranks:RANKS,badges:badges,streak:function(){return streak(get('marsad-days',[]))},daily:daily,last:function(){return get('marsad-last',null)},search:openSearch};
+W.MarsadFX={track:track,stats:stats,xp:xp,rank:rank,ranks:RANKS,badges:badges,streak:function(){return streak(get('marsad-days',[]))},daily:daily,last:function(){return get('marsad-last',null)},search:openSearch};
 if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',boot);else boot();
 })();

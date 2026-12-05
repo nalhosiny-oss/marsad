@@ -146,7 +146,9 @@ function mark(){list.querySelectorAll('a').forEach(function(a,i){a.setAttribute(
 function headerTools(){var hd=D.querySelector('header .hd');if(!hd)return;var box=D.createElement('div');box.className='mfx-tools';
  var sb=D.createElement('button');sb.type='button';sb.className='mfx-btn';sb.setAttribute('aria-label','ابحث في المرصد');
  sb.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="mfx-kbd">Ctrl K</span>';sb.onclick=openSearch;
- chip=D.createElement('a');chip.href='me.html';chip.className='mfx-btn mfx-rank';box.appendChild(sb);box.appendChild(chip);
+ var vb=D.createElement('a');vb.href='ideas.html';vb.className='mfx-btn mfx-vote';vb.setAttribute('aria-label','صوّت لما يُبنى: اقترح فكرة للمرصد');vb.title='صوّت لما يُبنى';
+ vb.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg><span class="mfx-vt">صوّت</span>';if(/ideas\.html/.test(location.pathname))vb.setAttribute('aria-current','page');
+ chip=D.createElement('a');chip.href='me.html';chip.className='mfx-btn mfx-rank';box.appendChild(sb);box.appendChild(vb);box.appendChild(chip);
  var bg=hd.querySelector('.burger');if(bg)hd.insertBefore(box,bg);else hd.appendChild(box);
  D.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&(e.key==='k'||e.key==='K'||e.key==='ك')){e.preventDefault();openSearch()}else if(e.key==='/'&&!/input|textarea|select/i.test((D.activeElement||{}).tagName||'')){e.preventDefault();openSearch()}})}
 

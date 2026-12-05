@@ -99,3 +99,10 @@ main>h1:not(#_),main>:not(.hero) h1:not(#_){font-size:clamp(30px,3vw,46px);line-
 .mfx-fbd .s[disabled]{opacity:.6}
 .mfx-fbd .x{position:absolute;top:8px;left:10px;width:40px;height:40px;border-radius:10px;border:0;background:transparent;color:#B5C2E2;font-size:26px;cursor:pointer}
 .mfx-fbd .m{color:#FFE7A3;min-height:1em}
+
+.mfx-vote{color:#F0C35A;text-decoration:none;gap:6px}.mfx-vote svg{width:20px;height:20px}.mfx-vote[aria-current=page]{border-color:#F0C35A}
+.mfx-vt{font-size:14px;font-weight:600}
+@media(max-width:720px){.mfx-vt{display:none}}
+@media(max-width:420px){.mfx-tools{gap:4px;margin-inline-start:4px}.mfx-tools .mfx-btn{padding:0 8px}.mfx-vote svg{width:18px;height:18px}}
+@media(max-width:420px){header .hd{gap:5px}.mfx-tools .mfx-btn{padding:0 7px;min-height:34px}.mfx-tools{margin-inline-start:2px}}
+@media(max-width:380px){.mfx-tools .mfx-btn{padding:0 6px}header .burger{width:40px;min-width:40px;padding-inline:10px}}

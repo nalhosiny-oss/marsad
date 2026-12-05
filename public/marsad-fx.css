@@ -89,7 +89,7 @@ main>h1:not(#_),main>:not(.hero) h1:not(#_){font-size:clamp(30px,3vw,46px);line-
 .mfx-fb a:hover,.mfx-fb button:hover{border-color:#F0C35A;background:rgba(240,195,90,.08)}
 .mfx-fbo{position:fixed;inset:0;z-index:110;background:rgba(5,10,26,.72);backdrop-filter:blur(4px);display:flex;justify-content:center;align-items:center;padding:12px}
 .mfx-fbd{position:relative;width:min(100%,480px);background:#111E42;border:1px solid #2B3E70;border-top:3px solid #F0C35A;border-radius:18px;padding:22px;color:#E8ECF6;direction:rtl;text-align:right;display:flex;flex-direction:column;gap:10px;box-shadow:0 30px 60px rgba(0,0,0,.5);animation:mfxUp .35s ease}
-.mfx-fbd h3{margin:0;font-family:'Reem Kufi',sans-serif;font-size:22px;color:#F0C35A}
+.mfx-fbd h3{margin:0;font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:700;font-size:22px;color:#F0C35A}
 .mfx-fbd p{margin:0;color:#B5C2E2;font-size:14.5px;line-height:1.7}
 .mfx-fbd textarea,.mfx-fbd input{width:100%;box-sizing:border-box;background:#0A1430;border:1px solid #2B3E70;color:#E8ECF6;border-radius:12px;padding:10px 12px;font:inherit;font-size:16px}
 .mfx-fbd textarea{min-height:120px;resize:vertical}

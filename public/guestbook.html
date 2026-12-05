@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>دفتر الزوار · مرصد الفيزياء</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: هادئ وفخم، مرصد ليلي
    IDEA: لوحة مرصد فلكي: قبة ذهبية تطل على سماء المفاهيم
    PICTURE: الشعار الذهبي (قبة فوق مدارات ذرة) في قلب الواجهة
-   COLOUR and TYPE: كحلي ليلي، ذهبي معدني، أزرق سماوي خافت؛ Reem Kufi للعناوين وIBM Plex Sans Arabic للنص
+   COLOUR and TYPE: كحلي ليلي، ذهبي معدني، أزرق سماوي خافت؛ IBM Plex Sans Arabic للعناوين (عريض) وللنص
    LAYOUT: رأس ثابت، واجهة بشعار وبحث، أبواب، مقررات بتبويبات، رحلات، تذييل */
 :root{color-scheme:dark;--bg:#0A1430;--bg2:#0F1B3C;--card:#111E42;--line:#22356A;--ink:#E8ECF6;--soft:#B5C2E2;--mute:#8FA0C8;--gold:#F0C35A;--gold2:#FFE7A3}
 *{box-sizing:border-box;min-width:0}
@@ -18,12 +18,12 @@ html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 'IBM Plex Sans Arabic',system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
 .wrap{max-width:1560px;margin:0 auto;padding:0 max(3vw,16px)}
-h1,h2,h3{font-family:'Reem Kufi',sans-serif;line-height:1.2;margin:0;text-wrap:balance}
+h1,h2,h3{font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:700;line-height:1.2;margin:0;text-wrap:balance}
 header{position:sticky;top:0;z-index:10;background:rgba(10,20,48,.92);backdrop-filter:blur(8px);border-bottom:1px solid #16264f}
 .hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding-block:10px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
 .brand svg{width:54px;height:51px;flex:none}
-.brand b{display:block;font-family:'Reem Kufi',sans-serif;font-size:24px;line-height:1.2}
+.brand b{display:block;font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:700;font-size:24px;line-height:1.2}
 .brand span{display:block;font-size:13px;color:var(--gold)}
 nav{display:flex;flex-wrap:wrap;gap:2px}
 nav a{text-decoration:none;padding:10px 12px;border-radius:10px;font-size:15px;min-height:44px;display:flex;align-items:center}
@@ -36,11 +36,11 @@ nav a:hover,nav a:focus-visible{background:#16264f}
 .lead{font-size:clamp(17px,1.6vw,19px);color:var(--soft);max-width:46em;margin:18px 0 24px}
 .logoBig{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
 .logoBig svg{width:min(100%,300px);height:auto;filter:drop-shadow(0 18px 40px rgba(240,195,90,.18))}
-.logoBig b{font-family:'Reem Kufi',sans-serif;font-size:clamp(30px,3.4vw,42px)}
+.logoBig b{font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:700;font-size:clamp(30px,3.4vw,42px)}
 .author{margin-top:6px;font-size:17px;font-weight:600;color:var(--ink);line-height:1.6}.author span{font-size:14px;font-weight:400;color:var(--soft)}
 .logoBig small{color:var(--mute);letter-spacing:.06em;font-size:13px}
 .search{position:relative;max-width:520px}
-.slogan{font-family:'Reem Kufi',sans-serif;font-size:clamp(22px,2.6vw,30px);color:var(--gold);margin:6px 0 14px}
+.slogan{font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:700;font-size:clamp(22px,2.6vw,30px);color:var(--gold);margin:6px 0 14px}
 .sbox{display:flex;gap:8px;background:#13224A;border:1px solid #2B3E70;border-radius:14px;padding:6px}
 .sbox:focus-within{border-color:var(--gold)}
 .sbox input{flex:1;background:transparent;border:0;color:var(--ink);font:inherit;font-size:16px;padding:10px 12px;outline:0}
@@ -73,7 +73,7 @@ a.door:hover{border-color:var(--gold);transform:translateY(-2px)}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
 .tabs button{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:8px 18px;font:inherit;font-weight:600;cursor:pointer;min-height:44px}
 .tabs button[aria-selected=true]{background:var(--gold);color:#0A1430;border-color:var(--gold)}
-.lvl{font-family:'Reem Kufi',sans-serif;color:var(--gold);font-size:18px;margin:18px 0 10px}
+.lvl{font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:700;color:var(--gold);font-size:18px;margin:18px 0 10px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .csearch{margin:0 0 14px}
 .csearch input{width:100%;max-width:560px;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:0 14px;min-height:46px;font:inherit}
@@ -110,7 +110,7 @@ a.door:hover{border-color:var(--gold);transform:translateY(-2px)}
 .trip li a:hover{color:var(--gold2)}
 .trip .q{margin:14px 0 0;color:var(--gold2);font-size:15px;border-top:1px solid var(--line);padding-top:12px}
 .stats{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:16px;border:1px solid var(--line);border-radius:18px;padding:20px;text-align:center}
-.stats b{display:block;font-family:'Reem Kufi',sans-serif;font-size:clamp(26px,3.3vw,40px);color:var(--gold)}
+.stats b{display:block;font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:700;font-size:clamp(26px,3.3vw,40px);color:var(--gold)}
 .stats span{font-size:14px;line-height:1.35;display:block}
 .stats span{color:var(--soft)}
 footer{border-top:1px solid #1E2E5C;padding:28px 0;color:var(--mute);font-size:14px;text-align:center}
@@ -186,7 +186,7 @@ header.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}he
 
 .tcard{overflow-x:auto}
 </style>
-<!--SEO--><meta name="description" content="دفتر زوار مرصد الفيزياء: اكتب انطباعك واقتراحك، واقرأ ما كتبه الطلاب والمعلمون عن المرصد."><link rel="canonical" href="https://marsad.najmalhosiny.com/guestbook.html"><meta property="og:type" content="website"><meta property="og:site_name" content="مرصد الفيزياء"><meta property="og:locale" content="ar_SA"><meta property="og:title" content="دفتر الزوار · مرصد الفيزياء"><meta property="og:description" content="دفتر زوار مرصد الفيزياء: اكتب انطباعك واقتراحك، واقرأ ما كتبه الطلاب والمعلمون عن المرصد."><meta property="og:url" content="https://marsad.najmalhosiny.com/guestbook.html"><meta property="og:image" content="https://marsad.najmalhosiny.com/img/og.jpg"><meta name="twitter:card" content="summary_large_image"><!--/SEO--><!--MFX--><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0A1430"><link rel="apple-touch-icon" href="img/icon-192.png"><link rel="stylesheet" href="marsad-fx.css?v=68c96906"></head>
+<!--SEO--><meta name="description" content="دفتر زوار مرصد الفيزياء: اكتب انطباعك واقتراحك، واقرأ ما كتبه الطلاب والمعلمون عن المرصد."><link rel="canonical" href="https://marsad.najmalhosiny.com/guestbook.html"><meta property="og:type" content="website"><meta property="og:site_name" content="مرصد الفيزياء"><meta property="og:locale" content="ar_SA"><meta property="og:title" content="دفتر الزوار · مرصد الفيزياء"><meta property="og:description" content="دفتر زوار مرصد الفيزياء: اكتب انطباعك واقتراحك، واقرأ ما كتبه الطلاب والمعلمون عن المرصد."><meta property="og:url" content="https://marsad.najmalhosiny.com/guestbook.html"><meta property="og:image" content="https://marsad.najmalhosiny.com/img/og.jpg"><meta name="twitter:card" content="summary_large_image"><!--/SEO--><!--MFX--><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0A1430"><link rel="apple-touch-icon" href="img/icon-192.png"><link rel="stylesheet" href="marsad-fx.css?v=f9e17993"></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF1C9"/><stop offset=".35" stop-color="#E9C278"/><stop offset=".6" stop-color="#B98A3E"/><stop offset=".85" stop-color="#F3D9A0"/><stop offset="1" stop-color="#8E6328"/></linearGradient>
@@ -245,7 +245,7 @@ header.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}he
 .gbh p.ld{color:var(--soft);font-size:clamp(17px,1.6vw,19px);max-width:40em;margin:16px auto 0}
 .gbh .quill{width:84px;height:84px;margin:0 auto 14px;display:block;filter:drop-shadow(0 10px 30px rgba(240,195,90,.35))}
 .gbstat{display:inline-flex;gap:10px;align-items:baseline;margin-top:18px;border:1px solid var(--line);border-radius:999px;padding:6px 18px;color:var(--soft);font-size:15px}
-.gbstat b{font-family:'Reem Kufi',sans-serif;color:var(--gold);font-size:22px}
+.gbstat b{font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:700;color:var(--gold);font-size:22px}
 .gbgrid{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start;padding-bottom:clamp(40px,6vw,80px)}
 .gbform{position:sticky;top:calc(var(--hh,70px) + 16px);background:linear-gradient(160deg,#13224A,#0F1B3C);border:1px solid #2B3E70;border-radius:22px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
 .gbform::before{content:"";position:absolute;inset:-1px;border-radius:22px;padding:1px;background:linear-gradient(160deg,rgba(240,195,90,.7),transparent 40%,transparent 70%,rgba(111,214,255,.35));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
@@ -271,10 +271,10 @@ header.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}he
 .flt button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#0A1430;font-weight:600}
 .notes{columns:2 300px;column-gap:16px}
 .note{break-inside:avoid;margin:0 0 16px;position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 20px 16px;opacity:0;transform:translateY(12px);animation:nIn .6s ease forwards}
-.note::before{content:"”";position:absolute;top:-6px;inset-inline-end:16px;font-family:'Reem Kufi',serif;font-size:72px;line-height:1;color:var(--gold);opacity:.22}
+.note::before{content:"”";position:absolute;top:-6px;inset-inline-end:16px;font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:700;font-size:72px;line-height:1;color:var(--gold);opacity:.22}
 .note p{margin:0;white-space:pre-wrap;font-size:16px;line-height:1.85}
 .who{display:flex;align-items:center;gap:10px;margin-top:14px;padding-top:12px;border-top:1px dashed #22356A}
-.av{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-family:'Reem Kufi',sans-serif;font-size:17px;color:#0A1430;background:var(--ac,#F0C35A)}
+.av{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:700;font-size:17px;color:#0A1430;background:var(--ac,#F0C35A)}
 .who b{display:block;font-size:15px;line-height:1.3}
 .who small{display:block;color:var(--mute);font-size:12.5px}
 .rep{margin-top:12px;background:rgba(240,195,90,.07);border-inline-start:3px solid var(--gold);border-radius:10px;padding:10px 12px;font-size:14.5px;color:var(--gold2)}

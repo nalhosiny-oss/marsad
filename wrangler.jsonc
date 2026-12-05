@@ -6,7 +6,7 @@
   "durable_objects": { "bindings": [{ "name": "COUNTER", "class_name": "Counter" }, { "name": "GUESTBOOK", "class_name": "Guestbook" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Counter"] }, { "tag": "v2", "new_sqlite_classes": ["Guestbook"] }],
   // إشعار البريد عند كل رسالة جديدة في دفتر الزوار أو ملاحظة على صفحة (يتطلب تفعيل Email Routing للنطاق والتحقق من بريد المستلم)
-  "send_email": [{ "name": "MAIL", "destination_address": "NOTIFY_EMAIL_PLACEHOLDER" }],
-  "vars": { "NOTIFY_TO": "NOTIFY_EMAIL_PLACEHOLDER", "NOTIFY_FROM": "marsad@najmalhosiny.com" },
+  "send_email": [{ "name": "MAIL", "destination_address": "nalhosiny@gmail.com" }],
+  "vars": { "NOTIFY_TO": "nalhosiny@gmail.com", "NOTIFY_FROM": "marsad@najmalhosiny.com" },
   "routes": [{ "pattern": "marsad.najmalhosiny.com", "custom_domain": true }]
 }

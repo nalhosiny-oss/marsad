@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><base href="/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سماء الشهر · مرصد الفيزياء</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: هادئ وفخم، مرصد ليلي
+   IDEA: لوحة مرصد فلكي: قبة ذهبية تطل على سماء المفاهيم
+   PICTURE: الشعار الذهبي (قبة فوق مدارات ذرة) في قلب الواجهة
+   COLOUR and TYPE: كحلي ليلي، ذهبي معدني، أزرق سماوي خافت؛ IBM Plex Sans Arabic للعناوين (عريض) وللنص
+   LAYOUT: رأس ثابت، واجهة بشعار وبحث، أبواب، مقررات بتبويبات، رحلات، تذييل */
+:root{color-scheme:dark;--bg:#0A1430;--bg2:#0F1B3C;--card:#111E42;--line:#22356A;--ink:#E8ECF6;--soft:#B5C2E2;--mute:#8FA0C8;--gold:#F0C35A;--gold2:#FFE7A3}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 'IBM Plex Sans Arabic',system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1560px;margin:0 auto;padding:0 max(3vw,16px)}
+h1,h2,h3{font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:700;line-height:1.2;margin:0;text-wrap:balance}
+header{position:sticky;top:0;z-index:10;background:rgba(10,20,48,.92);backdrop-filter:blur(8px);border-bottom:1px solid #16264f}
+.hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding-block:10px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand svg{width:54px;height:51px;flex:none}
+.brand b{display:block;font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:700;font-size:24px;line-height:1.2}
+.brand span{display:block;font-size:13px;color:var(--gold)}
+nav{display:flex;flex-wrap:wrap;gap:2px}
+nav a{text-decoration:none;padding:10px 12px;border-radius:10px;font-size:15px;min-height:44px;display:flex;align-items:center}
+nav a:hover,nav a:focus-visible{background:#16264f}
+.hero{position:relative;overflow:hidden;padding-block:clamp(36px,6vw,84px)}
+.stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.8}
+.hgrid{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,56px);align-items:center}
+.eyebrow{color:var(--gold);font-weight:600;margin:0 0 12px}
+.hero h1{font-size:clamp(40px,6vw,66px);font-weight:700}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--soft);max-width:34em;margin:18px 0 24px}
+.logoBig{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.logoBig svg{width:min(100%,380px);height:auto;filter:drop-shadow(0 18px 40px rgba(240,195,90,.18))}
+.logoBig b{font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:700;font-size:clamp(30px,3.4vw,42px)}
+.author{margin-top:6px;font-size:17px;font-weight:600;color:var(--ink);line-height:1.6}.author span{font-size:14px;font-weight:400;color:var(--soft)}
+.logoBig small{color:var(--mute);letter-spacing:.06em;font-size:13px}
+.search{position:relative;max-width:600px}
+.sbox{display:flex;gap:8px;background:#13224A;border:1px solid #2B3E70;border-radius:14px;padding:6px}
+.sbox:focus-within{border-color:var(--gold)}
+.sbox input{flex:1;background:transparent;border:0;color:var(--ink);font:inherit;font-size:16px;padding:10px 12px;outline:0}
+.sbox button,.btn{background:var(--gold);color:#0A1430;border:0;border-radius:10px;font:inherit;font-weight:600;padding:0 20px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.res{margin-top:10px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;max-height:380px;overflow:auto;display:none}
+.res.on{display:block}
+.res a{display:block;padding:10px 14px;text-decoration:none;border-bottom:1px solid #18295a}
+.res a:hover,.res a:focus-visible{background:#16264f}
+.res small{display:block;color:var(--mute);font-size:13px}
+.res mark{background:none;color:var(--gold2);font-weight:600}
+.res p{margin:0;padding:12px 14px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips button{background:transparent;border:1px solid var(--line);color:var(--soft);border-radius:999px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer;min-height:36px}
+.chips button:hover{border-color:var(--gold);color:var(--gold)}
+.band{padding-block:clamp(32px,5vw,64px)}
+.band h2{font-size:clamp(28px,3vw,38px);margin-bottom:8px}
+.sub{color:var(--soft);margin:0 0 24px}
+.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px}
+.door{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;text-decoration:none;display:flex;flex-direction:column;gap:8px;transition:border-color .2s,transform .2s}
+a.door:hover{border-color:var(--gold);transform:translateY(-2px)}
+.door h3{font-size:22px}
+.door p{margin:0;color:var(--soft);font-size:15px}
+.soon{align-self:flex-start;font-size:12px;color:#0A1430;background:#9FB3E0;border-radius:999px;padding:2px 10px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.tabs button{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:8px 18px;font:inherit;font-weight:600;cursor:pointer;min-height:44px}
+.tabs button[aria-selected=true]{background:var(--gold);color:#0A1430;border-color:var(--gold)}
+.lvl{font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:700;color:var(--gold);font-size:18px;margin:18px 0 10px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
+.course{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.course b{font-size:17px}
+.course small{color:var(--mute);font-size:13px}
+.course .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.course .row a{font-size:14px;text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:6px 12px;min-height:36px;display:inline-flex;align-items:center}
+.course .row a:hover{border-color:var(--gold);color:var(--gold)}
+.course .row a.th{background:#16264f}
+.trips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.trip{background:var(--bg2);border-top:3px solid var(--gold);border-radius:6px 6px 18px 18px;padding:22px}
+.trip h3{font-size:22px;margin-bottom:12px}
+.trip ol{margin:0;padding:0;list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:6px}
+.trip li{counter-increment:s;display:flex;gap:10px;align-items:baseline}
+.trip li::before{content:counter(s);flex:none;width:24px;height:24px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);font-size:13px;display:grid;place-items:center}
+.trip li a{text-decoration:none;color:var(--soft)}
+.trip li a:hover{color:var(--gold2)}
+.trip .q{margin:14px 0 0;color:var(--gold2);font-size:15px;border-top:1px solid var(--line);padding-top:12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px;border:1px solid var(--line);border-radius:18px;padding:24px;text-align:center}
+.stats b{display:block;font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:700;font-size:clamp(30px,4vw,42px);color:var(--gold)}
+.stats span{color:var(--soft)}
+footer{border-top:1px solid #1E2E5C;padding:28px 0;color:var(--mute);font-size:14px;text-align:center}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media(max-width:760px){.hgrid{grid-template-columns:1fr}.logoBig{order:-1}.logoBig svg{width:min(70%,260px)}nav{width:100%;overflow-x:auto;flex-wrap:nowrap}nav a{flex:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}a.door{transition:none}}
+/*NAV2*/
+html{scroll-padding-top:84px}
+.hd{flex-wrap:nowrap}
+nav.mnav{display:flex;align-items:center;gap:2px;width:auto;overflow:visible;flex-wrap:nowrap}
+nav.mnav>a,.dd>button{text-decoration:none;padding:10px 12px;border-radius:10px;font:inherit;font-size:15px;min-height:44px;display:flex;align-items:center;gap:6px;background:none;border:0;color:var(--ink);cursor:pointer;white-space:nowrap}
+nav.mnav>a:hover,nav.mnav>a:focus-visible,.dd>button:hover,.dd>button:focus-visible,.dd.open>button{background:#16264f}
+nav.mnav a[aria-current=page],.dd.cur>button{color:var(--gold)}
+.dd{position:relative}
+.dd>button::after{content:'';width:6px;height:6px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.dd.open>button::after{transform:translateY(2px) rotate(225deg)}
+.ddm{position:absolute;top:calc(100% + 6px);inset-inline-start:0;min-width:270px;background:#0F1B3C;border:1px solid #22356A;border-radius:14px;padding:8px;box-shadow:0 18px 40px rgba(0,0,0,.5);display:none;gap:2px;z-index:40}
+.dd.open .ddm{display:grid}
+.ddm a{display:block;padding:9px 12px;border-radius:10px;text-decoration:none;color:var(--ink);font-size:15px}
+.ddm a small{display:block;color:var(--mute);font-size:12.5px;margin-top:1px}
+.ddm a:hover,.ddm a:focus-visible{background:#16264f}
+.ddm a[aria-current=page]{color:var(--gold);background:#13224A}
+.burger{display:none;flex-direction:column;justify-content:center;gap:5px;width:46px;height:46px;border-radius:12px;background:#13224A;border:1px solid #2B3E70;cursor:pointer;padding:0 12px;flex:none}
+.burger span{display:block;height:2px;background:var(--ink);border-radius:2px;transition:transform .2s,opacity .2s}
+header.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}header.open .burger span:nth-child(2){opacity:0}header.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media (max-width:900px){
+ html{scroll-padding-top:76px}
+ .hd{padding-block:8px}
+ .brand svg{width:40px;height:38px}.brand b{font-size:20px}.brand span span{font-size:11.5px}
+ .burger{display:flex}
+ nav.mnav{display:none}
+ header.open nav.mnav{display:flex;flex-direction:column;align-items:stretch;position:absolute;top:100%;inset-inline:0;background:#0A1430;border-bottom:1px solid #16264f;max-height:calc(100vh - 70px);overflow-y:auto;padding:10px 16px 22px;gap:2px;box-shadow:0 20px 40px rgba(0,0,0,.5)}
+ header.open .dd>button{pointer-events:none;color:var(--gold2);font-size:13px;min-height:30px;padding:12px 12px 2px}
+ header.open .dd>button::after{display:none}
+ header.open .ddm{display:grid;position:static;min-width:0;box-shadow:none;border:0;background:none;padding:0}
+ header.open nav.mnav>a{font-size:16px}
+}
+@media (max-width:420px){.brand span span{display:none}}
+.pw{max-width:980px;padding-bottom:40px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.toc a{background:#13224A;border:1px solid #2B3E70;border-radius:999px;padding:6px 14px;text-decoration:none;font-size:14px}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,26px);margin:18px 0}
+.ex h2{margin-top:4px}
+.who{margin:0;color:var(--gold);font-size:14px}
+.lab{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:12px}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 18px;margin-bottom:12px}
+.lb{display:block;color:var(--soft);font-size:14px;margin-bottom:4px}.lb b{color:var(--gold2)}
+.sl input{width:100%;accent-color:#F0C35A;min-height:32px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg .lb{width:100%}
+.seg button{flex:1 1 auto;background:#13224A;border:1px solid #2B3E70;color:var(--ink);border-radius:10px;font:inherit;font-size:14px;padding:6px 10px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{border-color:var(--gold);color:var(--gold);font-weight:600}
+canvas.big{width:100%;height:300px;display:block;border-radius:12px}
+canvas.small{width:100%;height:220px;display:block;border-radius:12px;margin-top:10px}
+.out{color:var(--soft);line-height:1.9;margin:12px 0 0}.out b{color:var(--gold2)}
+.ex .crumb a{color:var(--gold)}
+@media(max-width:560px){canvas.big{height:260px}}
+/*AFAQ*/
+.pw h1{font-size:clamp(32px,4.4vw,48px);margin:6px 0 4px}
+.intro{color:var(--soft);font-size:17px;max-width:46em}
+.crumb{color:var(--mute);font-size:14px;margin:18px 0 6px}.crumb a{color:var(--gold);text-decoration:none}
+.ex h3{font-size:19px;color:var(--gold2);margin:16px 0 4px}
+.ex p{margin:8px 0}
+.ex ul{margin:6px 0;padding-inline-start:22px}.ex li{margin:6px 0;color:var(--ink)}
+.yr{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:6px}
+.yr b{font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:700;font-size:34px;color:var(--gold);line-height:1}
+.yr span{color:var(--mute);font-size:14px}
+.ppl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin:14px 0 6px}
+.pp{background:var(--bg2);border:1px solid var(--line);border-inline-start:3px solid var(--gold);border-radius:12px;padding:10px 14px}
+.pp b{display:block;font-size:17px}.pp small{color:var(--mute);font-size:13px}
+.why{background:#13224A;border-radius:12px;padding:10px 14px;color:var(--soft)}
+.why b{color:var(--gold2)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px;margin-top:14px}
+.box{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.box h3{margin-top:0}
+.box p{color:var(--soft);margin:6px 0 0}
+.lk{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.lk a{font-size:14px;text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:6px 12px;min-height:40px;display:inline-flex;align-items:center;color:var(--ink);background:#13224A}
+.lk a:hover,.lk a:focus-visible{border-color:var(--gold);color:var(--gold)}
+.lab .lb:first-child{color:var(--gold2);font-weight:600;font-size:15px;margin:0 0 10px}
+.note{color:var(--mute);font-size:14px;border-top:1px solid var(--line);padding-top:14px;margin-top:26px}.note a{color:var(--gold)}
+.q{color:var(--gold2);border-top:1px solid var(--line);padding-top:10px;margin-top:14px!important}
+.bookhd{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:clamp(16px,3vw,30px);align-items:start;margin:8px 0 10px}
+.bookhd img{width:100%;height:auto;border-radius:6px 12px 12px 6px;box-shadow:0 14px 34px rgba(0,0,0,.5);border:1px solid #2B3E70}
+.bookhd h1{margin-top:0}
+.meta{color:var(--mute);font-size:14px}
+@media(max-width:620px){.bookhd{grid-template-columns:1fr}.bookhd img{width:150px}}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;color:var(--soft);font-size:13.5px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:12px 0}
+.legend .lg-t{color:var(--gold2);font-weight:600}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px}
+.d1,.meter .bar i.d1{background:#4A5A8C}.d2,.meter .bar i.d2{background:#6F7FB8}.d3,.meter .bar i.d3{background:#A99BD8}.d4,.meter .bar i.d4{background:#E3B65A}.d5,.meter .bar i.d5{background:#F7DE8E}
+.meter{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:6px 0;font-size:14px}
+.meter>span{color:var(--soft);min-width:0}
+.meter b{color:var(--gold2);font-weight:600}
+.meter .bar{display:flex;gap:4px}
+.meter .bar i{width:30px;height:10px;border-radius:5px;background:#1A2A57;display:block}
+.issues{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.issues button{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:8px 18px;font:inherit;font-weight:600;cursor:pointer;min-height:44px}
+.issues button[aria-current=true]{background:var(--gold);color:#0A1430;border-color:var(--gold)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+.tags button{background:transparent;border:1px solid var(--line);color:var(--soft);border-radius:999px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer;min-height:38px}
+.tags button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+.nw .top{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;color:var(--mute);font-size:13.5px}
+.nw .tag{background:#13224A;border:1px solid #2B3E70;border-radius:999px;padding:2px 10px;color:var(--gold2)}
+.nw h3{font-size:clamp(21px,2.4vw,26px);margin:8px 0 4px}
+.nw .w{background:#13224A;border-radius:12px;padding:10px 14px;color:var(--soft)}
+.nw .w b{color:var(--gold2)}
+.nw .src{font-size:14px;color:var(--mute)}.nw .src a{color:var(--gold)}
+
+.lvl{border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:600;white-space:nowrap;margin:0;font-family:inherit}
+.lvlkey .k{display:inline-flex;gap:6px;align-items:center}@media(max-width:640px){.lvlkey{flex-direction:column;align-items:flex-start}}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.issh{font-size:22px;margin:4px 0 2px}.pubd{color:var(--mute);font-size:13.5px;margin:0 0 6px}.src a.sd{color:var(--soft)}.lk a+a{margin-inline-start:8px}
+.lvl.prelim{background:#3A2A12;color:#F7C873;border:1px solid #8A6424}
+.lvl.peer{background:#10304A;color:#9FD3FF;border:1px solid #2F6A93}
+.lvl.confirmed{background:#123A2A;color:#8FE3B5;border:1px solid #2E7A55}
+.lvl.kind{background:transparent;color:var(--soft);border:1px dashed #4A5A8C}
+.lvlkey{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;color:var(--mute);font-size:13.5px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 0}
+@media(min-width:1100px){.nwr .issues,.nwr .tags{display:flex;flex-direction:column;align-items:stretch;gap:6px}.nwr .issues>*,.nwr .tags>*{text-align:start;width:100%}}
+.nwr .rt{font-size:13px;color:var(--mute);margin:12px 4px 6px}
+</style>
+<!--SEO--><meta name="description" content="سماء الشهر: تقويم فلكي شهري لسماء المملكة بتوقيت السعودية، يشرح الفيزياء خلف كل ظاهرة: القمر والكواكب والكسوف والخسوف والشهب."><link rel="canonical" href="https://marsad.najmalhosiny.com/skymonth.html"><meta property="og:type" content="website"><meta property="og:site_name" content="مرصد الفيزياء"><meta property="og:locale" content="ar_SA"><meta property="og:title" content="سماء الشهر · مرصد الفيزياء"><meta property="og:description" content="سماء الشهر: تقويم فلكي شهري لسماء المملكة بتوقيت السعودية، يشرح الفيزياء خلف كل ظاهرة: القمر والكواكب والكسوف والخسوف والشهب."><meta property="og:url" content="https://marsad.najmalhosiny.com/skymonth.html"><meta property="og:image" content="https://marsad.najmalhosiny.com/img/og.jpg"><meta name="twitter:card" content="summary_large_image"><!--/SEO--><!--MFX--><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0A1430"><link rel="apple-touch-icon" href="img/icon-192.png"><link rel="stylesheet" href="marsad-fx.css?v=51eeb84d"></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF1C9"/><stop offset=".35" stop-color="#E9C278"/><stop offset=".6" stop-color="#B98A3E"/><stop offset=".85" stop-color="#F3D9A0"/><stop offset="1" stop-color="#8E6328"/></linearGradient>
+<linearGradient id="mgv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF1C9"/><stop offset=".45" stop-color="#D9AE62"/><stop offset="1" stop-color="#7E5622"/></linearGradient>
+<linearGradient id="dome" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7E5622"/><stop offset=".3" stop-color="#E9C278"/><stop offset=".55" stop-color="#FFF1C9"/><stop offset=".8" stop-color="#C79B52"/><stop offset="1" stop-color="#6E4A1C"/></linearGradient>
+<radialGradient id="gal" cx="45%" cy="40%" r="70%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".15" stop-color="#C9B8FF"/><stop offset=".45" stop-color="#4C4FC4"/><stop offset=".8" stop-color="#151A4A"/><stop offset="1" stop-color="#0A0E2C"/></radialGradient>
+<radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFE7A3" stop-opacity=".9"/><stop offset="1" stop-color="#FFE7A3" stop-opacity="0"/></radialGradient>
+<clipPath id="slit"><path d="M118 36 L140 40 L146 92 L114 92 Z"/></clipPath>
+</defs><symbol id="logo" viewBox="0 24 240 226">
+
+
+<g fill="none" stroke="url(#mg)" stroke-width="5">
+<ellipse cx="120" cy="150" rx="92" ry="34"/>
+<ellipse cx="120" cy="150" rx="92" ry="34" transform="rotate(60 120 150)"/>
+<ellipse cx="120" cy="150" rx="92" ry="34" transform="rotate(-60 120 150)"/>
+</g>
+
+
+<path d="M52 98 A68 66 0 0 1 188 98 Z" fill="url(#dome)"/>
+<g fill="none" stroke="#7E5622" stroke-width="1.6" opacity=".7"><path d="M78 98 A44 64 0 0 1 120 33"/><path d="M162 98 A44 64 0 0 0 120 33"/><path d="M57 80 H183"/><path d="M66 62 H174"/></g>
+<path d="M118 36 L140 40 L146 92 L114 92 Z" fill="#0A0E2C"/>
+<g clip-path="url(#slit)"><rect x="100" y="30" width="60" height="70" fill="url(#gal)"/><g fill="#fff"><circle cx="122" cy="52" r="1"/><circle cx="136" cy="70" r=".8"/><circle cx="128" cy="82" r="1.1"/></g></g>
+<path d="M114 92 L118 36" stroke="url(#mgv)" stroke-width="3"/><path d="M146 92 L140 40" stroke="url(#mgv)" stroke-width="3"/>
+<rect x="44" y="96" width="152" height="12" rx="3" fill="url(#mg)"/>
+<rect x="56" y="108" width="128" height="6" rx="2" fill="#7E5622"/>
+<g fill="url(#mgv)"><circle cx="212" cy="150" r="7"/><circle cx="166" cy="229.7" r="7"/><circle cx="74" cy="229.7" r="7"/></g>
+
+<circle cx="120" cy="158" r="26" fill="url(#glow)"/>
+<path d="M120 138 L124.5 153.5 L140 158 L124.5 162.5 L120 178 L115.5 162.5 L100 158 L115.5 153.5 Z" fill="url(#mg)"/>
+<path d="M120 146 L122 156 L132 158 L122 160 L120 170 L118 160 L108 158 L118 156 Z" transform="rotate(45 120 158)" fill="#FFF1C9"/>
+</symbol></svg>
+<header>
+<div class="wrap hd">
+<a class="brand" href="index.html" aria-label="مرصد الفيزياء، الصفحة الرئيسية">
+<svg viewBox="0 0 240 226" aria-hidden="true"><use href="#logo"/></svg>
+<span><b>مرصد الفيزياء</b><span>من السؤال إلى القياس · أ.د. نجم الحصيني</span></span>
+</a>
+<nav aria-label="أقسام المرصد" class="mnav" id="mnav">
+<a href="index.html">الرئيسية</a>
+<div class="dd"><button type="button" aria-expanded="false" aria-controls="dd-learn">تعلّم</button><div class="ddm" id="dd-learn"><a href="uni.html">المعامل الجامعية<small><span data-stat="courses">46</span> مقررًا نظريًا</small></a><a href="practical.html">المعامل العملية الجامعية<small><span data-stat="practical">45</span> تجربة</small></a><a href="learn.html">تعلّم بالتجربة<small>أسئلة قبل المعمل وبعده</small></a><a href="secondary.html">فيزياء الثانوية<small>دروس فيزياء 1 و2 و3 بمعاملها</small></a><a href="inquiry.html">المختبر الاستقصائي<small>توقّع، جرّب، تحقّق، فسّر، انقل</small></a><a href="sky.html">سماء المفاهيم<small>خريطة المفاهيم وروابطها</small></a><a href="trips.html">الرحلات العلمية<small><span data-stat="trips">15</span> رحلة بين المقررات</small></a></div></div>
+<div class="dd"><button type="button" aria-expanded="false" aria-controls="dd-explore">استكشف</button><div class="ddm" id="dd-explore"><a href="phone.html">معمل الجوال<small>جوالك جهاز قياس</small></a><a href="public.html">الفيزياء للجميع<small>أسئلة «ليش؟» بمحاكيات</small></a><a href="ksa.html">فيزياء من المملكة<small>ظواهر من بيئتنا</small></a><a href="heritage.html">ابن الهيثم ورفاقه<small>محطات من تراثنا العلمي</small></a><a href="challenge.html">تحدي الأسبوع<small>لغز جديد كل أحد</small></a><a href="spot.html">اكتشف الخطأ<small>مشاهد فيها خطأ فيزيائي</small></a><a href="escape.html">غرفة الهروب<small>لغز المرصد المغلق</small></a><a href="stars.html">نجوم المرصد<small>إنجازات الطلاب والمعلمين</small></a><a href="ideas.html">صوّت لما يُبنى<small>اقترح فكرة وصوّت للجديد</small></a></div></div>
+<div class="dd"><button type="button" aria-expanded="false" aria-controls="dd-afaq">آفاق</button><div class="ddm" id="dd-afaq"><a href="nobel.html">منصة نوبل<small>فائزو نوبل في الفيزياء</small></a><a href="huna.html">هنا وقف العلم<small>ألغاز تنتظر الإثبات</small></a><a href="news.html">أخبار الفيزياء<small>أحدث الاكتشافات كل شهر</small></a><a href="skymonth.html" aria-current="page">سماء الشهر<small>تقويم فلكي بفيزيائه كل شهر</small></a></div></div><a href="teacher.html">ركن المعلم</a>
+<a href="research.html" title="من المعمل إلى البحث">البحث</a>
+<div class="dd"><button type="button" aria-expanded="false" aria-controls="dd-tools">أدوات</button><div class="ddm" id="dd-tools"><a href="notebook.html">دفتر المختبر<small>سجّل، ارسم، طابق، قدّر الخطأ</small></a><a href="unc.html">حاسبة عدم اليقين<small>الأرقام المعنوية وانتشار الخطأ</small></a><a href="units.html">محوّل الوحدات<small>البادئات وتجانس الوحدات</small></a><a href="consts.html">الثوابت وخصائص المواد<small>القيم المعتمدة في الكتب</small></a><a href="plot.html">مرسم الدوال وقارئ الرسوم<small>ارسم علاقة أو استخرج نقاطًا من صورة</small></a></div></div>
+</nav>
+<button type="button" class="burger" aria-expanded="false" aria-controls="mnav" aria-label="القائمة"><span></span><span></span><span></span></button>
+</div>
+</header>
+
+<main class="wrap pw sm">
+<p class="crumb"><a href="index.html">الرئيسية</a> › آفاق › سماء الشهر</p>
+<style>
+.sm h1{font-size:clamp(30px,4.2vw,44px);margin:6px 0}
+.sm .lead{color:var(--soft);font-size:17.5px;line-height:1.9;max-width:46em;margin:0 0 16px}
+.sm .top{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 18px}
+@media(max-width:760px){.sm .top{grid-template-columns:1fr}}
+.sm .box{background:radial-gradient(120% 140% at 100% 0%,rgba(240,195,90,.12),transparent 55%),var(--card,#111E42);border:1px solid #2A3F78;border-radius:18px;padding:16px 18px;display:flex;gap:16px;align-items:center}
+.sm .box svg{flex:none;width:86px;height:86px}
+.sm .box small{display:block;color:var(--mute);font-size:13.5px}
+.sm .box b{display:block;color:var(--ink);font-size:19px;margin:2px 0}
+.sm .box p{margin:0;color:var(--soft);line-height:1.7;font-size:15px}
+.sm .cd{display:flex;gap:6px;margin-top:6px}
+.sm .cd span{background:#0B1532;border:1px solid #2A3F78;border-radius:10px;padding:4px 8px;text-align:center;min-width:52px;color:var(--mute);font-size:12px}
+.sm .cd span b{font-size:18px;color:var(--gold2);display:block;font-variant-numeric:tabular-nums}
+.sm .iss{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 6px}
+.sm .iss button{all:unset;cursor:pointer;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--bg2);color:var(--ink);font-size:15px}
+.sm .iss button[aria-pressed=true]{background:var(--gold);color:#0A1430;font-weight:700;border-color:var(--gold)}
+.sm .iss button:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.sm h2{font-size:clamp(22px,2.8vw,28px);margin:18px 0 4px}
+.sm .pub{color:var(--mute);font-size:14px;margin:0 0 6px}
+.sm .intro{color:var(--soft);line-height:1.9;margin:0 0 14px}
+.sm .tl{list-style:none;padding:0;margin:0;position:relative}
+.sm .tl::before{content:"";position:absolute;inset-block:8px;inset-inline-start:15px;width:2px;background:linear-gradient(#2A3F78,#F0C35A55,#2A3F78)}
+.sm .tl li{position:relative;padding-inline-start:44px;margin:0 0 14px}
+.sm .tl li::before{content:"";position:absolute;inset-inline-start:8px;top:20px;width:16px;height:16px;border-radius:50%;background:#0A1430;border:3px solid var(--gold)}
+.sm .tl li.past::before{border-color:#4A5A8C}.sm .tl li.past .ev{opacity:.7}
+.sm .tl li.next::before{background:var(--gold);box-shadow:0 0 0 6px rgba(240,195,90,.18)}
+.sm .ev{background:var(--card,#111E42);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.sm .tl li.next .ev{border-color:var(--gold)}
+.sm .ev .dt{display:flex;flex-wrap:wrap;gap:6px;align-items:center;color:var(--gold);font-weight:700;font-size:14.5px}
+.sm .ev .dt i{font-style:normal;font-weight:500;font-size:12.5px;border:1px solid #2A3F78;color:var(--soft);border-radius:999px;padding:1px 9px}
+.sm .ev .dt i.no{border-color:#8A6424;color:#F7C873}
+.sm .ev .dt em{font-style:normal;background:var(--gold);color:#0A1430;border-radius:999px;padding:1px 9px;font-size:12.5px}
+.sm .ev h3{margin:4px 0 6px;font-size:19px}
+.sm .ev p{margin:0 0 6px;color:var(--soft);line-height:1.9}
+.sm .ev .why{background:#0B1532;border:1px solid #22356A;border-radius:12px;padding:10px 12px;margin-top:8px}
+.sm .ev .why b{color:var(--gold2)}
+.sm .ev a{color:var(--gold)}
+.sm .fact{background:#13224A;border:1px dashed #4A5A8C;border-radius:16px;padding:14px 16px;color:var(--soft);line-height:1.9;margin:16px 0}
+.sm .src{color:var(--mute);font-size:13.5px;line-height:1.8;margin:6px 0 34px}
+</style>
+
+<h1>سماء الشهر</h1>
+<p class="lead">ماذا يحدث في سماء المملكة هذا الشهر؟ ومتى تخرج لتراه؟ ولماذا يحدث؟ تقويم فلكي يصدر مع كل شهر، يشرح الفيزياء خلف كل ظاهرة، بمواعيد بتوقيت السعودية.</p>
+
+<div class="top">
+<div class="box" aria-live="polite"><svg id="moon" viewBox="-50 -50 100 100" role="img" aria-label="طور القمر اليوم"></svg><div><small>القمر الليلة</small><b id="mph"></b><p id="mtx"></p></div></div>
+<div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#F0C35A" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><small>الظاهرة القادمة</small><b id="nxT"></b><p id="nxD"></p><div class="cd" id="nxC"></div></div></div>
+</div>
+
+<div class="iss" id="iss" role="group" aria-label="الأعداد"></div>
+<div id="issue"></div>
+<p class="src">المواعيد بتوقيت السعودية، محسوبة من بيانات المرصد البحري الأمريكي (USNO) وناسا. قد تختلف لحظات الشروق والغروب بضع دقائق بين المدن.</p>
+
+<script src="skymonth-data.js"></script>
+<script>
+(()=>{
+const I=window.SKYM||[],$=i=>document.getElementById(i);
+const T=s=>Date.parse(s+':00+03:00');
+// طور القمر: من محاق مرجعي (7 يناير 2027، 20:24 UTC) وطول الشهر القمري
+const P=29.530588,REF=Date.parse('2027-01-07T20:24:00Z');
+function moon(){const age=(((Date.now()-REF)/864e5)%P+P)%P,f=(1-Math.cos(2*Math.PI*age/P))/2,wax=age<P/2;
+ const k=Math.cos(2*Math.PI*age/P),r=40,rx=Math.abs(k)*r;
+ // الجزء المضاء: نصف دائرة على جهة + قوس بيضاوي
+ const side=wax?1:-1; // في نصف الكرة الشمالي: المتزايد مضاء من اليمين
+ const sweep1=side>0?1:0;
+ const lit=`M0 ${-r} A${r} ${r} 0 0 ${sweep1} 0 ${r} A${rx} ${r} 0 0 ${k<0?sweep1:1-sweep1} 0 ${-r}Z`;
+ $('moon').innerHTML=`<circle r="${r+6}" fill="#F0C35A" opacity=".08"/><circle r="${r}" fill="#22305A"/><path d="${lit}" fill="#ECEFF6"/>`;
+ const n=age<1.2||age>P-1.2?'محاق':age<6.4?'هلال متزايد':age<8.4?'تربيع أول':age<13.8?'أحدب متزايد':age<15.8?'بدر':age<21.1?'أحدب متناقص':age<23.1?'تربيع أخير':'هلال متناقص';
+ $('mph').textContent=n;$('mtx').textContent=`عمر القمر ${(a=>a<1?'أقل من يوم':a===1?'يوم واحد':a===2?'يومان':a<=10?a+' أيام':a+' يومًا')(Math.round(age))} بعد المحاق، والمضاء من قرصه ${Math.round(f*100)}%.`}
+moon();
+const all=I.flatMap(x=>x.items.map(it=>({...it,iss:x.id})));
+function next(){const now=Date.now(),n=all.filter(x=>T(x.at)>now-36e5*3).sort((a,b)=>T(a.at)-T(b.at))[0];
+ if(!n){$('nxT').textContent='انتظر العدد القادم';$('nxD').textContent='';$('nxC').innerHTML='';return null}
+ $('nxT').textContent=n.t;$('nxD').textContent=n.d;const d=T(n.at)-now;
+ $('nxC').innerHTML=d>0?[[Math.floor(d/864e5),'يوم'],[Math.floor(d/36e5)%24,'ساعة'],[Math.floor(d/6e4)%60,'دقيقة']].map(x=>`<span><b>${x[0]}</b>${x[1]}</span>`).join(''):'<span><b>الآن</b>اخرج وانظر</span>';return n}
+let N=next();setInterval(()=>{N=next()},30000);
+let cur=0;
+function issues(){$('iss').innerHTML=I.map((x,i)=>`<button type="button" aria-pressed="${i===cur}" data-i="${i}">${x.title}</button>`).join('');
+ $('iss').querySelectorAll('button').forEach(b=>b.onclick=()=>{cur=+b.dataset.i;issues();show()})}
+function show(){const x=I[cur];if(!x){$('issue').innerHTML='';return}const now=Date.now();
+ $('issue').innerHTML=`<h2>${x.title}</h2><p class="pub">صدر في ${x.pub}</p><p class="intro">${x.intro}</p><ol class="tl">${x.items.map(it=>{const past=T(it.at)<now-36e5*6,nx=N&&N.at===it.at&&N.t===it.t;
+ return `<li class="${past?'past':''}${nx?' next':''}"><div class="ev"><p class="dt">${it.d} <i class="${/لا يُرى/.test(it.eye)?'no':''}">${it.eye}</i>${nx?'<em>القادمة</em>':''}${past?'<i>مضت</i>':''}</p><h3>${it.t}</h3><p>${it.what}</p><div class="why"><p><b>الفيزياء خلفها:</b> ${it.why}</p>${it.link?`<p>اربطها بدرسك: <a href="${it.link}">${it.lt}</a></p>`:''}</div></div></li>`}).join('')}</ol>${x.fact?`<div class="fact">${x.fact}</div>`:''}`}
+issues();show();
+})();
+</script>
+</main>
+
+<footer><div class="wrap">مرصد الفيزياء · بُني بالذكاء الاصطناعي تحت إشراف أ.د. نجم الحصيني · استخدام تعليمي مجاني مع نسبة العمل إلى صاحبه، ويُمنع الاستخدام التجاري</div></footer>
+<!--NAVJS--><script>(()=>{const h=document.querySelector("header");if(!h)return;const b=h.querySelector(".burger"),D=[...h.querySelectorAll(".dd")];const shut=()=>D.forEach(x=>{x.classList.remove("open");x.firstElementChild.setAttribute("aria-expanded","false")});b.onclick=e=>{const o=h.classList.toggle("open");b.setAttribute("aria-expanded",o);e.stopPropagation()};D.forEach(d=>{const t=d.firstElementChild;t.onclick=e=>{if(h.classList.contains("open"))return;const o=!d.classList.contains("open");shut();if(o){d.classList.add("open");t.setAttribute("aria-expanded","true")}e.stopPropagation()}});document.addEventListener("click",e=>{if(!h.contains(e.target)){shut();h.classList.remove("open");b.setAttribute("aria-expanded","false")}});document.addEventListener("keydown",e=>{if(e.key==="Escape"){shut();h.classList.remove("open");b.setAttribute("aria-expanded","false")}});h.querySelectorAll("nav.mnav a").forEach(a=>a.addEventListener("click",()=>{shut();h.classList.remove("open")}))})()</script>
+<!--MFX--><script src="marsad-fx.js?v=3bb90dd1" defer></script></body>
+</html>

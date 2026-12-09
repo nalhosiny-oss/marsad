@@ -1,6 +1,6 @@
 // يولّد public/sky-data.js لصفحة «سماء المفاهيم» من:
 // tools/sky/concepts.js (المفاهيم والمتطلبات) + tools/sky/map.json (ربط الوحدات بالمفاهيم)
-// + DATA في index.html (وحدات المعامل والتجارب العملية) + بيانات الثاني والثالث الثانوي.
+// + DATA في index.html (وحدات المعامل والتجارب العملية) + بيانات الأول والثاني والثالث الثانوي.
 // يُستدعى من update-stats.js.
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..'), P = f => path.join(ROOT, 'public', f);
@@ -38,11 +38,13 @@ module.exports = function buildSky(D) {
 
   // دروس الثانوي
   global.window = {};
-  [P('sec3-data.js'), P('sec2-data.js')].forEach(f => { delete require.cache[require.resolve(f)]; require(f); });
-  const S3 = Object.fromEntries(window.S3TD.L.map(l => [l.id, l])), S2 = Object.fromEntries(window.S2TD.L.map(l => [l.id.replace(/^m/, ''), l]));
-  const secOf = s => { const [g, id] = s.split(':'); const L = g === 's3' ? S3[id] : S2[id.replace(/^m/, '')];
+  [P('sec3-data.js'), P('sec2-data.js'), P('sec1-data.js')].forEach(f => { delete require.cache[require.resolve(f)]; require(f); });
+  const S3 = Object.fromEntries(window.S3TD.L.map(l => [l.id, l])), S2 = Object.fromEntries(window.S2TD.L.map(l => [l.id.replace(/^m/, ''), l])),
+    S1 = Object.fromEntries(window.S1TD.L.map(l => [l.id.replace(/^f/, ''), l]));
+  const GR = { s1: [S1, 'الأول الثانوي', 'sec1.html#l'], s2: [S2, 'الثاني الثانوي', 'sec2.html#l'], s3: [S3, 'الثالث الثانوي', 'sec3.html#l'] };
+  const secOf = s => { const [g, id0] = s.split(':'), G = GR[g], id = g === 's3' ? id0 : id0.replace(/^[mf]/, ''), L = G && G[0][id];
     if (!L) { warn.push('درس غير موجود ' + s); return null; }
-    return { t: L.t, g: g === 's3' ? 'الثالث الثانوي' : 'الثاني الثانوي', u: (g === 's3' ? 'sec3.html#l' : 'sec2.html#l') + id.replace(/^m/, '') }; };
+    return { t: L.t, g: G[1], u: G[2] + id }; };
 
   const out = {
     B,

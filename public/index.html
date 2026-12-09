@@ -266,11 +266,12 @@ header.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}he
 @media(max-width:720px){.evband .ev{grid-template-columns:auto 1fr}.evband .go{grid-column:1/-1;justify-content:center}}
 </style>
 <div class="wrap"><div class="ev"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 3.7 4 .6-2.9 2.8.7 4L12 12.2 8.4 14l.7-4-2.9-2.8 4-.6z"/><path d="M4 20l5-5M9 21l3-3M3 15l3-3"/></svg></span>
-<div><p class="k"><span class="w">حدث الأسبوع</span><span class="g" id="evTag"></span></p><h2 id="evT"></h2><p id="evD"></p></div>
+<div><p class="k"><span class="w" id="evW">حدث الأسبوع</span><span class="g" id="evTag"></span></p><h2 id="evT"></h2><p id="evD"></p></div>
 <a class="go" id="evU" href="#"></a></div></div>
 <script src="event-data.js"></script>
-<script>(()=>{const E=window.MEVENTS||[],t=new Date(Date.now()+3*36e5).toISOString().slice(0,10),e=E.find(x=>x.from<=t&&t<=x.to);if(!e)return;
-const $=i=>document.getElementById(i);$('evTag').textContent=e.tag;$('evT').textContent=e.t;$('evD').textContent=e.d;$('evU').textContent=e.b+' ←';$('evU').href=e.u;$('weekEvent').hidden=false})()</script>
+<script>(()=>{const E=window.MEVENTS||[],t=new Date(Date.now()+3*36e5).toISOString().slice(0,10);let e=E.find(x=>x.from<=t&&t<=x.to),w='حدث الأسبوع';
+const D=window.MDOORS||[],S=window.MDOORS_START;if(!e&&D.length&&S&&t>=S){let n=-1;for(let x=Date.parse(S);x<=Date.parse(t);x+=6048e5){const d=new Date(x).toISOString().slice(0,10);if(!E.some(v=>v.from<=d&&d<=v.to))n++}e=D[Math.max(n,0)%D.length];w='باب الأسبوع'}
+if(!e)return;const $=i=>document.getElementById(i);$('evW').textContent=w;$('evTag').textContent=e.tag;$('evT').textContent=e.t;$('evD').textContent=e.d;$('evU').textContent=e.b+' ←';$('evU').href=e.u;$('weekEvent').hidden=false})()</script>
 </section>
 
 <section class="band dqband"><div class="wrap"><div id="mfxDaily"></div></div></section>

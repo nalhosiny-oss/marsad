@@ -41,6 +41,7 @@ const isExp = p => /^(التجربة|Experiment)/.test(p.t);
 
 // تفاصيل باب التحصيلي والدروس وسماء المفاهيم (تُقرأ بعد توليد tahsili-data.js)
 require('./build-tahsili.js')();
+console.log('مراجعة ليلة الاختبار:', require('./build-review.js')());
 const SKYR = require('./build-sky.js')(D);
 ['tahsili-data.js', 'sec1-data.js', 'sec2-data.js', 'sec3-data.js'].forEach(f => { delete require.cache[require.resolve(P(f))]; require(P(f)); });
 const TQ = window.TAHS, SEC = [window.S1TD, window.S2TD, window.S3TD];

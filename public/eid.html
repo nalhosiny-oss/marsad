@@ -363,7 +363,7 @@ body.night header,body.night footer,body.night .hide-n{display:none!important}
 
 <h2>في ساحة العيد</h2>
 <div class="grid2">
-<div class="card"><h3>الأرجوحة بندول</h3><p>زمن ذهاب الأرجوحة وعودتها يعتمد على طول حبالها تقريبًا: T = 2π√(L/g). أرجوحة حبالها 2.5 متر تتأرجح مرة كل نحو <b>3.2 ثانية</b>، سواء ركبها طفل صغير أو شخص كبير، لأن الكتلة لا تظهر في القانون.</p></div>
+<div class="card"><h3>الأرجوحة بندول</h3><p>زمن ذهاب الأرجوحة وعودتها يعتمد على طول حبالها تقريبًا: <bdi dir="ltr">T = 2π√(L/g)</bdi>. أرجوحة حبالها 2.5 متر تتأرجح مرة كل نحو <b>3.2 ثانية</b>، سواء ركبها طفل صغير أو شخص كبير، لأن الكتلة لا تظهر في القانون.</p></div>
 <div class="card"><h3>كيف تزيد ارتفاعك دون أن يدفعك أحد؟</h3><p>بالوقوف عند أدنى نقطة والجلوس عند الطرفين تغيّر بُعد مركز كتلتك عن نقطة التعليق في الوقت المناسب، فتضيف طاقة في كل دورة. هذا «رنين بارامتري»: تضخ الطاقة بالتردد الصحيح.</p></div>
 <div class="card"><h3>البالون يلتصق بالجدار</h3><p>افرك بالونًا بشعرك فتنتقل إليه إلكترونات ويصبح سالب الشحنة. عند تقريبه من الجدار تُزاح شحنات الجدار قليلًا فتقترب الموجبة منه، فيتجاذبان: <b>الشحن بالحث</b>.</p></div>
 <div class="card"><h3>بالون الهيليوم يطير</h3><p>الهواء يدفع كل جسم فيه إلى الأعلى بقوة تساوي وزن الهواء الذي يزيحه (قاعدة أرخميدس). الهيليوم أخف من الهواء بنحو سبع مرات، فتغلب قوة الطفو وزن البالون.</p></div>
@@ -398,7 +398,7 @@ const E=[['السترونشيوم','#FF3B3B',650,'أحمر'],['الليثيوم'
 let el=0,cmOn=true;const seg=document.getElementById('els');
 seg.innerHTML=E.map((e,i)=>`<button type="button" aria-pressed="${i===0}">${e[0]}</button>`).join('');
 seg.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{el=i;seg.querySelectorAll('button').forEach((o,j)=>o.setAttribute('aria-pressed',j===i));info();fire()});
-function info(){const e=E[el];document.getElementById('fo').innerHTML=e[2]?`${e[0]} يعطي لونًا <b style="color:${e[1]}">${e[3]}</b> · الطول الموجي نحو <b>${ar(e[2])} نانومتر</b> · طاقة الفوتون E = hc/λ ≈ <b>${ar(+(1240/e[2]).toFixed(2))} إلكترون فولت</b>`:`خلط أملاح عنصرين يمزج لونيهما: الأحمر والأزرق يُريان معًا <b style="color:${e[1]}">بنفسجيًا</b>، ولا يوجد خط طيفي واحد لهذا اللون.`}
+function info(){const e=E[el];document.getElementById('fo').innerHTML=e[2]?`${e[0]} يعطي لونًا <b style="color:${e[1]}">${e[3]}</b> · الطول الموجي نحو <b>${ar(e[2])} نانومتر</b> · طاقة الفوتون <bdi dir="ltr">E = hc/λ ≈ <b>${ar(+(1240/e[2]).toFixed(2))} eV</b></bdi>`:`خلط أملاح عنصرين يمزج لونيهما: الأحمر والأزرق يُريان معًا <b style="color:${e[1]}">بنفسجيًا</b>، ولا يوجد خط طيفي واحد لهذا اللون.`}
 const c=document.getElementById('fw'),x=c.getContext('2d');let W,H,P=[],sh=null,cm=null,raf;
 function rs(){W=c.width=c.offsetWidth*devicePixelRatio;H=c.height=c.offsetHeight*devicePixelRatio}rs();addEventListener('resize',rs);
 const g=260;function fire(){const s=Math.min(W,H)/280;sh={x:W*.2,y:H,vx:70*s,vy:-Math.sqrt(2*g*s*H*.75)/1,t:0,s};P=[];cm=null;if(!raf)loop()}

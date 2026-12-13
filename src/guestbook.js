@@ -1,6 +1,6 @@
 /* مرصد الفيزياء: دفتر الزوار وبلاغات «ملاحظة على هذه الصفحة».
    - لا يُنشر أي تعليق إلا بعد موافقة أ.د. نجم الحصيني من صفحة الإدارة.
-   - لا يُحفظ عن الزائر إلا ما يكتبه بنفسه (الاسم اختياري، الفئة، النص). لا عنوان IP ولا بريد.
+   - لا يُحفظ عن الزائر إلا ما يكتبه بنفسه (الاسم اختياري، الفئة، النص). لا عنوان IP. والبريد يُحفظ فقط إذا كتبه الزائر بنفسه في «ملاحظة على هذه الصفحة» ليصله الرد، ولا يُنشر.
    - الحد من الإرسال المتكرر يتم في الذاكرة المؤقتة فقط ولا يُخزَّن.
    - رابط صفحة الإدارة (بمفتاح سري يتولد تلقائيًا) يصل في كل رسالة بريد. */
 import { DurableObject } from 'cloudflare:workers';
@@ -11,6 +11,7 @@ const ROLES = ['طالب ثانوي', 'طالبة ثانوي', 'طالب جام�
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const json = (o, st = 200, extra = {}) => new Response(JSON.stringify(o), { status: st, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...extra } });
 const clean = (s, n) => String(s ?? '').replace(/[\u0000-\u0008\u000B-\u001F\u007F‪-‮⁦-⁩]/g, '').replace(/\n{3,}/g, '\n\n').trim().slice(0, n);
+const EMAIL = /^[^\s@<>"',;]+@[^\s@<>"',;]+\.[A-Za-z]{2,}$/;
 const LINK = /(https?:|www\.|\.(com|net|org|ru|xyz|info|top|io|me|sa)\b|<a\s)/i;
 const rnd = (n = 18) => [...crypto.getRandomValues(new Uint8Array(n))].map((b) => b.toString(16).padStart(2, '0')).join('');
 const b64 = (s) => { const u = new TextEncoder().encode(s); let t = ''; for (let i = 0; i < u.length; i += 0x8000) t += String.fromCharCode(...u.subarray(i, i + 0x8000)); return btoa(t).replace(/.{76}/g, '$&\r\n'); };
@@ -150,12 +151,15 @@ export class Guestbook extends DurableObject {
     const name = clean(b.name, 40).replace(/\s+/g, ' ');
     const role = ROLES.includes(b.role) ? b.role : '';
     const page = clean(b.page, 160).replace(/[^\w\-./?=#&%]/g, '');
+    const email = kind === 'rp' ? clean(b.email, 120) : '';
+    if (email && !EMAIL.test(email)) return { ok: false, err: 'تحقّق من كتابة البريد، أو اتركه فارغًا.' };
+    const meta = email ? { email } : null;
     const pending = this.ctx.storage.sql.exec(`SELECT COUNT(*) n FROM e WHERE status='new'`).one().n;
     if (pending > 800) return { ok: false, err: 'الدفتر مزدحم الآن، حاول لاحقًا.' };
     const ts = Date.now();
-    const id = this.ctx.storage.sql.exec(`INSERT INTO e(kind,name,role,text,page,status,reply,ts) VALUES(?,?,?,?,?,'new','',?) RETURNING id`,
-      kind, name, role, text, page, ts).one().id;
-    this.ctx.waitUntil(this.mail({ id, kind, name, role, text, page, ts }).catch(() => {}));
+    const id = this.ctx.storage.sql.exec(`INSERT INTO e(kind,name,role,text,page,status,reply,ts,meta) VALUES(?,?,?,?,?,'new','',?,?) RETURNING id`,
+      kind, name, role, text, page, ts, meta ? JSON.stringify(meta) : null).one().id;
+    this.ctx.waitUntil(this.mail({ id, kind, name, role, text, page, ts, meta }).catch(() => {}));
     return { ok: true };
   }
 
@@ -170,7 +174,7 @@ export class Guestbook extends DurableObject {
     const subj = isIdea ? `اقتراح جديد للتصويت في المرصد${x.name ? ' من ' + x.name : ''}` : isStar ? `نجوم المرصد: ${STAR_KINDS[x.kind]} جديد${x.name ? ' من ' + x.name : ''}` : isGb ? `رسالة جديدة في دفتر زوار المرصد${x.name ? ' من ' + x.name : ''}` : 'ملاحظة جديدة على صفحة في المرصد';
     const html = `<div dir="rtl" style="font-family:Tahoma,Arial,sans-serif;background:#0A1430;color:#E8ECF6;padding:24px;border-radius:14px;max-width:560px">
 <h2 style="color:#F0C35A;margin:0 0 12px">${esc(subj)}</h2>
-${isGb ? `<p style="margin:0 0 6px"><b>الاسم:</b> ${esc(x.name || 'زائر')} ${x.role ? '· ' + esc(x.role) : ''}</p>` : `<p style="margin:0 0 6px"><b>الصفحة:</b> <a style="color:#6FD6FF" href="${SITE}/${esc(x.page)}">${esc(x.page || 'غير محددة')}</a></p>${x.name ? `<p style="margin:0 0 6px"><b>المرسل:</b> ${esc(x.name)} ${x.role ? '· ' + esc(x.role) : ''}</p>` : ''}`}
+${isGb ? `<p style="margin:0 0 6px"><b>الاسم:</b> ${esc(x.name || 'زائر')} ${x.role ? '· ' + esc(x.role) : ''}</p>` : `<p style="margin:0 0 6px"><b>الصفحة:</b> <a style="color:#6FD6FF" href="${SITE}/${esc(x.page)}">${esc(x.page || 'غير محددة')}</a></p>${x.name ? `<p style="margin:0 0 6px"><b>المرسل:</b> ${esc(x.name)} ${x.role ? '· ' + esc(x.role) : ''}</p>` : ''}${m.email ? `<p style="margin:0 0 6px"><b>بريد للرد:</b> <a style="color:#6FD6FF" href="mailto:${esc(m.email)}">${esc(m.email)}</a> (اضغط «رد» في بريدك ليصله ردك مباشرة)</p>` : ''}`}
 ${extra}${x.text ? `<div style="background:#111E42;border:1px solid #22356A;border-radius:10px;padding:14px;white-space:pre-wrap;line-height:1.8">${esc(x.text)}</div>` : ''}
 <p style="color:#8FA0C8;font-size:13px">${fmt(x.ts)} بتوقيت السعودية</p>
 <p><a href="${admin}" style="display:inline-block;background:#F0C35A;color:#0A1430;padding:12px 22px;border-radius:10px;text-decoration:none;font-weight:bold">${isGb ? 'مراجعة ونشر' : 'فتح صفحة الإدارة'}</a></p>
@@ -178,6 +182,7 @@ ${extra}${x.text ? `<div style="background:#111E42;border:1px solid #22356A;bord
     const raw = [
       `From: =?UTF-8?B?${b64('مرصد الفيزياء').replace(/\r\n/g, '')}?= <${env.NOTIFY_FROM}>`,
       `To: <${env.NOTIFY_TO}>`,
+      ...(x.kind === 'rp' && m.email && EMAIL.test(m.email) ? [`Reply-To: <${m.email}>`] : []),
       `Subject: =?UTF-8?B?${b64(subj).replace(/\r\n/g, '')}?=`,
       `Message-ID: <${rnd(10)}@najmalhosiny.com>`,
       `Date: ${new Date().toUTCString()}`,
@@ -227,7 +232,7 @@ function ideaSec(k, L) {
 }
 
 function adminPage(k, d, msg) {
-  const metaLine = (x) => { if (!STAR_KINDS[x.kind]) return ''; const m = parseMeta(x.meta); return `<p class="mt">${esc([m.city, m.school, m.grade, m.rank && m.rank + ' · ' + m.xp + ' نقطة', m.badges && m.badges.length && 'الشارات: ' + m.badges.join('، ')].filter(Boolean).join(' · '))}</p>`; };
+  const metaLine = (x) => { if (x.kind === 'rp') { const e = parseMeta(x.meta).email; return e ? `<p class="mt">بريد للرد: <a href="mailto:${esc(e)}?subject=${encodeURIComponent('ردّ على ملاحظتك في مرصد الفيزياء')}">${esc(e)}</a></p>` : ''; } if (!STAR_KINDS[x.kind]) return ''; const m = parseMeta(x.meta); return `<p class="mt">${esc([m.city, m.school, m.grade, m.rank && m.rank + ' · ' + m.xp + ' نقطة', m.badges && m.badges.length && 'الشارات: ' + m.badges.join('، ')].filter(Boolean).join(' · '))}</p>`; };
   const card = (x, btns) => `<article class="c"><div class="m">${STAR_KINDS[x.kind] ? `<span class="k">${esc(STAR_KINDS[x.kind])}</span>` : ''}<b>${esc(x.name || (x.kind === 'gb' ? 'زائر' : 'بلا اسم'))}</b>${x.role ? `<span class="r">${esc(x.role)}</span>` : ''}<time>${fmt(x.ts)}</time>${x.page ? `<a class="pg" href="/${esc(x.page)}" target="_blank" rel="noopener">${esc(x.page)}</a>` : ''}</div><p>${esc(x.text)}</p>${x.reply ? `<p class="rep"><b>ردك:</b> ${esc(x.reply)}</p>` : ''}<div class="b">${btns(x)}</div></article>`.replace('<p>', metaLine(x) + '<p>');
   const f = (x, a, label, cls = '', conf = '') => `<form method="post"${conf ? ` onsubmit="return confirm('${conf}')"` : ''}><input type="hidden" name="k" value="${esc(k)}"><input type="hidden" name="id" value="${x.id}"><input type="hidden" name="a" value="${a}"><button class="${cls}">${label}</button></form>`;
   const rep = (x) => `<form method="post" class="rf"><input type="hidden" name="k" value="${esc(k)}"><input type="hidden" name="id" value="${x.id}"><input type="hidden" name="a" value="reply"><input name="reply" maxlength="600" placeholder="ردّ قصير يظهر تحت الرسالة (اختياري)" value="${esc(x.reply)}"><button>حفظ الرد</button></form>`;

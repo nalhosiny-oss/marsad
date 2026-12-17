@@ -3,10 +3,11 @@
   "main": "src/worker.js",
   "compatibility_date": "2026-11-01",
   "assets": { "directory": "./public", "binding": "ASSETS", "not_found_handling": "404-page", "run_worker_first": ["/api/*"] },
-  "durable_objects": { "bindings": [{ "name": "COUNTER", "class_name": "Counter" }, { "name": "GUESTBOOK", "class_name": "Guestbook" }] },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Counter"] }, { "tag": "v2", "new_sqlite_classes": ["Guestbook"] }],
+  "durable_objects": { "bindings": [{ "name": "COUNTER", "class_name": "Counter" }, { "name": "GUESTBOOK", "class_name": "Guestbook" }, { "name": "SUBS", "class_name": "Subscribers" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Counter"] }, { "tag": "v2", "new_sqlite_classes": ["Guestbook"] }, { "tag": "v3", "new_sqlite_classes": ["Subscribers"] }],
   // إشعار البريد عند كل رسالة جديدة في دفتر الزوار أو ملاحظة على صفحة (يتطلب تفعيل Email Routing للنطاق والتحقق من بريد المستلم)
   "send_email": [{ "name": "MAIL", "destination_address": "nalhosiny@gmail.com" }],
-  "vars": { "NOTIFY_TO": "nalhosiny@gmail.com", "NOTIFY_FROM": "marsad@najmalhosiny.com" },
+  "vars": { "NOTIFY_TO": "nalhosiny@gmail.com", "NOTIFY_FROM": "marsad@najmalhosiny.com", "NEWS_FROM": "marsad@najmalhosiny.com" },
+  // الاشتراك البريدي (src/subscribe.js) يحتاج السر BREVO_KEY، ويُضاف من لوحة Cloudflare لا من هنا
   "routes": [{ "pattern": "marsad.najmalhosiny.com", "custom_domain": true }]
 }

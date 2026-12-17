@@ -4,6 +4,8 @@
 import { DurableObject } from 'cloudflare:workers';
 import { handleGuestbook } from './guestbook.js';
 export { Guestbook } from './guestbook.js';
+import { handleSubscribe } from './subscribe.js';
+export { Subscribers } from './subscribe.js';
 
 const LAUNCH = '2026-12-04';
 const day = () => new Date(Date.now() + 3 * 36e5).toISOString().slice(0, 10);
@@ -78,6 +80,10 @@ export default {
       const r = await handleGuestbook(req, env, u);
       if (r) return r;
       return new Response(null, { status: 405 });
+    }
+    if (u.pathname === '/api/sub' || u.pathname.startsWith('/api/sub/')) {
+      const r = await handleSubscribe(req, env, u);
+      return r || new Response(null, { status: 404 });
     }
     return env.ASSETS.fetch(req);
   }

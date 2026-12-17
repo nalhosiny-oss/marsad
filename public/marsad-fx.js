@@ -250,8 +250,28 @@ function usageHooks(){
   usageSoon()},true);
  addEventListener('pagehide',function(){if(uT){clearTimeout(uT);uT=null;usageFlush()}})}
 
+/* ---------------- 13) الاشتراك البريدي «جديد المرصد» (src/subscribe.js) ---------------- */
+/* يبقى مخفيًا حتى يُفعَّل الإرسال في الخادم. أي عنصر [data-sub] مخفي في الصفحة يظهر عند التفعيل، وأي زر [data-subopen] يفتح النافذة، وأي حاوية [data-subform] تُملأ بالنموذج. */
+function subForm(box){var t0=Date.now(),id='mfxSub'+Math.random().toString(36).slice(2,7);
+ box.innerHTML='<form class="mfx-sf" novalidate><div class="r"><label class="mfx-vh" for="'+id+'">بريدك الإلكتروني</label><input id="'+id+'" name="e" type="email" maxlength="160" dir="ltr" autocomplete="email" inputmode="email" placeholder="بريدك الإلكتروني" required><button class="s">اشترك</button></div><label class="c"><input type="checkbox" name="c"><span>عمري 18 سنة أو أكثر، أو وافق ولي أمري على اشتراكي.</span></label><input name="w" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"><p class="m" role="status" aria-live="polite"></p><small>رسالة في الأسبوع على الأكثر، وتلغي الاشتراك من أي رسالة. لا نستخدم بريدك لغير ذلك.</small></form>';
+ var F=box.querySelector('form'),M=F.querySelector('.m'),B=F.querySelector('.s');
+ F.onsubmit=function(e){e.preventDefault();var v=F.e.value.trim();
+  if(!/^[^\s@<>"',;]+@[^\s@<>"',;]+\.[A-Za-z]{2,}$/.test(v)){M.textContent='تحقّق من كتابة البريد.';F.e.focus();return}
+  if(!F.c.checked){M.textContent='ضع علامة على الإقرار أولًا.';F.c.focus();return}
+  B.disabled=true;M.textContent='جارٍ الإرسال…';
+  fetch('/api/sub',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:v,consent:true,hp:F.w.value,t:t0})}).then(function(r){return r.json()}).then(function(d){
+   if(d.ok){box.innerHTML='<div class="mfx-sok" role="status"><b>بقيت خطوة واحدة</b><p>افتح بريدك واضغط «أكّد اشتراكي». إن لم تجد الرسالة خلال دقائق فابحث في البريد غير المرغوب. وإن كنت مشتركًا من قبل فلن تصلك رسالة تأكيد.</p></div>'}
+   else{M.textContent=d.err||'تعذّر الإرسال.';B.disabled=false}}).catch(function(){M.textContent='تعذّر الاتصال، حاول مرة أخرى.';B.disabled=false})}}
+function subOpen(){var from=D.activeElement,o=D.createElement('div');o.className='mfx-fbo';o.innerHTML='<div class="mfx-fbd" role="dialog" aria-modal="true" aria-labelledby="mfxSubH"><button type="button" class="x" aria-label="إغلاق">×</button><h3 id="mfxSubH">ليصلك جديد المرصد</h3><p>ملخص قصير على بريدك كلما أُضيف معمل أو درس أو تحدٍّ.</p><div data-sf></div></div>';
+ D.body.appendChild(o);var close=function(){o.remove();D.removeEventListener('keydown',k);if(from&&from.focus)from.focus()},k=function(e){if(e.key==='Escape')close()};
+ D.addEventListener('keydown',k);o.onclick=function(e){if(e.target===o)close()};o.querySelector('.x').onclick=close;subForm(o.querySelector('[data-sf]'));o.querySelector('input').focus()}
+function subUI(){fetch('/api/sub').then(function(r){return r.ok?r.json():null}).then(function(d){if(!d||!d.on)return;
+ var fb=D.querySelector('.mfx-fb');if(fb){var b=D.createElement('button');b.type='button';b.setAttribute('data-subopen','');b.textContent='اشترك ليصلك الجديد';fb.insertBefore(b,fb.firstChild)}
+ [].forEach.call(D.querySelectorAll('[data-subform]'),subForm);[].forEach.call(D.querySelectorAll('[data-sub]'),function(x){x.hidden=false});
+ [].forEach.call(D.querySelectorAll('[data-subopen]'),function(x){x.onclick=subOpen})}).catch(function(){})}
+
 /* ---------------- التشغيل ---------------- */
-function boot(){try{hits()}catch(e){}try{usageHooks();usageSoon()}catch(e){}try{feedback()}catch(e){}try{sky()}catch(e){}try{readLayout()}catch(e){}visit();headerTools();refreshRank(true);reveal();countUp();setTimeout(remember,900);pwa();
+function boot(){try{hits()}catch(e){}try{usageHooks();usageSoon()}catch(e){}try{feedback()}catch(e){}try{subUI()}catch(e){}try{sky()}catch(e){}try{readLayout()}catch(e){}visit();headerTools();refreshRank(true);reveal();countUp();setTimeout(remember,900);pwa();
  addEventListener('hashchange',function(){setTimeout(remember,500)});
  addEventListener('storage',function(){refreshRank()});
  var last=0;D.addEventListener('click',function(){var n=Date.now();if(n-last>1500){last=n;setTimeout(function(){refreshRank()},600)}},true);

@@ -423,7 +423,7 @@ const DOORS=[
  note:s=>`طول خيط البندول على الورقة: <b dir="ltr">L = ${s.L.toFixed(2)} m</b>`,
  q:'زمن الدورة T بالثواني',hint:'شغّل البندول واحسب زمن 10 اهتزازات كاملة بالمؤقت ثم اقسم على 10. أو احسبه من القانون T = 2π√(L/g) حيث g = 9.8 m/s².',
  ans:s=>2*Math.PI*Math.sqrt(s.L/G),tol:0.04,
- ui:`<canvas class="ecv"></canvas><div class="erow"><button class="btn2" type="button" data-a="go">أطلق البندول</button><button class="btn2" type="button" data-a="sw">ابدأ المؤقت</button><button class="btn2" type="button" data-a="rs">صفّر المؤقت</button></div><p class="eread" dir="ltr">⏱ <b data-o="t">0.00</b> s</p>`,
+ ui:`<canvas class="ecv"></canvas><div class="erow"><button class="btn2" type="button" data-a="go">أطلق البندول</button><button class="btn2" type="button" data-a="sw">ابدأ المؤقت</button><button class="btn2" type="button" data-a="rs">صفّر المؤقت</button></div><p class="eread" dir="ltr"><b data-o="t">0.00</b> s</p>`,
  run(root,s){const c=root.querySelector('canvas');let d=fit(c),on=false,t0=0,sw=null,acc=0,stop=false;const w=2*Math.PI/(2*Math.PI*Math.sqrt(s.L/G)),A=0.2;
   root.querySelector('[data-a=go]').onclick=e=>{on=true;t0=performance.now();e.target.textContent='أعد الإطلاق'};
   const sb=root.querySelector('[data-a=sw]'),out=root.querySelector('[data-o=t]');
@@ -479,7 +479,7 @@ const DOORS=[
    const a=+ia.value*Math.PI/180;x.strokeStyle='#F0C35A';x.lineWidth=6*d;x.beginPath();x.moveTo(ox,gy);x.lineTo(ox+22*d*Math.cos(a),gy-22*d*Math.sin(a));x.stroke();
    if(shot){const tt=(now-shot.t0)/1000*1.2,tf=2*shot.v*Math.sin(shot.a)/G,tc=Math.min(tt,tf),X=shot.v*Math.cos(shot.a)*tc,Y=shot.v*Math.sin(shot.a)*tc-G*tc*tc/2;trail.push([X,Y]);
     x.fillStyle='#6FD6FF';trail.forEach((p,i)=>{if(i%3==0){x.beginPath();x.arc(ox+p[0]*sc,gy-p[1]*sc,2*d,0,7);x.fill()}});x.fillStyle='#fff';x.beginPath();x.arc(ox+X*sc,gy-Y*sc,6*d,0,7);x.fill();
-    if(tt>=tf&&!shot.done){shot.done=true;const R=shot.v*shot.v*Math.sin(2*shot.a)/G;if(Math.abs(R-s.d)<=0.3){or.innerHTML='🎯 أصبت الزر! سقطت الكرة على بعد <span dir="ltr">'+R.toFixed(2)+' m</span>.';setTimeout(win,700)}else or.innerHTML='سقطت الكرة على بعد <span dir="ltr">'+R.toFixed(2)+' m</span>. '+(R<s.d?'قصيرة، جرّب مرة أخرى.':'أبعد من الزر، جرّب مرة أخرى.')}}
+    if(tt>=tf&&!shot.done){shot.done=true;const R=shot.v*shot.v*Math.sin(2*shot.a)/G;if(Math.abs(R-s.d)<=0.3){or.innerHTML='أصبت الزر! سقطت الكرة على بعد <span dir="ltr">'+R.toFixed(2)+' m</span>.';setTimeout(win,700)}else or.innerHTML='سقطت الكرة على بعد <span dir="ltr">'+R.toFixed(2)+' m</span>. '+(R<s.d?'قصيرة، جرّب مرة أخرى.':'أبعد من الزر، جرّب مرة أخرى.')}}
    requestAnimationFrame(fr)}
   requestAnimationFrame(fr);const rs=()=>{d=fit(c)};addEventListener('resize',rs);return()=>{stop=true;removeEventListener('resize',rs)}}},
 {k:'snell',n:'باب الضوء',topic:'انكسار الضوء',story:'الباب الأخير باب الخروج، وقفله زجاجي. كُتب عليه: «الرمز هو معامل انكسار هذا الزجاج، إلى منزلتين عشريتين». بجانبه مؤشر ليزر يمكنك توجيهه إلى قطعة من الزجاج نفسه، ومنقلة.',
@@ -499,31 +499,31 @@ const DOORS=[
   requestAnimationFrame(fr);const rs=()=>{d=fit(c)};addEventListener('resize',rs);return()=>{stop=true;removeEventListener('resize',rs)}}}
 ];
 let cur=0;
-function strip(){$('#eDoors').innerHTML=DOORS.map((D,i)=>{const o=S.open.includes(D.k),can=o||i===S.open.length;return `<button type="button" data-i="${i}" class="edoor${o?' op':''}${i===cur?' cur':''}" ${can?'':'disabled'} aria-label="${D.n}${o?'، مفتوح':can?'':'، مقفل'}"><span>${o?'🔓':can?'🚪':'🔒'}</span><small>${i+1}</small></button>`}).join('');
- $('#eTime').textContent=S.t0?(S.t1?'خرجت في '+fmtT(S.t1-S.t0):'⏱ '+fmtT(Date.now()-S.t0)):''}
+function strip(){$('#eDoors').innerHTML=DOORS.map((D,i)=>{const o=S.open.includes(D.k),can=o||i===S.open.length;return `<button type="button" data-i="${i}" class="edoor${o?' op':''}${i===cur?' cur':''}" ${can?'':'disabled'} aria-label="${D.n}${o?'، مفتوح':can?'':'، مقفل'}"><span>${o?'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/></svg>':can?'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17"/><path d="M3 21h18"/><circle cx="14.5" cy="12" r=".9" fill="currentColor"/></svg>':'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'}</span><small>${i+1}</small></button>`}).join('');
+ $('#eTime').textContent=S.t0?(S.t1?'خرجت في '+fmtT(S.t1-S.t0):fmtT(Date.now()-S.t0)):''}
 function show(i){if(stopAnim){stopAnim();stopAnim=null}cur=i;const D=DOORS[i],o=S.open.includes(D.k);strip();
  $('#eCard').innerHTML=`<p class="etopic">الباب ${i+1} من 5 · ${D.topic}</p><h2>${D.n}</h2><p class="estory">${D.story}</p><p class="enote">${D.note(S.s)}</p><div class="esim">${D.ui}</div>
  ${D.q?`<form class="elock" novalidate><label>${D.q}<input inputmode="decimal" autocomplete="off" required ${o?'disabled':''}></label><button class="btn" ${o?'disabled':''}>افتح القفل</button></form>`:''}
  <p class="emsg" aria-live="polite"></p><div class="erow"><button class="btn2" type="button" data-a="hint">تلميح</button>${o&&i<4?`<button class="btn" type="button" data-a="next">إلى الباب التالي</button>`:''}</div><p class="ehint" hidden></p>`;
  const root=$('#eCard');stopAnim=D.run(root,S.s,()=>win(i));
- root.querySelector('[data-a=hint]').onclick=()=>{const h=root.querySelector('.ehint');h.textContent='💡 '+D.hint;h.hidden=false};
+ root.querySelector('[data-a=hint]').onclick=()=>{const h=root.querySelector('.ehint');h.textContent=D.hint;h.hidden=false};
  const nx=root.querySelector('[data-a=next]');if(nx)nx.onclick=()=>show(i+1);
- if(o)msg('🔓 هذا الباب مفتوح.','ok');
+ if(o)msg('هذا الباب مفتوح.','ok');
  const f=root.querySelector('.elock');if(f)f.onsubmit=e=>{e.preventDefault();const v=num(f.querySelector('input').value);if(!isFinite(v))return msg('اكتب رقمًا.','no');
   const a=D.ans(S.s),tol=typeof D.tol==='function'?D.tol(S.s):D.tol;if(Math.abs(v-a)<=tol+1e-9)win(i);else{const m=root.querySelector('.esim');m.classList.remove('shake');void m.offsetWidth;m.classList.add('shake');msg('✖ القفل لم ينفتح. راجع قياسك وحسابك ثم حاول مرة أخرى.','no')}}}
 function msg(t,c){const m=$('#eCard .emsg');m.textContent=t;m.className='emsg '+c}
 function win(i){const D=DOORS[i];if(!S.t0)S.t0=Date.now();if(!S.open.includes(D.k))S.open.push(D.k);
  if(S.open.length===5&&!S.t1){S.t1=Date.now();const t=S.t1-S.t0;if(!S.best||t<S.best)S.best=t;if(window.MarsadFX&&MarsadFX.track)MarsadFX.track('escape')}save();
- if(S.open.length===5)return final();show(i);msg('🔓 انفتح '+D.n+'! تابع إلى الباب التالي.','ok');const nb=document.querySelector('#eCard [data-a=next]');if(nb)nb.focus()}
+ if(S.open.length===5)return final();show(i);msg('انفتح '+D.n+'! تابع إلى الباب التالي.','ok');const nb=document.querySelector('#eCard [data-a=next]');if(nb)nb.focus()}
 function final(){if(stopAnim){stopAnim();stopAnim=null}strip();const t=S.t1-S.t0;
- $('#eCard').innerHTML=`<div class="efinal"><div class="eburst">🌌</div><h2>خرجت من المرصد!</h2><p>عادت الكهرباء، وانفتح باب الخروج على سماء الطائف. فتحت الأبواب الخمسة بالفيزياء وحدها في <b dir="ltr">${fmtT(t)}</b>${S.best&&S.best<t?` (أفضل زمن لك <b dir="ltr">${fmtT(S.best)}</b>)`:''}.</p><p class="emut">الساعة، والعدسة، والمقاومة، والقذيفة، والضوء: كلها قياسات حقيقية يجريها الفيزيائيون كل يوم.</p><div class="erow" style="justify-content:center"><button class="btn" type="button" id="eAgain">العب مرة أخرى بقيم جديدة</button><a class="btn2" href="stars.html#hon">ضع نجمتك في لوحة الشرف</a></div></div>`;
+ $('#eCard').innerHTML=`<div class="efinal"><div class="eburst" aria-hidden="true"><svg viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/></svg></div><h2>خرجت من المرصد!</h2><p>عادت الكهرباء، وانفتح باب الخروج على سماء الطائف. فتحت الأبواب الخمسة بالفيزياء وحدها في <b dir="ltr">${fmtT(t)}</b>${S.best&&S.best<t?` (أفضل زمن لك <b dir="ltr">${fmtT(S.best)}</b>)`:''}.</p><p class="emut">الساعة، والعدسة، والمقاومة، والقذيفة، والضوء: كلها قياسات حقيقية يجريها الفيزيائيون كل يوم.</p><div class="erow" style="justify-content:center"><button class="btn" type="button" id="eAgain">العب مرة أخرى بقيم جديدة</button><a class="btn2" href="stars.html#hon">ضع نجمتك في لوحة الشرف</a></div></div>`;
  $('#eAgain').onclick=()=>{const b=S.best;S=newGame();S.best=b;save();show(0)}}
 $('#eDoors').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled){const i=+b.dataset.i;if(S.open.length===5&&i===4&&S.open.includes('snell'))return final();show(i)}};
-setInterval(()=>{if(S.t0&&!S.t1)$('#eTime').textContent='⏱ '+fmtT(Date.now()-S.t0)},1000);
+setInterval(()=>{if(S.t0&&!S.t1)$('#eTime').textContent=fmtT(Date.now()-S.t0)},1000);
 $('#eStart').onclick=()=>{if(!S.t0){S.t0=Date.now();save()}$('#eIntro').hidden=true;$('#eGame').hidden=false;S.open.length===5?final():show(Math.min(S.open.length,4))};
 if(S.t0){$('#eIntro').hidden=true;$('#eGame').hidden=false;S.open.length===5?final():show(Math.min(S.open.length,4))}
 $('#eReset').onclick=()=>{if(confirm('تبدأ لعبة جديدة بقيم جديدة؟')){const b=S.best;S=newGame();S.best=b;save();$('#eIntro').hidden=false;$('#eGame').hidden=true;if(stopAnim){stopAnim();stopAnim=null}}};
 })();
 </script>
-<!--MFX--><script src="marsad-fx.js?v=620ab7d1" defer></script></body>
+<!--MFX--><script src="marsad-fx.js?v=8b8cad75" defer></script></body>
 </html>

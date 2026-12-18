@@ -38,8 +38,7 @@ function sky(){
   /* النجوم: تنجرف ببطء، والأقرب أسرع، وتتلألأ */
   for(var i=0;i<stars.length;i++){var s=stars[i],tw=RM?.85:.35+.65*Math.abs(Math.sin(dt*(.6+s.z*1.4)+s.p));
    var X=wrap(s.x-dt*(.012+s.z*.05))*w,Y=wrap(s.y-sy*(.03+s.z*.12))*h,r=s.s*dpr,a=tw*(.3+.7*s.z)*alpha;
-   if(s.b){var gl=x.createRadialGradient(X,Y,0,X,Y,r*7);gl.addColorStop(0,'rgba(255,240,200,'+a+')');gl.addColorStop(1,'rgba(255,240,200,0)');x.fillStyle=gl;x.fillRect(X-r*7,Y-r*7,r*14,r*14);
-    x.strokeStyle='rgba(255,240,200,'+(a*.7)+')';x.lineWidth=.8*dpr;x.beginPath();x.moveTo(X-r*6,Y);x.lineTo(X+r*6,Y);x.moveTo(X,Y-r*6);x.lineTo(X,Y+r*6);x.stroke()}
+   if(s.b)r*=1.5;
    x.fillStyle='rgba(232,236,246,'+a+')';x.beginPath();x.arc(X,Y,r*.6,0,7);x.fill()}
   /* المذنبات: رأس متوهج وذيل طويل يعبر السماء في بضع ثوانٍ */
   if(!RM){if(!com&&t>nextCom){var fromR=Math.random()<.5,y0=.08+Math.random()*.5;com={sx:fromR?1.1:-.1,sy:y0,ex:fromR?-.1:1.1,ey:y0+(Math.random()*.4-.1),t0:t,d:5500+Math.random()*3500,tr:[],hue:Math.random()<.5?'170,220,255':'255,226,160'}}
@@ -114,9 +113,9 @@ var chip=null;
 function refreshRank(quiet){var s=stats(),x=xp(s),r=rank(x),prev=get('marsad-rank',null);
  if(chip)chip.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.5 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><span class="mfx-rn">'+esc(r.name)+' · </span><b>'+x+'</b>';
  if(chip)chip.setAttribute('aria-label','رتبتك '+r.name+'، '+x+' نقطة. افتح مسيرتي');
- if(!quiet&&prev!=null&&r.i>prev)toast('🎉 ارتقيت إلى رتبة <b>'+esc(r.name)+'</b>!<br><a href="me.html" style="color:#F0C35A">افتح مسيرتي</a>');
+ if(!quiet&&prev!=null&&r.i>prev)toast('ارتقيت إلى رتبة <b>'+esc(r.name)+'</b>!<br><a href="me.html" style="color:#F0C35A">افتح مسيرتي</a>');
  var got=badges(s).filter(function(b){return b.on}).map(function(b){return b.t}),old=get('marsad-badges',null);
- if(!quiet&&old){got.filter(function(t){return old.indexOf(t)<0}).forEach(function(t,i){setTimeout(function(){toast('🏅 شارة جديدة: <b>'+esc(t)+'</b>')},800+i*1200)})}
+ if(!quiet&&old){got.filter(function(t){return old.indexOf(t)<0}).forEach(function(t,i){setTimeout(function(){toast('شارة جديدة: <b>'+esc(t)+'</b>')},800+i*1200)})}
  put('marsad-badges',got);put('marsad-rank',r.i);return{x:x,r:r}}
 
 /* ---------------- 4) آخر ما زاره الطالب ---------------- */
@@ -167,9 +166,9 @@ function share(Q,me,t){var c=D.createElement('canvas');c.width=c.height=1080;var
  for(var i=0;i<220;i++){x.fillStyle='rgba(232,236,246,'+(.2+Math.random()*.7)+')';var r=Math.random()*2.4;x.fillRect(Math.random()*1080,Math.random()*1080,r,r)}
  x.direction='rtl';x.textAlign='center';x.fillStyle='#F0C35A';x.font='700 84px "IBM Plex Sans Arabic",sans-serif';x.fillText('مرصد الفيزياء',540,250);
  x.fillStyle='#E8ECF6';x.font='500 50px "IBM Plex Sans Arabic",sans-serif';x.fillText('سؤال اليوم · '+t,540,360);
- x.font='700 230px sans-serif';x.fillText(me.ok?'✅':'❌',540,640);x.font='600 58px "IBM Plex Sans Arabic",sans-serif';x.fillStyle=me.ok?'#7BE495':'#FF7FA8';x.fillText(me.ok?'أجبت إجابة صحيحة':'حاولت اليوم',540,780);
+ x.font='700 230px sans-serif';x.font='700 260px sans-serif';x.fillStyle=me.ok?'#7BE0A0':'#FF8FA3';x.fillText(me.ok?'✓':'✗',540,650);x.fillStyle='#E8ECF6';x.font='600 58px "IBM Plex Sans Arabic",sans-serif';x.fillStyle=me.ok?'#7BE495':'#FF7FA8';x.fillText(me.ok?'أجبت إجابة صحيحة':'حاولت اليوم',540,780);
  x.fillStyle='#B5C2E2';x.font='400 40px "IBM Plex Sans Arabic",sans-serif';x.fillText('سلسلتي: '+streak(get('marsad-days',[]))+' يوم · هل تستطيع أنت؟',540,870);x.fillStyle='#F0C35A';x.fillText('marsad.najmalhosiny.com',540,980);
- var text='مرصد الفيزياء · سؤال اليوم '+t+'\n'+(me.ok?'✅ أجبت إجابة صحيحة':'❌ حاولت اليوم')+'\nهل تستطيع أنت؟ https://marsad.najmalhosiny.com';
+ var text='مرصد الفيزياء · سؤال اليوم '+t+'\n'+(me.ok?'✓ أجبت إجابة صحيحة':'حاولت اليوم')+'\nهل تستطيع أنت؟ https://marsad.najmalhosiny.com';
  c.toBlob(function(b){var f=W.File&&b?new File([b],'marsad-'+t+'.png',{type:'image/png'}):null;
   if(f&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],text:text}).catch(function(){})}
   else{var a=D.createElement('a');a.href=URL.createObjectURL(b);a.download='marsad-'+t+'.png';a.click();try{navigator.clipboard.writeText(text)}catch(e){}toast('حُفظت صورة نتيجتك، ونُسخ نص المشاركة.')}},'image/png')}
@@ -213,7 +212,7 @@ function hits(){var f=D.querySelector('footer .wrap'),boxes=[].slice.call(D.quer
 /* الملاحظات لا تُنشر؛ تصل إلى أ.د. نجم الحصيني فقط (src/guestbook.js) */
 function feedback(){var f=D.querySelector('footer .wrap');if(!f)return;
  var row=D.createElement('div');row.className='mfx-fb';
- row.innerHTML=(location.pathname.indexOf('guestbook')<0?'<a href="guestbook.html">✒︎ دفتر الزوار</a>':'')+'<button type="button">لاحظت خطأ أو لديك اقتراح لهذه الصفحة؟</button>';
+ row.innerHTML=(location.pathname.indexOf('guestbook')<0?'<a href="guestbook.html">دفتر الزوار</a>':'')+'<button type="button">لاحظت خطأ أو لديك اقتراح لهذه الصفحة؟</button>';
  f.appendChild(row);
  row.querySelector('button').onclick=function(){var t0=Date.now(),o=D.createElement('div');o.className='mfx-fbo';
   o.innerHTML='<form class="mfx-fbd" novalidate role="dialog" aria-modal="true" aria-labelledby="mfxFbH"><button type="button" class="x" aria-label="إغلاق">×</button><h3 id="mfxFbH">ملاحظة على هذه الصفحة</h3><p>خطأ علمي، أو كتابي، أو معمل لا يعمل، أو اقتراح؟ تصل ملاحظتك إلى أ.د. نجم الحصيني مباشرة ولا تُنشر.</p><textarea name="t" maxlength="1200" required placeholder="اكتب ما لاحظته، وأين في الصفحة…"></textarea><input name="n" maxlength="40" placeholder="اسمك (اختياري)"><input name="e" type="email" maxlength="120" dir="ltr" autocomplete="email" placeholder="بريدك إن أردت ردًا (اختياري)"><small class="mfx-fbn">البريد لا يُنشر ولا يُستخدم إلا للرد على ملاحظتك.</small><input name="w" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="s">أرسل الملاحظة</button><p class="m" role="status" aria-live="polite"></p></form>';

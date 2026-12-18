@@ -346,7 +346,7 @@ SIM.bird={ctl:[{id:'k',l:'الطير يلمس',opt:[[0,'سلكًا واحدًا 
  draw(c,v,W,H0,d,t){const y1=H0*.4,y2=H0*.62;H.line(c,0,y1,W,y1,d,'#9FB3E0',3);H.line(c,0,y2,W,y2,d,'#9FB3E0',3);H.txt(c,'سلك 1',W*.05,y1-8*d,d,{s:10,a:'left'});H.txt(c,'سلك 2 (جهد مختلف)',W*.05,y2+16*d,d,{s:10,a:'left'});
   if(v.k===2){H.rect(c,W*.62,y1-6*d,12*d,H0*.6,'#6B7280');H.txt(c,'عمود',W*.62+6*d,H0*.97,d,{s:10})}for(let i=0;i<16;i++){const x=((t*80+i*W/16)%W);H.circ(c,x,y1,2.5*d,'#F0C35A')}
   const bx=W*.5,by=y1-18*d;c.fillStyle='#5b4632';c.beginPath();c.ellipse(bx,by,18*d,12*d,0,0,7);c.fill();H.circ(c,bx+16*d,by-8*d,7*d,'#5b4632');
-  if(v.k===0)H.txt(c,'تيار مهمل في جسمه',bx,by-28*d,d,{s:12,b:1,c:'#7BE495'});else{c.strokeStyle='#5b4632';c.lineWidth=4*d;c.beginPath();c.moveTo(bx-10*d,by);v.k===1?c.lineTo(bx-30*d,y2):c.lineTo(W*.62,by+4*d);c.stroke();if((t*6|0)%2)H.txt(c,'⚡ تيار خطير!',bx,by-28*d,d,{s:14,b:1,c:'#FF7FA8'})}},
+  if(v.k===0)H.txt(c,'تيار مهمل في جسمه',bx,by-28*d,d,{s:12,b:1,c:'#7BE495'});else{c.strokeStyle='#5b4632';c.lineWidth=4*d;c.beginPath();c.moveTo(bx-10*d,by);v.k===1?c.lineTo(bx-30*d,y2):c.lineTo(W*.62,by+4*d);c.stroke();if((t*6|0)%2)H.txt(c,'تيار خطير!',bx,by-28*d,d,{s:14,b:1,c:'#FF7FA8'})}},
  read:v=>v.k===0?'قدما الطير على السلك نفسه، وفرق الجهد بينهما صغير جدًا، فيمر في جسمه تيار مهمل ويكمل التيار طريقه في السلك.':'إذا لمس الطير سلكين بينهما فرق جهد، أو لمس السلك وجزءًا متصلًا بالأرض، صار جسمه طريقًا للتيار فقد يُصعق. ولهذا تتعرض الطيور الكبيرة ذات الأجنحة الطويلة للخطر. ولا تقترب أنت من الأسلاك أبدًا.'};
 // ---- لغز أولبرز
 SIM.olbers={ctl:[{id:'m',l:'نموذج الكون',opt:[[0,'كون لا نهائي وساكن وأزلي'],[1,'كون له بداية ويتمدد']],v:1},{id:'t',l:'ننظر إلى ضوء انطلق قبل',min:1,max:100,step:1,v:30,fmt:x=>H.f(x,0)+' مليار سنة'}],
@@ -954,5 +954,5 @@ function route(){if(stop){stop();stop=null}const h=location.hash.slice(1);let ba
 addEventListener('hashchange',route);route();
 }
 </script>
-<!--MFX--><script src="marsad-fx.js?v=620ab7d1" defer></script></body>
+<!--MFX--><script src="marsad-fx.js?v=8b8cad75" defer></script></body>
 </html>

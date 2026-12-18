@@ -25,7 +25,7 @@ const xLoud=(L,f)=>{const lam=XVSND*100/f;let b=0;for(let n=1;n<8;n++){const Ln=
 LABS.reson.xfork={ctl:[{id:'k',l:'الشوكة الرنانة',opt:[['u0','الشوكة 1'],['u1','الشوكة 2'],['u2','الشوكة 3']],v:'u0'},{id:'L',l:'طول عمود الهواء فوق الماء L',min:5,max:95,step:0.5,v:15,u:'cm',dec:1}],anim:true,recL:'سجّل طول الرنين',minPts:3,
  draw(c,v,W,H,d,t){const f=CHAL.fork.vals[+v.k[1]],x=W*.32,w=W*.12,top=H*.08,bot=H*.92,sc=(bot-top)/100,wl=top+v.L*sc;DH.rect(c,x,wl,w,bot-wl,'rgba(111,214,255,.5)');c.strokeStyle='#C9D5F2';c.lineWidth=2*d;c.beginPath();c.moveTo(x,top);c.lineTo(x,bot);c.lineTo(x+w,bot);c.lineTo(x+w,top);c.stroke();
   for(let q=0;q<=100;q+=10){DH.line(c,x-6*d,top+q*sc,x,top+q*sc,d,'#9FB3E0',1);DH.txt(c,q+'',x-9*d,top+q*sc+4*d,d,{a:'right',s:10})}
-  const lo=xLoud(v.L,f);DH.txt(c,'🔊',W*.7,H*.35,d,{s:18+40*lo});DH.bar(c,W*.82,H*.15,16*d,H*.55,lo,'#F0C35A',d,'علو الصوت');DH.rect(c,x+w*.3,top-26*d,w*.4,14*d,'#9FB3E0');DH.txt(c,'الشوكة '+(+v.k[1]+1),x+w/2,top-30*d,d,{s:10})},
+  const lo=xLoud(v.L,f);DH.ico(c,'spk',W*.7,H*.35,d,18+40*lo);DH.bar(c,W*.82,H*.15,16*d,H*.55,lo,'#F0C35A',d,'علو الصوت');DH.rect(c,x+w*.3,top-26*d,w*.4,14*d,'#9FB3E0');DH.txt(c,'الشوكة '+(+v.k[1]+1),x+w/2,top-30*d,d,{s:10})},
  read:v=>{const lo=xLoud(v.L,CHAL.fork.vals[+v.k[1]]);return lo>0.8?'<b>رنين!</b> الصوت أعلى ما يكون. سجّل هذا الطول.':lo>0.3?'الصوت يقوى… حرّك مستوى الماء ببطء.':'الصوت ضعيف.'},
  rec:v=>{const f=CHAL.fork.vals[+v.k[1]],lam=XVSND*100/f;if(xLoud(v.L,f)<0.8)return null;return{k:+v.k[1],L:v.L,n:Math.round(((v.L+XE)*4/lam+1)/2)}},recNo:'ليس هذا موضع رنين. حرّك مستوى الماء حتى يصل علو الصوت إلى أقصاه.',
  cols:[['الشوكة',r=>'الشوكة '+(r.k+1)],['رقم الرنين n',r=>r.n],['L (cm)',r=>f2(r.L,1)]],

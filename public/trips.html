@@ -333,7 +333,7 @@ function journey(t){
  const sel=Math.min(p.sel??p.done,n);
  app.innerHTML=`<section class="hero" style="--c:${t.col}"><canvas id="hcv" aria-hidden="true"></canvas><div class="wrap hin"><a class="back" href="#">→ كل الرحلات</a><p class="tag">لغز الرحلة</p><h1>${esc(t.n)}</h1><p class="riddle">${fx(t.q)}</p><div class="pbar"><span style="width:${Math.round(100*Math.min(p.done,n)/n)}%"></span></div><p class="pc">${p.done>=n?'وصلت إلى بوابة اللغز':`المحطة ${Math.min(p.done+1,n)} من ${n}`}</p></div></section>
  <section class="wrap jgrid" style="--c:${t.col}"><ol class="trail" id="trail">${t.s.map((s,i)=>{const state=i<p.done?'done':i===p.done?'now':'lock';
-   return `<li class="${state}${i===sel?' sel':''}"><button type="button" data-i="${i}" ${state==='lock'?'aria-disabled="true"':''}><span class="orb">${state==='done'?'✓':state==='lock'?'🔒︎':i+1}</span><span class="lb"><small>${esc(s.c)}</small>${esc(s.t)}</span></button></li>`}).join('')}
+   return `<li class="${state}${i===sel?' sel':''}"><button type="button" data-i="${i}" ${state==='lock'?'aria-disabled="true"':''}><span class="orb">${state==='done'?'✓':state==='lock'?'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>':i+1}</span><span class="lb"><small>${esc(s.c)}</small>${esc(s.t)}</span></button></li>`}).join('')}
    <li class="${p.done>=n?'now':'lock'} gate${sel===n?' sel':''}"><button type="button" data-i="${n}" ${p.done<n?'aria-disabled="true"':''}><span class="orb">★</span><span class="lb"><small>النهاية</small>بوابة اللغز</span></button></li></ol>
   <div class="mission" id="mission" aria-live="polite"></div></section>`;
  scene(document.getElementById('hcv'),t.id,t.col);
@@ -375,5 +375,5 @@ function route(){const id=location.hash.slice(1);const t=TRIPS.find(x=>x.id===id
 addEventListener('hashchange',route);route();
 }
 </script>
-<!--MFX--><script src="marsad-fx.js?v=620ab7d1" defer></script></body>
+<!--MFX--><script src="marsad-fx.js?v=8b8cad75" defer></script></body>
 </html>

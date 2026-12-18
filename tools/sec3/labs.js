@@ -96,7 +96,7 @@ const ALPHA={al:[25e-6,'ألومنيوم'],cu:[16e-6,'نحاس'],con:[12e-6,'أ�
 LABS.solids={
  lin:{ctl:[{id:'m',l:'المادة',opt:Object.keys(ALPHA).map(k=>[k,ALPHA[k][1]]),v:'al'},{id:'L',l:'الطول الأصلي L₁',min:0.5,max:2,step:0.25,v:1,u:'m',dec:2},{id:'dT',l:'التغير في درجة الحرارة ΔT',min:0,max:100,step:10,v:50,u:'°C'}],
   draw(c,v,W,H,d){const a=ALPHA[v.m][0],dL=a*v.L*v.dT;const x=W*.08,y=H*.45,len=W*.6*v.L/2;DH.rect(c,x,y,len,14*d,'#AEB8C8');DH.rect(c,x+len,y,Math.max(1,dL*1000*W*.02),14*d,'#FF7FA8');DH.rect(c,x-8*d,y-20*d,8*d,54*d,'#4B5A85');
-   for(let i=0;i<8;i++){const fx=x+len*(i+.5)/8;DH.txt(c,'🔥',fx,y+46*d,d,{s:Math.min(16,6+v.dT/10)})}
+   for(let i=0;i<8;i++){const fx=x+len*(i+.5)/8;DH.ico(c,'flame',fx,y+46*d,d,Math.min(16,6+v.dT/10))}
    const gx=W*.82,gy=H*.4;DH.circ(c,gx,gy,34*d,'#0B1736','#9FB3E0',d);const ang=-Math.PI/2+dL*1000/5*Math.PI*2;DH.line(c,gx,gy,gx+Math.cos(ang)*28*d,gy+Math.sin(ang)*28*d,d,'#F0C35A',2);DH.txt(c,'مقياس الإزاحة',gx,gy+50*d,d,{s:10});DH.line(c,x+len+dL*1000*W*.02,y+7*d,gx-34*d,gy,d,'#9FB3E0',1,[3,3])},
   read:v=>{const a=ALPHA[v.m][0];return `α = ${a*1e6}×10⁻⁶ °C⁻¹<br>ΔL = αL₁ΔT = <b>${f2(a*v.L*v.dT*1000,3)} mm</b>`},
   rec:v=>({m:v.m,L:v.L,dT:v.dT,dL:ALPHA[v.m][0]*v.L*v.dT}),cols:[['المادة',r=>ALPHA[r.m][1]],['L₁ (m)',r=>r.L],['ΔT (°C)',r=>r.dT],['ΔL (mm)',r=>f2(r.dL*1000,3)]],
@@ -185,7 +185,7 @@ LABS.reson={
   draw(c,v,W,H,d,t){const lam=34300/v.f,x=W*.32,w=W*.12,top=H*.08,bot=H*.92,sc=(bot-top)/100,wl=top+v.L*sc;DH.rect(c,x,wl,w,bot-wl,'rgba(111,214,255,.5)');c.strokeStyle='#C9D5F2';c.lineWidth=2*d;c.beginPath();c.moveTo(x,top);c.lineTo(x,bot);c.lineTo(x+w,bot);c.lineTo(x+w,top);c.stroke();
    for(let k=0;k<=100;k+=10){DH.line(c,x-6*d,top+k*sc,x,top+k*sc,d,'#9FB3E0',1);DH.txt(c,k+'',x-9*d,top+k*sc+4*d,d,{a:'right',s:10})}
    const loud=resLoud(v.L,lam);c.strokeStyle='rgba(240,195,90,.7)';c.lineWidth=1.5*d;c.beginPath();for(let y=top;y<=wl;y+=2*d){const s=(wl-y)/sc,a=Math.abs(Math.sin(2*Math.PI*s/lam))*w*.4*loud;y===top?c.moveTo(x+w/2+a,y):c.lineTo(x+w/2+a,y)}c.stroke();
-   DH.txt(c,'🔊',W*.7,H*.35,d,{s:18+40*loud});DH.bar(c,W*.82,H*.15,16*d,H*.55,loud,'#F0C35A',d,'علو الصوت');DH.rect(c,x+w*.3,top-26*d,w*.4,14*d,'#9FB3E0');DH.txt(c,v.f+' Hz',x+w/2,top-30*d,d,{s:10})},
+   DH.ico(c,'spk',W*.7,H*.35,d,18+40*loud);DH.bar(c,W*.82,H*.15,16*d,H*.55,loud,'#F0C35A',d,'علو الصوت');DH.rect(c,x+w*.3,top-26*d,w*.4,14*d,'#9FB3E0');DH.txt(c,v.f+' Hz',x+w/2,top-30*d,d,{s:10})},
   read:v=>{const lam=34300/v.f,lo=resLoud(v.L,lam);return lo>0.8?'<b>رنين!</b> الصوت أعلى ما يكون. سجّل هذا الطول.':lo>0.3?'الصوت يقوى… حرّك مستوى الماء ببطء.':'الصوت ضعيف.'},
   rec:v=>{const lam=34.3e3/v.f;if(resLoud(v.L,lam)<0.8)return null;return{f:v.f,L:v.L,n:Math.round((4*v.L/lam+1)/2)}},cols:[['f (Hz)',r=>r.f],['رقم الرنين n',r=>r.n],['L (cm)',r=>f2(r.L,1)]],
   xy:r=>[r.n,r.L,r.f+' Hz'],xl:'رقم الرنين n',yl:'L (cm)',fit:'l',fitTxt:(m,b,g)=>`${g}: المسافة بين رنينين متتاليين = λ/2 ≈ ${f2(m,1)} cm، فسرعة الصوت v = λf ≈ <b>${f2(2*m/100*parseFloat(g),0)} m/s</b>`},
@@ -265,7 +265,7 @@ LABS.plane={
  img:{ctl:[{id:'dO',l:'بعد الجسم عن المرآة d_o',min:5,max:40,step:5,v:20,u:'cm'},{id:'hO',l:'طول الجسم h_o',min:4,max:12,step:2,v:8,u:'cm'}],
   draw(c,v,W,H,d){const mx=W/2,ay=H*.75,s=(W*.42)/45;DH.rect(c,mx-3*d,H*.1,6*d,H*.75,'#C9D5F2');for(let y=H*.1;y<H*.85;y+=8*d)DH.line(c,mx+3*d,y,mx+9*d,y+6*d,d,'#4B5A85',1);
    const xo=mx-v.dO*s,xi=mx+v.dO*s,top=ay-v.hO*s;DH.line(c,W*.02,ay,W*.98,ay,d,'#4B5A85',1);DH.arrow(c,xo,ay,xo,top,d,'#FF7FA8',3);c.globalAlpha=.6;DH.arrow(c,xi,ay,xi,top,d,'#6FD6FF',3);c.globalAlpha=1;
-   const ex=W*.06,ey=H*.25;DH.txt(c,'👁',ex,ey,d,{s:18});[top,ay-v.hO*s*.3].forEach(yy=>{const hitY=yy+(ey-yy)*(v.dO*s)/((v.dO*s)+(mx-ex));DH.line(c,xo,yy,mx,hitY,d,'#F0C35A',1.5);DH.line(c,mx,hitY,ex+10*d,ey,d,'#F0C35A',1.5);DH.line(c,mx,hitY,xi,yy,d,'#F0C35A',1,[4,4])});
+   const ex=W*.06,ey=H*.25;DH.ico(c,'eye',ex,ey,d,18);[top,ay-v.hO*s*.3].forEach(yy=>{const hitY=yy+(ey-yy)*(v.dO*s)/((v.dO*s)+(mx-ex));DH.line(c,xo,yy,mx,hitY,d,'#F0C35A',1.5);DH.line(c,mx,hitY,ex+10*d,ey,d,'#F0C35A',1.5);DH.line(c,mx,hitY,xi,yy,d,'#F0C35A',1,[4,4])});
    DH.txt(c,'الجسم',xo,ay+16*d,d,{s:11,c:'#FF7FA8'});DH.txt(c,'الصورة (خيالية)',xi,ay+16*d,d,{s:11,c:'#6FD6FF'})},
   read:v=>`d_i = −d_o = <b>−${v.dO} cm</b>، و h_i = h_o = <b>${v.hO} cm</b><br>الصورة خيالية، معتدلة، بالحجم نفسه، وتبدو خلف المرآة على بعد يساوي بعد الجسم أمامها.`,
   rec:v=>({o:v.dO,i:v.dO}),cols:[['d_o (cm)',r=>r.o],['بعد الصورة خلف المرآة (cm)',r=>r.i]],xy:r=>[r.o,r.i],xl:'d_o (cm)',yl:'|d_i| (cm)',fit:'o',fitTxt:m=>`الميل ≈ <b>${f2(m,2)}</b>: بعد الصورة يساوي بعد الجسم`}
@@ -400,7 +400,7 @@ LABS.coulomb={
    DH.circ(c,cx,top,16*d,'#AEB8C8');DH.rect(c,cx-3*d,top,6*d,H*.35,'#AEB8C8');c.strokeStyle='#9FB3E0';c.lineWidth=1.5*d;c.beginPath();c.arc(cx,H*.65,H*.25,0,7);c.stroke();
    const a=Math.min(0.9,Math.abs(leaf)*0.15);[1,-1].forEach(sg=>{c.save();c.translate(cx,top+H*.35);c.rotate(sg*a);DH.rect(c,-2*d,0,4*d,H*.18,'#F0C35A');c.restore()});
    const rx=v.pos==='far'?W*.85:v.pos==='near'?cx+50*d:cx+18*d;DH.rect(c,rx,top-60*d,14*d,70*d,v.s>0?'#E8D7F0':'#6B7FB0');DH.txt(c,v.s>0?'+ + +':'− − −',rx+7*d,top-66*d,d,{s:12,b:1,c:v.s>0?'#FF7FA8':'#6FD6FF'});
-   if(v.g==1)DH.txt(c,'✋ تأريض',cx-40*d,top-20*d,d,{s:12});DH.txt(c,leaf?(`ورقتا الكشّاف متباعدتان (شحنتهما ${leaf>0?'موجبة':'سالبة'})`):'ورقتا الكشّاف منطبقتان',W/2,H*.95,d,{s:12,b:1})},
+   if(v.g==1)DH.ico(c,'gnd',cx-62*d,top-20*d,d,14);DH.txt(c,'تأريض',cx-40*d,top-20*d,d,{s:12});DH.txt(c,leaf?(`ورقتا الكشّاف متباعدتان (شحنتهما ${leaf>0?'موجبة':'سالبة'})`):'ورقتا الكشّاف منطبقتان',W/2,H*.95,d,{s:12,b:1})},
   read:(v,st)=>{const Q=st.m.Q||0;return `شحنة الكشّاف الكلية الآن: <b>${Q>0?'موجبة':Q<0?'سالبة':'متعادل'}</b>.<br>للشحن بالحث: قرّب القضيب، ثم أرّض الكشّاف، ثم ارفع التأريض، ثم أبعد القضيب.`}}
 };
 // ---- 9-1 المجالات الكهربائية

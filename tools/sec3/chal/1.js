@@ -61,7 +61,7 @@ const xdL=v=>{const k=+v.b[1];return CHAL.alpha.vals[k]*1e-6*XL1*v.dT*1000*chNz(
 chAdd('1-4','solids','xlin',{n:'تحدي الخبير: قضيب مجهول',task:['اختر قضيبًا مجهول المادة طوله 1.50 m.','سخّنه بمقادير مختلفة ΔT، وسجّل قراءة مقياس الإزاحة ΔL.','ارسم ΔL مقابل ΔT، واقرأ الميل.','احسب معامل التمدد الطولي α.']},
  {ctl:[{id:'b',l:'القضيب',opt:[['u0','القضيب 1'],['u1','القضيب 2'],['u2','القضيب 3']],v:'u0'},{id:'dT',l:'التغير في درجة الحرارة ΔT',min:0,max:100,step:10,v:40,u:'°C'}],
   draw(c,v,W,H,d){const dL=xdL(v),x=W*.08,y=H*.45,len=W*.6;DH.rect(c,x,y,len,14*d,['#AEB8C8','#C9A26B','#8E9BB5'][+v.b[1]]);DH.rect(c,x-8*d,y-20*d,8*d,54*d,'#4B5A85');
-   for(let i=0;i<8;i++){const fx=x+len*(i+.5)/8;DH.txt(c,'🔥',fx,y+46*d,d,{s:Math.min(16,6+v.dT/10)})}
+   for(let i=0;i<8;i++){const fx=x+len*(i+.5)/8;DH.ico(c,'flame',fx,y+46*d,d,Math.min(16,6+v.dT/10))}
    const gx=W*.82,gy=H*.4;DH.circ(c,gx,gy,34*d,'#0B1736','#9FB3E0',d);const ang=-Math.PI/2+dL/5*Math.PI*2;DH.line(c,gx,gy,gx+Math.cos(ang)*28*d,gy+Math.sin(ang)*28*d,d,'#F0C35A',2);DH.txt(c,'مقياس الإزاحة',gx,gy+50*d,d,{s:10});DH.line(c,x+len,y+7*d,gx-34*d,gy,d,'#9FB3E0',1,[3,3]);
    DH.txt(c,'L₁ = 1.50 m',x+len/2,y-10*d,d,{s:11,c:'#9FB3E0'})},
   read:v=>`L₁ = 1.50 m، ΔT = ${v.dT} °C<br>قراءة مقياس الإزاحة ΔL = <b>${f2(xdL(v),3)} mm</b>`,

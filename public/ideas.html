@@ -348,7 +348,7 @@ header.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}he
 </div></section>
 <div class="wrap" style="padding-bottom:clamp(40px,6vw,80px)">
 <div class="idbar"><div class="flt" id="idF" role="group" aria-label="ترتيب الأفكار" style="margin:0"><button type="button" aria-pressed="true" data-s="top">الأعلى تصويتًا</button><button type="button" aria-pressed="false" data-s="new">الأحدث</button><button type="button" aria-pressed="false" data-s="wip">قيد البناء</button><button type="button" aria-pressed="false" data-s="built">أُنجزت</button></div>
-<button type="button" class="btn addB" id="idAdd">💡 اقترح فكرة</button></div>
+<button type="button" class="btn addB" id="idAdd">اقترح فكرة</button></div>
 <form class="sform" id="idForm" hidden novalidate>
 <h3>اقترح فكرة للمرصد</h3>
 <p class="hint">تُعرض للتصويت بعد مراجعتها.</p>
@@ -390,5 +390,5 @@ F.addEventListener('submit',e=>{e.preventDefault();M.className='fmsg';const t=F.
   if(d.ok){M.textContent='وصل اقتراحك، شكرًا لك! يُعرض للتصويت بعد مراجعته.';M.className='fmsg ok';F.reset()}else{M.textContent=d.err||'تعذّر الإرسال.';M.className='fmsg err'}}).catch(()=>{M.textContent='تعذّر الاتصال.';M.className='fmsg err'}).finally(()=>S.disabled=false)});
 })();
 </script>
-<!--MFX--><script src="marsad-fx.js?v=620ab7d1" defer></script></body>
+<!--MFX--><script src="marsad-fx.js?v=8b8cad75" defer></script></body>
 </html>

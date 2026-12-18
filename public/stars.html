@@ -399,7 +399,7 @@ const dt=ts=>new Date(ts).toLocaleDateString('ar-SA-u-ca-gregory-nu-latn',{day:'
 const K=['hon','cls','sty'],INV={hon:'لوحة الشرف تنتظر أول نجمة. <b>أنجز وضع نجمتك!</b>',cls:'لم يُشارَك إنجاز فصل بعد. <b>كن أول معلم يضيء هنا!</b>',sty:'القصص تنتظر أول راوٍ. <b>اكتب قصتك!</b>'};
 const rep=x=>x.reply?`<div class="rep"><b>ردّ أ.د. نجم الحصيني</b>${esc(x.reply)}</div>`:'';
 const card={
- hon:(x,i)=>`<article class="st hon" style="animation-delay:${Math.min(i,8)*70}ms"><span class="av" style="--ac:${hue(x.name)}">${esc([...x.name][0])}</span><h4>${esc(x.name)}</h4><small>${x.city?'من '+esc(x.city)+' · ':''}${dt(x.ts)}</small><br>${x.rank?`<span class="rkc">${esc(x.rank)}</span>`:''}<div class="bdg">${(x.badges||[]).map(b=>`<span>🏅 ${esc(b)}</span>`).join('')}</div>${x.text?`<p class="msgS">«${esc(x.text)}»</p>`:''}${rep(x)}</article>`,
+ hon:(x,i)=>`<article class="st hon" style="animation-delay:${Math.min(i,8)*70}ms"><span class="av" style="--ac:${hue(x.name)}">${esc([...x.name][0])}</span><h4>${esc(x.name)}</h4><small>${x.city?'من '+esc(x.city)+' · ':''}${dt(x.ts)}</small><br>${x.rank?`<span class="rkc">${esc(x.rank)}</span>`:''}<div class="bdg">${(x.badges||[]).map(b=>`<span>${esc(b)}</span>`).join('')}</div>${x.text?`<p class="msgS">«${esc(x.text)}»</p>`:''}${rep(x)}</article>`,
  cls:(x,i)=>`<article class="st cls" style="animation-delay:${Math.min(i,8)*70}ms"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 10l9-6 9 6"/><path d="M5 10v9h14v-9"/><path d="M10 19v-5h4v5"/></svg>${esc(x.school)}</h4><p class="sub2">${[x.city,x.grade].filter(Boolean).map(esc).join(' · ')}</p><p class="tx">${esc(x.text)}</p><div class="who"><span class="av" style="--ac:${hue(x.name)}">${esc([...x.name][0])}</span><div><b>${esc(x.name)}</b><small>${esc(x.role||'')} · ${dt(x.ts)}</small></div></div>${rep(x)}</article>`,
  sty:(x,i)=>{const n=x.name||'زائر المرصد';return `<article class="st sty" style="animation-delay:${Math.min(i,8)*70}ms"><p class="tx">${esc(x.text)}</p><div class="who"><span class="av" style="--ac:${hue(n)}">${esc([...n][0])}</span><div><b>${esc(n)}</b><small>${[x.role,x.city].filter(Boolean).map(esc).join(' · ')}${x.role||x.city?' · ':''}${dt(x.ts)}</small></div></div>${rep(x)}</article>`}};
 let D={hon:[],cls:[],sty:[]};
@@ -415,7 +415,7 @@ const h=location.hash.slice(1);if(K.includes(h))sel(h);
 let me=null;
 function mine(){const F=window.MarsadFX,box=$('#mine');if(!F){box.innerHTML='جارٍ قراءة إنجازاتك…';return setTimeout(mine,400)}
  const s=F.stats(),x=F.xp(s),r=F.rank(x),b=F.badges(s).filter(z=>z.on).map(z=>z.t);me={rank:r.name,xp:x,badges:b};
- box.innerHTML=b.length?`<span class="rk">${esc(r.name)}</span> · ${x} نقطة<div class="bdg">${b.map(z=>`<span>🏅 ${esc(z)}</span>`).join('')}</div>`:'لم تنل شارة بعد على هذا الجهاز. ابدأ بدرس من <a href="secondary.html" style="color:var(--gold)">فيزياء الثانوية</a> أو نشاط في <a href="inquiry.html" style="color:var(--gold)">المختبر الاستقصائي</a>، ثم عد إلى هنا.'}
+ box.innerHTML=b.length?`<span class="rk">${esc(r.name)}</span> · ${x} نقطة<div class="bdg">${b.map(z=>`<span>${esc(z)}</span>`).join('')}</div>`:'لم تنل شارة بعد على هذا الجهاز. ابدأ بدرس من <a href="secondary.html" style="color:var(--gold)">فيزياء الثانوية</a> أو نشاط في <a href="inquiry.html" style="color:var(--gold)">المختبر الاستقصائي</a>، ثم عد إلى هنا.'}
 document.querySelectorAll('.addB').forEach(b=>b.onclick=()=>{const f=$('#f-'+b.dataset.f);f.hidden=!f.hidden;if(!f.hidden){if(b.dataset.f==='hon')mine();f.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>f.querySelector('input,textarea').focus({preventScroll:true}),400)}});
 /* الإرسال */
 const t0=Date.now();
@@ -431,5 +431,5 @@ K.forEach(k=>{const F=$('#f-'+k),M=F.querySelector('.fmsg'),S=F.querySelector('.
   .catch(()=>err('تعذّر الاتصال، تحقق من الإنترنت وحاول مرة أخرى.')).finally(()=>S.disabled=false)})});
 })();
 </script>
-<!--MFX--><script src="marsad-fx.js?v=620ab7d1" defer></script></body>
+<!--MFX--><script src="marsad-fx.js?v=8b8cad75" defer></script></body>
 </html>

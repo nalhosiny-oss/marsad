@@ -66,7 +66,7 @@ CHAL.gap={what:'شبه الموصل',opts:['شبه الموصل 1','شبه ال�
  done:'قست فجوات الطاقة لثلاثة أشباه موصلات بمقياس مقاومة ومنظم حرارة.',tip:'الميل بوحدة K يساوي E_g/(2k)، فـ E_g = 2 × الميل × 8.62×10⁻⁵ eV.'};
 const xRs=(k,T)=>+(1e4*Math.exp(CHAL.gap.vals[k]/(2*XKB)*(1/T-1/400))*(1+0.003*Math.sin(T*0.7+k))).toPrecision(4); // Ω
 LABS.band.xg={ctl:[{id:'s',l:'شبه الموصل النقي',opt:xU('شبه الموصل'),v:'u0'},{id:'T',l:'درجة الحرارة T',min:300,max:500,step:20,v:400,u:'K'}],
- draw(c,v,W,H,d){const k=+v.s[1],R=xRs(k,v.T);DH.rect(c,W*.2,H*.4,W*.3,H*.2,'#6B7FB0');DH.txt(c,'شبه الموصل '+(k+1),W*.35,H*.35,d,{s:11,c:'#9FB3E0'});DH.txt(c,'🌡 '+v.T+' K',W*.35,H*.72,d,{s:12,c:'#FF9A6B'});xMeter(c,W*.78,H*.5,d,'مقياس المقاومة',String(R)+' Ω','#7BE495')},
+ draw(c,v,W,H,d){const k=+v.s[1],R=xRs(k,v.T);DH.rect(c,W*.2,H*.4,W*.3,H*.2,'#6B7FB0');DH.txt(c,'شبه الموصل '+(k+1),W*.35,H*.35,d,{s:11,c:'#9FB3E0'});DH.txt(c,'T = '+v.T+' K',W*.35,H*.72,d,{s:12,c:'#FF9A6B'});xMeter(c,W*.78,H*.5,d,'مقياس المقاومة',String(R)+' Ω','#7BE495')},
  read:v=>`T = ${v.T} K<br>مقاومة العينة R = <b>${xRs(+v.s[1],v.T)} Ω</b>`,
  rec:v=>{const k=+v.s[1];return{k,T:v.T,R:xRs(k,v.T)}},cols:[['العينة',r=>'شبه الموصل '+(r.k+1)],['T (K)',r=>r.T],['1/T (×10⁻³ K⁻¹)',r=>f2(1000/r.T,4)],['R (Ω)',r=>r.R],['ln R',r=>f2(Math.log(r.R),4)]],
  xy:r=>[1/r.T,Math.log(r.R),'شبه الموصل '+(r.k+1)],xl:'1/T (K⁻¹)',yl:'ln R',fit:'l',fitTxt:(m,b,g)=>`${g}: الميل ≈ <b>${Math.round(m)} K</b>`};
@@ -107,7 +107,7 @@ CHAL.thalf={what:'النظير',opts:['النظير 1','النظير 2','الن�
  done:'قست أعمار النصف لثلاثة نظائر بعدّاد جايجر وساعة.',tip:'الميل سالب ويساوي −ln2/T½ بوحدة min⁻¹، فـ T½ = 0.693 ÷ مقدار الميل.'};
 const xAct=(k,t)=>5000*Math.exp(-Math.LN2*t/CHAL.thalf.vals[k])*(1+0.003*Math.sin(t*1.7+k));
 LABS.decay.xh={ctl:[{id:'i',l:'النظير المشع',opt:xU('النظير'),v:'u0'},{id:'t',l:'الزمن منذ بدء القياس t',min:0,max:120,step:10,v:20,u:'min'}],
- draw(c,v,W,H,d){const k=+v.i[1],A=xAct(k,v.t);DH.rect(c,W*.15,H*.45,W*.18,H*.18,'#FFE08A');DH.txt(c,'☢',W*.24,H*.57,d,{s:20});for(let i=0;i<Math.min(12,Math.round(A/400));i++)DH.circ(c,W*.38+((i*37)%11)*W*.02,H*(.35+((i*13)%7)*.05),2.5*d,'#F0C35A');
+ draw(c,v,W,H,d){const k=+v.i[1],A=xAct(k,v.t);DH.rect(c,W*.15,H*.45,W*.18,H*.18,'#FFE08A');DH.ico(c,'rad',W*.24,H*.57,d,20);for(let i=0;i<Math.min(12,Math.round(A/400));i++)DH.circ(c,W*.38+((i*37)%11)*W*.02,H*(.35+((i*13)%7)*.05),2.5*d,'#F0C35A');
   xMeter(c,W*.8,H*.5,d,'عدّاد جايجر',Math.round(A)+' عدًّا/s','#7BE495');DH.txt(c,'النظير '+(k+1)+' · t = '+v.t+' min',W*.24,H*.35,d,{s:11,c:'#9FB3E0'})},
  read:v=>`t = ${v.t} min<br>معدل العدّ (يتناسب مع النشاط) A = <b>${Math.round(xAct(+v.i[1],v.t))} عدًّا/s</b>`,
  rec:v=>{const k=+v.i[1],A=Math.round(xAct(k,v.t));return A>=50?{k,t:v.t,A}:null},recNo:'معدل العدّ أقل من 50 عدًّا/s فلا يُعتمد عليه؛ قِس عند زمن أقل.',cols:[['النظير',r=>'النظير '+(r.k+1)],['t (min)',r=>r.t],['A (عدّ/s)',r=>r.A],['ln A',r=>f2(Math.log(r.A),4)]],

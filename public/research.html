@@ -266,8 +266,8 @@ details.all{margin-top:10px}details.all summary{cursor:pointer;color:var(--gold)
 <h1>من المعمل إلى البحث</h1>
 <p class="intro">كل اكتشاف كبير بدأ بسؤال صغير: لماذا؟ وماذا لو؟ البحث العلمي ليس حكرًا على العلماء في المختبرات الكبيرة، بل طريقة في التفكير تستطيع أن تبدأها اليوم بجوالك وبهذا المرصد. لا تحتاج إلا فضولك، وسؤالًا واحدًا، وصبرًا على القياس.</p>
 <div class="ptabs" role="tablist" aria-label="أقسام الصفحة">
- <button type="button" role="tab" id="tb-start" aria-controls="start" aria-selected="true">🌱 ابدأ بحثك</button>
- <button type="button" role="tab" id="tb-ex" aria-controls="example" aria-selected="false" tabindex="-1">🔬 مثال حي: الليزرات المحقونة</button>
+ <button type="button" role="tab" id="tb-start" aria-controls="start" aria-selected="true">ابدأ بحثك</button>
+ <button type="button" role="tab" id="tb-ex" aria-controls="example" aria-selected="false" tabindex="-1">مثال حي: الليزرات المحقونة</button>
 </div>
 
 <div id="start" role="tabpanel" aria-labelledby="tb-start">
@@ -277,11 +277,11 @@ details.all{margin-top:10px}details.all summary{cursor:pointer;color:var(--gold)
 <h2>البحث رحلة تبدأ بسؤال</h2>
 <p>أي بحث، من تجربة في حصة الفيزياء إلى رسالة دكتوراه، يمر بخمس محطات. وفي المرصد أداة جاهزة لكل محطة:</p>
 <ol class="road">
- <li><span class="si" aria-hidden="true">❓</span><b>سؤال</b><p>شيء لاحظته وأثار فضولك، صغه سؤالًا يمكن قياس جوابه.</p><a href="#ask">كيف تصوغه؟ ↓</a></li>
- <li><span class="si" aria-hidden="true">💡</span><b>فرضية</b><p>توقّع جوابك قبل أن تقيس، واكتب لماذا تتوقعه. الخطأ في التوقع جزء من التعلم.</p><a href="inquiry.html">تدرّب على التوقع في المختبر الاستقصائي</a></li>
- <li><span class="si" aria-hidden="true">📱</span><b>تجربة</b><p>غيّر شيئًا واحدًا فقط، وثبّت الباقي، وكرر القياس.</p><a href="phone.html">قِس بحساسات جوالك</a></li>
- <li><span class="si" aria-hidden="true">📈</span><b>تحليل</b><p>ارسم قراءاتك، وطابقها مع قانون، واحسب كم تثق بالنتيجة.</p><a href="notebook.html">دفتر المختبر</a> · <a href="unc.html">عدم اليقين</a></li>
- <li><span class="si" aria-hidden="true">✍️</span><b>كتابة</b><p>اكتب ما فعلت وما وجدت في صفحة واحدة، ليفهمه غيرك ويعيده.</p><a href="#write">قالب التقرير ↓</a></li>
+ <li><b>سؤال</b><p>شيء لاحظته وأثار فضولك، صغه سؤالًا يمكن قياس جوابه.</p><a href="#ask">كيف تصوغه؟ ↓</a></li>
+ <li><b>فرضية</b><p>توقّع جوابك قبل أن تقيس، واكتب لماذا تتوقعه. الخطأ في التوقع جزء من التعلم.</p><a href="inquiry.html">تدرّب على التوقع في المختبر الاستقصائي</a></li>
+ <li><b>تجربة</b><p>غيّر شيئًا واحدًا فقط، وثبّت الباقي، وكرر القياس.</p><a href="phone.html">قِس بحساسات جوالك</a></li>
+ <li><b>تحليل</b><p>ارسم قراءاتك، وطابقها مع قانون، واحسب كم تثق بالنتيجة.</p><a href="notebook.html">دفتر المختبر</a> · <a href="unc.html">عدم اليقين</a></li>
+ <li><b>كتابة</b><p>اكتب ما فعلت وما وجدت في صفحة واحدة، ليفهمه غيرك ويعيده.</p><a href="#write">قالب التقرير ↓</a></li>
 </ol>
 </section>
 
@@ -645,5 +645,5 @@ let started=false;const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isI
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(started){run1();run3();run4();run5();drawMap()}},200)});
 }
 </script>
-<!--MFX--><script src="marsad-fx.js?v=620ab7d1" defer></script></body>
+<!--MFX--><script src="marsad-fx.js?v=8b8cad75" defer></script></body>
 </html>

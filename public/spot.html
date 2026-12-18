@@ -389,7 +389,7 @@ function show(i){cur=i;tries=0;over=false;const s=SC[i],p=P[s.id];prog();
  $('#spCard').innerHTML=`<h2>${i+1}. ${s.t}</h2><p class="q">أين الخطأ الفيزيائي في هذا المشهد؟</p><div class="sp-stage"><svg viewBox="0 0 400 300" role="img" aria-label="${s.t}، المس موضع الخطأ">${s.svg}<g id="mk"></g></svg></div><p class="sp-msg" id="spM" aria-live="polite"></p><div class="sp-x" id="spX" hidden></div>
  <div class="sp-btns"><button class="btn2" type="button" id="spH" hidden>تلميح</button><button class="btn2" type="button" id="spR" hidden>اكشف الخطأ</button><button class="btn" type="button" id="spN" hidden>المشهد التالي</button></div>`;
  const svg=$('#spCard svg');svg.addEventListener('click',e=>tap(e,svg));
- $('#spH').onclick=()=>{msg('💡 '+s.hint,'')};$('#spR').onclick=()=>reveal(false);$('#spN').onclick=()=>show((cur+1)%SC.length);
+ $('#spH').onclick=()=>{msg(s.hint,'')};$('#spR').onclick=()=>reveal(false);$('#spN').onclick=()=>show((cur+1)%SC.length);
  if(p)reveal(p.ok,true)}
 function msg(t,c){const m=$('#spM');m.textContent=t;m.className='sp-msg '+c}
 function mark(x,y,ok){$('#mk').insertAdjacentHTML('beforeend',ok?`<circle class="mk" cx="${x}" cy="${y}" r="16" fill="none" stroke="#7BE495" stroke-width="4"/>`:`<g class="mk" stroke="#FF7F7F" stroke-width="4" stroke-linecap="round"><path d="M${x-9} ${y-9}L${x+9} ${y+9}M${x+9} ${y-9}L${x-9} ${y+9}"/></g>`)}
@@ -399,12 +399,12 @@ function tap(e,svg){if(over)return;const pt=svg.createSVGPoint();pt.x=e.clientX;
  else{mark(q.x,q.y,false);if(tries>=3){P[s.id]={ok:0,t:tries};save();reveal(false)}else{msg(tries===1?'ليس هنا، جرّب مرة أخرى.':'ليس هنا أيضًا. استعن بالتلميح.','no');if(tries===2)$('#spH').hidden=false}}}
 function reveal(ok,old){over=true;const s=SC[cur];
  s.h.forEach(h=>$('#mk').insertAdjacentHTML('beforeend',`<circle class="mk" cx="${h[0]}" cy="${h[1]}" r="${h[2]}" fill="${ok?'rgba(123,228,149,.12)':'rgba(255,127,127,.12)'}" stroke="${ok?'#7BE495':'#FF9A9A'}" stroke-width="2.5" stroke-dasharray="7 6"/>`));
- msg(ok?(old?'✓ وجدت هذا الخطأ من قبل.':(tries===1?'🎯 أحسنت! من أول لمسة.':'✓ أحسنت، وجدته!')):'هذا موضع الخطأ:',ok?'ok':'no');
+ msg(ok?(old?'✓ وجدت هذا الخطأ من قبل.':(tries===1?'أحسنت! من أول لمسة.':'✓ أحسنت، وجدته!')):'هذا موضع الخطأ:',ok?'ok':'no');
  const x=$('#spX');x.textContent=s.x;x.hidden=false;$('#spH').hidden=true;$('#spR').hidden=true;$('#spN').hidden=false;prog();
- if(!old&&SC.every(z=>P[z.id])){const n=SC.filter(z=>P[z.id].ok).length;$('#spN').insertAdjacentHTML('beforebegin',`<p class="sp-done" style="flex-basis:100%">🏁 أنهيت المشاهد كلها، ووجدت ${n} من ${SC.length}.<br><button class="btn2" type="button" id="spZ">ابدأ من جديد</button></p>`);$('#spZ').onclick=()=>{P={};save();show(0)}}}
+ if(!old&&SC.every(z=>P[z.id])){const n=SC.filter(z=>P[z.id].ok).length;$('#spN').insertAdjacentHTML('beforebegin',`<p class="sp-done" style="flex-basis:100%">أنهيت المشاهد كلها، ووجدت ${n} من ${SC.length}.<br><button class="btn2" type="button" id="spZ">ابدأ من جديد</button></p>`);$('#spZ').onclick=()=>{P={};save();show(0)}}}
 $('#spProg').onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)};
 show(first());
 })();
 </script>
-<!--MFX--><script src="marsad-fx.js?v=620ab7d1" defer></script></body>
+<!--MFX--><script src="marsad-fx.js?v=8b8cad75" defer></script></body>
 </html>

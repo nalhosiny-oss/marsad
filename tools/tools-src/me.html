@@ -5,7 +5,7 @@
 
 <div class="tcard me-rank" id="meRank"></div>
 <div class="tcard" id="meCont" hidden></div>
-<div class="tcard"><h2>الشارات</h2><div class="me-bdg" id="meBdg"></div><p style="margin:14px 0 0"><a class="btn" href="stars.html#hon" style="display:inline-flex;align-items:center;gap:8px;text-decoration:none">🌟 اعرض شاراتك في «نجوم المرصد»</a></p></div>
+<div class="tcard"><h2>الشارات</h2><div class="me-bdg" id="meBdg"></div><p style="margin:14px 0 0"><a class="btn" href="stars.html#hon" style="display:inline-flex;align-items:center;gap:8px;text-decoration:none">اعرض شاراتك في «نجوم المرصد»</a></p></div>
 <div class="tcard"><h2>تقدّمك في الأبواب</h2><div class="me-grid" id="meProg"></div></div>
 <div class="tcard" id="mfxDaily"></div>
 <div class="tcard"><h2>كيف أجمع النقاط؟</h2>
@@ -51,10 +51,10 @@
 (function(){
 function go(){var F=window.MarsadFX;if(!F){return setTimeout(go,60)}
  var s=F.stats(),x=F.xp(s),r=F.rank(x),k=Math.round(100*(r.need?(x-r.at)/(r.need-r.at):1));
- var ICON=['🔭','🌙','🧭','🪐','⚛️','🌌'];
+ var ICON=['1','2','3','4','5','6'];
  document.getElementById('meRank').innerHTML='<div class="me-orb" aria-hidden="true">'+ICON[r.i]+'</div><div><h2>'+r.name+'</h2><div class="me-kpi"><span><b>'+x+'</b> نقطة</span><span><b>'+F.streak()+'</b> يوم متتالي</span><span><b>'+s.days+'</b> يوم في المرصد</span></div>'+
   '<div class="me-bar" role="progressbar" aria-valuenow="'+k+'" aria-valuemin="0" aria-valuemax="100"><i style="width:'+k+'%"></i></div><small style="color:var(--mute)">'+(r.next?('بقي لك '+(r.need-x)+' نقطة لتصبح «'+r.next+'»'):'بلغت أعلى رتبة في المرصد!')+'</small></div>';
- var B=F.badges(s),BI=['📘','📚','🎓','🧪','🔎','🧠','📓','🧭','🚀','🔥','💪','🏆','🎯','🧩'];
+ var B=F.badges(s),BI=Array(14).fill('<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="15" r="5"/><path d="M8 3l4 7 4-7"/></svg>');
  document.getElementById('meBdg').innerHTML=B.map(function(b,i){return '<div class="'+(b.on?'':'off')+'"><i aria-hidden="true">'+BI[i%BI.length]+'</i><b>'+b.t+'</b><span>'+b.d+'</span></div>'}).join('')+'';
  var P=[['sec3.html','الثالث الثانوي'],['sec2.html','الثاني الثانوي'],['sec1.html','الأول الثانوي'],['inquiry.html','المختبر الاستقصائي'],['trips.html','الرحلات العلمية'],['challenge.html','تحدي الأسبوع'],['notebook.html','دفتر المختبر']];
  var g=function(k){try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return{}}};
@@ -73,7 +73,7 @@ function inst(){var b=document.getElementById('meInst'),h=document.getElementByI
  function show(){if(window.MFX_INSTALL){b.hidden=false;h.textContent=''}}
  b.onclick=function(){var e=window.MFX_INSTALL;if(!e)return;e.prompt();e.userChoice.then(function(c){if(c.outcome==='accepted'){b.hidden=true;h.textContent='ثُبّت المرصد. تجده في شاشتك الرئيسية.'}window.MFX_INSTALL=null})};
  document.addEventListener('mfx-install',show);show();
- if(!window.MFX_INSTALL)h.textContent=ios?'في آيفون أو آيباد: افتح المرصد في Safari، واضغط زر المشاركة ⬆️، ثم اختر «إضافة إلى الشاشة الرئيسية».':'في Chrome أو Edge: افتح قائمة المتصفح ⋮ واختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية». وإن ظهر زر التثبيت هنا فاضغطه.'}
+ if(!window.MFX_INSTALL)h.textContent=ios?'في آيفون أو آيباد: افتح المرصد في Safari، واضغط زر المشاركة، ثم اختر «إضافة إلى الشاشة الرئيسية».':'في Chrome أو Edge: افتح قائمة المتصفح ⋮ واختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية». وإن ظهر زر التثبيت هنا فاضغطه.'}
 var msg=function(t){document.getElementById('meMsg').textContent=t};
 document.getElementById('meExp').onclick=function(){var o={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^marsad-/.test(k))o[k]=localStorage.getItem(k)}
  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({marsad:1,at:new Date().toISOString(),data:o})],{type:'application/json'}));a.download='marsad-progress.json';a.click();msg('نُزّل ملف تقدّمك.')};
